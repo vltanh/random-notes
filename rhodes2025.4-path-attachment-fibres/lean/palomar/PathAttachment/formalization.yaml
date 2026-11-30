@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact average-distance fibres and attachment complexity on a fixed phylogenetic path backbone
+  description: Partial progress on catalogue question rhodes2025.4. For a supplied metric path backbone
+    and added taxon, the draft proves canonical average-distance fibre coordinates, strict-interior positivity
+    feasibility, a sum-of-ceilings minimum source count, and the exact binary reticulation count spectrum.
+    The proof uses actual finite ranked mixing DAGs, their recursive routing law, and positive weighted
+    ladder realizations. The Lean proof text is source-reviewed and uncompiled; scoped mathematical results
+    remain Claimed.
+  authors:
+  - The-Anh Vu-Le
+  responsible_maintainers:
+  - The-Anh Vu-Le
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - 05C90
+  - 92D15
+sources:
+- title: Exact average-distance fibres and attachment complexity on a fixed phylogenetic path backbone
+  authors:
+  - The-Anh Vu-Le
+  type: original-proof
+  location: docs/paper.tex and docs/paper.pdf in rhodes2025.4-path-attachment-fibres
+  relationship: formalizes
+  note: Numbered statements 1–5, under the exact fixed-backbone model. The proof text is not kernel-checked;
+    see COVERAGE.md for model boundaries and the source-only verification status.
+- title: Identifying circular orders for blobs in phylogenetic networks
+  authors:
+  - John A. Rhodes
+  - Hector Baños
+  - Jingcheng Xu
+  - Cécile Ané
+  id: doi:10.1016/j.aam.2024.102804
+  type: article
+  location: Section 7.1 and the catalogue question rhodes2025.4
+  relationship: background
+  note: The five-taxon high-level-to-sunlet average-distance mimic is already established. The present
+    fixed-tree backbone class is a subcase of its mechanism, generalized in number of anchors, not its
+    entire network class.
+  author_endorsement: not-contacted
+- title: Reconstruction of certain phylogenetic networks from their tree-average distances
+  authors:
+  - Stephen J. Willson
+  id: doi:10.1007/s11538-013-9872-z
+  type: article
+  relationship: background
+  note: Restricted-class distance reconstruction, including single-cycle results, is prior art.
+  author_endorsement: not-contacted
+- title: Identifiability of local and global features of phylogenetic networks from average distances
+  authors:
+  - Jingcheng Xu
+  - Cécile Ané
+  id: doi:10.1007/s00285-022-01847-8
+  type: article
+  relationship: background
+  author_endorsement: not-contacted
+- title: Tree-like reticulation networks—When do tree-like distances also support reticulate evolution?
+  authors:
+  - Andrew R. Francis
+  - Mike Steel
+  id: doi:10.1016/j.mbs.2014.10.008
+  type: article
+  relationship: background
+  note: Its temporal/tree-child restricted hybridization class differs from this positive fixed-length
+    arbitrary-stack class.
+  author_endorsement: not-contacted
+- title: Phylogenetic network models as graphical models
+  authors:
+  - Seth Sullivant
+  id: doi:10.1007/s11538-026-01695-3
+  type: article
+  location: Theorem 5.1 and Proposition 5.4
+  relationship: background
+  note: Stacked-reticulation contraction and non-root two-blob removal already give broad displayed-tree
+    sequence-model equivalences. Qualitative hidden complexity is not claimed as new.
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/vltanh/phylogenetics-open-questions/pull/20
+  relationship: other
+  note: Existing fixed higher-indegree star-reticulation positive parameter-fibre and sampling result
+    for willson2012.1. Read and credited; fixed parent sites/zero incoming-reticulation lengths differ
+    from the present varying strict path sites and minimum binary reticulation count.
+status:
+  scope: Question Partial; scoped theorems Claimed. Proof text covers paper results 1–5 with literal ranked-DAG
+    witnesses, finite atomic laws, raw feasibility, exact certificates, positive ladder realization, and
+    full count spectrum. General network reconstruction, other observables, noisy inference, graph-theoretic
+    caterpillar gluing, JSON parsing, and maximal-run extraction are outside the formal development. Lean
+    elaboration, kernel replay, executable axiom inspection, Comparator, NanoDa, and external Palomar
+    submission have not been performed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  axiom_status: Expected standard dependencies from source review; executable axiom audit remains pending.
+    No custom axioms or implementation proof admissions occur in source.
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6 Astra Pro
+    framework: OpenAI ChatGPT / Codex tools
+    tool_setup: Parallel agents screened all available repository refs and primary literature, developed
+      the proof, wrote exact-rational graph checks, and independently reviewed the mathematical model
+      and Lean sources. A separate agent contributed actual DAG routing, graph counting, and weighted
+      ladder modules. No Lean execution was permitted or performed.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: shared Linux workspace
+    prompting_notes: Choose untouched Tree of blobs questions, prioritize reachable meaningful results,
+      strengthen the scoped result, and produce a paper, uncompiled source-reviewed Lean draft, and Palomar
+      package.
+  spend_usd: not tracked
+  notes: The maintainer directed the research. AI agents wrote the draft proof, code, manuscript, and
+    checks. No human peer review or external acceptance is claimed.
+fidelity:
+  divergences: The formal ranked-DAG attachment model and the numbered paper results agree at the claimed
+    model boundary. An ordered metric path represents the supplied backbone; general caterpillar graph
+    gluing is explained in prose rather than formalized. Maximal positive runs are explicit certificate
+    data for the minimum theorem; raw-input feasibility is proved without assuming run extraction. All
+    proof text remains uncompiled.
+review:
+  status: self-assessed
+  reviewers:
+  - Parallel OpenAI agents, source review only
+  notes: Independent agents reviewed binary positivity, degree conservation, raw graph routing, the finite-law
+    and graph minima, strict distinct source realization, and paper-to-declaration coverage. No human
+    reviewer, Lean kernel, Comparator or NanoDa acceptance is claimed.
+alignment:
+  namespace: PathAttachmentChallenge
+  statements:
+  - source: 'Proposition 1: actual DAG routing'
+    lean: PathAttachmentChallenge.dag_attachment_law
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Theorem 2: exact equivalence coordinates'
+    lean: PathAttachmentChallenge.same_profile_iff
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Theorem 2: raw inversion'
+    lean: PathAttachmentChallenge.reconstruct_profile
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Theorem 3: complete raw network feasibility'
+    lean: PathAttachmentChallenge.network_feasibility_iff
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Theorem 3: minimum attachment sites'
+    lean: PathAttachmentChallenge.run_minimum_sites
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Proposition 4: literal graph degree count'
+    lean: PathAttachmentChallenge.binary_degree_count
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Proposition 4: positive weighted ladder'
+    lean: PathAttachmentChallenge.weighted_ladder_realization
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Proposition 4: equal complete-route lengths'
+    lean: PathAttachmentChallenge.weighted_ladder_constant_length
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Proposition 4: actual profile realization'
+    lean: PathAttachmentChallenge.atom_ladder_realizes
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+  - source: 'Theorem 5: full reticulation count spectrum'
+    lean: PathAttachmentChallenge.network_reticulation_spectrum
+    module: PathAttachment.Solution
+    status: source-reviewed draft; uncompiled
+    note: No implementation admissions; kernel and Comparator checking pending.
+acknowledgements: Lean 4 and Mathlib. Prior source authors were not contacted and are not claimed to endorse
+  the work.

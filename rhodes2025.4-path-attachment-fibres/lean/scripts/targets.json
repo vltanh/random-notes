@@ -1,0 +1,130 @@
+[
+  {
+    "name": "atom_physical_distance",
+    "module": "Fibres"
+  },
+  {
+    "name": "physicalAtom_spec",
+    "module": "Physical"
+  },
+  {
+    "name": "same_profile_iff",
+    "module": "Fibres"
+  },
+  {
+    "name": "recover_decode",
+    "module": "Decoder"
+  },
+  {
+    "name": "reconstruct_profile",
+    "module": "Decoder"
+  },
+  {
+    "name": "raw_profile_realization",
+    "module": "Feasibility"
+  },
+  {
+    "name": "raw_profile_necessity",
+    "module": "Feasibility"
+  },
+  {
+    "name": "run_minimum_sites",
+    "module": "Runs"
+  },
+  {
+    "name": "singleton_run_obstruction",
+    "module": "Runs"
+  },
+  {
+    "name": "cover_sites_injective",
+    "module": "Feasibility"
+  },
+  {
+    "name": "refined_mass",
+    "module": "Splitting"
+  },
+  {
+    "name": "refined_card",
+    "module": "Splitting"
+  },
+  {
+    "name": "refined_sites_injective",
+    "module": "Splitting"
+  },
+  {
+    "name": "refined_same_profile",
+    "module": "Splitting"
+  },
+  {
+    "name": "uniform_minimum_sites",
+    "module": "Dense"
+  },
+  {
+    "name": "arbitrarily_large_site_minimum",
+    "module": "Dense"
+  },
+  {
+    "name": "binary_degree_count",
+    "module": "NetworkCount"
+  },
+  {
+    "name": "one_sink_reticulation_count",
+    "module": "NetworkCount"
+  },
+  {
+    "name": "ladder_binary_degrees",
+    "module": "NetworkCount"
+  },
+  {
+    "name": "dag_attachment_law",
+    "module": "Routing"
+  },
+  {
+    "name": "graph_reticulation_lower_for_route",
+    "module": "Routing"
+  },
+  {
+    "name": "network_profile_necessary_conditions",
+    "module": "NetworkLink"
+  },
+  {
+    "name": "network_reticulation_minimum_lower",
+    "module": "NetworkLink"
+  },
+  {
+    "name": "dag_route_mean_pos",
+    "module": "Routing"
+  },
+  {
+    "name": "dag_route_source_bound",
+    "module": "Routing"
+  },
+  {
+    "name": "weighted_ladder_realization",
+    "module": "LadderRouting"
+  },
+  {
+    "name": "weighted_ladder_constant_length",
+    "module": "LadderRouting"
+  },
+  {
+    "name": "atom_ladder_realizes",
+    "module": "AtomLadder"
+  },
+  {
+    "name": "refined_optimal_law",
+    "module": "Spectrum"
+  },
+  {
+    "name": "network_feasibility_iff",
+    "module": "Spectrum"
+  },
+  {
+    "name": "network_witness_minimum_lower",
+    "module": "Spectrum"
+  },
+  {
+    "name": "network_reticulation_spectrum",
+    "module": "Spectrum"
+  }
+]

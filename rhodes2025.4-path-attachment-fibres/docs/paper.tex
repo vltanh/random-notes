@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,hyperref,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Exact average-distance fibres and attachment complexity\protect\\on a fixed phylogenetic path backbone}
+\author{The-Anh Vu-Le\thanks{Research directed by the author and developed with OpenAI ChatGPT agents. No source-author endorsement or human peer review is claimed.}}
+\date{29 November 2026\quad---\quad research draft}
+\begin{document}
+\maketitle
+\begin{center}\small\textbf{Catalogue question \texttt{rhodes2025.4}: Partial. Scoped results: Claimed.}\\
+The accompanying Lean sources have been mathematically and statically reviewed, not compiled.
+\end{center}
+\begin{abstract}
+We study which reticulation complexities remain possible when the average distances from one reticulate taxon to a fixed caterpillar backbone are known. Sources may attach strictly inside backbone edges, and an arbitrary positive binary directed acyclic mixing graph joins them to the taxon. In the displayed-tree model, a discrete slope transform gives complete coordinates for the observed distance fibre. A profile is feasible exactly when its canonical masses are nonnegative, its mean off-backbone length is positive, and no positive canonical mass is isolated. If the positive runs have lengths $r_1,\ldots,r_b$, the smallest number of attachment sites is $K=\sum_a\lceil r_a/2\rceil$. Alternating positive knots give a matching lower certificate; an explicit weighted path cover attains it. Binary degree counting and a positive reticulation ladder give the minimum $K-1$ reticulations. Splitting an attachment inside its gap preserves every average distance, giving every larger reticulation count as well. These results classify one explicit family of indistinguishable networks; the backbone, the reticulate taxon, the data type, and the nonclock model are fixed.
+\end{abstract}
+
+\section{Question, prior work, and precise scope}
+
+Rhodes, Ba\~nos, Xu and An\'e ask for a deeper description of networks indistinguishable from different data types \cite{rhodes}. Their Section~7.1 gives a class of five-taxon, arbitrarily complicated blobs whose average distances also fit a five-sunlet, after suitable pendant-length conditions. We study the fixed-tree path-attachment subcase behind that phenomenon and allow arbitrarily many backbone taxa. The contribution is the exact observable fibre, the binary-positivity obstruction, the minimum attachment/reticulation count, and its full upward spectrum within this class. We do not claim that the entire class of their Proposition~7.1 has a tree backbone.
+
+Average-distance identifiability and nonidentifiability are established subjects. Willson gives reconstruction results under structural and metric assumptions \cite{willson2013}; Xu and An\'e identify local and global features from average distances \cite{xu}. Francis and Steel characterize tree-like average distances for other reticulation classes \cite{francis}. Their hybridization model includes temporal and tree-child restrictions, under which network size is bounded for fixed taxa. Our positive, fixed-substitution-length model permits reticulation stacks and imposes no molecular clock or temporal constraint. Its unbounded spectrum is not a result for their more restrictive class. The elementary absolute-distance and degree-counting identities used below are not claimed as new general principles.
+
+Sullivant's displayed-tree graphical-model results already explain nonidentifiability from stacked reticulations: his Theorem~5.1 permits a broad class of edge contractions, and Proposition~5.4 removes non-root two-blobs under the stated transition-model closure assumptions \cite{sullivant}. Qualitative hidden complexity and equivalence of different reticulation levels are therefore prior art. The contribution claimed here is the exact distance-dependent minimum $K-1$, its strict-interior positivity criterion, and a complete constructive count spectrum on a specified path backbone. We do not infer sequence-distribution equivalence from equality of average distances.
+
+The repository also already contains a positive-fibre classification for a fixed higher-indegree star-reticulation topology \cite{repository20}. That work fixes the parent attachments, uses private sampled descendants and zero incoming-reticulation lengths, and studies parameter recovery and sampling. Here the attachment positions and their law vary along a fixed path, all mixing-graph edges are positive, and the task includes minimizing the unknown number of binary reticulations. The two scoped questions and model domains differ.
+
+\paragraph{The fixed backbone.}
+Let $T$ be a known positively weighted unrooted binary caterpillar. Choose its path from one endpoint leaf to the other. Its ordered anchor positions are
+\[
+t_0<t_1<\cdots<t_n,\qquad n\ge1.
+\]
+The endpoint anchors are base leaves. Each interior anchor is a branching vertex carrying one side leaf, whose known pendant length is $\ell_i>0$. Put $\ell_0=\ell_n=0$: these zero corrections are not zero-length network edges. Thus there are $n+1$ base taxa and one additional taxon $h$.
+
+\paragraph{The network class.}
+Subdivide backbone edges at distinct source positions, each strictly between consecutive anchors. Attach a finite directed acyclic graph with these sources, one sink $h$, ordinary vertices of indegree/outdegree $(1,2)$, and reticulations of degree $(2,1)$. The sources have degree $(0,1)$ when the backbone is removed, and $h$ has degree $(1,0)$. Every arc has a positive substitution length; each reticulation has two positive inheritance probabilities summing to one. There are no arcs returning from the mixing graph to the backbone. A root can be inserted before the first source on the first backbone edge. Its two outgoing edges and all backbone subdivisions have positive length.
+
+The observation is the fixed-edge displayed-tree average distance, with independent parental choices. All base-base distances remain those of $T$. Write
+\[
+f_i=D(h,a_i)-\ell_i.
+\]
+The backbone, its lengths, and the identity of $h$ are supplied. Recovering them from a general network is a separate problem. No network-coalescent, sequence-observation, or finite-sample guarantee is asserted here.
+
+\section{The finite routing law and the observable fibre}
+
+Tracing $h$ backwards through a displayed tree reaches one source at a random position $P$. Let $H$ be the positive length traversed outside the backbone. Neither independence of $P,H$ nor a common route length is needed.
+
+\begin{proposition}[Routing reduction]\label{prop:routing}
+The corrected average profile of a ranked positive binary mixing DAG is
+\begin{equation}\label{eq:profile}
+f_i=c+\E|P-t_i|,\qquad c=\E H>0.
+\end{equation}
+Its source-position law is finite, normalized, and positive on its support. Its support size is no larger than the graph's number of sources.
+\end{proposition}
+\begin{proof}
+Expand the finite DAG backwards in a topological order. A source gives a point mass and zero additional length. A one-parent vertex adds its positive arc length. A reticulation takes the convex mixture of the two parental expansions after adding the corresponding arc lengths. Induction gives total mass one, positive masses exactly on the union of reachable source labels, nonnegative mean lengths, and
+$D_v(x)=\E H_v+\sum_s p_v(s)|z_s-x|$. At a nonsource sink the mean is strictly positive. Every support label is a source of the original graph. This is the actual recursive routing computation; no distance-law hypothesis is used.
+\end{proof}
+
+For a physical atom of probability $w>0$ at $z\in(t_j,t_{j+1})$, define its endpoint contributions
+\begin{equation}\label{eq:bary}
+L=w\frac{t_{j+1}-z}{t_{j+1}-t_j},\qquad
+R=w\frac{z-t_j}{t_{j+1}-t_j}.
+\end{equation}
+Both are positive and $L+R=w$. For every anchor $t_i$,
+\begin{equation}\label{eq:identity}
+w|z-t_i|=L|t_j-t_i|+R|t_{j+1}-t_i|.
+\end{equation}
+Indeed $t_i$ lies outside the open gap, where the absolute-distance function is affine. Conversely, any $L,R>0$ give the strict interior point
+$z=(Lt_j+Rt_{j+1})/(L+R)$ and probability $w=L+R$.
+
+Sum all endpoint contributions at each anchor to obtain the \emph{canonical mass vector} $p=(p_0,\ldots,p_n)$. It is a probability vector, and
+\begin{equation}\label{eq:canonical}
+f_i=c+\sum_{j=0}^n p_j|t_j-t_i|.
+\end{equation}
+
+\begin{theorem}[Complete fibre coordinates]\label{thm:fibre}
+Set $s_i=(f_{i+1}-f_i)/(t_{i+1}-t_i)$ for $0\le i<n$. Every normalized finite attachment law has
+\begin{align}
+p_0&=(1+s_0)/2, & p_n&=(1-s_{n-1})/2,\label{eq:decode}\\
+p_i&=(s_i-s_{i-1})/2 &&(0<i<n),\nonumber\\
+c&=(f_0+f_n-(t_n-t_0))/2.\label{eq:stem}
+\end{align}
+Two finite strict-interior laws have the same corrected profile at all anchors if and only if they have the same $c$ and the same canonical masses. Equations~\eqref{eq:decode}--\eqref{eq:stem} also reconstruct an arbitrary raw profile whenever its decoded masses admit a strict-interior law.
+\end{theorem}
+\begin{proof}
+Let $F_i=\sum_{j\le i}p_j$. The change in the distance to anchor $t_j$ across gap $i$ is $+(t_{i+1}-t_i)$ if $j\le i$, and its negative otherwise. Thus $s_i=2F_i-1$. Taking the first value, consecutive differences, and the final complement gives~\eqref{eq:decode}. Since every attachment is between the endpoint anchors,
+$|P-t_0|+|P-t_n|=t_n-t_0$, proving~\eqref{eq:stem}. These identities give necessity and uniqueness;~\eqref{eq:canonical} gives sufficiency. For raw input, the decoded prefix sum is $(1+s_i)/2$ and the total mass is one. The reconstructed profile therefore has the same consecutive slopes. Its endpoint sum is also the same by~\eqref{eq:stem}; the possible additive discrepancy is zero.
+\end{proof}
+
+\section{Strict binary feasibility and the exact minimum}
+
+A \emph{positive run} is a maximal consecutive interval of positive entries of $p$. Zero masses separate distinct runs. The extra requirement of strict interior attachment is essential: attaching directly at an interior anchor would give it degree four; attaching at an endpoint would destroy the fixed base leaf.
+
+\begin{theorem}[Feasibility and minimum sites]\label{thm:sites}
+A raw profile admits a strict-interior, positive-length path-attachment law exactly when its decoded $c$ is positive, all decoded masses are nonnegative, and every positive run has length at least two. Given the positive runs of lengths $r_1,\ldots,r_b$, the smallest number of distinct physical attachment sites is
+\begin{equation}\label{eq:K}
+K=\sum_{a=1}^b\left\lceil\frac{r_a}{2}\right\rceil.
+\end{equation}
+An explicit weighted path cover attains $K$, with one physical source in each chosen backbone gap.
+\end{theorem}
+\begin{proof}
+An interior atom contributes positive mass at both endpoints of its gap. Hence a positive canonical mass cannot be isolated. Nonnegativity and $c>0$ are necessary by Proposition~\ref{prop:routing} and Theorem~\ref{thm:fibre}.
+
+For sufficiency, choose all path edges whose endpoint masses are positive. They cover every positive knot when no positive mass is isolated. For each knot $j$, divide its mass equally among the one or two chosen incident edges. Each chosen edge then receives two positive contributions $L,R$, and~\eqref{eq:bary} produces one interior source. All canonical masses are preserved; Theorem~\ref{thm:fibre} reconstructs the raw profile.
+
+For the exact minimum, in each positive run mark its first, third, fifth, and subsequent alternating knots. Across all runs this gives $K$ marked knots, no two consecutive. Each interior source contributes to at most one marked knot. Every marked knot has positive mass and must receive a contribution, so every law has at least $K$ sources.
+
+For a run starting at $u$ of length $r\ge2$, choose the edges with left endpoints
+\[
+u+\min(2j,r-2),\qquad 0\le j<\lceil r/2\rceil.
+\]
+These are distinct and cover the run. For even $r$ they are disjoint consecutive pairs. For odd $r$, the last two edges overlap at the middle of the final three knots. Dividing that shared knot's mass between the two edges keeps both contributions positive. The construction uses exactly $K$ edges. Sources in distinct open gaps are distinct. The equality of the primal cover size and the separated-knot witness size is an independently checkable optimality certificate.
+\end{proof}
+
+The run representation in~\eqref{eq:K} is explicit data: starts, positive lengths, separation by zero entries, and exact agreement with the mass support. The Lean theorem constructs and verifies both certificates from these data. Raw-vector feasibility is proved separately using all adjacent positive edges, so it does not assume that a run extractor succeeds.
+
+\section{Binary graphs and positive realizations}
+
+\begin{proposition}[Degree balance and realization]\label{prop:graph}
+A binary mixing graph with $k$ sources, one sink, $b$ ordinary branching vertices, and $r$ reticulations satisfies
+\begin{equation}\label{eq:degree}
+r=k-1+b.
+\end{equation}
+Every normalized law on $k\ge1$ distinct strict-interior sites, and every $c>0$, has a binary positive-length ladder realization with $k-1$ reticulations, all source-to-$h$ route lengths equal to $c$.
+\end{proposition}
+\begin{proof}
+Count indegrees and outdegrees in the actual finite graph:
+$b+2r+1=k+2b+r$. This gives~\eqref{eq:degree}; acyclicity is not needed for the counting identity.
+
+Order the sites and let their positive probabilities be $w_0,\ldots,w_{k-1}$. For $k=1$, join the source to $h$ by one edge of length $c$. For $k\ge2$, merge sources $0,1$ at $R_1$, then merge $R_{i-1}$ with source $i$ at $R_i$ for $2\le i<k$, and join $R_{k-1}$ to $h$. The graph is acyclic, its sources have degree $(0,1)$, each $R_i$ has degree $(2,1)$, and its sole sink has degree $(1,0)$.
+
+Put $W_i=\sum_{j=0}^i w_j$. At $R_i$, choose source $i$ with probability $w_i/W_i$ and the preceding merger with probability $W_{i-1}/W_i$; at $R_1$ use $w_0/W_1,w_1/W_1$. All probabilities are strictly between zero and one. Backward substitution gives probability $w_j/W_i$ at source $j\le i$, hence the prescribed law at the final merger.
+
+Let $\varepsilon=c/(k+1)$. Give each merger-chain edge and the last edge to $h$ length $\varepsilon$. Give the incoming arc from source $i\ge1$ length $c-(k-i)\varepsilon$, and the arc from source $0$ length $c-(k-1)\varepsilon$. All are positive, and each complete route has length $c$. Inserting the distinct sources in the backbone gives ordinary binary subdivision vertices.
+\end{proof}
+
+\begin{theorem}[Exact reticulation spectrum]\label{thm:spectrum}
+For a feasible profile in the stated fixed-backbone class, the possible reticulation counts are exactly
+\[
+\{K-1,K,K+1,\ldots\},
+\]
+where $K$ is given by~\eqref{eq:K}. In particular, the minimum is $K-1$.
+\end{theorem}
+\begin{proof}
+For any competing graph, its actual routed source support has at least $K$ elements by Theorem~\ref{thm:sites}. That support is at most the graph's source count, so~\eqref{eq:degree} gives $r\ge K-1$. The minimum law and Proposition~\ref{prop:graph} attain equality.
+
+Choose one atom $(L,R)$ in that law. There is no other optimal atom in its gap. For any integer $m\ge1$, replace it by $m$ atoms in the same gap with contributions
+\[
+L_j=\frac{L+\eta(2j+1-m)}m,\quad
+R_j=\frac{R-\eta(2j+1-m)}m,\quad
+\eta=\frac{\min(L,R)}{m+1},\quad 0\le j<m.
+\]
+They are strictly positive; their left and right sums are $L$ and $R$, since $\sum_j(2j+1-m)=0$. Every atom has weight $(L+R)/m$. Their distinct barycentric ratios give distinct interior positions. They are also distinct from all unchanged atoms, which lie in other gaps. The refined law has $K-1+m$ sites and the same entire profile. Its ladder has $K+m-2$ reticulations. Letting $m$ range over the positive integers proves every claimed count.
+\end{proof}
+
+\paragraph{Required complexity can grow.}
+With $L$ consecutive positive canonical masses, formula~\eqref{eq:K} reduces to $K=\lceil L/2\rceil$. For example, equal positive masses on $2r+2$ anchors give minimum $r$ reticulations, attained by midpoint attachments on disjoint consecutive pairs. Thus the five-taxon fixed-backbone path mechanism, with four anchors, needs at most one reticulation, while larger backbones can force arbitrarily large minimum complexity within this model. The upper spectrum remains unbounded for every feasible profile. Neither statement identifies the original internal graph.
+
+\section{Exact algorithm and practical limits}
+
+The decoder computes consecutive slopes, the canonical masses, and $c$; rejects a negative mass, $c\le0$, or a singleton positive run; and otherwise constructs the selected edge cover and alternating-knot lower certificate. It uses a constant number of arithmetic operations per input entry. This is an arithmetic-operation statement; rational bit lengths and floating-point error are separate matters. The executable uses exact fractions, accepts a JSON list of knots and corrected profile values, and returns the minimum, a realizing atom law, and the dual certificate. A separate routine builds the literal positive binary ladder.
+
+The minimum is sensitive to exact zero masses. We do not present equality testing on noisy empirical distances as a statistically calibrated model-selection rule. No uniform error bound, unknown-backbone method, or sequence-based estimator is supplied. The upper-spectrum realizations use freely chosen fixed substitution lengths and may contain reticulation stacks. Restricting temporal structure, tree-childness, population sizes, or the observable distribution can change the answer.
+
+\section{Formal and computational scope}
+
+The proof library implements literal finite endpoint-contribution atoms and physical attachment points, ordered knots, canonical profiles and inversion, weighted path covers and separated witnesses, run-indexed optimal constructions, and atom refinements. The network modules use actual finite adjacency relations and a ranked DAG whose lower-index parents are recursively expanded; the distance-law reduction is proved for that expansion. The degree identity and the explicit ladder have their own graph declarations. No conclusion is assumed merely under a name such as ``identifiable'' or ``optimal''.
+
+The formal inputs use an increasing knot function restricted to the finite range $0,\ldots,n$; the proof uses only those coordinates. The ordinary interpretation of a fixed caterpillar's edge-path metric and the insertion of source subdivision vertices are explained in the model and construction above. JSON parsing and maximal-run extraction are executable implementation steps, not Lean-certified parsers; certificate conditions and the raw feasibility theorem are separate formal statements. The supplied paper-to-declaration map records the exact coverage of each numbered claim.
+
+The source package follows \texttt{fischer2025-perfect.3-fixing-taxon-extremum}. It includes independent Palomar Challenge/Solution targets, pinned dependencies, an axiom-audit source, and metadata. Lean compilation, kernel replay, executable axiom inspection, Comparator, NanoDa, and external Palomar submission have not been performed. The intended proof uses no implementation admissions or custom axioms; only the independent Challenge contains target placeholders.
+
+Exact supplementary checks inspect 501 nonempty support patterns through eight anchors, including all 141 feasible patterns, against exhaustive path-edge covers. They also inspect 38 literal binary networks and all 304 relevant parental switchings, including ladders through eight source sites, and 60 distinct same-profile attachment-law pairs. These checks support the construction and implementation; they do not replace the general arguments.
+
+\begin{thebibliography}{9}
+\bibitem{rhodes} J.~A. Rhodes, H.~Ba\~nos, J.~Xu, C.~An\'e.
+Identifying circular orders for blobs in phylogenetic networks.
+\emph{Advances in Applied Mathematics} 167 (2025), 102804.
+\href{https://doi.org/10.1016/j.aam.2024.102804}{doi:10.1016/j.aam.2024.102804}.
+\bibitem{willson2013} S.~J. Willson.
+Reconstruction of certain phylogenetic networks from their tree-average distances.
+\emph{Bulletin of Mathematical Biology} 75 (2013), 1840--1878.
+\href{https://doi.org/10.1007/s11538-013-9872-z}{doi:10.1007/s11538-013-9872-z}.
+\bibitem{xu} J.~Xu, C.~An\'e.
+Identifiability of local and global features of phylogenetic networks from average distances.
+\emph{Journal of Mathematical Biology} 86 (2023), 12.
+\href{https://doi.org/10.1007/s00285-022-01847-8}{doi:10.1007/s00285-022-01847-8}.
+\bibitem{francis} A.~R. Francis, M.~Steel.
+Tree-like reticulation networks---When do tree-like distances also support reticulate evolution?
+\emph{Mathematical Biosciences} 259 (2015), 12--19.
+\href{https://doi.org/10.1016/j.mbs.2014.10.008}{doi:10.1016/j.mbs.2014.10.008}.
+\bibitem{sullivant} S.~Sullivant.
+Phylogenetic network models as graphical models.
+\emph{Bulletin of Mathematical Biology} 88 (2026), 136.
+\href{https://doi.org/10.1007/s11538-026-01695-3}{doi:10.1007/s11538-026-01695-3}.
+\bibitem{repository20} T.-A. Vu-Le.
+Sampling and exact distance fibres for reticulations with arbitrarily many parents.
+Repository research draft, \texttt{willson2012.1-multiparent-distance-fibres}, PR~20 (2026).
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/20}{Repository PR~20}.
+\end{thebibliography}
+\end{document}

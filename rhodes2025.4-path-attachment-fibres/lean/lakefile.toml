@@ -1,0 +1,22 @@
+name = "PathAttachment"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+defaultTargets = ["PathAttachment", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "PathAttachment"
+globs = ["PathAttachment.+"]
+
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["PathAttachment.Challenge", "PathAttachment.Solution"]

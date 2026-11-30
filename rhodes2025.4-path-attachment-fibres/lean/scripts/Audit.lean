@@ -1,0 +1,34 @@
+import PathAttachment.Main
+
+#print axioms PathAttachment.atom_physical_distance
+#print axioms PathAttachment.physicalAtom_spec
+#print axioms PathAttachment.same_profile_iff
+#print axioms PathAttachment.recover_decode
+#print axioms PathAttachment.reconstruct_profile
+#print axioms PathAttachment.raw_profile_realization
+#print axioms PathAttachment.raw_profile_necessity
+#print axioms PathAttachment.run_minimum_sites
+#print axioms PathAttachment.singleton_run_obstruction
+#print axioms PathAttachment.cover_sites_injective
+#print axioms PathAttachment.refined_mass
+#print axioms PathAttachment.refined_card
+#print axioms PathAttachment.refined_sites_injective
+#print axioms PathAttachment.refined_same_profile
+#print axioms PathAttachment.uniform_minimum_sites
+#print axioms PathAttachment.arbitrarily_large_site_minimum
+#print axioms PathAttachment.binary_degree_count
+#print axioms PathAttachment.one_sink_reticulation_count
+#print axioms PathAttachment.ladder_binary_degrees
+#print axioms PathAttachment.dag_attachment_law
+#print axioms PathAttachment.graph_reticulation_lower_for_route
+#print axioms PathAttachment.network_profile_necessary_conditions
+#print axioms PathAttachment.network_reticulation_minimum_lower
+#print axioms PathAttachment.dag_route_mean_pos
+#print axioms PathAttachment.dag_route_source_bound
+#print axioms PathAttachment.weighted_ladder_realization
+#print axioms PathAttachment.weighted_ladder_constant_length
+#print axioms PathAttachment.atom_ladder_realizes
+#print axioms PathAttachment.refined_optimal_law
+#print axioms PathAttachment.network_feasibility_iff
+#print axioms PathAttachment.network_witness_minimum_lower
+#print axioms PathAttachment.network_reticulation_spectrum
