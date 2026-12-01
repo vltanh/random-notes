@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "arithmetic": "exact rational",
+  "generic_difference_pattern_checks": 192,
+  "positive_star_family_cases": 81,
+  "family_and_relabeling_pattern_checks": 2592,
+  "nonuniform_rooted_family_checks": 16,
+  "rational_rooted_witness_checks": 16,
+  "finite_alignment_likelihood_checks": 273,
+  "rational_witness": {
+    "AB": "1/64",
+    "BC_AC": "64/65",
+    "CH": "1/4",
+    "gamma": "1/2",
+    "pendants": [
+      "4/5",
+      "4/5",
+      "1/10",
+      "1/10"
+    ],
+    "root_fidelities": [
+      "1/8",
+      "1/8"
+    ],
+    "common_star_pendants": [
+      "1/10",
+      "1/10",
+      "1/10",
+      "1/10"
+    ],
+    "minimum_pattern_probability": "9801/160000",
+    "probability_0000": "10601/160000",
+    "different_profiles": [
+      "01|23",
+      "02|13"
+    ],
+    "identical_full_CFN_laws": true,
+    "identical_all_iid_alignment_laws": "proved by equality of site-law products"
+  },
+  "two_label_half_error_bound_attained": true,
+  "scope": "CFN only; no generic-identifiability, JC full-law, or arbitrary-network reduction claim",
+  "lean_compilation": "not run"
+}

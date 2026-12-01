@@ -1,0 +1,274 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Population failure and calibration of the DC quartet classifier
+  description: 'Source-reviewed uncompiled Lean drafts: literal CFN four-cycle population phase/failure, positive
+    pairwise collision, calibrated pair-gap and known-fourth-moment certificates, exact triangle-to-star criterion
+    and every-positive-star full-CFN ambiguity, finite alignment equality/error lower bound, conditional concentration
+    transfers, and DNA kernel identities. Catalogue frohn2026.1 remains Partial; no generic or JC full-law
+    nonidentifiability claim.'
+  authors:
+  - The-Anh Vu-Le
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - q-bio.PE
+  - math.ST
+  msc2020:
+  - 92D15
+  - 62F12
+sources:
+- title: Population failure and calibration of the DC quartet classifier
+  authors:
+  - The-Anh Vu-Le
+  type: original-proof
+  location: docs/paper.tex in this directory
+  relationship: other
+  note: AI-developed draft manuscript; no human expert review or original-author endorsement.
+- title: Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under
+    the CFN Model
+  authors:
+  - Martin Frohn
+  - Niels Holtgrefe
+  - Leo van Iersel
+  - Mark Jones
+  - Steven Kelk
+  id: doi:10.1007/s00026-026-00830-0
+  type: article
+  location: Annals of Combinatorics (2026)
+  relationship: background
+  note: Literal Algorithm 2 and Proposition 5.4 are audited; Discussion asks about DNA models.
+  author_endorsement: not-contacted
+- title: Probability Inequalities for Sums of Bounded Random Variables
+  authors:
+  - Wassily Hoeffding
+  id: doi:10.1080/01621459.1963.10500830
+  type: article
+  location: Journal of the American Statistical Association 58 (1963), 13–30
+  relationship: background
+  note: Six or seven concentration premises are external; only the finite union-bound transfers are formalized.
+- title: Statistical tests to identify appropriate types of nucleotide sequence recoding in molecular phylogenetics
+  authors:
+  - Victor A. Vera-Ruiz
+  - Kwok W. Lau
+  - John Robinson
+  - Lars S. Jermiin
+  id: doi:10.1186/1471-2105-15-S2-S8
+  type: article
+  location: BMC Bioinformatics 15 (2014), S8
+  relationship: background
+  note: Recoding and lumpability are established background; no novelty claim for binary lumping.
+- title: The Pfaffian Structure of CFN Phylogenetic Networks
+  authors:
+  - Joseph Cummings
+  - Elizabeth Gross
+  - Benjamin Hollering
+  - Samuel Martin
+  - Ikenna Nometa
+  id: doi:10.1007/s00285-025-02330-w
+  type: article
+  location: Journal of Mathematical Biology 92:21 (2026); online 24 December 2025
+  relationship: background
+  note: Four-leaf Fourier identity is known background; see Examples 2.8/3.2 in arXiv:2312.07450v2. Re-verified
+    here for calibration, not claimed as novel.
+- title: Semialgebraic Conditions for Identifying Triangles in Phylogenetic Networks
+  authors:
+  - Bryan Currie
+  - Aviva K. Englander
+  - Jose A. Esparza-Lozano
+  - Elizabeth Gross
+  - Max Hill
+  - Colby Long
+  - Devon Olds
+  - Kawika O’Connor
+  - Udani Ranasinghe
+  - Christin Sum
+  id: arXiv:2606.26673
+  type: article
+  location: arXiv preprint (2026)
+  relationship: background
+  note: Adjacent prior work on full-distribution JC triangle orientation; the present collision concerns exact
+    pairwise population summaries.
+- title: Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology
+  authors:
+  - Frederick A. Matsen
+  - Mike Steel
+  id: doi:10.1080/10635150701627304
+  type: article
+  location: Systematic Biology 56(5):767–775 (2007)
+  relationship: background
+  note: Exact CFN mixture mimicking is known background. The present result provides an explicit shared-parameter
+    positive single-triangle construction and its consequence for the source model.
+related_formalizations: []
+status:
+  scope: 'All ten numbered manuscript results have explicit targets, with 99 unique public theorem targets
+    and four private helpers. Literal finite CFN four-cycle and triangle laws, pairwise collision, exact triangle-star
+    criterion, every-positive-star ambiguity, all finite alignment likelihood equalities and a finite normalized
+    common-law error bound are modeled. The full-law obstruction is nongeneric CFN only; the earlier triangle/four-cycle
+    collision remains pairwise-only with distinct full laws. Parity certificates retain their structural promise
+    and inconclusive output. Six/seven concentration tails are explicit external premises. Graph profile reduction
+    and common-subtree extension are explained in prose, not in a general Lean graph type. Overall question
+    remains Partial: generic/restricted DNA and ILS/global reconstruction questions remain open. No compilation
+    or kernel verification.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Parallel source audit, independent rational rooted-state calculations, mathematical review,
+      pinned Mathlib API review, exact checks and static statement synchronization. No Lean build.
+    prompting_notes: Choose untouched quartet/quintet network questions, obtain useful results, and package
+      one question per directory and PR.
+  notes: No Palomar submission or acceptance. Standard axioms are permitted but runtime axiom inspection has
+    not run.
+fidelity:
+  divergences: 'The ten numbered mathematical statements match explicit targets. Two different collisions are
+    distinguished: triangle/four-cycle pairwise equality with distinct full laws, and triangle/relabeled-triangle
+    equality of full CFN laws. The latter has an exact scalar star criterion, positive construction for every
+    positive star, arbitrary finite alignment likelihood equality and generic finite normalized two-label risk
+    lower bound. Generic identifiability, JC full-law equality, arbitrary graph attachment, random-seed probability
+    spaces, iid normalization machinery, Hoeffding, and Python execution/runtime are outside the formalized
+    model. The ordinary finite-product probability interpretation and displayed-tree graph reductions are explained
+    in the paper. Known Fourier invariants, lumpability and mixture mimicking are credited.'
+review:
+  status: self-assessed
+  reviewers:
+  - OpenAI Codex coordinating agent
+  - OpenAI Codex independent source and mathematics reviewers
+  notes: Independent reviewers checked all source branches, rooted law calculations, phase/failure family,
+    triangle/parity modules and all 19 FullCollision targets plus four helpers. Exact rational checks cover
+    the complete positive-star family construction and independent rooted realizations. Source-reviewed uncompiled
+    drafts only; no expert or original-author endorsement.
+alignment:
+  namespace: FourCycleCalibrationChallenge
+  verification_status: uncompiled draft
+  statements:
+  - source: 'Lemma 1: literal finite law and pair products'
+    lean:
+    - kernel_nonnegative
+    - root_on_ab_identity
+    - literal_normalization
+    - literal_correlation_formulas
+    - literal_product_formulas
+    - ordinary_tree_product_formula
+    - product_gap_identities
+    - positive_cycle_products
+    - mixture_law_nonnegative
+  - source: 'Theorem 2: complete population phase classification'
+    lean:
+    - gap_comparisons
+    - complete_cycle_region
+    - sorted_distance_sums
+    - scale_invariant_region
+    - source_cycle_call
+    - source_tree_call
+    - source_treeX_call
+    - source_tie_call
+  - source: 'Theorem 3: strict-failure family and exact witness'
+    lean:
+    - symmetric_identities
+    - symmetric_phase
+    - uniform_failure_family
+    - exact_wrong_tree_witness
+    - witness_algorithm_output
+  - source: 'Lemma 4: deterministic perturbation bounds'
+    lean:
+    - bounded_product_error
+    - correlation_error_from_hamming
+    - pair_product_error
+    - minimum_error
+    - middle_error
+    - cycle_gap_error
+  - source: 'Theorem 5: calibrated local cycle certificate'
+    lean:
+    - ordered_cycle_gap
+    - scaled_cycle_gap
+    - ordinary_tree_gap
+    - repair_certificate
+    - repair_excluded_pair
+    - repair_certified_pair
+    - repair_tree_split
+  - source: 'Proposition 6: conditional finite six/seven-event risk transfers'
+    lean:
+    - finite_six_event_bound
+    - concentration_transfer
+    - finite_index_event_bound
+    - parity_concentration_transfer
+  - source: 'Proposition 7: binary lumping and JC distance identities'
+    lean:
+    - k3_character_lumping
+    - uniform_character_pushforward
+    - jc_as_k3
+    - jc_character_fidelity
+    - jc_kernel_composition
+    - jc_kernel_mixture
+    - jc_mismatch_formula
+    - jc_corrected_distance
+    - jc_distance_sum_products
+    - jc_gap_scaling
+    - jc_gap_comparisons
+  - source: 'Theorem 8: explicit positive pairwise collision and its exact-decoder obstruction'
+    lean:
+    - triangle_literal_normalization
+    - triangle_law_nonnegative
+    - triangle_literal_correlations
+    - triangle_product_formulas
+    - correlation_swap_middle
+    - triangle_witness_correlations
+    - sunlet_witness_correlations
+    - pair_summary_collision
+    - collision_products
+    - collision_parameters_positive
+    - triangle_witness_law_positive
+    - sunlet_witness_law_positive
+    - collision_pair_marginals
+    - no_pair_summary_decoder
+    - jc_pair_marginal_collision
+    - triangle_fourth_moment
+    - triangle_fourth_is_cherry_product
+    - triangle_parity_score_nonpositive
+    - fourth_swap_middle
+    - collision_fourth_moments
+    - collision_site_laws_differ
+  - source: 'Theorem 9: known Fourier identity and calibrated fourth-moment certificate'
+    lean:
+    - fourth_probability_identity
+    - literal_fourth_formula
+    - fourth_gap_identities
+    - ordered_parity_gap
+    - sunlet_parity_gap
+    - matched_product_score_nonpositive
+    - maximum_error
+    - parity_score_error
+    - parity_certificate
+  - source: 'Theorem 10: exact star criterion, positive-star full-CFN collision family, finite alignment equality
+      and common-law risk lower bound'
+    lean:
+    - star_normalization
+    - triangle_star_difference
+    - triangle_star_criterion
+    - positive_star_parameter_bounds
+    - positive_star_triangle_equals_star
+    - star_law_swap_middle
+    - positive_star_swapped_parameters
+    - positive_star_swapped_equals_star
+    - positive_star_law_collision
+    - full_collision_parameters_positive
+    - full_collision_equals_star
+    - full_collision_swap_equality
+    - full_collision_normalized
+    - full_collision_positive
+    - no_positive_star_full_law_decoder
+    - positive_star_alignment_likelihood
+    - full_collision_alignment_likelihood
+    - two_label_success_bound
+    - two_label_error_lower_bound
+acknowledgements: Lean 4, Mathlib, the source authors, and established concentration and phylogenetic recoding
+  literature.

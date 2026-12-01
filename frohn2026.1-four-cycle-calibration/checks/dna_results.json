@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "arithmetic": "exact rational",
+  "k3_channels": 165,
+  "character_lumping": 3960,
+  "uniform_pushforward": 6,
+  "jc_kernels": 96,
+  "jc_fidelities": 18,
+  "jc_compositions": 576,
+  "jc_mixtures": 1728,
+  "jc_mismatches": 6,
+  "lean_compilation": "not run",
+  "graph_pushforward": "not formalized"
+}

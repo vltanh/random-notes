@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\title{Population failure and margin calibration for the dyadic-closure quartet classifier}
+\author{Research draft directed by The-Anh Vu-Le\\Prepared with OpenAI Codex}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Frohn et al. (2026) ask to extend their sequence-length analysis from CFN to DNA substitution models. Before transferring that analysis, we examine its local quartet classifier. We give its complete population decision region on an arbitrary positive CFN four-cycle, an exact positive-edge counterexample, and an infinite strict-failure family. The error persists under Jukes--Cantor corrected distances. A local repair uses the difference between the middle and smallest correlation products. An exact positive triangle and four-cycle have identical pairwise marginals but different quartet profiles, showing why that repair requires a structural promise. Adding the known fourth-order CFN invariant gives a calibrated certificate on the expanded tree/triangle/four-cycle class. Separately, two positive triangles with different singleton profiles have the same complete CFN site law, giving an exact nongeneric obstruction to universal profile recovery. Absence of either certificate remains inconclusive. We prove deterministic perturbation bounds and finite union-bound transfers conditional on six or seven standard Hoeffding premises. Exact binary character lumping explains the scope of fixed-projection DNA applications; it is standard background, not claimed as new. The broad model-extension question remains \textbf{Partial}. The scoped contribution is a claimed local failure characterization and calibrated repair, with source-reviewed, uncompiled Lean proof drafts. We do not claim a repaired global network reconstruction theorem.
+\end{abstract}
+
+\section{Source rule and the question being addressed}
+The discussion of Frohn et al.\ \cite{frohn} asks for extensions from CFN to JC, K2P, K3P, or possibly incomplete lineage sorting. Their Algorithm~2 (L1QPC), in the published PDF on p.~22, first orders the three four-point distance sums as
+\[ S_1\le S_2\le S_3,\qquad \Delta_1=S_2-S_1,\quad \Delta_2=S_3-S_2. \]
+It returns the cycle profile if $\Delta_1<\Delta_2$, the singleton tree profile corresponding to $S_1$ if $\Delta_1>\Delta_2$, and \emph{all three trivial profiles} if equality holds. The last case is an incompatible collection, not an unresolved quartet. The order and all three branches were checked against the published algorithm image and PDF, and the arXiv version.
+
+For CFN, the empirical distance is $-\tfrac12\log(1-2\widehat h_{ij})$, with $\widehat h_{ij}$ the observed Hamming proportion. We analyze the actual population limit under independent per-site inheritance choices. A population error cannot be removed by providing a longer alignment. Our primary claim concerns the local classifier and the fixed-quartet error assertion in Proposition~5.4 of the source. We do not infer a global asymptotic failure theorem merely by holding $n=4$ fixed.
+
+\section{A literal positive four-cycle model}
+Use the cycle $A-B-C-D-A$, with leaf $0,1,2,3$ attached respectively to $A,B,C,D$. Vertex $D$ is the reticulation. Its incoming edge $CD$ is chosen with probability $g$, and $AD$ with probability $1-g$. Let their edge fidelities, in cycle order, be
+\[a=\theta_{AB},\quad b=\theta_{BC},\quad c=\theta_{CD},\quad d=\theta_{AD},\]
+and let pendant fidelities be $p_0,p_1,p_2,p_3$. Unless an endpoint is explicitly discussed, all eight fidelities and $g$ lie strictly between zero and one. The CFN mutation probability is $(1-\theta)/2$, so every edge has positive finite length and nondegenerate mutation.
+
+The binary kernel is $K_\theta(u,v)=(1+\theta)/2$ if $u=v$ and $(1-\theta)/2$ otherwise. The displayed trees are the paths $A-B-C-D$ and $D-A-B-C$, with their four pendant edges. With a uniform root at $B$, their literal leaf laws are
+\begin{align*}
+ L_1(s)&=\frac12\sum_{u_0,u_1,u_2,u_3\in\{0,1\}}
+ K_a(u_1,u_0)K_b(u_1,u_2)K_c(u_2,u_3)\prod_{i=0}^3K_{p_i}(u_i,s_i),\\
+ L_2(s)&=\frac12\sum_{u_0,u_1,u_2,u_3\in\{0,1\}}
+ K_a(u_1,u_0)K_b(u_1,u_2)K_d(u_0,u_3)\prod_{i=0}^3K_{p_i}(u_i,s_i),\\
+ L(s)&=gL_1(s)+(1-g)L_2(s).
+\end{align*}
+This is also a binary rooted LSA-network model: insert a root on $AB$, replace $a$ by two positive fidelities $s,t$ with $st=a$, and orient the two root branches toward $A,B$, then $B\to C\to D$ and $A\to D$. The root is the LSA because leaves at both $A$ and $B$ have distinct root branches. The exact identity
+\[\sum_{r=0}^1\tfrac12K_s(r,u)K_t(r,v)=\tfrac12K_{st}(v,u)\]
+recovers the displayed laws above after marginalizing the root. Thus rooting at $B$ in the calculation does not impose a nonbinary root on the generating network.
+
+\begin{lemma}\label{lem:model}
+The law $L$ is nonnegative and normalized. Its six correlations $\rho_{ij}=1-2\Prb(s_i\ne s_j)$ are
+\begin{align*}
+\rho_{01}&=p_0p_1a,&\rho_{02}&=p_0p_2ab,&
+\rho_{03}&=p_0p_3\{gabc+(1-g)d\},\\
+\rho_{12}&=p_1p_2b,&\rho_{13}&=p_1p_3\{gbc+(1-g)ad\},&
+\rho_{23}&=p_2p_3\{gc+(1-g)abd\}.
+\end{align*}
+Put $P=p_0p_1p_2p_3>0$ and
+\begin{align*}
+ X&=gac+(1-g)a^2bd,\\
+ Y&=gab^2c+(1-g)bd,\\
+ Z&=gab^2c+(1-g)a^2bd.
+\end{align*}
+The three correlation products for the pairings $01\mid23$, $03\mid12$, $02\mid13$ are respectively $PX,PY,PZ$. Moreover
+\[
+ X-Z=gac(1-b^2)>0,\qquad Y-Z=(1-g)bd(1-a^2)>0.
+\]
+\end{lemma}
+\begin{proof}
+Each kernel has nonnegative entries and row sum one; the same is true of the tree laws and their convex mixture. Expanding the finite sums with sign $+1$ for equal leaf states and $-1$ for unequal states gives the six formulas. Multiplication gives $PX,PY,PZ$ and the two displayed differences. The formal draft also verifies normalization by direct finite expansion and proves the root-marginal identity above.
+\end{proof}
+
+\section{Complete population decision region}
+Because $Z<\min(X,Y)$, the largest four-point distance sum always corresponds to the excluded pairing $02\mid13$. Write $m=\min(X,Y)$ and $M=\max(X,Y)$. The common pendant term cancels from the differences, leaving
+\[
+ \Delta_1=\tfrac12\log(M/m),\qquad \Delta_2=\tfrac12\log(m/Z).
+\]
+
+\begin{theorem}\label{thm:phase}
+On every positive four-cycle above, the literal L1QPC population decision is completely characterized as follows:
+\begin{enumerate}
+\item It returns the correct cycle profile exactly when
+\[ \boxed{\quad X^2>YZ\quad\text{and}\quad Y^2>XZ.\quad} \]
+Equivalently, $m^2>MZ$.
+\item If $m^2<MZ$, it returns a singleton tree profile: $03\mid12$ when $X<Y$, and $01\mid23$ when $Y<X$.
+\item If $m^2=MZ$, it inserts all three trivial profiles.
+\end{enumerate}
+The phase boundaries do not depend on the pendant fidelities.
+\end{theorem}
+\begin{proof}
+The logarithm is strictly increasing on positive numbers, so $\Delta_1<\Delta_2$ is equivalent to $MZ<m^2$; reversing the inequality or replacing it by equality gives the other branches. If $X\le Y$, the inequality is $YZ<X^2$, which also implies $XZ<Y^2$ because $Z>0$ and $X\le Y$. The other ordering is symmetric. A strict tree branch cannot have $X=Y$, since then $Z<X$ would give $MZ<m^2$. Multiplication of all three products by $P>0$ preserves every comparison. This establishes the actual algorithmic branches, including the equality case.
+\end{proof}
+
+\begin{theorem}\label{thm:failure}
+Suppose $a=b=q$, $c=d=r$, with $0<q,r<1$, and $0<g\le1/2$. Define
+\[ H(q,g)=g^2(1-q^2)+q^2(3g-1). \]
+The source returns the cycle, the singleton tree $03\mid12$, or all three trivial profiles according as $H(q,g)$ is positive, negative, or zero. In particular, it fails throughout the infinite family
+\[
+ 1/3\le q<1,\qquad 0<g\le1/8,\qquad 0<r,p_0,p_1,p_2,p_3<1.
+\]
+An exact witness has every cycle and pendant fidelity $1/2$ and $g=1/10$. At width $w=49/100$, its quartet is processed, since its largest population Hamming proportion is $307/640<49/100$. Its actual products are
+\[
+ PX=13/2560,\quad PY=37/2560,\quad PZ=10/2560,
+\]
+so the source returns only $03\mid12$ although the true profile contains both $01\mid23$ and $03\mid12$.
+\end{theorem}
+\begin{proof}
+Direct substitution gives
+\[
+ X=qr\{g+(1-g)q^2\},\quad Y=qr\{(1-g)+gq^2\},\quad Z=q^3r,
+\]
+with $Y\ge X$, and
+\[
+ X^2-YZ=(qr)^2(1-q^2)H(q,g).
+\]
+The prefactor is positive. Theorem~\ref{thm:phase} gives the complete sign classification. On the stated failure family,
+\[
+ g^2(1-q^2)\le1/64,\qquad q^2(3g-1)\le-5/72,
+ \qquad H(q,g)\le-31/576<0.
+\]
+At the witness, the six actual correlations, in order $01,02,03,12,13,23$, are
+\[
+ (1/8,\ 1/16,\ 37/320,\ 1/8,\ 1/16,\ 13/320).
+\]
+The decision inequality is the exact integer comparison $13^2<37\cdot10$. The positive root split $s=2/3,t=3/4$ realizes $a=1/2$, so all rooted edges can also have strictly positive mutation. All ordering and decision inequalities at the witness are strict polynomial inequalities; they therefore persist in a neighborhood of its full parameter vector, including perturbations breaking $a=b$ or $c=d$. No equality or zero-length degeneracy causes the failure.
+\end{proof}
+The interval $0<g\le1/2$ loses no symmetric-family cases: interchange the two inheritance choices to replace $g$ by $1-g$. For $g\ge1/3$ in the displayed half-interval, $H>0$. For $g<1/3$, the exact threshold is equivalently $q^2<g^2/(1-3g+g^2)$ for a cycle call, with equality and reversal giving the other two cases.
+
+\section{A local repair with an explicit inconclusive outcome}
+The unique largest distance sum already distinguishes a positive four-cycle from an ordinary quartet tree at the population level. It is more convenient to work without logarithms. For any three real products $w_1,w_2,w_3$, let
+\[
+ G(w)=\operatorname{middle}(w_1,w_2,w_3)-\min(w_1,w_2,w_3).
+\]
+For the four-cycle,
+\begin{equation}\label{eq:gap}
+ G(PX,PY,PZ)=P\min\{gac(1-b^2),(1-g)bd(1-a^2)\}>0.
+\end{equation}
+For an ordinary positive quartet tree, its products have the form $(K,Kt^2,Kt^2)$ up to relabeling, with $K>0$ and $0<t<1$, so $G=0$. This tree formula is also the $g=1$ displayed-tree endpoint of Lemma~\ref{lem:model}.
+
+\begin{lemma}\label{lem:error}
+Assume every one of the six empirical Hamming proportions has error at most $\eta\ge0$. Form empirical correlations $\widehat\rho=1-2\widehat h$ and their three products $\widehat w$. Then each product error is at most $4\eta$ and
+\[|G(\widehat w)-G(w)|\le8\eta.\]
+These assertions do not require empirical correlations to be positive.
+\end{lemma}
+\begin{proof}
+Each correlation error is at most $2\eta$, and both population and empirical correlations have absolute value at most one. For two factors,
+\[
+ |ab-AB|\le |a-A||b|+|A||b-B|\le4\eta.
+\]
+Minimum, maximum and middle order statistics are each Lipschitz with constant one for coordinatewise maximum error. One direct formula for the middle is $\max\{\min(x,y),\min(\max(x,y),z)\}$, so this follows repeatedly from the corresponding two-variable minimum/maximum bound. Subtracting the minimum from the middle costs at most $8\eta$.
+\end{proof}
+
+\begin{theorem}\label{thm:repair}
+Under the local promise that the generating structure is an ordinary quartet tree or one positive four-cycle, use the rule
+\[
+ \boxed{\quad G(\widehat w)>8\eta:\ \text{certify a cycle};
+ \qquad G(\widehat w)\le8\eta:\ \text{inconclusive}.\quad}
+\]
+On the error event of Lemma~\ref{lem:error}, no ordinary tree is certified as a cycle. Every positive certificate also identifies the excluded pairing through its unique smallest empirical product. Every positive four-cycle with true gap $G(w)>16\eta$ is certified. Independently of certification, its excluded pairing is recovered from the unique smallest empirical product whenever $G(w)>8\eta$. Conditional on the generating structure being an ordinary tree, its split is recovered from the largest empirical product whenever the true largest-minus-middle gap exceeds $8\eta$.
+\end{theorem}
+\begin{proof}
+If the empirical gap exceeds $8\eta$, the true gap is positive. If the true gap exceeds $16\eta$, the empirical gap exceeds $8\eta$. A tree has true gap zero. For pairing recovery, the difference between two products changes by at most $8\eta$, so a strict ordering separated by more than that quantity persists in either direction. In particular, after labeling the observed minimum as $z$, an observed certificate gives $\min(x,y)-z>8\eta$, which forces both true competing products to exceed the true product at that same pairing. These are direct deterministic implications; they do not identify a tree from an inconclusive observation. In particular, a weakly inherited cycle can have an arbitrarily small minor gap while its top gap remains large.
+\end{proof}
+
+\begin{proposition}\label{prop:risk}
+Let a finite outcome space have nonnegative masses $\mu$, and write $\Prb(E)=\sum_{\omega\in E}\mu(\omega)$ (normalization is not needed for this inequality). Let an error event $E$ be impossible whenever all six Hamming errors are at most $\eta$. Assume explicitly that, for each pair $i$,
+\begin{equation}\label{eq:hoeffding-premise}
+ \Prb\{|\widehat h_i-h_i|>\eta\}\le2e^{-2k\eta^2}.
+\end{equation}
+Then $\Prb(E)\le12e^{-2k\eta^2}$. With seven observables and seven corresponding premises, the same conclusion is $\Prb(E)\le14e^{-2k\eta^2}$. The six-observable version applies to each failure event excluded by Theorem~\ref{thm:repair} under its geometric hypotheses. The seventh observable used below is the frequency of odd four-leaf parity.
+\end{proposition}
+\begin{proof}
+Every outcome in $E$ lies in at least one coordinate-error event. Sum their nonnegative masses and use the assumed bounds. The Lean statements formalize this finite union-bound implication with six or seven tail inequalities as explicit assumptions; a generic finite-index union bound is also provided.
+\end{proof}
+For $k$ iid sites and a fixed pair, the mismatch indicators are bounded Bernoulli observations; Hoeffding's inequality \cite{hoeffding} supplies \eqref{eq:hoeffding-premise}. Pair errors need not be independent. Here $k\ge1$ is an integer and $0<\delta<1$ in the confidence application below. This use of Hoeffding is a cited external probabilistic theorem, not a new or kernel-checked result of this package. Choosing
+\[
+ \eta=\sqrt{\log(12/\delta)/(2k)}
+\]
+gives failure probability at most $\delta$ for the eligible conclusions. For example, cycle detection with fixed gap $g_*>0$ is sufficient when $k>128g_*^{-2}\log(12/\delta)$; conditional tree split recovery with top gap $v_*>0$ is sufficient when $k>32v_*^{-2}\log(12/\delta)$. These are local bounds. No short-quartet selection, multi-blob reduction, or global dyadic-closure reconstruction is proved here.
+
+\section{What transfers to DNA models}
+\begin{proposition}\label{prop:dna}
+Let a K3 group kernel on $\mathbb Z_2^2$ assign probabilities $w_0,w_1,w_2,w_3$ to increments $00,01,10,11$, with sum one. Each of the three nontrivial binary characters is exactly lumpable to a CFN kernel, with respective fidelities
+\[
+ w_0+w_1-w_2-w_3,\quad w_0+w_2-w_1-w_3,\quad w_0+w_3-w_1-w_2.
+\]
+The uniform four-state root projects to a uniform binary root. For a JC kernel of fidelity $\rho$, all three projected fidelities equal $\rho$, and its mismatch probability is $3(1-\rho)/4$. For $0<\rho<1$, its population corrected distance is
+\[
+ -\tfrac34\log\{1-\tfrac43 h^{JC}\}=-\tfrac34\log\rho
+ =\tfrac32\left(-\tfrac12\log\rho\right).
+\]
+Thus JC four-point gaps have the same strict order and equality cases as the corresponding CFN gaps, including the failure family of Theorem~\ref{thm:failure}.
+\end{proposition}
+\begin{proof}
+For each character, sum the four-state transition probabilities over the two destination states with a given binary image. The two sums depend only on the parent's binary image and give the displayed CFN kernel. There are two states in each root fiber. The finite identities include the parity character, not just the two coordinate projections. Substituting $w_0=(1+3\rho)/4$ and the other three weights $(1-\rho)/4$ yields the JC assertions. JC kernels compose by multiplication of fidelities and mix linearly in fidelity, so the path marginal on each displayed tree and the inherited mixture have the same correlation formulas as Lemma~\ref{lem:model}. The corrected distances and both gaps are multiplied by $3/2>0$.
+\end{proof}
+The edgewise lumping identity extends along any fixed displayed tree by summing hidden states, and commutes with the per-site inheritance mixture; these elementary probabilistic transport steps are stated here as model background. The formal package verifies the finite kernel, root, composition, mixture, and distance identities, rather than formalizing arbitrary graph-indexed probability spaces. A fixed chosen character preserves the number of alignment columns and the inheritance parameter. For continuous-time K2P/K3P, or kernels with projected edge fidelities explicitly in $(0,1)$, the local CFN analysis applies to that character. A general discrete-time K3 matrix can have negative character fidelities, which is outside the positive-edge phase theorem.
+
+The JC witness is already a submodel witness for K2P and K3P, so these larger classes cannot satisfy an unchanged universal guarantee for the literal source rule. This does not assert that every K2P/K3P correction formula equals the JC formula. For confidence calibration, choose the binary character before observing the data. A simultaneous search over all three characters needs a joint bound; the elementary union bound changes $12$ to $36$. We claim no novelty for binary recoding or strong lumpability itself; see, for example, the earlier lumpability study \cite{lumping}.
+
+
+\section{A pairwise collision beyond the ordinary-tree promise}
+The promise in Theorem~\ref{thm:repair} cannot be replaced silently by the full positive level-1 class. Consider a triangle $A-B-C-A$ with reticulation $C$, followed by a single edge $C-H$ and the cherry $H\to\{2,3\}$. Leaves $0,1$ attach to $A,B$. Write $a,b,c$ for fidelities on $AB,BC,AC$, let $e$ be the fidelity on $CH$, and let $p_i$ be the four pendant fidelities. With probability $g$, the parent edge of $C$ is $BC$; otherwise it is $AC$. Put
+\[ U=gab+(1-g)c,\qquad V=gb+(1-g)ac. \]
+The literal law has the hidden-state summand
+\[
+ \tfrac12 K_a(u_0,u_1)\{gK_b(u_1,u_2)+(1-g)K_c(u_0,u_2)\}
+ K_e(u_2,h)K_{p_0}(u_0,s_0)K_{p_1}(u_1,s_1)
+ K_{p_2}(h,s_2)K_{p_3}(h,s_3).
+\]
+Sum over $u_0,u_1,u_2,h\in\{0,1\}$. For positive parameters this is a positive normalized law. Direct marginalization gives
+\[
+ (\rho_{01},\rho_{02},\rho_{03},\rho_{12},\rho_{13},\rho_{23})
+ =(p_0p_1a,\ p_0ep_2U,\ p_0ep_3U,\ p_1ep_2V,\ p_1ep_3V,\ p_2p_3).
+\]
+Both choices of the parent of $C$ display the same quartet $01\mid23$: suppressing the intermediate vertices gives the cherry $2,3$ opposite leaves $0,1$. This is a tree quartet profile even though the generating network contains a triangle.
+
+\begin{theorem}\label{thm:collision}
+There are two positive binary rooted level-1 CFN networks with different quartet profiles and exactly the same six population pairwise distributions. One has the triangle structure above with
+\[
+ a=1/144,\quad b=c=28/29,\quad e=6/7,\quad g=1/2,
+ \qquad(p_0,p_1,p_2,p_3)=(6/7,6/7,1/10,1/10).
+\]
+The other is the four-cycle of Lemma~\ref{lem:model} with
+\[
+ a=b=1/7,\quad c=d=7/25,\quad g=1/2,\quad p_i=1/2,
+\]
+followed by relabeling its old leaves $(0,2,1,3)$ as the new leaves $(0,1,2,3)$. Both have the exact correlation vector
+\[
+ \boxed{\quad(1/196,\ 1/28,\ 1/28,\ 1/28,\ 1/28,\ 1/100).\quad}
+\]
+The triangle profile is $\{01\mid23\}$; the four-cycle profile is $\{02\mid13,03\mid12\}$. Consequently no function of the exact population pairwise correlation vector can always recover the quartet profile throughout the full positive level-1 class. Their full four-leaf laws are different: their fourth sign moments are respectively $1/19600$ and $1/400$.
+\end{theorem}
+\begin{proof}
+Substitution in the literal correlation formulas gives the common vector. Every two-state pair marginal is the uniform-root kernel $\tfrac12K_{\rho_{ij}}$, and the formal draft also verifies all twenty-four pair-cell equalities directly. For a binary rooted realization, split $AB$ into root fidelities $(1/12,1/12)$ in the triangle and $(1/2,2/7)$ in the four-cycle. The root-marginal identity from Lemma~\ref{lem:model} applies, and all rooted fidelities lie in $(0,1)$. The profile descriptions follow by deleting each possible parent edge and suppressing the resulting degree-two vertices. Relabeling the four-cycle maps its excluded pairing to $01\mid23$.
+
+Any decoder must assign the same answer to equal input vectors, whereas these two correct answers differ. The fourth sign moment is $\mathbb E[(-1)^{s_0+s_1+s_2+s_3}]$. Direct expansion gives $p_0p_1p_2p_3a$ for the triangle, and $P\{gac+(1-g)bd\}$ for the four-cycle. Relabeling does not change the fourfold product. At the witnesses these are $1/19600$ and $1/400$, proving the full laws differ.
+\end{proof}
+The claim is specifically about exact pairwise population summaries. It does not assert equality of finite-sample pair-count distributions, equality of full sequence distributions, or impossibility for methods that use higher-order site patterns. The same numerical fidelities give equal uniform-root JC pair kernels, by composition and mixture of the JC kernels in Proposition~\ref{prop:dna}; arbitrary graph-indexed JC transport remains background rather than an additional formal model.
+
+Nonidentifiability and algebraic invariants for networks have a substantial literature. For example, Currie et al.\ \cite{currie} analyze full-distribution semialgebraic regions for three-leaf JC triangles. Our use of the explicit positive collision is to delimit the source's pairwise approach and the local promise needed above, not to claim the first general network nonidentifiability theorem.
+
+\section{A calibrated fourth-moment certificate}
+Let $M_4$ be the fourth sign moment and let $w_X,w_Y,w_Z$ be the three correlation products. Define
+\[
+ T=M_4-\max(w_X,w_Y,w_Z).
+\]
+The identities below are known CFN Fourier relations: in particular the four-leaf sunlet relation is a special case of the Pfaffian description of Cummings et al.\ \cite{pfaffian}. We verify them directly from the literal finite laws to connect them with the calibration, rather than claim new invariants.
+
+\begin{theorem}\label{thm:parity}
+For a positive four-cycle,
+\[
+ M_4=P\{gac+(1-g)bd\},\qquad M_4+w_Z=w_X+w_Y,
+\]
+so
+\[
+ T=P\min\{gac(1-b^2),(1-g)bd(1-a^2)\}=G(w)>0.
+\]
+For an ordinary quartet tree, $M_4$ equals its displayed-split product. For the entire triangle family above, $M_4=\rho_{01}\rho_{23}$. In either case $T\le0$.
+
+Suppose the six Hamming-frequency errors and the error in the frequency of odd four-leaf parity are each at most $\eta$. Then
+\[
+ |\widehat M_4-M_4|\le2\eta,\qquad |\widehat T-T|\le6\eta.
+\]
+Under the local promise of an ordinary quartet tree, a triangle with a two-leaf hybrid-descendant cherry, or one positive four-cycle, the rule
+\[
+ \widehat T>6\eta:\ \text{certify a four-cycle};\qquad
+ \widehat T\le6\eta:\ \text{inconclusive}
+\]
+has no false positive on the error event. Every four-cycle with $T>12\eta$ is detected. The parity certificate alone does not certify a pairing. If also $G(\widehat w)>8\eta$, the unique smallest empirical product identifies the correct excluded pairing. Both certificates are guaranteed when $G(w)>16\eta$.
+\end{theorem}
+\begin{proof}
+Expand the fourfold sign moment of the literal law. Subtracting $X$ or $Y$ from the pendant-free fourth moment gives the opposite positive product gap; adding $Z$ gives $X+Y$. The maximum subtracts to the smaller of the two gaps, proving the cycle formula. The ordinary-tree formula follows from the single displayed-tree endpoint; the triangle calculation gives $P a=\rho_{01}\rho_{23}$. Any one correlation product is at most their maximum.
+
+Write $q_{\rm odd}$ for the odd-parity frequency. Since each sign product is $+1$ or $-1$, $M_4=1-2q_{\rm odd}$; the draft verifies this identity for every normalized binary four-site law. Hence the moment error is at most $2\eta$. The maximum of the three products changes by at most $4\eta$, so their difference changes by at most $6\eta$. The type-certificate and detection assertions follow immediately. With both observed certificates, Theorem~\ref{thm:repair}'s deterministic omitted-pair argument applies. Finally $T=G(w)>16\eta$ implies parity detection as well as the earlier pair certificate.
+\end{proof}
+Applying the seven-observable version of Proposition~\ref{prop:risk} gives the conditional risk bound $14e^{-2k\eta^2}$. For iid sites, Hoeffding supplies the seven tail premises; with $0<\delta<1$ and integer $k\ge1$, one may use $\eta=\sqrt{\log(14/\delta)/(2k)}$. At fixed cycle gap $g_*>0$, type detection is sufficient for $k>72g_*^{-2}\log(14/\delta)$; the two-certificate profile conclusion is sufficient for $k>128g_*^{-2}\log(14/\delta)$. These are applications of the cited concentration inequality. No classification of induced laws with several blobs is asserted.
+
+
+\section{A separate full-CFN-law collision}
+The preceding triangle/four-cycle example concerns pairwise summaries only. There is also a distinct, nongeneric obstruction for the complete CFN site law. Exact mixture mimicking is established background: Matsen and Steel \cite{matsen} show that mixtures on one tree topology can reproduce another topology. Here the point is an explicit positive realization with the shared parameters of a single-reticulation network, directly inside the model being audited.
+
+For a vector of star fidelities $t=(t_0,t_1,t_2,t_3)$, write
+\[
+ S_t(s_0,s_1,s_2,s_3)=\tfrac12\sum_{z\in\{0,1\}}
+ \prod_{i=0}^{3}K_{t_i}(z,s_i).
+\]
+\begin{theorem}\label{thm:fullcollision}
+For the triangle model, with $p_0,p_1>0$ and $p_2p_3\ge0$, the exact star criterion is
+\[
+ L_{\triangle}=S_{(p_0eU,p_1eV,p_2,p_3)}
+ \quad\Longleftrightarrow\quad a=e^2UV.
+\]
+Every positive CFN star law $S_{\alpha}$, $0<\alpha_i<1$, has two all-positive triangle realizations with distinct quartet profiles. An explicit realization of profile $01\mid23$ is
+\begin{gather*}
+ t=\frac{1+\max(\alpha_0,\alpha_1)}2,\qquad
+ a=t^2,\quad b=c=\frac{(1+t)^2}{2(1+t^2)},\quad
+ e=\frac{4t}{(1+t)^2},\quad g=\frac12,\\
+ (p_0,p_1,p_2,p_3)=(\alpha_0/t,\alpha_1/t,\alpha_2,\alpha_3).
+\end{gather*}
+Applying the same construction to $(\alpha_0,\alpha_2,\alpha_1,\alpha_3)$ and then exchanging leaves $1,2$ gives profile $02\mid13$ and the same law $S_{\alpha}$. The root can be placed on $AB$ with both root fidelities $t$.
+
+For a compact rational example in the triangle model of Theorem~\ref{thm:collision}, take
+\[
+ a=1/64,\quad b=c=64/65,\quad e=1/4,\quad g=1/2,
+ \qquad(p_0,p_1,p_2,p_3)=(4/5,4/5,1/10,1/10).
+\]
+Its full CFN law is exactly $S_{(1/10,1/10,1/10,1/10)}$. Relabeling its leaves by $(0,2,1,3)$ produces a second all-positive binary rooted level-1 network with the same full site law. Their quartet profiles are respectively $\{01\mid23\}$ and $\{02\mid13\}$.
+
+For every alignment length $k$, either pair of realizations assigns the same likelihood to every length-$k$ iid alignment. No decoder from the exact full CFN site law can assign the correct distinct profiles to both networks. For any finite normalized common outcome law, the two correct-label success masses of a deterministic decoder sum to at most one; hence the maximum of its two error masses is at least $1/2$.
+\end{theorem}
+\begin{proof}
+Direct finite expansion yields the factorization
+\begin{align*}
+ L_{\triangle}(s)-S_{(p_0eU,p_1eV,p_2,p_3)}(s)
+ &=\frac{p_0p_1}{16}(a-e^2UV)(-1)^{s_0+s_1}\\
+ &\hspace{1cm}\cdot\{1+p_2p_3(-1)^{s_2+s_3}\}.
+\end{align*}
+Sufficiency of the scalar criterion follows immediately. For necessity, evaluate at the all-zero pattern; the remaining factors are strictly positive under the stated assumptions.
+
+For the family construction, $\max(\alpha_0,\alpha_1)<t<1$ and $t>0$. Thus the first two pendant fidelities are strictly between zero and one. Positivity of $a,b,c,e$ is immediate. Both $b<1$ and $e<1$ reduce to $(1-t)^2>0$. Direct substitution gives $eU=eV=t$, hence $a=e^2UV$ and the induced star pendants are exactly $\alpha$. Permuting the pendants and leaves as stated preserves the same labeled star law.
+
+For the fixed rational example, $U=V=1/2$. Thus each pair correlation is $1/100$, and the fourth sign moment is $1/10000$, exactly as on the star with fidelities $1/10$. Uniform-root CFN laws are invariant under simultaneous flipping of all leaf states, so their odd Fourier moments vanish. The six pair moments, fourth moment, and total mass determine all sixteen site probabilities. The formal draft also verifies the complete finite laws directly. The equal-pendant star is invariant under the specified leaf exchange. Split $AB$ into two root edges of fidelity $1/8$; every generating edge and both inheritance probabilities remain strictly positive and nondegenerate. The different profiles follow from the displayed-tree reductions already described for the triangle.
+
+Independence across sites makes an alignment probability the product of its site probabilities, so equality holds for every $k$ and every alignment. A function cannot assign two different labels to the same exact law. Under any finite normalized common mass function, the indicators of its two distinct-label success events sum pointwise to at most one. Summing proves the success bound and the $1/2$ error bound.
+\end{proof}
+The statistical consequence is equally direct. Under the common alignment law, the success events of a decoder for the two different profiles are disjoint. Their probabilities sum to at most one, so at every sample size at least one of the two error probabilities is at least $1/2$. Independent randomization does not remove this obstruction: condition on its seed and average the same inequality. Thus uniform consistency over the entire stated positive CFN class is impossible without an additional restriction or a weaker target. This is a nongeneric statement; it does not disprove generic identifiability. No JC full-law equality is asserted. In particular, a fixed binary projection alone cannot supply a universal full-class profile guarantee merely by retaining more columns, while unreduced DNA data may contain further information.
+
+Equality of full laws also persists under a common conditional extension: if $L=L'$ and $Q(y\mid s)$ is the same conditional kernel, then $\sum_s L(s)Q(y\mid s)=\sum_s L'(s)Q(y\mid s)$. Replacing a leaf of both witnesses by the same positive binary subtree is such an extension. It gives examples with any number of leaves $n\ge4$, while a quartet containing one tip from the inserted subtree and the three retained leaves keeps the differing displayed split. This is a transparent graph-extension consequence; arbitrary graph attachment and conditional-kernel probability spaces are outside the formalized model. It is distinct from extrapolating the earlier fixed-quartet classifier counterexample to an $n\to\infty$ assertion.
+
+
+\section{Assumption audit and scope of the obstruction}
+The source's inheritance probabilities range over $(0,1)$. Its auxiliary $s(e)$ is a finite function of fixed edge and inheritance parameters. For the semi-directed witness with all cycle fidelities $1/2$ and $g=1/10$, the first branch of its defining equation has left base value $1/9$; choosing $s=4$ gives $4/35=1/9+1/315$. The complementary inheritance choice uses the other branch, whose value grows without bound, so it also permits a finite $s$. In a rooted realization the root-edge extrema may change, but remain nondegenerate constants and the same existence argument applies.
+
+Inequality~(5) of the source does not exclude fixed small inheritance probabilities: its right side tends to zero as the sequence length tends to infinity, for every fixed finite $s$ and positive fixed edge parameters. Thus $g=1/10$ eventually meets that proposed sequence-length condition. Proposition~5.4 claims a fixed-quartet failure bound decaying exponentially to zero. At the witness, the true population correlations instead lie in the strict wrong-tree region. Empirical correlations converge to them, so the literal local classifier returns that wrong singleton with probability tending to one. This consistency implication uses the elementary iid law of large numbers; the formalized results here are the exact population branch and deterministic margin statements, not an independent formalization of that limit theorem.
+
+On exactly four leaves there is only one quartet. Once its width is included, the incorrect singleton is already a complete tree profile; no additional quartet can repair it by closure. This explains the concrete output of the four-taxon procedure. It is separate from any claim about a family with $n\to\infty$.
+
+There is also a distinct population-distance issue in the source's Section~2.2. For two displayed path distances $D_1,D_2$, the corrected distance of a per-site mixture is
+\[
+ -\tfrac12\log\{g e^{-2D_1}+(1-g)e^{-2D_2}\},
+\]
+whereas the source uses $gD_1+(1-g)D_2$ in its convergence statement and subsequent local analysis. The expressions differ in general. The counterexample above uses the literal site law and actual Algorithm~2 output, so its validity does not depend on locating the precise downstream use of that separate error.
+
+The broad catalogue question \texttt{frohn2026.1} remains \textbf{Partial}. The scoped negative classification and local calibrated certificate are \textbf{claimed results}, supported by complete mathematical arguments and uncompiled proof-script drafts. Remaining work includes reconstruction guarantees on appropriately restricted or generic classes, local laws induced by multiple or suppressed blobs, confidence allocation over many quartets, and incomplete lineage sorting. Theorem~\ref{thm:collision} concerns pairwise summaries; the separate Theorem~\ref{thm:fullcollision} concerns complete CFN laws on a nongeneric positive family. Neither establishes a JC full-law obstruction.
+
+\section{Implementation and formal correspondence}
+\texttt{code/calibrate.py} evaluates exact rational CFN laws or four aligned binary/DNA sequences. It reports the source decision and, given a rational $\eta$, the pair-gap and fourth-moment cycle certificates or inconclusive outcomes, with each structural promise stated separately. A fourth-moment type certificate reports a pairing only if the pair-gap certificate also succeeds. It never declares a tree from failure to certify. The fixed DNA partition defaults to AG/CT. The input must contain exactly four fully observed sequences of equal positive length.
+
+The exact checkers independently verify literal CFN laws, the symmetric phase condition, the complete four-state JC projection of the witness, the triangle/four-cycle collision, fourth moments, deterministic perturbations, the positive-star realization family, and the complete CFN law collision. The Python implementation, external Hoeffding theorem, arbitrary graph transport, source-assumption interpretation, and asymptotic law-of-large-numbers implication are outside the Lean target boundary. The finite algebra, literal CFN site law, source branches, margin implications, conditional finite union bound, DNA kernel/distance identities, the explicit pair-summary collision, parity-margin implications, full CFN law equalities, finite alignment likelihood equalities, and the finite common-law error lower bound are within it. Graph profile identification is explained by the displayed-tree reductions in the text; the proof library does not define a general network-graph type.
+
+\begin{center}\small
+\begin{tabular}{p{.22\linewidth}p{.68\linewidth}}
+\toprule
+Paper result & Lean declarations in \texttt{FourCycleCalibration}\\
+\midrule
+Lemma~\ref{lem:model} & \texttt{literal\_normalization}, \texttt{mixture\_law\_nonnegative}, \texttt{literal\_correlation\_formulas}, \texttt{literal\_product\_formulas}, \texttt{product\_gap\_identities}, \texttt{positive\_cycle\_products}, \texttt{root\_on\_ab\_identity}, \texttt{ordinary\_tree\_product\_formula}\\
+Theorem~\ref{thm:phase} & \texttt{gap\_comparisons}, \texttt{complete\_cycle\_region}, \texttt{sorted\_distance\_sums}, \texttt{scale\_invariant\_region}; literal branch calls in \texttt{source\_cycle\_call}, \texttt{source\_tree\_call}, \texttt{source\_treeX\_call}, \texttt{source\_tie\_call}\\
+Theorem~\ref{thm:failure} & \texttt{symmetric\_identities}, \texttt{symmetric\_phase}, \texttt{uniform\_failure\_family}, \texttt{exact\_wrong\_tree\_witness}, \texttt{witness\_algorithm\_output}\\
+Lemma~\ref{lem:error} & \texttt{correlation\_error\_from\_hamming}, \texttt{bounded\_product\_error}, \texttt{pair\_product\_error}, \texttt{minimum\_error}, \texttt{middle\_error}, \texttt{cycle\_gap\_error}\\
+Theorem~\ref{thm:repair} & \texttt{ordered\_cycle\_gap}, \texttt{scaled\_cycle\_gap}, \texttt{ordinary\_tree\_gap}, \texttt{repair\_certificate}, \texttt{repair\_excluded\_pair}, \texttt{repair\_certified\_pair}, \texttt{repair\_tree\_split}\\
+Proposition~\ref{prop:risk} & \texttt{finite\_six\_event\_bound}, \texttt{concentration\_transfer}, \texttt{finite\_index\_event\_bound}, \texttt{parity\_concentration\_transfer}; six or seven tail bounds are explicit assumptions\\
+Proposition~\ref{prop:dna} & Eleven targets in \texttt{DNA.lean}, from \texttt{k3\_character\_lumping} through \texttt{jc\_gap\_comparisons}\\
+Theorem~\ref{thm:collision} & All targets in \texttt{Triangle.lean}: literal law, correlation/product formulas, exact pair-cell collision, decoder obstruction, fourth-moment separation and distinct laws\\
+Theorem~\ref{thm:parity} & \texttt{fourth\_probability\_identity}, \texttt{literal\_fourth\_formula}, \texttt{fourth\_gap\_identities}, \texttt{ordered\_parity\_gap}, \texttt{sunlet\_parity\_gap}, \texttt{matched\_product\_score\_nonpositive}, \texttt{maximum\_error}, \texttt{parity\_score\_error}, \texttt{parity\_certificate}; triangle identity in \texttt{Triangle.lean}\\
+Theorem~\ref{thm:fullcollision} & Nineteen public targets in \texttt{FullCollision.lean}: exact star factorization/criterion, positive realization family, full-law equality, finite alignment likelihood equality, and normalized common-law success/error bounds\\
+\bottomrule
+\end{tabular}
+\end{center}
+All Lean sources remain source-reviewed drafts: no elaboration, compilation, kernel check, runtime axiom audit, Comparator, NanoDa or Palomar acceptance is claimed. The Challenge intentionally contains holes; the proof library and Solution contain no admissions or custom axioms.
+
+\begin{thebibliography}{9}
+\bibitem{frohn} M.~Frohn, N.~Holtgrefe, L.~van Iersel, M.~Jones and S.~Kelk.
+Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under the CFN Model.
+\emph{Annals of Combinatorics}, 2026.
+\href{https://doi.org/10.1007/s00026-026-00830-0}{doi:10.1007/s00026-026-00830-0}.
+\bibitem{hoeffding} W.~Hoeffding.
+Probability Inequalities for Sums of Bounded Random Variables.
+\emph{Journal of the American Statistical Association} 58(301):13--30, 1963.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\bibitem{lumping} V.~A.~Vera-Ruiz, K.~W.~Lau, J.~Robinson and L.~S.~Jermiin.
+Statistical tests to identify appropriate types of nucleotide sequence recoding in molecular phylogenetics.
+\emph{BMC Bioinformatics} 15(Suppl 2):S8, 2014.
+\href{https://doi.org/10.1186/1471-2105-15-S2-S8}{doi:10.1186/1471-2105-15-S2-S8}.
+
+\bibitem{pfaffian} J.~Cummings, E.~Gross, B.~Hollering, S.~Martin and I.~Nometa.
+The Pfaffian Structure of CFN Phylogenetic Networks.
+\emph{Journal of Mathematical Biology} 92:21, 2026 (published online 24 December 2025).
+\href{https://doi.org/10.1007/s00285-025-02330-w}{doi:10.1007/s00285-025-02330-w}.
+See also Examples 2.8 and 3.2 of \href{https://arxiv.org/abs/2312.07450}{arXiv:2312.07450v2}.
+\bibitem{currie} B.~Currie, A.~K.~Englander, J.~A.~Esparza-Lozano, E.~Gross, M.~Hill,
+C.~Long, D.~Olds, K.~O'Connor, U.~Ranasinghe and C.~Sum.
+Semialgebraic Conditions for Identifying Triangles in Phylogenetic Networks.
+\href{https://arxiv.org/abs/2606.26673}{arXiv:2606.26673}, 2026.
+
+\bibitem{matsen} F.~A.~Matsen and M.~Steel.
+Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology.
+\emph{Systematic Biology} 56(5):767--775, 2007.
+\href{https://doi.org/10.1080/10635150701627304}{doi:10.1080/10635150701627304}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "targets": 99,
+  "proof_and_solution_files": 15,
+  "challenge_placeholders": 99,
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "metadata_schema": "v0.4",
+  "lean_compiled": false,
+  "kernel_verified": false,
+  "pdf_check_pending": false
+}

@@ -1,0 +1,49 @@
+{
+  "literal_CFN_laws": 18,
+  "symmetric_phase_cases": 40,
+  "literal_JC_laws": 1,
+  "full_JC_projection_matches_CFN": true,
+  "perturbation_cases": 729,
+  "witness": {
+    "pair_order": [
+      "01",
+      "02",
+      "03",
+      "12",
+      "13",
+      "23"
+    ],
+    "correlations": [
+      "1/8",
+      "1/16",
+      "37/320",
+      "1/8",
+      "1/16",
+      "13/320"
+    ],
+    "product_order": [
+      "01|23",
+      "03|12",
+      "02|13"
+    ],
+    "products": [
+      "13/2560",
+      "37/2560",
+      "1/256"
+    ],
+    "source_algorithm2": {
+      "call": "tree",
+      "profile": "03|12"
+    },
+    "empirical_minor_product_gap": "3/2560",
+    "calibration": {
+      "eta": "1/10000",
+      "threshold": "1/1250",
+      "call": "cycle_certificate",
+      "excluded_pairing": "02|13",
+      "scope": "ordinary quartet tree or one positive four-cycle; six Hamming errors <= eta",
+      "tail_bound": "12*exp(-2*k*eta^2) for iid sites; choose one DNA projection in advance"
+    }
+  },
+  "lean_compiled": false
+}
