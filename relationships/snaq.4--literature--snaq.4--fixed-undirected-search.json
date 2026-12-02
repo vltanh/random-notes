@@ -1,0 +1,13 @@
+{
+  "id": "snaq.4--literature--snaq.4--fixed-undirected-search",
+  "question_id": "snaq.4",
+  "answer_id": "literature--snaq.4--fixed-undirected-search",
+  "type": "resolution",
+  "scope": "Answers the proposed fixed-undirected search strategy with a published quartet-based candidate selection and refitting workflow. The Leopardus comparison changes only the hybrid vertex on one cycle and retains the previous best-scoring fit within the shorter reported candidate-workflow runtime. SNaQ’s released postprocessing enumerates one-cycle changes around the incumbent and reports separate fits. The reported improvement applies to the studied data set and supplies no general speed, accuracy or global optimum guarantee.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

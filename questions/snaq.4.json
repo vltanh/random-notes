@@ -9,6 +9,7 @@
   "statement": "Improve the network search with heuristic strategies that keep the unrooted network unchanged, or only slightly modify it, since the unrooted topology is often recoverable when the direction of gene flow and the hybrid node placement are not.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "NANUQ+ uses least-squares cycle resolution to propose networks with a common undirected topology, then compares their hybrid placements using the SNaQ quartet score. On Leopardus the five choices at one cycle included the previously reported best-scoring network. The reported time and success rates apply to that data set.",
   "credits": [
     {
       "contributor": "vltanh",

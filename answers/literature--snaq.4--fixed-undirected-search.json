@@ -1,0 +1,54 @@
+{
+  "id": "literature--snaq.4--fixed-undirected-search",
+  "title": "Fixed-undirected topology refinement by quartet pseudolikelihood",
+  "statement": "Allman, Baños, Rhodes and Wicke used TINNiK and NANUQ+ to select a level-one skeleton for Leopardus. One five-cycle had five least-squares resolutions tied within the reported tolerance with the same labelled circular order and a different hybrid vertex in each. They kept the rest of the network fixed, optimized branch lengths and inheritance probabilities for each candidate with the SNaQ quartet pseudolikelihood, and recovered the previously reported best-scoring network and score. The authors report under half an hour for the candidate approach on this data set, whereas standard searches from the ASTRAL starting tree found the same fit in four of one hundred runs.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "nanuq-plus",
+      "location": "Algorithms 1–3, pp. 13–15 and Empirical Leopardus data, Figs. 11–12, Table 3, SNaQ timing comparison and Summary, pp. 19–21",
+      "shows": "Uses least-squares local cycle resolution and checks compatible rootings. In the empirical tied case, fits all five hybrid placements on the same undirected topology under SNaQ’s quartet objective, compares numerical scores and reports timings and repeated-search outcomes."
+    },
+    {
+      "paper": "snaq",
+      "location": "Network estimation procedure, p. 9, Discussion, p. 17 and S1 Text, §4, proposals 1–4, p. 11",
+      "shows": "Already uses an adjacent hybrid-direction flip and local endpoint moves. The further-work statement motivates alternatives that exploit the recoverable undirected graph when hybrid directions remain uncertain."
+    },
+    {
+      "paper": "snaq-jl",
+      "location": "Sections 2.1 and 2.2.3, p. 2",
+      "shows": "Retains direction changes and nearby endpoint proposals in its random hill-climbing move set."
+    },
+    {
+      "citation": {
+        "title": "Advancing admixture graph estimation via maximum likelihood network orientation",
+        "authors": "Erin K. Molloy, Arun Durvasula, Sriram Sankararaman",
+        "year": 2021,
+        "venue": "Bioinformatics 37 (Supplement 1), i142–i150",
+        "url": "https://doi.org/10.1093/bioinformatics/btab267"
+      },
+      "location": "Definition 5, Fig. 2 and §4, Definition 6",
+      "shows": "Distinguishes reorientation from rerooting and tests optimization over fixed-graph orientations after admixture-edge addition in TreeMix’s allele-frequency model. Its objective differs from the quartet score used by SNaQ."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Claudia Solís-Lemus and Cécile Ané posed the question. Elizabeth S. Allman, Hector Baños, John A. Rhodes and Kristina Wicke published the quartet-based application. The-Anh Vu-Le directed the catalogue work and OpenAI Codex checked the sources and pinned implementation.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1371/journal.pgen.1005896.s001",
+    "https://doi.org/10.1093/molbev/msad255",
+    "https://github.com/cran/MSCquartets/tree/6fe05b867fa21ce73584c36d9f98c0aab4774935",
+    "https://github.com/cran/MSCquartets/blob/6fe05b867fa21ce73584c36d9f98c0aab4774935/vignettes/NANUQplus.Rmd#L142-L194",
+    "https://github.com/JuliaPhylo/SNaQ.jl/blob/b1da05b022567514db691c8cc8c362bea696ce94/src/moves_snaq.jl#L48-L212",
+    "https://github.com/JuliaPhylo/SNaQ.jl/blob/b1da05b022567514db691c8cc8c362bea696ce94/src/manipulateNet.jl#L21-L94",
+    "https://github.com/JuliaPhylo/SNaQ.jl/blob/b1da05b022567514db691c8cc8c362bea696ce94/src/manipulateNet.jl#L154-L177",
+    "https://github.com/JuliaPhylo/SNaQ.jl/blob/b1da05b022567514db691c8cc8c362bea696ce94/src/snaq_optimization.jl#L1766-L1806",
+    "https://github.com/JuliaPhylo/PhyloNetworks.jl/blob/bf10d8510b685df093917c4628ff78338fc0f8cf/src/auxiliary.jl#L1012-L1043"
+  ]
+}
