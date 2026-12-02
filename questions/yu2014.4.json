@@ -9,6 +9,7 @@
   "statement": "Enable network inference directly from sequence data (Eq. 1) rather than from gene trees; an ML extension of SNAPP is doable but computationally prohibitive even for the smallest network.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Bayesian network and genealogy coestimation implements the direct multilocus alignment likelihood. SNAPP-network likelihood and a PhyloNet optimization mode handle unlinked one-site biallelic data. Full maximum-likelihood search for multistate, multisite loci remains open here.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,17 @@
+{
+  "id": "yu2014.4--literature--yu2014.4--direct-sequence-network-inference",
+  "question_id": "yu2014.4",
+  "answer_id": "literature--yu2014.4--direct-sequence-network-inference",
+  "type": "partial_answer",
+  "scope": "Full multilocus alignment likelihood supports direct Bayesian inference of species-network topology with latent gene genealogies. Full-likelihood optimization is available for unlinked biallelic markers and composite-likelihood inference is available from multistate DNA data. The practical maximum-likelihood search under the original full likelihood for multistate loci with multiple sites sharing one genealogy remains unresolved here.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "chatgpt",
+      "role": "curator"
+    }
+  ]
+}

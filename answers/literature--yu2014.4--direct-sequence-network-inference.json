@@ -1,0 +1,56 @@
+{
+  "id": "literature--yu2014.4--direct-sequence-network-inference",
+  "title": "Full-likelihood Bayesian network inference from alignments and biallelic-marker ML",
+  "statement": "Published Bayesian methods infer network topology directly from multilocus sequence alignments with latent gene genealogies. The network extension of SNAPP integrates out the genealogy for unlinked one-site biallelic markers, and PhyloNet has a heuristic likelihood-optimization mode for those data.",
+  "publication": "published",
+  "standing": "current",
+  "package": "answers/packages/yu2014.4-direct-sequence-network-inference",
+  "sources": [
+    {
+      "paper": "wen2018",
+      "location": "Figure 1, Equations (1)–(2), Bayesian Formulation and Inference, and The RJMCMC Sampler",
+      "shows": "Joint Bayesian sampling of network topology, parameters and latent per-locus genealogies from multilocus alignments targets the network posterior for the sequence likelihood in Yu et al. Equation (1), under the stated parameterization."
+    },
+    {
+      "paper": "zhang2018",
+      "location": "Bayesian Inference and MCMC Operators for the Species Network",
+      "shows": "SpeciesNetwork implements Bayesian inference from multilocus alignments with a network topology prior, joint gene-tree embeddings, and reversible-jump topology moves."
+    },
+    {
+      "paper": "zhu2018",
+      "location": "Equation (1), Algorithms 1–2, Equations (14) and (16)",
+      "shows": "The SNAPP-network algorithm computes the marginal likelihood of unlinked biallelic markers by integrating out genealogies and uses the result in Bayesian topology sampling."
+    },
+    {
+      "citation": {
+        "title": "Inference of species phylogenies from bi-allelic markers using pseudo-likelihood",
+        "authors": "Jiafan Zhu and Luay Nakhleh",
+        "year": 2018,
+        "venue": "Bioinformatics 34(13), i376–i385",
+        "url": "https://doi.org/10.1093/bioinformatics/bty295"
+      },
+      "location": "Inference command examples and simulation comparison",
+      "shows": "MLE_BiMarkers searches network topologies. The published tests shown with the -pseudo switch use a composite of marginal likelihoods. The pinned PhyloNet source separately dispatches to the full marker likelihood when approximation switches are absent."
+    },
+    {
+      "paper": "phynest",
+      "location": "Composite Likelihood, network search, and Discussion",
+      "shows": "PhyNEST searches networks directly from nucleotide alignments by a quartet composite likelihood under the JC69 multispecies network coalescent setting of the paper."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "chatgpt",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "The cited authors supply the methods. The-Anh Vu-Le directed the catalogue work and ChatGPT checked the scope of the publications and implementation.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/NakhlehLab/PhyloNet/tree/09c08553734bdf2bdb23d8f21a81956cd7c3f89d"
+  ]
+}
