@@ -1,0 +1,13 @@
+{
+  "id": "allman2023.2--literature--allman2023.1--holtgrefe-and-colleagues",
+  "question_id": "allman2023.2",
+  "answer_id": "literature--allman2023.1--holtgrefe-and-colleagues",
+  "type": "partial_answer",
+  "scope": "Holtgrewe et al. (2025), Theorem 5.5(a), give exact equivalence between the displayed-quartet set and the canonical form for semidirected outer-labeled planar galled level-2 networks. Theorems 4.7 and 5.5(b) give a circular decomposable intertaxon distance and the same equivalence from distances for bloblet networks on at least four leaves. The canonical form can lose edges or orientations. Section 6 outlines TINNiK, individual bloblets, NANUQ distances and splits-based extraction, leaving implementation, assessment and handling of noisy quartet summaries to further work. Recovering displayed quartet sets from population CFs in this planar setting uses Rhodes et al. (2025), Proposition 6.5, which requires NoAnomQ for independent-inheritance NMSC. The MSCquartets 3.3 paper (pp. 1–2 and Fig. 1) documents TINNiK and ECToBlob for the tree of blobs and NANUQ+ for level-one internal resolution; this release does not implement the level-two outline.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

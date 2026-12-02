@@ -1,0 +1,13 @@
+{
+  "id": "allman2023.2--literature--allman2023.2--quartet-cf-collision",
+  "question_id": "allman2023.2",
+  "answer_id": "literature--allman2023.2--quartet-cf-collision",
+  "type": "partial_answer",
+  "scope": "Distinguishes the limits of internal inference from tree-of-blobs recovery. Equality is for the entire array of population CFs on distinct taxon quartets with one sampled lineage per species. A method given only that array cannot separate the exhibited topologies, even for arbitrarily large blobs. Multiple-lineage observations, joint gene-tree data and sequence patterns are separate experiments.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

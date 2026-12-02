@@ -1,0 +1,31 @@
+{
+  "id": "literature--allman2023.2--quartet-cf-collision",
+  "title": "Distinct higher-level blobs with identical quartet concordance factors",
+  "statement": "In the five-taxon family of Proposition 7.5, every quartet concordance factor of a more complex blob can agree exactly with one from a single-reticulation five-sunlet. In both network multispecies coalescent variants, one lineage is sampled per taxon, so at most one lineage reaches each of the hybrid nodes in the funnel. Reticulation routes ending on the same tree arm can be replaced by one route with the same total probability and weighted exponential of the coalescent length. In the displayed-tree model only the route probabilities are needed. The construction also gives indistinguishable blobs of arbitrarily large size.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "allman2023",
+      "location": "§1, pp. 3–4",
+      "shows": "Poses refinement after estimating the tree of blobs and asks for its theoretical and practical limits."
+    },
+    {
+      "paper": "rhodes2025",
+      "location": "§7.2, Proposition 7.5, Eq. (7) and Fig. 9, pp. 35–37",
+      "shows": "Gives exact equality of the five population quartet CF vectors under the displayed-tree, common-inheritance and independent-inheritance models, and shows how side attachments along the shared internal tree edge preserve equality for larger blobs."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Rhodes, Baños, Xu and Ané construct the exact collisions. OpenAI Codex checked the source, observation model and scope for the catalogue.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.aam.2024.102804",
+    "https://doi.org/10.1093/bioinformatics/btag775"
+  ]
+}

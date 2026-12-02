@@ -9,6 +9,7 @@
   "statement": "Expand the methodology for inferring the structure of individual blobs beyond few taxa and simple (level-1) scenarios, and delineate the theoretical and practical limits to such inference.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Published work constructively identifies the interiors of specified galled tree-child classes of arbitrary level, including nonplanar examples. For outer-labeled planar galled level-2 networks, displayed quartets determine a canonical form and a published method outlines how to obtain it from individual bloblet distances. Exact population concordance-factor collisions persist between some higher-level blobs and single-reticulation blobs with arbitrarily many taxa under one-sample quartet models. A general validated internal-blob estimator remains open.",
   "credits": [
     {
       "contributor": "vltanh",

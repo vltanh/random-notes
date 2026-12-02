@@ -1,0 +1,13 @@
+{
+  "id": "allman2023.2--literature--allman2023.1--galled-tree-child",
+  "question_id": "allman2023.2",
+  "answer_id": "literature--allman2023.1--galled-tree-child",
+  "type": "partial_answer",
+  "scope": "Allman et al. (2025), Definitions 6–7, Theorems 4.5–4.6 and 5.7, Remark 4 and Proposition 5.8 give a within-blob method. Replace each component incident to a selected blob by one representative taxon, retaining any intervening 2-blobs in the induced network, then identify its hybrid-descendant blocks and their attachment points on a skeleton tree. For a binary $C_4$ network, two samples per taxon and generic parameters identify the semidirected topology and internal tree-edge lengths in blobs under NMSCind and NMSCcom. The same conclusion on $C_5$ holds with one sample per taxon under either coalescent or with CFs and metric gene trees under the displayed-tree model. The $C_k$ condition requires a reduced galled tree-child bloblet and reduced cycles of size at least $k$ on its single-hybrid restrictions. The topology-only one-sample result in Proposition 5.8 also applies under the displayed-tree model with CFs alone when no two hybrid edges attach to the same skeleton edge. These classes include arbitrarily high levels and nonplanar examples. Remark 4 gives the local implication when the data conditions hold for a qualifying blob in a mixed network. These are population identifiability results without a benchmarked general estimator.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}
