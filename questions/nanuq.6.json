@@ -9,6 +9,7 @@
   "statement": "Replace NANUQ's Steps 1 and 2 by other ways of determining the supported 4-taxon networks, such as an invariants-based analysis of aligned genomic sequences, or determine rooted triple networks from sequences and use a rooted triple distance in place of the quartet distance.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Allman, Baños and Rhodes (2022) recover the reduced rooted triples and induced quartet networks from population logDet distances under an ultrametric level-1 coalescent mixture. After unrooting and contracting the small cycles these give the quartet topologies needed by NANUQ's distance. Section 7 sketches a rooted-triple variant. A calibrated finite-data replacement and its pipeline were left for further work.",
   "credits": [
     {
       "contributor": "vltanh",

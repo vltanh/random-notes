@@ -1,0 +1,37 @@
+{
+  "id": "literature--nanuq.6-sequence-quartets",
+  "title": "Population sequence logDet provides the quartet calls needed by NANUQ",
+  "statement": "Under the ultrametric binary level-1 network coalescent mixture of Allman, Baños and Rhodes, generic inheritance parameters give reduced rooted triple networks from pairwise population logDet distances. Proposition 1 reconstructs the reduced rooted networks for each four-taxon set from those triples. The corresponding undirected quartet trees and 4-cycles are the topology inputs to NANUQ's quartet distance.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "nanuq",
+      "location": "Algorithm Steps 1–3; Definitions 20 and 22; Theorem 34; Variants of NANUQ, p. 21",
+      "shows": "The two gene-tree-based steps produce quartet topology calls. The next step uses their contracted tree or undirected 4-cycle and applies the network quartet distance."
+    },
+    {
+      "paper": "allman2022",
+      "location": "Definition 8, Lemma 2, Proposition 1 and its proof, Propositions 3–5, Theorem 1 and Section 7",
+      "shows": "Identifies the reduced rooted triples under model M using equalities and inequalities of logDet distances. The proof of Proposition 1 first recovers each rooted quartet up to small-cycle contraction and 4-cycle edge directions. Section 7 leaves empirical tests, the network rooted-triple distance and its splits-graph interpretation for subsequent work."
+    },
+    {
+      "paper": "phynest",
+      "location": "Site Pattern Probability Distributions, Composite Likelihood Based on Quartets, and numerical optimization",
+      "shows": "Provides a separate direct sequence inference route using composite likelihood on nucleotide quartets under JC69, common population-size parameter and common inheritance. It fits a global network by optimizing a quartet composite objective rather than converting individual topology calls to a NANUQ distance."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Allman, Baños and Rhodes posed the question and proved the logDet identifiability result. Kong, Swofford and Kubatko developed PhyNEST. OpenAI Codex checked the objects and hypotheses at the interface.",
+  "dependencies": [],
+  "references": []
+}

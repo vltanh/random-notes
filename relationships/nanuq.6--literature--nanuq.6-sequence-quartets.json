@@ -1,0 +1,17 @@
+{
+  "id": "nanuq.6--literature--nanuq.6-sequence-quartets",
+  "question_id": "nanuq.6",
+  "answer_id": "literature--nanuq.6-sequence-quartets",
+  "type": "partial_answer",
+  "scope": "Apply the population logDet triple rules to the four triples inside each quartet, then the local cases in Proposition 1. Unroot the reconstructed rooted quartet, suppress the root or unary paths, contract residual 2- or 3-cycles, and discard 4-cycle directions. A rooted 4-cycle hidden by root suppression becomes a contracted 3-cycle, while any surviving unrooted 4-cycle is used without directions. Thus the result gives the reduced theoretical quartet calls for NANUQ Step 3. For contracted triples with a $3_2$-cycle, Proposition 4 gives the equal pair of distances, without asserting that those distances are the larger pair. The result applies under the ultrametric level-1 coalescent mixture and generic hybridization hypotheses. The cited work leaves calibrated finite-alignment decisions and the proposed rooted-triple distance pipeline open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}
