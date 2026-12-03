@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "A confidence rule for the CAMUS reticulation budget"
+  description: >-
+    Simultaneous displayed-quartet certification, confidence bounds
+    on a fixed-tree CAMUS budget, an exact-count witness certificate,
+    an eight-taxon plateau, and count obstructions.
+  authors: ["Formal Phylogenetics contributors"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.ST"]
+  msc2020: ["92D15", "62F03"]
+
+sources:
+  - title: "A confidence rule for the CAMUS reticulation budget"
+    authors: ["Formal Phylogenetics contributors"]
+    type: original-proof
+    relationship: other
+    location: "answers/packages/camus.3-quartet-stop/docs/paper.pdf"
+  - title: "CAMUS: scalable phylogenetic network estimation"
+    authors: ["James Willson", "Tandy Warnow"]
+    type: article
+    relationship: background
+    id: "doi:10.1093/bioinformatics/btag245"
+    location: "Lemma 1 and Sections 2.4, 3.4 and 6"
+    author_endorsement: not-contacted
+  - title: "Identifiability of Level-1 Species Networks from Gene Tree Quartets"
+    authors: ["Elizabeth S. Allman", "Hector Baños", "Marina Garrote-López", "John A. Rhodes"]
+    type: article
+    relationship: background
+    id: "doi:10.1007/s11538-024-01339-4"
+    location: "Proposition 6(1) and proof"
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Draft statements for the quartet mixture, simultaneous concentration,
+    minimum-budget and packing routines, laminar-clade certificate,
+    concrete eight-leaf plateau, effective stem, and rare inheritance.
+    Lean compilation, kernel verification and Comparator replay are deferred.
+  sorry_count: 8
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2"]
+      framework: "OpenAI Codex"
+      tool_setup: "Mathematical derivation, exact finite checks, paper and Lean source drafting."
+      prompting_notes: "Investigate a statistical reticulation stopping rule under direction from The-Anh Vu-Le."
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The finite quartet product-law and optimization statements expose the
+    stochastic and combinatorial interfaces. The source theorem connecting
+    disjoint single-edge gains to network displays and the genealogy process
+    above a two-lineage stem are invoked in the manuscript. The plateau
+    uses an explicit rooted caterpillar and parent-switch representation.
+
+review:
+  status: self-assessed
+  reviewers: ["none"]
+  notes: "The manuscript and independent finite enumerations were checked. Lean compilation is deferred."
+
+alignment:
+  namespace: "CamusQuartetStopChallenge"
+  statements:
+    - source: "Lemma 1"
+      lean: "CamusQuartetStopChallenge.msc_excess"
+      module: "CamusQuartetStop.Solution"
+      status: sorry
+    - source: "Theorem 2"
+      lean: "CamusQuartetStopChallenge.simultaneous_filter"
+      module: "CamusQuartetStop.Solution"
+      status: sorry
+    - source: "Theorem 3"
+      lean: "CamusQuartetStopChallenge.lower_bound_and_saturation"
+      module: "CamusQuartetStop.Solution"
+      status: sorry
+    - source: "Theorem 3, witness condition"
+      lean: "CamusQuartetStopChallenge.packing_lower_bound"
+      module: "CamusQuartetStop.Solution"
+      status: sorry
+    - source: "Proposition 4"
+      lean: "CamusQuartetStopChallenge.caterpillar_plateau"
+      module: "CamusQuartetStop.Solution"
+      status: sorry
+    - source: "Proposition 5, stem reduction"
+      lean: "CamusQuartetStopChallenge.hidden_gall"
+      module: "CamusQuartetStop.Solution"
+      status: sorry

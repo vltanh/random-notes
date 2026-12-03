@@ -1,0 +1,21 @@
+{
+  "challenge_module": "CamusQuartetStop.Challenge",
+  "solution_module": "CamusQuartetStop.Solution",
+  "theorem_names": [
+    "CamusQuartetStopChallenge.msc_excess",
+    "CamusQuartetStopChallenge.simultaneous_filter",
+    "CamusQuartetStopChallenge.lower_bound_and_saturation",
+    "CamusQuartetStopChallenge.packing_lower_bound",
+    "CamusQuartetStopChallenge.clade_witness_separation",
+    "CamusQuartetStopChallenge.caterpillar_plateau",
+    "CamusQuartetStopChallenge.hidden_gall",
+    "CamusQuartetStopChallenge.rare_reticulation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

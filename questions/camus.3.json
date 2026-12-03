@@ -9,6 +9,7 @@
   "statement": "Explore accuracy when adding two or more reticulations, especially with a statistical test to determine when to stop adding reticulations.",
   "kind": "experimental",
   "related_questions": [],
+  "known": "A draft on GitHub gives a simultaneous quartet test and a minimum-budget stopping rule under a displayed-tree coalescent mixture with a correct base. It gives exact counts for separated quartet witnesses and an eight-taxon example where the optimal score stays flat between one and two reticulations before increasing at three. Comparative empirical accuracy with two or more reticulations remains open.",
   "credits": [
     {
       "contributor": "vltanh",

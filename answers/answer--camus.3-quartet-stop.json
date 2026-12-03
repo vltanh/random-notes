@@ -1,0 +1,30 @@
+{
+  "id": "answer--camus.3-quartet-stop",
+  "title": "A confidence rule for the CAMUS reticulation budget",
+  "statement": "Under a positive displayed-tree MSC mixture, simultaneous excess-over-minimum quartet tests certify only displayed quartets with probability at least $1-\\alpha$. The smallest compatible CAMUS budget covering the certified non-base quartets is a lower confidence bound and is exact when sufficiently strong witnesses in separate base-tree clades force one distinct edge each. An eight-taxon instance has optimal quartet scores $0,2,2,3$ for budgets zero through three. The manuscript also relates count limits to the known invisibility of singleton-descendant triangular galls and gives a finite-locus bound for weak inheritance.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/camus.3-quartet-stop",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ],
+  "attribution_note": "Willson and Warnow posed the question and proved the source quartet decomposition. The manuscript credits Allman and coauthors for the published triangle-contraction topology-law obstruction. The-Anh Vu-Le directed the project work and OpenAI Codex developed the confidence rule, plateau example and draft package.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1093/bioinformatics/btag245",
+    "https://doi.org/10.1186/s13015-019-0159-2",
+    "https://doi.org/10.1186/s13015-025-00274-w",
+    "https://doi.org/10.1007/s11538-024-01339-4",
+    "https://doi.org/10.1371/journal.pgen.1005896",
+    "https://doi.org/10.1186/1471-2148-11-291",
+    "https://github.com/vltanh/CATNIP/tree/7cd58d4be03dd1032849b9d545c5e682051b755a"
+  ]
+}

@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\title{A confidence rule for the CAMUS reticulation budget}
+\author{Formal Phylogenetics contributors}
+\date{Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a simultaneous finite-sample rule for retaining displayed
+quartets and choosing the minimum CAMUS reticulation budget that covers
+them. It controls overestimation when the given tree is a base of the
+true level-1 network and recovers the actual count when different
+reticulations have witnesses in disjoint base-tree clades. The model
+samples a displayed metric tree at each locus and then samples a gene
+tree under the multispecies coalescent. We also exhibit an exact plateau
+in the original CAMUS objective on eight taxa, and show that positive
+triangular galls can be invisible even to the full topological gene-tree
+law.
+\end{abstract}
+
+\section{Question and model}
+
+Willson and Warnow propose testing when to stop adding reticulations,
+with particular interest in reconstruction beyond a single reticulation
+\cite[\S6]{camus}. Their budget dynamic program maximizes quartet
+weight as the allowed count grows \cite[\S2.4]{camus}. Their gene-tree
+pipeline always retains the empirical modal quartet and retains the
+runner-up when its gap over the least probable quartet exceeds a
+tuned fraction of their combined mass \cite[\S3.4, Algorithm~1]{camus}.
+We give a finite-sample procedure for their exact constrained
+optimization problem. Its guarantees concern the count and the
+displayed quartet evidence. Comparative empirical network accuracy
+remains open.
+
+A base is a rooted binary constraint tree \(T\). A candidate is
+a rooted level-1 extension of \(T\) in the sense of
+\cite[Definition~1]{camus}, with vertex-disjoint cycles.
+The population model takes a finite distribution on the displayed
+metric trees of a true such extension \(N\). Every switch state has
+positive probability. Independently at each locus, draw a
+switch state, then draw a gene tree from the ordinary
+multispecies coalescent on that displayed tree. There is one
+sampled lineage per species and every induced quartet internal
+edge of each displayed tree has positive length in coalescent units.
+The main results use complete resolved topological gene trees.
+The statistical argument allows arbitrary dependence among
+quartets within the same locus. The switch-state assumption
+specifies a common displayed tree for all lineages in a locus.
+The independent-switch version is the common inheritance coalescent
+model discussed by Gerard, Gibbs and Kubatko \cite{gerard}.
+The usual network multispecies coalescent (NMSC) can instead send
+lineages independently through a reticulation. We prove the population
+filter under the shared displayed-tree assumption. \cite[\S2]{nanuq}
+
+\section{Simultaneous quartet evidence}
+
+For a four-element leaf set \(A\), let \(D_A\) denote the
+displayed quartet of a sampled switch state and let \(t_A\) be its
+internal length. Write \(p_A(q)\) for the probability of unrooted
+gene quartet \(q\), and \(\mathcal D_A\) for the displayed topologies
+on \(A\). We assume \(|\mathcal D_A|\le2\), as in the level-1
+quartet configurations whose induced undirected quartet networks
+reduce to a tree or a single four-cycle after contracting
+2- and 3-cycles \cite[Definition~3.1]{nanuqplus}. Indeed these reduced
+configurations have at most two displayed unrooted topologies.
+Rooted switching can only restrict the choices available in the
+underlying undirected network.
+
+\begin{lemma}[Excess over the minimum]\label{lem:excess}
+For each \(q\) on \(A\),
+\[
+ s_A(q):=p_A(q)-\min_r p_A(r)
+     =\mathbb E\!\left[(1-e^{-t_A})\,\one\{D_A=q\}\right].
+\]
+In particular \(s_A(q)>0\) exactly when \(q\in\mathcal D_A\).
+\end{lemma}
+\begin{proof}
+Conditional on the switch state, the MSC assigns probability
+\(\frac13 e^{-t_A}\) to each of the two discordant quartets, with
+the displayed quartet getting excess \(1-e^{-t_A}\)
+\cite[\S4.1]{allman}. Averaging gives a common term
+\(\frac13\mathbb E[e^{-t_A}]\), which at least one topology
+attains since at most two are displayed. Every displayed topology
+has positive state mass and positive length, giving positive
+excess.
+\end{proof}
+
+Let \(M=\binom{n}{4}\), let \(\ell\ge1\) be the number of loci
+and set
+\[
+  \varepsilon_\ell=\sqrt{\frac2\ell\log\frac{6M}{\alpha}}
+  \qquad (0<\alpha<1).
+\]
+For each \(A\) compute \(\widehat p_A(q)\) from the loci.
+Certify a topology \(q\) on \(A\) when
+\[
+ \widehat s_A(q)=\widehat p_A(q)-\min_r\widehat p_A(r)
+                 >\varepsilon_\ell .
+\]
+This can certify zero, one, or two topologies on \(A\).
+
+\begin{theorem}[Simultaneous filtering]\label{thm:filter}
+With probability at least \(1-\alpha\), every certified quartet
+is displayed by \(N\), and every quartet with
+\(s_A(q)>2\varepsilon_\ell\) is certified. If each observed
+quartet is coupled to its true quartet with error probability
+at most \(\eta\), uniformly in \(A\), and observations remain
+independent between loci, the corresponding threshold is
+\(\varepsilon_\ell+2\eta\), with certification guaranteed for
+\(s_A(q)>2\varepsilon_\ell+4\eta\).
+\end{theorem}
+\begin{proof}
+For fixed \(A,q,r\), the per-locus difference of the two
+indicators lies in \([-1,1]\). Hoeffding's one-sided bound
+\cite[Theorem~2]{hoeffding} and a union bound over the six ordered
+pairs on each \(A\) give error probability at most
+\(6M\exp(-\ell\varepsilon_\ell^2/2)=\alpha\).
+On the complementary event each directed empirical gap is
+within \(\varepsilon_\ell\) of its population value. Taking the
+maximum over \(r\) proves the claim by Lemma~\ref{lem:excess}.
+A change in a quartet observation changes the difference of
+indicators by at most two, so a coupling error at most \(\eta\)
+shifts each expected gap by at most \(2\eta\). The same argument
+also applies if the coupling varies across loci with the same
+uniform error bound.
+\end{proof}
+
+\section{Stopping with statistical control}
+
+For each possible single added edge \(e\), let \(C_e\) be the
+quartet trees displayed by \(T+e\) but absent from \(T\).
+A set \(F\) of edges is compatible when together they form a
+level-1 extension. CAMUS Lemma~1 identifies the non-base
+quartets of a compatible \(F\) with the disjoint union
+\(\bigcup_{e\in F} C_e\). Let \(R\) be the set of certified
+non-base quartets, counted once each. Compute
+\[
+  H(k)=\max_{\substack{F\text{ compatible}\\ |F|\le k}}
+                 \sum_{e\in F}|C_e\cap R|.
+\]
+These are the source's budget optima with unit weights on
+\(R\). We stop at the first \(k\) for which \(H(k)=|R|\).
+If no allowed budget covers \(R\), report infeasibility.
+This is the inversion of the tests that reject budget \(k\)
+when \(H(k)<|R|\). Compute the full constrained curve whenever
+the score stays flat below \(|R|\).
+
+\begin{theorem}[Lower confidence bound and exact recovery]\label{thm:stop}
+Assume that \(T\) is a base of \(N\) and the largest searched
+budget is at least the actual reticulation count \(k_0\). Let
+\(k_\star\) be the minimum size of a compatible set covering
+all non-base quartets displayed by \(N\). With probability at
+least \(1-\alpha\) the rule returns an integer
+\(\widehat k\le k_\star\le k_0\). The tests of all budgets
+\(k\ge k_0\) have simultaneous familywise error at most
+\(\alpha\). If all non-base displayed quartets have excess
+greater than \(2\varepsilon_\ell\), then on the same event
+\(\widehat k=k_\star\).
+
+More generally, let \(S(q)=\{e:q\in C_e\}\). If \(k_0\)
+non-base displayed quartets have pairwise disjoint sets \(S(q)\)
+and excess greater than \(2\varepsilon_\ell\), then
+\(\widehat k=k_0\) with probability at least \(1-\alpha\).
+It suffices that these \(k_0\) witnesses lie in pairwise
+disjoint clades of \(T\), one witness wholly inside each clade.
+\end{theorem}
+\begin{proof}
+On the event from Theorem~\ref{thm:filter}, a minimum cover
+of the true displayed non-base quartets covers \(R\), and
+the true extension gives a cover of size \(k_0\).
+If \(R\) contains every true non-base quartet, the two minimum
+sizes coincide. In the disjoint-support case, each witness is
+certified and a covering set must contain a different edge
+for each witness.
+
+To verify the clade condition, consider the switch in \(T+e\)
+that deletes the original parent arc of the recipient.
+This prunes a rooted descendant clade \(B\) of \(T\) and
+re-attaches it along a donor edge. A quartet absent from \(T\)
+can appear only if it contains at least one leaf of \(B\)
+and at least one leaf outside \(B\). Quartets wholly inside
+\(B\) retain their induced subtree, and quartets wholly
+outside it retain the induced tree of the complement. If
+the witness is inside a clade \(G\), this forces \(B\) to
+intersect \(G\) and fail to contain \(G\). The clades of a
+tree are laminar, so \(B\) must be a proper subset of \(G\).
+It cannot change another witness inside a disjoint clade.
+\end{proof}
+
+The exact-count case applies to arbitrarily many reticulations.
+Graft disjoint four-taxon subtrees onto a binary backbone
+and give each a single four-cycle displaying an alternate
+quartet. Taking one local witness from each graft gives the
+clade condition. For example, start with
+\(((a,b),(c,d))\) in each four-taxon subtree and add an arc
+from above \(a\) into the branch above \(c\), which supplies
+\(ac|bd\). For a witness margin at least \(\gamma>0\), the
+sufficient number of loci is
+\(\ell>8\gamma^{-2}\log(6M/\alpha)\).
+
+The confidence event bounds the whole family of budget tests
+at once. It also holds for every input base \(T\) concurrently
+and uses the correct-base property when establishing the
+budget bound. In particular, if an estimated \(T\) is a true
+base with probability at least \(1-\beta\), the joint
+guarantee holds with probability at least \(1-\alpha-\beta\).
+Theorem~\ref{thm:filter}'s error allowance gives the same
+budget conclusions with its adjusted witness threshold. For fixed
+positive parameters and true gene trees, choosing
+\(\alpha_\ell\to0\) with \(\log(1/\alpha_\ell)=o(\ell)\)
+makes \(\widehat{k}\) consistent for \(k_\star\).
+
+\section{A plateau in the CAMUS objective}
+
+\begin{proposition}[An eight-taxon plateau]\label{prop:plateau}
+Take the base \(T=(((((((a,b),c),d),e),f),g),h)\).
+Give unit weights to
+\(ad|bc,\ bh|cf,\ bh|fg,\ ce|df\) and zero to all
+other quartets. The best scores for at most \(0,1,2,3\)
+added edges are \(0,2,2,3\), respectively.
+\end{proposition}
+\begin{proof}
+The additions from above \(b\) to above \(c\), from above
+\(e\) to above the clade \(abc\), and from above \(g\) to
+above \(f\) have disjoint cycles. They jointly gain the
+first, fourth, and third weighted quartets. The first two of these additions already score two
+at exact budget two. The addition
+from above \(a\) to above \(h\) gains the second and third.
+
+For the upper bounds, write \(v_i\) for the ancestor of the
+first \(i\) leaves, \(2\le i\le8\). A directed addition
+is specified by its two child endpoints, with neither
+endpoint the root and with the donor outside the recipient
+clade. The backbone vertices in its cycle are the path
+between the parents of its endpoints, inclusive. Gain is
+computed by pruning the recipient subtree and inserting it
+as sister to the donor subtree. The following enumeration
+lists all positive gain sets, using the displayed order of
+the four quartets. A standalone integer check accompanies
+the proof.
+\[
+\begin{array}{c|rrrrr}
+\text{gain set} & \{1\} & \{2\} & \{3\} & \{4\} & \{2,3\}\\\hline
+\text{number of additions} &13&6&14&14&7
+\end{array}
+\]
+For the seven double gains the parent path contains
+\(v_3,v_4,v_5,v_6,v_7,v_8\). Each positive-gain addition
+uses a path with at least two vertices, so none can be
+disjoint from a double gain. Otherwise each addition scores
+at most one. Thus the maximum stays two at budget two and
+is at most three at budget three.
+\end{proof}
+
+\section{Invisible and rare reticulations}
+
+\begin{proposition}[Identical full topology laws]\label{prop:invisible}
+In the displayed-tree mixture model, a positive, binary
+level-1 triangular gall can have the same probability law
+on full topological gene trees as an ordinary tree. The
+reticulation count can differ by any prescribed number.
+\end{proposition}
+\begin{proof}
+Let \(a,b\) be sisters in \(T\) below a nonroot vertex \(v\),
+subdivide the branches to \(a\) and \(b\) by \(u,w\), and
+add \(u\to w\). Choosing either parent of \(w\) leaves
+\(a,b\) sisters in the displayed tree. The display that
+uses \(u\to w\) moves their ancestor from \(v\) to \(u\).
+Their stem length changes from \(x>0\) to \(x+y\), where
+\(y>0\) is the length of \(v\to u\). All other internal
+lengths are unchanged. Single-lineage pendant lengths have
+no effect on the full topological gene-tree distribution.
+At the top of the sister-pair stem the only alternatives
+are a coalesced pair or two distinct lineages. For mixture
+weight \(0<\lambda<1\) on the second display, the probability
+of the second alternative is
+\[
+       (1-\lambda)e^{-x}+\lambda e^{-(x+y)} .
+\]
+A tree with stem equal to minus the logarithm of this number
+has the same entrance distribution to the ancestral
+populations, hence the same entire topological gene-tree law.
+Replicate the construction at disjoint sister pairs with
+independent switches. The changes then occur in disjoint
+two-lineage populations and can each be replaced by the
+effective tree stem.
+\end{proof}
+
+The preservation of the full topological gene-tree law by
+contracting a singleton-descendant 3-cycle is already shown under
+the NMSC by Allman et al.\ \cite[Proposition~6(1), proof]{triangles}.
+Proposition~\ref{prop:invisible} specializes the reduction to the
+mixture model and to the reticulation count.
+
+Even a visible additional cycle with inheritance weight
+\(\lambda\) can be hard to detect. Couple the model with
+the network omitting its alternate arc, retaining the same
+remaining switch draws and coalescences whenever the
+additional arc is unused. For \(\ell\) independent loci the
+total variation distance is at most \(1-(1-\lambda)^\ell\).
+For any test the sum of its two errors is therefore at
+least \((1-\lambda)^\ell\). No uniform fixed-sample accuracy
+over positive \(\lambda\) follows without separation.
+
+\section{Relationship to earlier methods}
+
+NANUQ and NANUQ+ already test quartet concordance factors
+and infer certain level-1 features under their versions
+of the NMSC \cite[Testing empirical quartet counts and Theorem~36]{nanuq}
+\cite[\S3]{nanuqplus}. They use distance reconstruction. Sol\'{i}s-Lemus and An\'e
+proposed extending a quartet goodness-of-fit test to determine
+whether a given budget suffices \cite[Uncertainty in the number of hybridizations]{snaq}.
+CAMUS instead fixes a base and optimizes display coverage.
+The cutoff here connects simultaneous quartet evidence
+directly to that constrained combinatorial budget. CATNIP
+(formerly CAMUS-NN) supplies learned quartet filtering,
+weighting, and iterative guide refinement, with a configurable
+reticulation cap in its published software documentation
+\cite{catnip}. Positive triangular
+galls and small inheritance weights illustrate limitations
+even within the model of this draft. Comparative empirical
+accuracy with several reticulations, the effect of an incorrect
+base, and general NMSC behavior remain to be studied.
+
+\noindent\textbf{Credits.}
+James Willson and Tandy Warnow posed the question and proved
+the quartet decomposition for CAMUS. Allman and colleagues established
+the triangular-cycle reduction. The-Anh Vu-Le directed
+the project work. OpenAI Codex developed the confidence rule,
+proofs, counterexamples, and draft formalization.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{camus} J.~Willson and T.~Warnow. CAMUS: scalable phylogenetic network estimation.
+\emph{Bioinformatics} 42(Suppl.~1), btag245, 2026.
+\href{https://doi.org/10.1093/bioinformatics/btag245}{doi:10.1093/bioinformatics/btag245}.
+\bibitem{nanuq} E.~S.~Allman, H.~Ba\~nos, and J.~A.~Rhodes.
+NANUQ: a method for inferring species networks from gene trees under the
+coalescent model. \emph{Algorithms for Molecular Biology} 14, 24, 2019.
+\href{https://doi.org/10.1186/s13015-019-0159-2}{doi:10.1186/s13015-019-0159-2}.
+\bibitem{nanuqplus} E.~S.~Allman et al.
+NANUQ+: A divide-and-conquer approach to network estimation.
+\emph{Algorithms for Molecular Biology} 20, 14, 2025.
+\href{https://doi.org/10.1186/s13015-025-00274-w}{doi:10.1186/s13015-025-00274-w}.
+\bibitem{allman} E.~S.~Allman, J.~H.~Degnan, and J.~A.~Rhodes.
+Identifying the rooted species tree from the distribution of unrooted gene
+trees under the coalescent. \emph{J. Math. Biol.} 62, 833--862, 2011.
+\href{https://doi.org/10.1007/s00285-010-0355-7}{doi:10.1007/s00285-010-0355-7}.
+\bibitem{hoeffding} W.~Hoeffding. Probability inequalities for sums of bounded
+random variables. \emph{J. Amer. Statist. Assoc.} 58, 13--30, 1963.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\bibitem{gerard} D.~Gerard, H.~L.~Gibbs, and L.~Kubatko. Estimating hybridization in the
+presence of coalescence using phylogenetic intraspecific sampling.
+\emph{BMC Evol. Biol.} 11, 291, 2011.
+\href{https://doi.org/10.1186/1471-2148-11-291}{doi:10.1186/1471-2148-11-291}.
+\bibitem{triangles} E.~S.~Allman, H.~Ba\~nos, M.~Garrote-L\'opez, and J.~A.~Rhodes.
+Identifiability of level-1 species networks from gene tree quartets.
+\emph{Bull. Math. Biol.} 86, 110, 2024.
+\href{https://doi.org/10.1007/s11538-024-01339-4}{doi:10.1007/s11538-024-01339-4}.
+\bibitem{snaq} C.~Sol\'{i}s-Lemus and C.~An\'e. Inferring phylogenetic networks with
+maximum pseudolikelihood under incomplete lineage sorting.
+\emph{PLOS Genetics} 12(3), e1005896, 2016.
+\href{https://doi.org/10.1371/journal.pgen.1005896}{doi:10.1371/journal.pgen.1005896}.
+\bibitem{catnip} T.-A.~Vu-Le and T.~Warnow. CATNIP software and documentation.
+\href{https://github.com/vltanh/CATNIP/tree/7cd58d4be03dd1032849b9d545c5e682051b755a}{Repository revision 7cd58d4}.
+\end{thebibliography}
+}
+\end{document}

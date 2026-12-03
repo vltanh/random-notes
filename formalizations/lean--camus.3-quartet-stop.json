@@ -1,0 +1,31 @@
+{
+  "id": "lean--camus.3-quartet-stop",
+  "target_type": "answer",
+  "target_id": "answer--camus.3-quartet-stop",
+  "package": "answers/packages/camus.3-quartet-stop/lean",
+  "declarations": [
+    "CamusQuartetStopChallenge.msc_excess",
+    "CamusQuartetStopChallenge.simultaneous_filter",
+    "CamusQuartetStopChallenge.lower_bound_and_saturation",
+    "CamusQuartetStopChallenge.packing_lower_bound",
+    "CamusQuartetStopChallenge.clade_witness_separation",
+    "CamusQuartetStopChallenge.caterpillar_plateau",
+    "CamusQuartetStopChallenge.hidden_gall",
+    "CamusQuartetStopChallenge.rare_reticulation"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "mathlib@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    }
+  ],
+  "attribution_note": "Draft statements expose exact quartet mixture and product laws, combinatorial cover interfaces, the concrete caterpillar example, and testing limits. Eight proofs remain unfinished. Lean compilation and verification are deferred."
+}
