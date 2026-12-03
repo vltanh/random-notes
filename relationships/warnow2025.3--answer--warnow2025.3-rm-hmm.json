@@ -1,0 +1,17 @@
+{
+  "id": "warnow2025.3--answer--warnow2025.3-rm-hmm",
+  "question_id": "warnow2025.3",
+  "answer_id": "answer--warnow2025.3-rm-hmm",
+  "type": "partial_answer",
+  "scope": "Answers the Francis–Moulton branch for the rooted tree-child model with unknown reticulation count and probabilities and the stated switching range excluding $p=1/2$. Also gives finite-sample and strong consistency guarantees for the Allman–Baños–Rhodes rooted level-1 quotient, which contracts 2- and 3-cycles and erases 4-cycle directions. The Gross et al. and Xu–Ané estimation routes and further recovery from the Allman–Baños–Rhodes model are outside this guarantee.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ]
+}

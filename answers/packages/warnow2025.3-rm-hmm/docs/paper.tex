@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Consistent network estimation from ordered blocks and logDet triples}
+\author{OpenAI Codex (draft)\\Research direction by The-Anh Vu-Le}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under Francis and Moulton's recombination--mutation model, a fixed-size
+block distribution identifies a rooted binary tree-child network without
+a known reticulation count or known mutation and switching parameters.
+We use finite-state hidden Markov identification and recover absolute
+edge counts in each embedded spanning tree. A finite-grid block-frequency
+estimator is pointwise consistent. In the mixture of coalescent mixtures
+model of Allman, Ba\~nos and Rhodes, a pooled determinant estimator with
+vanishing tolerance consistently recovers their rooted level-1 quotient.
+We give a finite-sample bound and eventual almost-sure recovery allowing
+arbitrary dependence within bounded independent loci. These results
+address two branches of Warnow, Tabatabaee and Evans's question.
+\end{abstract}
+
+\section{Setting}
+Warnow, Tabatabaee and Evans~\cite[Section 6, p.~25]{warnow} ask whether
+consistent methods can be developed from four identifiability results.
+We first consider the recombination--mutation model $RM(\mu,p)$ of Francis and
+Moulton~\cite[Sections 2--5]{fm}. Its input is an aligned sequence of
+site patterns on a fixed labelled set $X$ of $n\ge2$ leaves. The rooted
+binary network $N$ is tree-child, meaning that every non-leaf has a child
+of indegree one. The root has no reticulation child.
+
+A switching chooses one parent at each of the $r$ reticulations. The
+resulting spanning tree retains every vertex, including degree-two
+vertices after directions are forgotten. Francis and Moulton's
+Lemma 3.1 gives these spanning trees exactly the leaf set $X$.
+Their Theorem 3.3 gives a different unrooted spanning tree for each of
+the $2^r$ switchings, up to isomorphism fixing $X$. We write $S(N)$ for
+their set.
+
+The initial switching is uniform. The transition flips each of the
+$r$ binary choices independently with probability $p$, so the switching
+chain is stationary. Conditional on the sequence of switchings, the
+site patterns are independent. At a site, evolve on the corresponding
+spanning tree with a uniform root state and a common probability $\mu$
+of changing to each specified different letter along an edge. Let the
+alphabet size be $q\ge2$. Thus a total change has probability
+$(q-1)\mu$. The unknown numerical parameters range over
+\[
+ 0<\mu<1/q,\qquad 0<p<1,\qquad p\ne 1/2.
+\]
+At $p=1/2$ successive hidden trees are independent and the transition
+matrix is rank deficient when $r>0$. We leave that case outside the
+result.
+
+\section{Identification from a bounded block length}
+Put $K_n=2^{n-1}$ and $L_n=(2K_n+1)(K_n^2-2K_n+2)+1$.
+
+\begin{theorem}\label{thm:id}
+Within the stated class, the distribution of $L_n$ consecutive site
+patterns determines the rooted network up to isomorphism fixing $X$,
+the integer $r$, and $\mu$. It determines $p$ when $r>0$.
+The guarantee allows unknown $r$ and any of the admissible common
+switch probabilities.
+\end{theorem}
+\begin{proof}
+Writing $t$ for the number of nonroot tree vertices, balancing all
+indegrees and outdegrees gives $t=n+r-2$. Since every non-leaf has a
+child of indegree one, choose one such child for each non-leaf. The
+children are distinct since a vertex of indegree one has only one
+parent. Hence $1+t+r\le t+n$ and $r\le n-1$.
+The spanning trees all have $m_e=2n+2r-2$ edges.
+
+The switching transition matrix is the $r$-fold tensor product of
+$\left(\begin{smallmatrix}1-p&p\\p&1-p\end{smallmatrix}\right)$,
+with the one-state case interpreted separately. It is positive and has
+full rank, with factor eigenvalues $1$ and $1-2p$. For any two different
+leaves $x,y$ in a spanning tree $T$, the emission distribution gives
+\[
+ \frac{q\Pr_T(X_x=X_y)-1}{q-1}
+        =(1-q\mu)^{d_T(x,y)},                                      \tag{1}
+\]
+where $d_T$ counts all edges of the spanning tree. This follows by
+raising the symmetric mutation matrix to the path length, using
+eigenvalue $1$ on constants and $1-q\mu$ on their complement. The
+negative logarithms of the left side form the leaf distance matrix of
+the tree with common edge length $c=-\log(1-q\mu)>0$.
+The positive additive tree metric determines the reduced tree and its
+edge lengths, suppressing only degree-two vertices
+\cite[Theorem 7.2.6]{ss}. At fixed $\mu$ each reduced edge length
+divided by $c$ recovers its original number of edges. Distinct
+embedded spanning trees therefore have distinct emission distributions.
+
+The finite-block hidden Markov result of Alexandrovich, Holzmann and
+Leister~\cite[Corollary 3 in the full version]{ahl} identifies the
+hidden state count and all emission distributions and transition
+probabilities up to permutation. Its hypotheses allow distinct
+emissions with no linear independence assumption. When comparing
+two networks, the larger hidden count is at most $K_n$. Equality
+of the $L_n$-block laws implies equality at the length required for
+that larger count by marginalization. The bound on the required
+length is monotone in the count for integers at least one.
+
+Thus $r$ is determined by the hidden count. From any recovered
+emission distribution the sum of the reduced tree edge lengths is
+determined by its additive metric. This sum is $m_e c$ because
+suppressing degree-two vertices adds the corresponding lengths.
+Since $m_e$ is known and positive, we recover $c$ and
+$\mu=(1-e^{-c})/q$, even though the two compared models could start
+with different $\mu$. We then reconstruct every unsuppressed
+spanning tree from its recovered lengths, and apply
+Francis and Moulton's Theorem 3.5 to $S(N)$. For $r>0$, the diagonal
+transition entry $(1-p)^r$ recovers $p$.
+\end{proof}
+
+\section{A finite estimator}
+Fix $X$ and $q$. Enumerate all rooted binary tree-child topologies
+with no reticulation child at the root. This is finite by $r\le n-1$
+and the vertex count in the proof. For $s$ observed windows of length
+$L_n$, let $\widehat F_s$ be the vector of their relative frequencies,
+using all overlapping windows. Set $\eta_s=s^{-1/4}$.
+For integer $j\ge1$ put
+\[
+ K(j)=\{(\mu,p): 1/j\le\mu\le1/q-1/j,
+ 1/j\le p\le1-1/j,\ |p-1/2|\ge1/j\}.
+\]
+These compact parameter sets increase to the admissible region, and
+each admissible point belongs to the interior of some $K(j)$.
+At stage $j$, for each topology evaluate its exact block law on the
+grid with both parameter denominators $s$ and with grid points
+in $K(j)$. Select any topology whose block law differs from
+$\widehat F_s$ by at most $\eta_s$ coordinatewise, at the first
+successful stage $j\le s$. Use an arbitrary fixed topology if
+there is no such stage. This algorithm uses rational probabilities
+and comparisons: a nonnegative distance $d$ satisfies the cutoff
+precisely when $d^4\le 1/s$.
+
+\begin{theorem}\label{thm:est}
+For each model point in the class above, the probability that the
+estimator returns the generating rooted network tends to one as
+$s\to\infty$. For fixed leaf and alphabet sets the finite-grid
+estimator runs in polynomial time in the input length.
+\end{theorem}
+\begin{proof}
+Put $L=L_n$, let $F$ be the true block law, and write
+$\rho=|1-2p|<1$. For any fixed block word, let $Y_i$ indicate that
+the window starting at site $i$ equals it. For $h<L$ bound its lag-$h$
+covariance in absolute value by one. For $h\ge L$, conditional on
+the hidden state at the end of the first window, the switching
+distribution at the start of the second window is within total
+variation $r\rho^{h-L+1}/2$ of the uniform distribution. Each bit
+has bias at most $\rho^{h-L+1}/2$ and the product bound follows by
+coupling bits independently. The conditional chance of the second
+window event differs from its stationary probability by at most
+the same distance. The covariance is thus bounded by that distance.
+Summing covariances gives
+\[
+ \operatorname{Var}\!\left(s^{-1}\sum_{i=1}^sY_i\right)
+ \le \frac{1+2(L-1)+r\rho/(1-\rho)}s .
+\]
+Chebyshev's inequality and a union bound over the finite word
+alphabet imply
+$\Pr(\|\widehat F_s-F\|_\infty>\eta_s/2)=O(s^{-1/2})$ for the fixed
+true point.
+
+Choose $j_0$ such that the true parameters are interior to $K(j_0)$.
+The true topology's block law is polynomial in the two parameters:
+it sums over a finite number of hidden histories and vertex states.
+Rounding to the nearest admissible grid in $K(j_0)$ changes its
+law by $O(1/s)$. At stage $j_0$ it is accepted for all sufficiently
+large $s$ on the event above. For every other topology, its exact
+block-law image of $K(j_0)$ is compact and excludes $F$ by
+Theorem~\ref{thm:id}. The finite union has a positive distance from
+$F$ if nonempty. For sufficiently large $s$, no such topology can
+be accepted at any stage up to $j_0$. Hence the first acceptance
+has the correct topology.
+
+For fixed $X,q$ all topology and block dimensions are constants.
+There are at most $s$ stages and $O(s^2)$ grid pairs per stage.
+Every block-law evaluation uses a fixed number of arithmetic operations
+on rationals of $O(\log s)$ bits, as does the threshold test.
+Counting the overlapping windows also takes polynomial time in $s$.
+\end{proof}
+
+\section{A pooled determinant estimator for ultrametric networks}
+\label{sec:logdet}
+We use the binary level-1 ultrametric network model of Allman, Ba\~nos
+and Rhodes~\cite[Sections 2.2--2.4 and Theorem 1]{allman}. In their
+mixture of coalescent mixtures model, a finite collection of stationary
+GTR processes can have different base frequencies, rate matrices and
+positive time-dependent rate scalars, with each scalar shared across
+lineages. The species network is ultrametric in generations, has positive
+tree-edge lengths, and has bounded positive population functions with
+locally integrable reciprocals. We fix all such parameters and allow
+generic inheritance probabilities in the sense of Theorem 1. Let $X$
+have $n\ge3$ leaves and the state alphabet have size $k\ge2$. Write $N_*$ for
+the target of that theorem: the topological lowest stable ancestor (LSA)
+network, with 2- and 3-cycles contracted and directions within 4-cycles
+erased, using their Definitions 7--8. Its root and the hybrid positions
+of cycles of size at least five are retained.
+
+For an unordered leaf pair $e$ with a fixed ordering, let $F^e$ be its
+population $k\times k$ pattern frequency matrix and put $D_e=\det F^e$.
+Each leaf has the same positive marginal $\pi$, given by mixing the
+stationary frequencies of the substitution classes. The pair matrices
+have positive determinants. Conditional on the gene-tree pair MRCA
+time and model class, a stationary GTR pair matrix is a positive
+diagonal matrix times a reversible transition matrix at a finite
+integrated rate. It is symmetric positive definite by reversible
+diagonalization. Averaging preserves positive definiteness. Thus
+\[
+ d_{\mathrm{LD}}(e)
+    = -k^{-1}\log D_e + k^{-1}\log\!\left(\prod_{i=1}^k \pi_i\right)
+\]
+has the reverse order of $D_e$ with exactly the same equalities. The
+empirical rule below compares determinants directly. Its population
+equivalence uses the common marginal, while the two input marginal
+estimates used in an empirical logDet calculation can fluctuate by
+leaf. The rule requires only pair counts and uses no logarithm,
+including when a sample matrix is singular.
+
+\paragraph{Population triple key.}
+For three leaves, restrict $N$ as in Definition 6 of~\cite{allman}, take the
+LSA network, suppress 2- and 3-cycles, and erase directions in the
+remaining rooted triple graph. Propositions 3--5 in~\cite{allman}
+describe its determinant key:
+\begin{itemize}
+\item For a rooted cherry $ab$ with outgroup $c$, $D_{ac}=D_{bc}$.
+The unique untied entry is $D_{ab}$ at generic inheritance
+probabilities. Proposition 9 shows that a $3_2$-cycle can place it on
+either side of the tie.
+\item For a 4-cycle there are three distinct entries at generic
+inheritance probabilities. The uniquely smallest $D_e$ corresponds to
+the leaves incident to the two cycle vertices adjacent to the root,
+so the remaining leaf lies opposite the root, as in Proposition 5 and
+Figure 9 of~\cite{allman}.
+\end{itemize}
+In the $3_2$ case, to justify generic exclusion of the triple tie,
+fix the remaining parameters. For a sampled pair one can preassign
+the parental choices to the at most two lineages entering each hybrid,
+using independent coins. Integrating the coalescent and substitution
+process conditional on the finite list of choices shows that every
+entry of each pair matrix is a polynomial in the inheritance
+probabilities. At a deterministic boundary routing, the model on
+these three leaves is on a displayed tree with rooted cherry $ab$.
+The tree edge below the $3_2$ hybrid leading to the common ancestor of
+$a,b$ has positive length and is on their exclusive ancestral interval.
+The strict tree inequality in Proposition 3 of~\cite{allman} then
+shows $D_{ab}\ne D_{ac}$. Hence the determinant difference is a
+nonzero polynomial and its zero set is proper. The corresponding
+generic exclusions for the 4-cycles are in Proposition 5. Finitely
+many triple exclusions leave a generic set for each fixed choice of
+the other model parameters.
+
+Proposition 1 of~\cite{allman} reconstructs $N_*$ from the complete key
+of these rooted triple graphs. Fix its decoder $\mathcal{R}$ on keys
+generated by the model, with a failure symbol on other keys. One
+finite implementation at fixed $X$ stores the key and quotient of
+each binary level-1 topological candidate after suppressing 2-cycles.
+A 2-cycle has parallel hybrid arcs. Removing one and suppressing the
+resulting degree-two vertices, or shifting a unary root, leaves the
+contracted triple topologies unchanged, since restricting to a triple
+either prunes the whole cycle or retains that same parallel pair.
+Without 2-cycles the cycles are vertex-disjoint and have at least
+three internal vertices each. For $r$ reticulations the number of
+internal vertices, including the root, is $n+2r-1$ by degree balance,
+so $3r\le n+2r-1$ and the table requires only graphs on at most $4n-3$
+vertices. Equal keys have equal quotients by Proposition 1.
+
+\paragraph{Sample and algorithm.}
+An infinite sequence of independent loci has fixed sizes
+$1\le s_j\le B$ for some finite $B$. Each site is an observed pattern
+on $X$. All within-locus dependence is allowed. For the first $L$ loci
+let $S_L=\sum_{j\le L}s_j$, let $\widehat F_L^e$ be pooled pair
+frequencies, and let
+\[
+ b_L=\max_{e,i,h}|\mathbb E[\widehat F_L^e(i,h)]-F^e(i,h)|,qquad
+ V_L=\frac{S_L^2}{\sum_{j\le L}s_j^2},\qquad
+ \tau_L=\frac{1}{\lceil L^{1/4}\rceil}.
+\]
+Under the model with the same marginal law for every site, $b_L=0$.
+The bias term also allows site laws that vary provided their mean
+approaches the target at the specified rate. Fixed locus sizes may
+also be read as conditional on sizes whenever the independence and
+mean hypotheses hold conditionally.
+
+For each triple, declare two entries empirically tied if their
+determinants differ by at most $\tau_L$. For exactly one tie, use
+the untied entry's leaf pair as the rooted cherry. With no ties, report
+the rooted 4-cycle with leaf opposite the root equal to the sole leaf
+outside the smallest determinant pair. Any other tie pattern yields
+failure. Apply $\mathcal{R}$ to the reported triple key. The threshold
+uses the number of loci and requires no population parameters or $B$.
+
+\begin{theorem}\label{thm:logdet}
+Let $\Delta>0$ be the minimum over all nonzero differences
+$|D_e-D_f|$ between two entries of any of the same population triples.
+Set $C_k=k^2/(k-1)^{k-1}$. For generic inheritance parameters as above,
+whenever $2\tau_L<\Delta$ and $b_L\le \tau_L/(8C_k)$,
+\[
+ \Pr(\widehat N_{*,L}\ne N_*)
+ \le 2\binom{n}{2}k^2
+       \exp\!\left(-\frac{V_L\tau_L^2}{32C_k^2}\right).
+\]
+If the bias bound holds eventually, the estimates are eventually
+equal to $N_*$ almost surely. If the true network belongs to the
+class with LSA equal to the root and no 2-, 3-, or 4-cycles, this is
+eventual recovery of its full rooted topology. The running time is
+polynomial in $S_L$ at fixed $n,k$, including exact comparison of
+sample determinants.
+\end{theorem}
+\begin{proof}
+For two $k\times k$ probability matrices $A,A'$, every cofactor along
+the segment between them has absolute value at most
+$(k-1)^{-(k-1)}$. In fact Hadamard's inequality bounds its absolute
+value by the product of the Euclidean norms of the retained rows.
+These norms are bounded by the row sums of the submatrix, whose total
+is at most one. The arithmetic--geometric mean inequality bounds
+their product. Integrating the derivative of the determinant along
+the segment therefore gives
+\[
+ |\det A-\det A'|\le C_k\max_{i,h}|A(i,h)-A'(i,h)|.
+\]
+For any fixed pair and entry, its count in locus $j$ lies in $[0,s_j]$.
+The counts across loci are independent, so Hoeffding's inequality and
+a union bound over all $\binom n2 k^2$ coordinates give
+\[
+ \Pr\left(\max_{e,i,h}|\widehat F_L^e(i,h)
+             -\mathbb E\widehat F_L^e(i,h)|>u\right)
+ \le 2\binom n2 k^2 e^{-2V_L u^2}.
+\]
+At $u=\tau_L/(8C_k)$ on the complementary event each determinant
+has error at most $\tau_L/4$. The error in a difference of determinants
+is at most $\tau_L/2$. True ties thus pass the tolerance, and nonzero
+differences of magnitude at least $\Delta>2\tau_L$ retain their sign
+and exceed the tolerance in magnitude. Every reported key entry and
+hence the decoded quotient is correct. This gives the finite bound.
+
+Since $\sum_j s_j^2\le BS_L$ and $S_L\ge L$, we have $V_L\ge L/B$.
+Also $\tau_L\ge L^{-1/4}/2$. With fixed $n,k,B$ the bound is summable
+in $L$, and $2\tau_L<\Delta$ eventually. The first Borel--Cantelli lemma
+gives eventual equality. Exact pooled counts and determinant
+comparisons use rational numbers of bit length polynomial in
+$\log S_L$ at fixed $n,k$, and the finite decoder can be precomputed.
+\end{proof}
+
+\section{Scope relative to the four sources}
+Francis and Moulton~\cite[Theorem 6.1 and Corollaries 6.2--6.3]{fm}
+compare networks of the same reticulation count and use a suitable small
+common switching probability. The HMM argument allows different counts
+and unknown admissible probability parameters. It uses ordered columns,
+as a single-site marginal discards dependence between switchings.
+
+Allman, Ba\~nos and Rhodes~\cite[Discussion]{allman} propose statistical
+tests of triple distance equalities and inequalities, followed by a
+NANUQ-style distance construction. Theorem~\ref{thm:logdet} supplies
+a direct decoder, quantitative tolerance and finite and strong guarantees
+for their identifiable quotient, including bounded within-locus
+dependence. It recovers the retained root even when some cycles collapse.
+The complete triple key has no information about deleted 2- and 3-cycles,
+the portion above the LSA, or hybrid positions in 4-cycles by construction.
+This is a limit of the key and the estimator. Further information in
+quantitative distances or complete pattern distributions requires a
+separate identifiability result. Frohn et al.~\cite[Theorem 5.5]{frohn}
+give prior finite-alignment bounds for a different estimator under the
+CFN model on semi-directed level-1 networks, using inheritance and mutation
+bounds and selected quartet and quarnet data. The model, target and
+quantifiers of Theorem~\ref{thm:logdet} are those of Allman et al.
+
+Gross et al.~\cite[Theorem 2]{gross} give generic identification for
+triangle-free semi-directed level-1 networks at a fixed reticulation
+count under JC, K2P or K3P site models. The input there is a full
+site-pattern distribution produced by the specified model. Xu and
+An\'e~\cite[Theorem 12 and Corollary 13]{xu} use the mean displayed-tree
+path lengths. Theorem 12 identifies their mixed representation under
+its conditions, with 4-cycles represented by split edges and possible
+partial resolution of polytomies adjoining them. Corollary 13 identifies
+the zipped-up semi-directed network in the absence of 4-cycles in addition
+to the inherited exclusions of 2- and 3-cycles. Root placement is outside
+the semi-directed representation. The average input to those results
+is in general different from a distance computed from pooled site
+frequencies. For example, for a two-state stationary symmetric
+continuous-time process with rate one, mixing displayed path lengths
+$T$ gives pooled logDet distance $-\frac12\log\mathbb E[e^{-2T}]$.
+By strict Jensen it is less than $\mathbb E[T]$ when $T$ is
+nonconstant with finite mean. The two remaining routes in the question
+would require their own sampling and estimation arguments.
+
+\begin{thebibliography}{10}
+\bibitem{warnow} T. Warnow, Y. Tabatabaee and S. N. Evans,
+Advances in estimating level-1 phylogenetic networks from unrooted SNPs,
+\emph{J. Comput. Biol.} 32 (2025), 3--27.
+\href{https://doi.org/10.1089/cmb.2024.0710}{DOI}.
+\bibitem{fm} A. Francis and V. Moulton, Identifiability of tree-child
+phylogenetic networks under a probabilistic recombination-mutation model
+of evolution, \emph{J. Theor. Biol.} 446 (2018), 160--167.
+\href{https://doi.org/10.1016/j.jtbi.2018.03.011}{DOI}.
+\bibitem{ss} C. Semple and M. Steel, \emph{Phylogenetics},
+Oxford University Press, 2003.
+\bibitem{ahl} G. Alexandrovich, H. Holzmann and A. Leister,
+Nonparametric identification and maximum likelihood estimation for hidden
+Markov models, \emph{Biometrika} 103 (2016), 423--434.
+\href{https://doi.org/10.1093/biomet/asw001}{DOI}.
+\href{https://arxiv.org/pdf/1404.4210#page=4}{Full-version Corollary 3}.
+\bibitem{allman} E. S. Allman, H. Ba\~nos and J. A. Rhodes,
+Identifiability of species network topologies from genomic sequences using
+the logDet distance, \emph{J. Math. Biol.} 84 (2022), 35.
+\href{https://doi.org/10.1007/s00285-022-01734-2}{DOI}.
+\bibitem{gross} E. Gross, L. van Iersel, R. Janssen, M. Jones,
+ C. Long and Y. Murakami, Distinguishing level-1 phylogenetic networks on
+the basis of data generated by Markov processes, \emph{J. Math. Biol.}
+83 (2021), 32. \href{https://doi.org/10.1007/s00285-021-01653-8}{DOI}.
+\bibitem{xu} J. Xu and C. An\'{e}, Identifiability of local and global
+features of phylogenetic networks from average distances,
+\emph{J. Math. Biol.} 86 (2023), 12.
+\href{https://doi.org/10.1007/s00285-022-01847-8}{DOI}.
+\bibitem{frohn} M. Frohn, N. Holtgrefe, L. van Iersel, M. Jones and S. Kelk,
+Bounds on the sequence length sufficient to reconstruct binary level-1
+phylogenetic networks under the CFN model, \emph{Ann. Comb.} (2026).
+\href{https://doi.org/10.1007/s00026-026-00830-0}{DOI}.
+\end{thebibliography}
+\end{document}

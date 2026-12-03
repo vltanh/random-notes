@@ -1,0 +1,31 @@
+{
+  "id": "answer--warnow2025.3-rm-hmm",
+  "title": "Consistent network estimation from ordered blocks and logDet triples",
+  "statement": "For the Francis–Moulton recombination–mutation model on rooted binary tree-child networks with no reticulation child of the root, the law of a bounded ordered block recovers the rooted topology, reticulation count and mutation probability, and the switching probability when a reticulation exists. The probabilities may be unknown, with $0<\\mu<1/q$ and $0<p<1$, $p\\ne1/2$. A finite-grid estimator on overlapping block frequencies is pointwise consistent and runs in polynomial time at fixed taxon and alphabet sizes. Under the Allman–Baños–Rhodes mixture of coalescent mixtures model, for generic inheritance parameters a pooled determinant estimator of the rooted level-1 LSA quotient has a finite-sample error bound and is eventually correct almost surely with bounded independent loci and arbitrary within-locus dependence.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/warnow2025.3-rm-hmm",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "OpenAI Codex derived the draft under The-Anh Vu-Le’s direction. Warnow, Tabatabaee and Evans posed the question. Francis and Moulton and Alexandrovich, Holzmann and Leister supplied prior theorems. Allman, Baños and Rhodes supplied the logDet population triple theory and quotient reconstruction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1089/cmb.2024.0710",
+    "https://doi.org/10.1016/j.jtbi.2018.03.011",
+    "https://doi.org/10.1093/biomet/asw001",
+    "https://arxiv.org/pdf/1404.4210#page=4",
+    "https://doi.org/10.1007/s00285-022-01734-2",
+    "https://doi.org/10.1007/s00285-021-01653-8",
+    "https://doi.org/10.1007/s00285-022-01847-8",
+    "https://doi.org/10.1007/s00026-026-00830-0"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RMNetwork.Challenge",
+  "solution_module": "RMNetwork.Solution",
+  "theorem_names": [
+    "RMNetworkChallenge.blockIdentifies",
+    "RMNetworkChallenge.gridConsistent",
+    "RMNetworkChallenge.finiteCandidates",
+    "RMNetworkChallenge.evaluationBound",
+    "RMNetworkChallenge.detError",
+    "RMNetworkChallenge.finiteRecovery",
+    "RMNetworkChallenge.strongRecovery"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
