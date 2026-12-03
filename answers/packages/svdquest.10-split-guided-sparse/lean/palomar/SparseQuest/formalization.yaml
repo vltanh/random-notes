@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Split-guided sparse quartet queries for SVDquest
+  description: Draft sparse adaptive and nonadaptive quartets in a split-constrained
+    search.
+  authors:
+  - OpenAI Codex
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - q-bio.PE
+  - cs.DS
+  msc2020:
+  - 92D15
+  - 68Q25
+  - 60F10
+sources:
+- title: Split-guided sparse quartet queries for SVDquest
+  authors:
+  - OpenAI Codex
+  type: original-proof
+  location: docs/paper.pdf, Sections 1–3 and Theorems 1, 3 and 4
+  relationship: other
+- title: 'SVDquest: Improving SVDquartets species tree estimation using exact optimization
+    within a constrained search space'
+  authors:
+  - Pranjal Vachaspati
+  - Tandy Warnow
+  type: article
+  id: doi:10.1016/j.ympev.2018.03.006
+  location: Section 2.1.2, p. 124, and Section 4.5, pp. 133–134
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Draft. Six library proofs remain open. Lean and Comparator were deferred.
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Agent derived the mathematics and prepared a draft using formalize-math-paper
+      v4.8.1.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine
+fidelity:
+  divergences: A tree is represented by its oriented nontrivial split system. The
+    pendant-triple lower bound, operation counts and derivation of the score-error
+    concentration stay in the manuscript.
+review:
+  status: self-assessed
+  reviewers:
+  - OpenAI Codex
+  notes: The draft declarations were inspected against the manuscript. Lean compilation
+    was deferred.
+alignment:
+  namespace: SparseQuestChallenge
+  statements:
+  - source: Section 1, anchored split incompatibility witness
+    lean: SparseQuestChallenge.anchorWitness
+    module: SparseQuest.Solution
+    status: stated
+  - source: Theorem 1, maximality
+    lean: SparseQuestChallenge.binaryMaximal
+    module: SparseQuest.Solution
+    status: stated
+  - source: Theorem 1, adaptive reconstruction
+    lean: SparseQuestChallenge.exactAdaptive
+    module: SparseQuest.Solution
+    status: stated
+  - source: Theorem 3, sampled score margin
+    lean: SparseQuestChallenge.transversalMargin
+    module: SparseQuest.Solution
+    status: stated
+  - source: Theorem 4, first-error union bound
+    lean: SparseQuestChallenge.firstError
+    module: SparseQuest.Solution
+    status: stated
+  - source: Section 3, population confidence set
+    lean: SparseQuestChallenge.confidenceContains
+    module: SparseQuest.Solution
+    status: stated

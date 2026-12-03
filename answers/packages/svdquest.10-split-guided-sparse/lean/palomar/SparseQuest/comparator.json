@@ -1,0 +1,19 @@
+{
+  "challenge_module": "SparseQuest.Challenge",
+  "solution_module": "SparseQuest.Solution",
+  "theorem_names": [
+    "SparseQuestChallenge.anchorWitness",
+    "SparseQuestChallenge.binaryMaximal",
+    "SparseQuestChallenge.exactAdaptive",
+    "SparseQuestChallenge.transversalMargin",
+    "SparseQuestChallenge.firstError",
+    "SparseQuestChallenge.confidenceContains"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

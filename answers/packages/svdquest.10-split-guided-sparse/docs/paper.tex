@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Split-guided sparse quartet queries for SVDquest}
+\author{OpenAI Codex (draft)\\Research direction by The-Anh Vu-Le}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+SVDquest searches over species trees whose splits lie in a supplied set.
+We use those splits to choose which quartet topologies to estimate.
+If the admissible set has $m$ nontrivial splits and contains the splits of
+the $n$-taxon target, at most $m-(n-3)$ adaptive quartet queries recover
+the target under exact quartet answers. All queries can share a
+predetermined taxon and carry unit weight in the original constrained
+objective. This bound is attained by a family of constraints. A
+nonadaptive construction uses at most one quartet per incompatible
+split pair. For SVDquartets evaluated on a shared alignment, a
+first-error argument bounds the probability of failure using only
+the number of queries on the perfect-answer path. We also give a
+confidence-set version that certifies splits when some quartet
+resolutions remain uncertain.
+\end{abstract}
+
+\section{Scope}
+Vachaspati and Warnow~\cite[Section~4.5, pp.~133--134]{svdquest}
+ask how to use SVDquest$^*$ at taxon counts where only a small
+fraction of the quartets can be computed. They propose assigning
+all three topologies of an unsampled four-set equal weights.
+The common weight adds a constant to the score of every binary
+tree, so we set it to zero. We retain their Phase~2 search
+space~\cite[Section~2.1.2, p.~124]{svdquest}, which contains all
+unrooted binary trees drawing their splits from an allowed
+collection. We choose Phase~1 supports from that set of splits.
+
+Let $V$ be the set of $n\ge4$ taxa, $T_*$ the target binary tree,
+$\Sigma(T)$ the $n-3$ nontrivial splits of a binary tree $T$ on $V$,
+and $X$ a set of $m$ allowed nontrivial splits. Trivial splits are implicit. The feasible class is
+$\mathcal T_X=\{T:\Sigma(T)\subseteq X\}$. Fix a reference taxon
+$r$ and identify a split with the side $A$ that excludes $r$.
+Two splits are incompatible exactly when $A\setminus B$,
+$B\setminus A$ and $A\cap B$ are nonempty. Their fourth
+intersection contains $r$. Choose
+\[
+ a\in A\setminus B,\qquad b\in B\setminus A,\qquad
+ c\in A\cap B.
+\]
+On the support $q=\{a,b,c,r\}$, split $A$ forces $ac\mid br$
+and $B$ forces $bc\mid ar$. In general a split forces a
+quartet on $q$ when it restricts to a $2\mid2$ split on $q$.
+A tree carrying that split displays the forced quartet.
+The choices can use any fixed total order on taxa.
+
+\section{Split-guided supports}
+
+\begin{theorem}\label{thm:adaptive}
+Assume $T_*\in\mathcal T_X$. Start with $Y=X$. While
+$Y$ contains an incompatible pair, query the quartet above for
+that pair. Delete from $Y$ every split forcing a different
+resolution on the queried support. With exact answers, the
+process ends at $Y=\Sigma(T_*)$ after at most $m-n+3$ distinct
+queries, all containing $r$. Also, $T_*$ uniquely maximizes
+the original constrained MQSST objective restricted to these
+queried unit-weight quartets.
+\end{theorem}
+\begin{proof}
+Every target split survives because it cannot force a
+quartet different from the target's own quartet. Each
+query deletes at least one of the chosen incompatible
+splits, because they force different resolutions. The
+process cannot query a previous support since both
+splits of the next pair still survive the previous
+answer and thus cannot force different resolutions there.
+The surviving set consequently becomes pairwise
+compatible after at most $m-(n-3)$ steps. A binary
+tree's full split system is maximal among compatible
+splits on its leaf set. One proof uses the split
+compatibility theorem~\cite[Chapter~4]{steelbook}:
+a compatible proper extension would give a tree
+on the same taxa with more than $n-3$ nontrivial
+edges. Thus only the target splits remain. Any tree
+displaying every queried answer has all its splits in
+the survivor set. The target displays every answer,
+hence has the unique maximum score.
+\end{proof}
+
+A single pass over unordered split pairs suffices. Skip any
+pair with an already deleted split, and query a witness
+for each incompatible surviving pair encountered. A pair
+that survives the entire scan would have been present when
+scanned, so the final split set is compatible. With membership
+bit vectors, conflict testing takes $O(m^2n)$ elementary
+operations and screening costs $O(m)$ per query. The scan
+can store only the input membership vectors, surviving flags
+and queried answers, without a stored conflict graph. Phase~2 need not be
+run when the surviving split system is already complete.
+The count is $O(kn)$ when the allowed set is the union of
+splits from $k$ guide trees. An extra split missing from the
+allowed set cannot be recovered by this restricted search.
+
+\begin{proposition}\label{prop:lower}
+For each $k\ge2$ there are $n=3k$ taxa and an allowed split
+set of size $n-3+k$ such that any deterministic adaptive
+procedure guaranteed to recover an admissible tree from exact
+quartet answers needs at least $k$ queries in the worst case.
+For a randomized procedure limited to $j<k$ queries, some
+fixed feasible target has success probability at most $2^{j-k}$.
+\end{proposition}
+\begin{proof}
+Attach a pendant rooted triple on three new taxa to each
+of $k$ attachment points of a binary backbone. For $k=2$
+join the two pendant triples by a single edge. At each
+triple use either of two possible cherries. The fixed
+splits and the two alternative cherry splits at each
+triple give an allowed set of $n-3+k$ splits. The
+choices give $2^k$ distinct feasible trees. An observation
+depends on a triple's choice only if it samples all three
+taxa of that triple and an outside taxon. With at most
+two leaves in the triple its restriction is unique after
+suppression, including its attachment to the backbone.
+Consequently a query can reveal at most one bit of the
+configuration, even with adaptive supports. For a uniform
+configuration and fixed algorithm coins the decision tree
+has at most $2^j$ possible answer transcripts. At most
+one configuration per transcript is reconstructed
+correctly. Average over the coins and then select one
+configuration whose success probability is at most
+$2^{j-k}$. This is the pendant-triple observation geometry
+used for the different random-sampling lower bound in
+\cite{repository}; here the allowed set is supplied.
+\end{proof}
+
+\begin{theorem}\label{thm:nonadaptive}
+Choose one transversal as above for every incompatible pair in $X$
+and deduplicate the resulting supports. The resulting $S$
+separates every pair of distinct trees in $\mathcal T_X$.
+Its size is at most
+$\min\{\#\text{incompatible pairs in }X,\binom{n-1}{3}\}$.
+With exact queried labels, unit-weight MQSST on $S$ therefore
+has $T_*$ as its unique optimum if $T_*\in\mathcal T_X$.
+
+More generally let $S$ contain at least $d$ distinct transversals
+for each incompatible pair. If at most $e$ labels are wrong and
+at most $z$ labels are omitted, with $2e+z<d$, the same program
+has unique optimum $T_*$. In the latter case the transversals
+need not share $r$.
+\end{theorem}
+\begin{proof}
+Take any two distinct feasible trees. A split in the
+second tree absent from the first is incompatible with
+some split in the first, by maximal compatibility. Every
+chosen transversal for this pair forces different
+resolutions in these two trees. With $d$ witnesses the
+two trees differ on at least $d$ supports. Each omitted
+support removes at most one from the clean score margin,
+and each wrong label changes it by at most two.
+The count for the one-transversal construction follows
+because its supports all contain $r$.
+\end{proof}
+
+\section{Alignment error and uncertainty}
+For a quartet support $q$, let $p_q$ denote its population
+site-pattern vector. The usual four-state SVDquartets score
+for resolution $u$ is the Frobenius distance from the $16\times16$
+flattening of $p_q$ for $u$ to the matrices of rank at most ten
+\cite[Methods, p.~3320]{ck}. Let $f_u(q)$ be this score and
+$\widehat f_u(q)$ its empirical counterpart. A flattening
+permutes the 256 entries, and distance to a nonempty set is
+1-Lipschitz. Consequently all three score errors are
+at most $\|\widehat p_q-p_q\|_2$.
+
+Suppose the scoring alignment is made of independent loci.
+Each locus supplies a vector $P_i(q)\in[0,1]^{256}$ of
+site proportions for each $q$, and the estimator is
+$\widehat p_q=\sum_i w_iP_i(q)$ for deterministic
+nonnegative weights summing to one. Let $p_q=\mathbb E\widehat p_q$
+and $w_2=\sum_i w_i^2$. No independence of sites within loci
+or of quartet estimators is required. For $s>0$,
+coordinatewise Hoeffding and a union bound give
+\[
+ \mathbb P\{\|\widehat p_q-p_q\|_2>s\}
+ \le 512\exp\{-2s^2/(256w_2)\}.
+ \tag{1}\label{eq:concentration}
+\]
+Weights proportional to locus lengths give pooled site fractions.
+The argument assumes complete support-wise site observations and
+the relevant population SVD rank separation. It applies, for
+example, when the population flattenings have the correct split
+as unique least-score resolution under the hypotheses of
+Chifman and Kubatko~\cite[Methods and Supplement]{ck}. We
+do not assume the rank property for arbitrary site mixtures.
+
+\begin{theorem}\label{thm:sites}
+Fix $X$ containing the target, or produce $X$ independently
+of the scoring alignment. Use deterministic split-pair selection
+and representatives. Let $L\le m-n+3$ be the number of
+queries on the exact-answer path, and let $\gamma>0$ be the
+smallest population score gap from the target resolution to
+any rival on that path. The probability that empirical
+least-score answers fail to follow that path is at most
+\[
+ 512L\exp\{-\gamma^2/(512w_2)\}.
+\]
+For $L=0$ the conditional failure probability is zero. The
+same inequality holds with a lower bound on the gap and an
+upper bound on $L$ uniform over independently produced
+admissible $X$.
+\end{theorem}
+\begin{proof}
+Condition on $X$. The path for perfect labels is now a
+fixed list of supports, even though the empirical path
+depends on the alignment. At the first differing answer
+both paths queried the same support. If its frequency
+error is less than $\gamma/2$, the score errors cannot
+change the unique minimum. A union bound over the
+perfect path and \eqref{eq:concentration} give the result,
+taking the limit as $s$ increases to $\gamma/2$.
+\end{proof}
+
+One can use one block of loci to produce the allowed
+splits and a disjoint independent block to score the
+quartets. The total probability of failure then includes
+the probability that the guide collection omits a true
+split. For $g$ independent guide trees each having
+probability at least $\rho>0$ of being the target, this
+part is at most $(1-\rho)^g$. With fixed $n$, strictly
+positive population gaps and summable concentration
+tails, the same argument and Borel--Cantelli give strong
+consistency if guide omissions are summably rare.
+If the guides are chosen from the scoring data, the
+first-error argument still holds with a simultaneous
+error bound over a predetermined universe of possible
+supports, such as all $\binom{n-1}{3}$ supports containing
+$r$. A path-dependent smaller union bound then needs
+an additional independence or selection argument.
+
+\paragraph{Uncertain answers.}
+With probability at least the complement of a union
+of \eqref{eq:concentration} over a predetermined
+universe, all score errors there are at most $s$.
+Retain every resolution having estimated score within
+$2s$ of the smallest estimated score. Each such set
+contains the target resolution on the simultaneous event
+if the target minimizes the population scores. Delete
+a split only when it forces a resolution outside this set.
+The resulting feasible class contains $T_*$. Any split
+present in every remaining feasible tree is certified
+on that event, and an empty class indicates that
+the simultaneous event or initial feasibility failed.
+A population gap exceeding $4s$ makes the set a singleton.
+One can enumerate candidate query supports in the
+nonadaptive transversal pool, or choose an incompatible
+pair with a support still unqueried. Feasibility and
+mandatory splits can be checked with the Phase~2
+dynamic program; to test whether an allowed split is
+mandatory, test feasibility after excluding it.
+
+\section{Prior work and remaining scope}
+The constrained optimizer is Bryant and Steel's split-constrained
+dynamic program~\cite{bryant}, used by the
+source paper, and the neutral weight for missing supports
+is already suggested there. Steel and Sanderson~\cite[Theorem~2]{ss}
+characterize query sets separating all binary trees and
+give the known fixed-anchor family of all anchored
+quartets. Moan and Rusinko~\cite[Sections~2--3]{moan}
+construct smaller definitive sets when the tree is
+supplied. Adaptive insertion algorithms
+\cite[Theorem~2]{qrand} use $O(n\log n)$ exact queries
+with no split constraints and treat independently
+corrupted answers under additional conditions. These
+guarantees differ from a query count in terms of the
+allowed split excess and concentration when the
+estimators share the alignment.
+
+Vachaspati and Warnow cite subsampling accuracy concerns
+\cite[Section~4.5]{svdquest}. The experiment they cite compares dense with
+distance-biased quartet encodings in supertree estimation
+\cite[Methods and Results]{swenson}. Snir and Yuster~\cite{snir}
+and Arvanitakis et al.~\cite{sampled} address approximation
+from sampled quartets. The catalogue's verified
+\texttt{svdquartets.1} draft~\cite{repository} gives an
+$\Omega(n^3\log n)$ exact-label obstruction for i.i.d. uniform
+sampling. The draft \texttt{svdquest.4} treats nonuniform
+scoring, and our exact-label constructions use equal
+weights. Our results concern recovering the admissible
+target and certifying compatible splits. Finite noisy
+labels can change the full dense MQSST optimum, and
+the results leave open the best trade-off among guide
+quality, locus budget and empirical accuracy on large
+data sets.
+
+\begin{thebibliography}{12}
+\bibitem{svdquest} P. Vachaspati and T. Warnow. SVDquest:
+Improving SVDquartets species tree estimation using exact
+optimization within a constrained search space.
+\emph{Mol. Phylogenet. Evol.} 124 (2018), 122--136.
+\href{https://doi.org/10.1016/j.ympev.2018.03.006}{DOI}.
+\bibitem{bryant} D. Bryant and M. Steel. Constructing optimal
+trees from quartets. \emph{J. Algorithms} 38 (2001), 237--259.
+\href{https://doi.org/10.1006/jagm.2000.1133}{DOI}.
+\bibitem{steelbook} M. Steel. \emph{Phylogeny: Discrete and
+Random Processes in Evolution}. SIAM, 2016.
+\href{https://doi.org/10.1137/1.9781611974485}{DOI}.
+\bibitem{ss} M. Steel and M. J. Sanderson. Characterizing
+phylogenetically decisive taxon coverage.
+\emph{Appl. Math. Lett.} 23 (2010), 82--86.
+\href{https://doi.org/10.1016/j.aml.2009.08.009}{DOI}.
+\bibitem{moan} T. Moan and J. Rusinko. Combinatorics of
+linked systems of quartet trees.
+\emph{Involve} 9 (2016), 171--180.
+\href{https://doi.org/10.2140/involve.2016.9.171}{DOI}.
+\bibitem{qrand} G. Wu, M.-Y. Kao, G. Lin and J.-H. You.
+Reconstructing phylogenies from noisy quartets in polynomial
+time with a high success probability.
+\emph{Algorithms Mol. Biol.} 3 (2008), 1.
+\href{https://doi.org/10.1186/1748-7188-3-1}{DOI}.
+\bibitem{ck} J. Chifman and L. Kubatko. Quartet inference
+from SNP data under the coalescent model.
+\emph{Bioinformatics} 30 (2014), 3317--3324.
+\href{https://doi.org/10.1093/bioinformatics/btu530}{DOI}.
+\bibitem{swenson} M. S. Swenson, R. Suri, C. R. Linder and
+T. Warnow. An experimental study of Quartets MaxCut and
+other supertree methods.
+\emph{Algorithms Mol. Biol.} 6 (2011), 7.
+\href{https://doi.org/10.1186/1748-7188-6-7}{DOI}.
+\bibitem{snir} S. Snir and R. Yuster.
+Reconstructing approximate phylogenetic trees from quartet
+samples. \emph{SIAM J. Comput.} 41 (2012), 1466--1480.
+\href{https://doi.org/10.1137/11086964X}{DOI}.
+\bibitem{sampled} D. Arvanitakis, V. Chatziafratis,
+Y. Luo and K. Makarychev. Optimal phylogenetic
+reconstruction from sampled quartets.
+\href{https://arxiv.org/abs/2604.17461}{arXiv:2604.17461}.
+\bibitem{repository} Formal Phylogenetics catalogue.
+Exact reconstruction from uniformly sampled quartets.
+\href{https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/svdquartets.1-quartet-sampling}{\texttt{svdquartets.1}}.
+\end{thebibliography}
+\end{document}

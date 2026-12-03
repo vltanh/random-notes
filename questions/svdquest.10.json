@@ -9,6 +9,7 @@
   "statement": "How best to modify SVDquest∗ for datasets with large numbers of species, where not all quartet trees can be computed (for instance with sparsely sampled, equally weighted quartets).",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A GitHub draft gives a worst-case sharp bound of $m-n+3$ adaptive quartet supports when the true splits occur among the $m$ allowed nontrivial splits and answers are exact. It also gives nonadaptive and finite-alignment guarantees. Optimal guide selection and large dataset performance remain open.",
   "credits": [
     {
       "contributor": "vltanh",

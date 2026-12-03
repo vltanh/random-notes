@@ -1,0 +1,17 @@
+{
+  "id": "svdquest.10--answer--svdquest.10-split-guided-sparse",
+  "question_id": "svdquest.10",
+  "answer_id": "answer--svdquest.10-split-guided-sparse",
+  "type": "partial_answer",
+  "scope": "Gives a worst-case sharp adaptive exact-query bound in the allowed-split excess, nonadaptive and error-tolerant alternatives, and finite-locus guarantees under positive population SVD separation and target feasibility. The optimal choice of guide trees and empirical performance with noisy or omitted splits on large data sets remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "answer--svdquest.10-split-guided-sparse",
+  "title": "Split-guided sparse quartet queries for SVDquest",
+  "statement": "A split-guided sparse SVDquest variant recovers the admissible target from at most $m-n+3$ adaptive exact quartet queries, where $m$ is the number of allowed nontrivial splits and $n$ is the number of taxa. This bound is attained by a family of split constraints. A nonadaptive variant identifies each admissible tree by one quartet per incompatible split pair and extends to deterministic errors and erasures by adding witnesses. An independent-locus bound allows the adaptive queries to share the scoring alignment.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/svdquest.10-split-guided-sparse",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Vachaspati and Warnow posed the question and introduced SVDquest. Bryant and Steel supplied the constrained optimizer. OpenAI Codex drafted the new results under The-Anh Vu-Le’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.ympev.2018.03.006",
+    "https://doi.org/10.1006/jagm.2000.1133",
+    "https://doi.org/10.1016/j.aml.2009.08.009",
+    "https://doi.org/10.2140/involve.2016.9.171",
+    "https://doi.org/10.1186/1748-7188-3-1",
+    "https://doi.org/10.1093/bioinformatics/btu530",
+    "https://arxiv.org/abs/2604.17461"
+  ]
+}
