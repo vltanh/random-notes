@@ -1,0 +1,13 @@
+{
+  "id": "warnow2025.2--literature--gusfield2004-optimal.4",
+  "question_id": "warnow2025.2",
+  "answer_id": "literature--gusfield2004-optimal.4",
+  "type": "partial_answer",
+  "scope": "Gusfield (2005), Section 1.1 and Theorem 4.1, gives a polynomial-time minimum-reticulation fit to binary columns with unknown ancestral states, whenever a multiple-crossover galled tree exists. At each reticulation its unrestricted per-column parent choices are the switches that let different homoplasy-free splits use different displayed trees. Thus any subset of the softwired splits of a level-1 network meets the existence hypothesis, even with missing network splits. The theorem estimates a fitting topology and gives no guarantee of identifying the generating network, excluding shorter cycles, or tolerating false-positive splits.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "statement": "Design methods, possibly heuristics robust to low levels of Oracle error, homoplastic characters and incomplete data, that produce estimates of the phylogenetic network topology even when the SNPs do not cover all the bipartitions of the network.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Gusfield’s multiple-crossover galled-tree algorithm gives a minimum-reticulation topology fitting any representable set of error-free unrooted binary splits, including incomplete split coverage. Missing splits can prevent identification of the true topology. Robust estimation with false-positive or incomplete character observations remains open here.",
   "credits": [
     {
       "contributor": "vltanh",
