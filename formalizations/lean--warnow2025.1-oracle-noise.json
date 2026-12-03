@@ -1,0 +1,32 @@
+{
+  "id": "lean--warnow2025.1-oracle-noise",
+  "target_type": "answer",
+  "target_id": "answer--warnow2025.1-oracle-noise",
+  "package": "answers/packages/warnow2025.1-oracle-noise/lean",
+  "declarations": [
+    "SnpOracleNoiseChallenge.acceptance_overlap",
+    "SnpOracleNoiseChallenge.reset_probabilities",
+    "SnpOracleNoiseChallenge.exact_cap",
+    "SnpOracleNoiseChallenge.arbitrarily_small_noise",
+    "SnpOracleNoiseChallenge.sharp_margin",
+    "SnpOracleNoiseChallenge.finite_branch_pair",
+    "SnpOracleNoiseChallenge.testing_bound",
+    "SnpOracleNoiseChallenge.recover_filter",
+    "SnpOracleNoiseChallenge.two_change_bound"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "mathlib@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    }
+  ],
+  "attribution_note": "The Lean proofs are unfinished. Compilation and verification are deferred."
+}

@@ -1,0 +1,91 @@
+version: "v0.4"
+
+project:
+  name: "False-positive SNP oracles: nonidentifiability and a sharp recovery margin"
+  description: >-
+    Arbitrarily small false-positive rates can make the raw DNA site
+    and oracle-call law exactly identical on distinct quartet trees
+    in the published positive-matrix model. Finite branches approach
+    this limit quantitatively. A strict gap between true witness
+    mass and total accepted false mass yields exact split recovery
+    with an IID finite-sample bound.
+  authors: ["Formal Phylogenetics contributors"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.ST", "q-bio.PE"]
+  msc2020: ["62F35", "92D15"]
+
+sources:
+  - title: "False-positive SNP oracles: nonidentifiability and a sharp recovery margin"
+    authors: ["Formal Phylogenetics contributors"]
+    type: original-proof
+    relationship: other
+    location: "answers/packages/warnow2025.1-oracle-noise/docs/paper.pdf"
+    note: "The accompanying draft manuscript."
+  - title: "Advances in estimating level-1 phylogenetic networks from unrooted SNPs"
+    authors: ["Tandy Warnow", "Yasamin Tabatabaee", "Steven N. Evans"]
+    type: article
+    relationship: background
+    id: "doi:10.1089/cmb.2024.0710"
+    location: "Journal of Computational Biology 32 (2025), 3–27"
+    note: "Sections 4.2 and 5.3 define the positive-matrix model and motivate the Type I oracle problem."
+    author_endorsement: not-contacted
+  - title: "Probability inequalities for sums of bounded random variables"
+    authors: ["Wassily Hoeffding"]
+    type: article
+    relationship: background
+    id: "doi:10.1080/01621459.1963.10500830"
+    location: "Journal of the American Statistical Association 58 (1963), 13–30"
+    note: "Theorem 2 supplies the concentration bound invoked by the manuscript."
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Draft definitions and statements for the oracle acceptance criterion,
+    exact quartet law, sharp split margin, finite pendant perturbation,
+    testing lower bound, empirical filtering bound and pair-hit estimate.
+    The one-change network argument and reconstruction composition are
+    explicit in the manuscript. Lean compilation, kernel verification
+    and Comparator replay are deferred.
+  sorry_count: 9
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2"]
+      framework: "OpenAI Codex"
+      tool_setup: "Proof derivation, rational finite checker, manuscript and Lean statement draft."
+      prompting_notes: "Investigate false-positive SNP oracle robustness under direction from The-Anh Vu-Le."
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The exact quartet laws and IID split samples are encoded by explicit
+    finite sums. The two-hit declaration takes the pair bound supplied
+    by sequential edge exposure. Statistical reconstruction of the actual
+    networks uses the source's clean construction theorem in the manuscript.
+
+review:
+  status: self-assessed
+  reviewers: ["none"]
+  notes: "The manuscript and exact finite checker ran. Lean verification is deferred."
+
+alignment:
+  namespace: "SnpOracleNoiseChallenge"
+  statements:
+    - source: "Theorem 2"
+      lean: "SnpOracleNoiseChallenge.exact_cap"
+      module: "SnpOracleNoise.Solution"
+      status: sorry
+    - source: "Theorem 3"
+      lean: "SnpOracleNoiseChallenge.finite_branch_pair"
+      module: "SnpOracleNoise.Solution"
+      status: sorry
+    - source: "Theorem 4"
+      lean: "SnpOracleNoiseChallenge.recover_filter"
+      module: "SnpOracleNoise.Solution"
+      status: sorry

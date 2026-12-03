@@ -1,0 +1,29 @@
+{
+  "id": "answer--warnow2025.1-oracle-noise",
+  "title": "False-positive SNP oracles: nonidentifiability and a sharp recovery margin",
+  "statement": "Two quartet trees under the source's positive-matrix model give identical joint raw-site and oracle-call laws with no false negatives for any positive Type I cap. For the explicit reset-matrix pair the minimum per-pattern cap is $\\tau(1-3\\tau/4)/8$. With nonsingular finite-length Jukes--Cantor pendant matrices of fidelity $\\lambda$, sufficiently small $\\lambda$ gives legal oracles and joint total variation at most $6k\\lambda^2$ for $k$ sites. If every required split has accepted genuine mass at least $a$ and total accepted false mass is at most $b<a$, a threshold filter recovers the split set with error at most $(|S|+1)\\exp(-k(a-b)^2/2)$. The exact counterexample attains $a=b$.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/warnow2025.1-oracle-noise",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ],
+  "attribution_note": "The manuscript credits the original authors for the question and clean reconstruction, The-Anh Vu-Le for direction and OpenAI Codex for the construction, analysis and package.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1089/cmb.2024.0710",
+    "https://doi.org/10.1093/bioinformatics/btag245",
+    "https://doi.org/10.1016/S0025-5564(96)00075-2",
+    "https://doi.org/10.1080/01621459.1963.10500830",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1433",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/134"
+  ]
+}

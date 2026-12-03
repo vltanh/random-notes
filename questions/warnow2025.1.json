@@ -9,6 +9,7 @@
   "statement": "How can level-1 network estimation from unrooted SNPs (CUPNS, Gusfield-Construct-Unrooted) be handled when the Oracle makes mistakes, in particular when it labels some homoplastic sites as homoplasy-free (Type I errors), to which both methods are not robust?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a nonidentifiability result under arbitrarily small per-pattern Type I error in the source positive-matrix model, even with no false negatives and access to the raw alignment. It also gives a frequency filter with a finite-sample guarantee when the accepted true mass of every required split exceeds total accepted false mass. The exact obstruction uses singular pendant matrices, and a nonsingular finite-branch perturbation rules out a uniform sample bound without separation.",
   "credits": [
     {
       "contributor": "vltanh",

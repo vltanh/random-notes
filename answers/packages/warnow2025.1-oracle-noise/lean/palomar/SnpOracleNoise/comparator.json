@@ -1,0 +1,22 @@
+{
+  "challenge_module": "SnpOracleNoise.Challenge",
+  "solution_module": "SnpOracleNoise.Solution",
+  "theorem_names": [
+    "SnpOracleNoiseChallenge.acceptance_overlap",
+    "SnpOracleNoiseChallenge.reset_probabilities",
+    "SnpOracleNoiseChallenge.exact_cap",
+    "SnpOracleNoiseChallenge.arbitrarily_small_noise",
+    "SnpOracleNoiseChallenge.sharp_margin",
+    "SnpOracleNoiseChallenge.finite_branch_pair",
+    "SnpOracleNoiseChallenge.testing_bound",
+    "SnpOracleNoiseChallenge.recover_filter",
+    "SnpOracleNoiseChallenge.two_change_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
