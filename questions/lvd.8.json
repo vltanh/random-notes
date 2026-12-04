@@ -9,6 +9,7 @@
   "statement": "Use caching carefully in the LvD updating approach to obtain substantial further improvements in running time.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives an exact bounded archive plan for nonconsecutive LvD repeats. On a two-clade family it reduces numerical updates by a factor linear in the taxon count compared with previous-column updating in any order.",
   "credits": [
     {
       "contributor": "vltanh",

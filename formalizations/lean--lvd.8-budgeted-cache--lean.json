@@ -1,0 +1,32 @@
+{
+  "id": "lean--lvd.8-budgeted-cache--lean",
+  "target_type": "answer",
+  "target_id": "answer--lvd.8-budgeted-cache",
+  "package": "answers/packages/lvd.8-budgeted-cache/lean",
+  "declarations": [
+    "BudgetedCacheDraft.overwrite_interval_is_shorter",
+    "BudgetedCacheDraft.free_boundary_slot",
+    "BudgetedCacheDraft.bounded_archive_iff_compatible_tracks",
+    "BudgetedCacheDraft.capacity_to_retain_all",
+    "BudgetedCacheDraft.maximum_saving_minimizes_work",
+    "BudgetedCacheDraft.repeated_projection_gives_same_table",
+    "BudgetedCacheDraft.grid_transition_forces_changes",
+    "BudgetedCacheDraft.grid_live_side_lower_bound",
+    "BudgetedCacheDraft.active_exemption_costs_at_most_one",
+    "BudgetedCacheDraft.lex_grid_archive_capacity",
+    "BudgetedCacheDraft.grid_first_evaluation_work"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Eleven unfinished targets cover overwrite intervals, feasible archive memory, and the grid capacity and arithmetic separation. Elaboration is deferred."
+}

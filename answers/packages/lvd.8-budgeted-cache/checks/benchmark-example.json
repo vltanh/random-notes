@@ -1,0 +1,12 @@
+{
+  "archive_slots_peak": 31,
+  "cached_table_evaluations": 5056,
+  "python": "3.14.10",
+  "repetitions": 3,
+  "rolling_table_evaluations": 50688,
+  "seconds_archive_replay_best": 0.036589,
+  "seconds_plan": 0.002839,
+  "seconds_rolling_best": 0.342959,
+  "taxa": 64,
+  "unique_columns": 1024
+}

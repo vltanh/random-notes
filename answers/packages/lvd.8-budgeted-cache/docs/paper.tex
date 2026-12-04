@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal bounded reuse of LvD partial likelihoods}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Likelihood via Decomposition (LvD) updates conditional tables between
+successive columns. We add a bounded archive of nonconsecutive repeats
+at a fixed frontier of its component hierarchy. The current table at
+each frontier component is already available in LvD's rolling state.
+A reuse interval therefore starts at the overwrite of that table,
+rather than its previous request. For equal-size archived tables,
+min-cost flow selects an exact optimum for recomputation cost.
+An abstract pattern family gives a factor linear in taxon count fewer
+table updates than any previous-column ordering and an exact minimum
+additional memory budget for evaluating each local pattern only once.
+\end{abstract}
+
+\section{From previous-column updates to an archive}
+
+Bryant, Scornavacca and Swofford~\cite[Sections 3.1 and 3.5]{lvd}
+organize clade and segment partial likelihoods into a binary
+decomposition. Each original edge is a leaf of the decomposition,
+and each internal leaf observation contributes along the path of its
+terminal edge to the root of the decomposition. Given an order of
+distinct site patterns, the updater carries one current numerical
+partial at each component and refreshes those affected by the
+difference between consecutive patterns. The order is chosen with
+a site-distance heuristic following Kosakovsky Pond and Muse~\cite{column}.
+Section 5, p.~19, asks whether a careful cache can improve the
+updating approach while retaining its low-memory advantage.
+
+On a fixed topology and with fixed likelihood factors for the relevant
+site class, a component's numerical table is a deterministic function
+of the observations at its tip edges. The component's state indices,
+matrix dimensions and boundary order remain fixed. Equality of
+two projections of observations onto the component therefore certifies
+equality of its entire table. Site repeats in ordinary pruning
+already use this principle~\cite[Observation 1 and REPEATS-FULL]{repeats}.
+For LvD, the same observation applies to both its vectors and its
+segment matrices.
+
+Choose an antichain of components in the decomposition that meets
+every path from an original edge to the root. This is the frontier.
+Each frontier component represents a distinct subcomputation.
+The updater holds its current table, free with respect to the
+\emph{additional} archive budget. A changed projection requests
+one table. A hit supplies that table and skips the computation below
+that frontier component; a miss computes the table from scratch for
+a prescribed cost. The work that assembles the frontier tables above
+the frontier is separate and follows the same fixed strategy for
+every archive policy. Keep the site order, the frontier, the order
+of simultaneous requests and the factors fixed while scoring a batch.
+Under these assumptions, the numerical cache affects miss cost while
+the projections alone determine the request trace.
+
+The archive is keyed by component and projected observations. It stores
+one numerical value per retained key. Any additional reuse from
+identical numerical outputs of distinct keys lies outside this model.
+All extra archive slots hold tables of the same size. This applies
+when the chosen tables are all vectors, all matrices or padded to a
+shared size. The algebraic proof works with arbitrary nonnegative
+miss costs known from the trace, and the implementation uses integer
+costs. A miss's fixed computation can use temporary workspace that
+does not retain additional tables between requests.
+
+\section{The extra retention intervals}
+
+Number requests by their order \(0,1,\ldots,Q-1\). The key of a
+table is the pair of component identity and projected observations.
+Unchanged adjacent component projections do not make requests.
+Suppose a key is requested at step \(i\) and next requested at
+step \(j\). The component first changes to another key at some
+step \(b\), \(i<b<j\). Up to that change, its active table
+is present without using an archive slot. The useful additional
+retention interval is therefore
+\begin{equation}
+ [b,j),\qquad \text{worth the miss cost at }j.\label{eq:interval}
+\end{equation}
+At a request the archive hit, if any, leaves its slot before the
+old active key is archived. This is the half-open interval convention.
+The requested key and the replaced key are distinct because the
+trace omits unchanged projections.
+
+\begin{theorem}[Reduction to weighted intervals]\label{thm:interval}
+Let \(K\) be the number of extra slots. The minimum total
+recomputation cost equals the all-misses baseline minus the
+maximum saved cost of a set of intervals~\eqref{eq:interval}
+with overlap at most \(K\). The minimum capacity that attains
+every available repeat hit is the peak overlap of all the
+corresponding intervals.
+\end{theorem}
+\begin{proof}
+An extra hit at \(j\) requires an archived table since the
+previous active value was displaced at \(b\). It cannot be
+recovered from the current state of a different component, since
+the component identity is part of the key. Any demand-driven
+reuse of this value must retain it throughout \([b,j)\).
+Recomputation without a demand can be postponed to the next
+request at the same fixed cost and with no larger occupancy,
+so allowing it does not reduce the optimum. Thus any policy
+achieving a given set of saves needs its corresponding intervals.
+
+Conversely allocate one slot per live chosen interval.
+At \(b\) store the replaced active value, and at \(j\) retrieve
+and release it. Other overwritten values can be discarded.
+Because the table is a deterministic function of its key,
+this gives the correct numerical value at each request.
+The intervals may be realized simultaneously precisely when
+their peak overlap fits the capacity. Subtracting the sum of
+avoided miss costs yields the formula.
+\end{proof}
+
+The start time at overwrite can be strictly later than the
+usual consecutive-request start. For example, consider requests
+\[
+ A_0,\ B_0,\ B_1,\ B_0,\ A_1,\ A_0
+\]
+with one extra slot. The intervals for the two repeats are
+\([2,3)\) and \([4,5)\); both can be retained. Holding the table
+in an extra slot from its original request would unnecessarily
+overlap their occupancy.
+
+\paragraph{Optimization.}
+Use a directed network with vertices \(0,\ldots,Q\).
+Each consecutive time arc has capacity \(K\) and cost zero.
+For each useful interval \([b,j)\), add an arc \(b\to j\)
+of capacity one and cost equal to the negative saved work.
+Send \(K\) units of integral minimum-cost flow. Integral time
+paths take nonoverlapping interval shortcuts, so every chosen
+interval uses one of the \(K\) slot paths. Conversely any set
+with overlap at most \(K\) can be colored greedily on its
+ordered endpoints with \(K\) slots. Each slot becomes a time
+path with those same shortcuts. This is the usual offline
+flow perspective on caching~\cite{flow}, applied to intervals
+with a free current table at each component.
+
+There are \(O(Q)\) arcs and vertices. A shortest-path
+initialization in the forward DAG followed by reduced-cost
+Dijkstra augmentations gives \(O(Q+KQ\log Q)\) time and
+\(O(Q)\) planning space. For capacity at least the peak
+overlap one can select all intervals in a linear pass.
+During replay the archive uses at most \(K\) table slots,
+plus the frontier's active tables, computation workspace
+and the precomputed structural plan. The requests can
+use integer projection IDs instead of storing pattern strings
+with each interval. Precomputing those IDs and reading the alignment
+are costs distinct from recomputing numerical likelihood tables.
+
+The topology, frontier, projected observations and site order
+determine the plan. Branch or model parameter updates invalidate
+the numerical tables. The plan can be replayed from empty numerical
+storage for a new batch with the same cost model and projections.
+The optimum is for the chosen frontier, fixed order, equal-size slots
+and fixed miss cost. Adaptive selection of frontier components or sharing
+bytes between unequal table sizes is a separate optimization problem.
+
+\section{A separation from every previous-column order}
+
+Take \(2d\) taxa in two balanced clades of \(d=2^a\) tips each.
+Use binary abstract observations, indexed in each half by
+\(x\in\mathbb F_2^a\). For every \(u\in\mathbb F_2^a\),
+give the half-column \(f_u(x)=u\cdot x\). Two distinct
+half-columns differ in exactly \(d/2\) positions: their
+difference is a nonzero linear functional, taking value
+one on half its input vectors. Use all \(d^2\) distinct pairs
+\((f_u,f_v)\) as the full columns.
+
+Consider two frontier components, one for each entire clade.
+A previous-column update order has at least \(d/2\) changed
+tips at each of its \(d^2-1\) transitions, because at least one
+half-column changes. The preceding-column strategy performs at
+least \(\Omega(d^3)\) terminal table refreshes on this family
+regardless of the order. Choose a transition model with distinct
+emission columns, so each changed observation calls for a
+different terminal value in that strategy.
+
+Cache each frontier table after its first evaluation whenever
+it will be needed again. This gives \(2d\) clade evaluations at
+\(O(d)\) operations in the fixed-state setting and \(d^2\)
+root joins. The numerical work is \(O(d^2)\), a factor
+\(\Omega(d)\) below the previous-column lower bound. Lexicographically
+group all columns with the same left key. The left keys need
+only their active slot and the right keys need at most \(d-1\)
+additional slots.
+
+\begin{theorem}[Exact grid capacity]\label{thm:grid}
+For the full \(d\times d\) pattern grid with \(d\ge2\), the
+least additional capacity that permits every frontier key to be
+evaluated once, even with a free choice of site order, is \(d-1\).
+\end{theorem}
+\begin{proof}
+The lexicographic order just described attains the bound.
+For necessity, choose the first site that is the last occurrence
+of some key. Suppose without loss of generality that a left
+key retires there. By the grid property it has been paired with
+all \(d\) right keys by that site. If all right keys had appeared
+before it, none had yet retired. Just before this site those
+\(d\) right tables required storage, only one of which can use the
+active right slot. If one right key first appears at this site,
+it cannot retire there since it has \(d\ge2\) partners. No other
+right key appears at this site, so every right key has appeared
+and remains needed after it. Again at least \(d-1\) require
+archive slots. The lower bound uses only the request grid.
+\end{proof}
+
+\section{Verification}
+
+The reference code implements the overwrite intervals, optimizer
+and exact replay. The verifier compares with 800 exhaustive
+capacity choices on request traces and 360 additional interval
+flow tests. It matches 1,800 independent rational likelihood
+calculations, including missing tip observations, and checks
+the grid lifetime bound over 144 orders.
+
+A separate 64-tip two-clade run on 1,024 patterns used
+50,688 table evaluations for a rolling update and 5,056 for
+archive replay, with 31 extra slots. In one local Python run
+with exact fractions, the best of three timings was 0.343 seconds
+for numerical rolling and 0.037 seconds for replay, with 0.003 seconds
+for generating the request plan from the supplied columns. Both methods
+returned the same likelihoods. This is a synthetic demonstration
+for a fixed topology and integer-sized frontier slots. It does not
+estimate throughput for a native likelihood engine or count time
+to read a stored alignment.
+
+\paragraph{Credits.}
+David Bryant, Celine Scornavacca and David L. Swofford developed LvD
+and posed the caching question. The-Anh Vu-Le directed the work,
+with OpenAI Codex assistance in source review, proofs, implementation,
+verification and Lean drafting.
+
+\begin{thebibliography}{9}
+\bibitem{lvd}
+D. Bryant, C. Scornavacca, and D. L. Swofford. LvD: A New Algorithm
+for Computing the Likelihood of a Phylogeny. arXiv:2601.19064v1,
+January 27, 2026. \href{https://arxiv.org/abs/2601.19064v1}{Primary preprint}.
+\bibitem{column}
+S. L. Kosakovsky Pond and S. V. Muse. Column Sorting: Rapid
+Calculation of the Phylogenetic Likelihood Function.
+\emph{Systematic Biology}, 53(5):685--692, 2004.
+\href{https://doi.org/10.1080/10635150490522269}{Primary article}.
+\bibitem{repeats}
+K. Kobert, A. Stamatakis, and T. Flouri. Efficient Detection of
+Repeating Sites to Accelerate Phylogenetic Likelihood Calculations.
+\emph{Systematic Biology}, 66(2):205--217, 2017.
+\href{https://doi.org/10.1093/sysbio/syw075}{Primary article}.
+\bibitem{flow}
+D. S. Berger, N. Beckmann, and M. Harchol-Balter. Practical Bounds
+on Optimal Caching with Variable Object Sizes.
+\emph{Proceedings of the ACM on Measurement and Analysis of Computing Systems},
+2(2), 2018. \href{https://arxiv.org/abs/1711.03709}{Primary article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "BudgetedCache.Challenge",
+  "solution_module": "BudgetedCache.Solution",
+  "theorem_names": [
+    "BudgetedCacheDraft.overwrite_interval_is_shorter",
+    "BudgetedCacheDraft.free_boundary_slot",
+    "BudgetedCacheDraft.bounded_archive_iff_compatible_tracks",
+    "BudgetedCacheDraft.capacity_to_retain_all",
+    "BudgetedCacheDraft.maximum_saving_minimizes_work",
+    "BudgetedCacheDraft.repeated_projection_gives_same_table",
+    "BudgetedCacheDraft.grid_transition_forces_changes",
+    "BudgetedCacheDraft.grid_live_side_lower_bound",
+    "BudgetedCacheDraft.active_exemption_costs_at_most_one",
+    "BudgetedCacheDraft.lex_grid_archive_capacity",
+    "BudgetedCacheDraft.grid_first_evaluation_work"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lvd.8--answer--lvd.8-budgeted-cache",
+  "question_id": "lvd.8",
+  "answer_id": "answer--lvd.8-budgeted-cache",
+  "type": "resolution",
+  "scope": "Gives an exact numerical archive optimizer for repeated projected keys on a fixed LvD frontier with homogeneous table sizes, and exhibits a provable and executable improvement over rolling updates. Native performance and joint optimization of the frontier and variable table sizes remain separate.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

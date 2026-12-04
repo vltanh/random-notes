@@ -1,0 +1,40 @@
+{
+  "brute_force_capacity_comparisons": 800,
+  "candidate_intervals": 346,
+  "direct_interval_stress_comparisons": 360,
+  "exact_rational_likelihoods": 1800,
+  "grid_order_capacity_checks": 144,
+  "orthogonal_code_examples": [
+    {
+      "any_order_leaf_update_lower_bound": 30,
+      "archive_peak": 3,
+      "cached_table_evaluations": 72,
+      "frontier_misses": 8,
+      "frontier_requests": 20,
+      "selected_intervals": 12,
+      "taxa": 8,
+      "unique_columns": 16
+    },
+    {
+      "any_order_leaf_update_lower_bound": 252,
+      "archive_peak": 7,
+      "cached_table_evaluations": 304,
+      "frontier_misses": 16,
+      "frontier_requests": 72,
+      "selected_intervals": 56,
+      "taxa": 16,
+      "unique_columns": 64
+    },
+    {
+      "any_order_leaf_update_lower_bound": 2040,
+      "archive_peak": 15,
+      "cached_table_evaluations": 1248,
+      "frontier_misses": 32,
+      "frontier_requests": 272,
+      "selected_intervals": 240,
+      "taxa": 32,
+      "unique_columns": 256
+    }
+  ],
+  "rolling_archive_overlap_example_saving": 12
+}

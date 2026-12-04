@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Optimal bounded reuse of LvD partial likelihoods"
+  description: >-
+    Adaptive liveness intervals for projected table keys, exact
+    bounded archive optimization, and a sharp two-clade grid.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["cs.DS", "q-bio.PE"]
+  msc2020: ["68W40", "92D15"]
+
+sources:
+  - title: "Optimal bounded reuse of LvD partial likelihoods"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 1–3"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "LvD: A New Algorithm for Computing the Likelihood of a Phylogeny"
+    authors: ["David Bryant", "Celine Scornavacca", "David L. Swofford"]
+    id: "arxiv:2601.19064v1"
+    type: preprint
+    location: "Sections 3.1, 3.5 and 5"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 11
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "BudgetedCacheDraft.overwrite_interval_is_shorter"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.free_boundary_slot"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.bounded_archive_iff_compatible_tracks"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.capacity_to_retain_all"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.maximum_saving_minimizes_work"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.repeated_projection_gives_same_table"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.grid_transition_forces_changes"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.grid_live_side_lower_bound"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.active_exemption_costs_at_most_one"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.lex_grid_archive_capacity"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+    - declaration: "BudgetedCacheDraft.grid_first_evaluation_work"
+      file: "palomar/BudgetedCache/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/BudgetedCache/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, archive intervals and grid proofs, min-cost-flow reference implementation, exact tests, benchmark and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. David Bryant, Celine Scornavacca and David L. Swofford posed the question."
+
+fidelity:
+  divergences: >-
+    The formal targets express the slot-coloring form of the flow
+    equivalence, numerical key reuse, and the grid archetype. The
+    minimum-cost-flow graph construction and measured numerical timing
+    are supplied in the manuscript and executable code.
+
+review:
+  status: "source audit and exact executable verification; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and independent peer review are pending."
+
+alignment:
+  namespace: "BudgetedCacheDraft"
+  target_count: 11
+  status: "source text matched; elaboration pending"

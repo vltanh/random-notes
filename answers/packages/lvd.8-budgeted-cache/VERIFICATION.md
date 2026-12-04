@@ -1,0 +1,7 @@
+# Verification
+
+Run `python checks/verify.py` from the package root. It compares min-cost-flow retention with exhaustive subsets on 800 generated trace/capacity pairs and 360 direct weighted interval tests. It checks peak occupancy and replays the selected policy, confirming the weighted misses and every observed table. It also compares the exact rational likelihood after caching against 1,800 independent full evaluations and tests the optimal grid capacity over 144 orders. [Recorded results](checks/results.json)
+
+Run `python checks/benchmark.py --width 32` for the synthetic 64-tip example. The numerical counters are deterministic. It compares consecutive-column conditional table updates with the archived frontier replay on 1,024 distinct columns. Both likelihood sequences must agree exactly. The checked-in local run recorded 50,688 versus 5,056 table evaluations and 31 extra archive slots. Times are machine-dependent and do not count reading an alignment from disk. [Example timing record](checks/benchmark-example.json)
+
+The manuscript PDF was generated from checked-in TeX. The reproducible source archive includes the reference code, tests, proof draft and exact Lean dependencies. The eleven Lean targets express overwrite interval containment, compatible slot tracks, work accounting and the two-clade memory/work bounds. All remain `sorry`. Lean and Comparator execution were deferred as requested.

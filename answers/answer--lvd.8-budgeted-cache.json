@@ -1,0 +1,27 @@
+{
+  "id": "answer--lvd.8-budgeted-cache",
+  "title": "Optimal bounded reuse of LvD partial likelihoods",
+  "statement": "For a fixed LvD component frontier, site order and equal-size cache slots, start the reuse interval at active-table overwrite and solve min-cost flow to minimize recomputation. A two-clade family with $d$ distinct local keys per half admits $O(d^2)$ table evaluations versus $\\Omega(d^3)$ for any preceding-column order. Exactly $d-1$ additional slots suffice for each key to be evaluated once.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lvd.8-budgeted-cache",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "David Bryant, Celine Scornavacca and David L. Swofford posed the caching question. The manuscript documents research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2601.19064v1",
+    "https://doi.org/10.1080/10635150490522269",
+    "https://doi.org/10.1093/sysbio/syw075",
+    "https://arxiv.org/abs/1711.03709"
+  ]
+}
