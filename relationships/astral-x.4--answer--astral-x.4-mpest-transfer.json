@@ -1,0 +1,13 @@
+{
+  "id": "astral-x.4--answer--astral-x.4-mpest-transfer",
+  "question_id": "astral-x.4",
+  "answer_id": "answer--astral-x.4-mpest-transfer",
+  "type": "partial_answer",
+  "scope": "Transfers compact computation to exact MP-EST scoring and branch-length fitting for a supplied rooted topology with binary single-copy gene trees. The native topology search and genome-scale benchmarking remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

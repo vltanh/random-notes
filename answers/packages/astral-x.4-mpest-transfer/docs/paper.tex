@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Compact fixed-topology MP-EST from rooted-triplet profiles}
+\author{The-Anh Vu-Le}
+\date{December 2026 \\ Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+ASTRAL-X asks whether compact computation can transfer to
+other coalescent summary methods. We give a fixed-topology
+MP-EST evaluator with no cubic triplet table. Grouping counts
+by species-tree ancestor pairs preserves the exact objective.
+A gene-tree traversal gives one fast grouping algorithm.
+Compressing paths into virtual trees and using range counts
+gives quasi-linear time for balanced species trees, including
+incomplete and unbalanced gene trees. The same grouped counts
+give exact gradients, a criterion for existence of a finite
+branch-length fit, and a computable objective-gap certificate.
+\end{abstract}
+
+\section{Objective and source match}
+ASTRAL-X~\cite[Discussion, p.~40]{astralx} asks to transfer
+compact representations and efficient aggregation to other
+coalescent summary methods. We consider MP-EST, which uses
+rooted triplet probabilities instead of topology agreement.
+Its original formulation~\cite[Equations (5)--(8)]{mpest}
+multiplies the marginal multinomial likelihoods of every rooted
+species triplet. A species triplet's internal branch length is
+the sum of its intervening species-tree edges. The current
+MP-EST v3 source has a fixed-tree scoring mode and stores a
+table with one row per species triple. We replace that table
+for scoring and length fitting on a fixed rooted topology.
+
+Suppose the rooted species tree $S$ is binary, with $n$ labeled
+species, and the rooted binary gene trees are given as
+topologies with at most one leaf per species in each locus.
+Gene trees may be incomplete. Write $L$ for their total
+number of leaves and $H$ for the maximum number of edges
+from the species root to a leaf. Let internal edge lengths
+be nonnegative in coalescent units. The grouping below is
+deterministic and does not require the observations to come
+from an MSC.
+
+For a species triple $ab\mid c$, let $v$ be the LCA of the
+paired leaves and let $u$ be the LCA of all three.
+The path length $t_{vu}$ is $d(v)-d(u)$ for root distances $d$.
+The probability of the species topology is $1-\tfrac23 e^{-t_{vu}}$;
+each alternative has probability $\tfrac13 e^{-t_{vu}}$.
+Let $N_{vu}$ count all observed gene triples of this class of
+species ancestor pairs, and let $C_{vu}$ count those agreeing
+with the species topology. Then the log pseudo-likelihood
+kernel is exactly
+\[
+ \mathcal L
+ =\sum_v\sum_{u\text{ strictly above }v}
+   \left[
+       C_{vu}\log\left(1-\tfrac23e^{-t_{vu}}\right)
+       -(N_{vu}-C_{vu})(\log3+t_{vu})
+   \right] .
+ \tag{1}
+\]
+The omitted multinomial coefficient for each species triple is
+constant in the topology and branch lengths. The native
+\texttt{LogBinomialP} function also uses this kernel, even
+though it is named for a binomial. Define $R$ to be the number
+of ordered internal ancestor pairs. It is at most $nH$ and
+can be quadratic for a caterpillar.
+
+\section{Computing the grouped counts}
+At a fixed paired vertex $v$, write $A$ and $B$ for the leaf
+sets below its two children. The third taxon for an ancestor
+$u$ is in the sibling subtree on the path from $u$ to $v$.
+Write $J_{vu}$ for this sibling's leaf set. These are disjoint
+sectors outside $v$ as $u$ varies. Every rooted species triple
+occurs in exactly one bin, since its paired and upper LCAs
+determine $v$ and $u$.
+
+For a gene tree $G$, color leaves in $A$ and $B$ and let
+$a_G(x),b_G(x)$ be the two color counts below each gene node.
+A concordant gene triple with singleton $c$ and pair in $A,B$
+uses one child of the gene LCA for $c$ and the other child
+for the pair. Thus at each leaf $c$, the total number of such
+pairs is
+\[
+ F_{G,v}(c)
+ = \sum_{x\text{ strictly above }c}
+     a_G(S_{x,c})b_G(S_{x,c}),
+ \tag{2}
+\]
+where $S_{x,c}$ is the child of $x$ off the path to $c$.
+The gene contributes $\sum_{c\in J_{vu}\cap G}F_{G,v}(c)$
+to $C_{vu}$, and contributes
+$a_G(\mathrm{root})b_G(\mathrm{root})|J_{vu}\cap G|$
+to $N_{vu}$. Each concordant triple is counted at the unique
+gene LCA of its three leaves. A bottom-up color pass and a
+top-down evaluation of (2) take linear time in the gene tree.
+Aggregating the results over species leaf order allows the
+counts for all sectors to be obtained by prefix sums. The total
+work for this version is $O(nL+n^2)$, with $O(L+n)$ working
+space when rows are streamed.
+
+\subsection{Virtual trees and range counting}
+The second algorithm uses only the marked gene leaves in
+$A\cup B$. In a fixed depth-first order, take those leaves,
+the gene root and the LCAs of consecutive marked leaves.
+This is the virtual tree, with ancestor paths compressed into
+edges. Every node with marks in both children is the LCA
+of adjacent marks on opposite sides. This shows that no such
+branching node is omitted. The virtual tree has $O(s)$
+vertices for $s$ marked leaves.
+
+\begin{lemma}[Compressed path contributions]\label{lem:paths}
+Let $x,y$ be the upper and lower endpoints of a virtual-tree
+edge. For every gene leaf in
+$D_G(x)\setminus D_G(y)$, its contribution to (2) from the
+original edges along this path is $a_G(y)b_G(y)$.
+Leaves elsewhere receive zero contribution from this path.
+\end{lemma}
+\begin{proof}
+For each edge $p\to q$ on the original path,
+its color pair count $a_G(q)b_G(q)$ contributes to leaves
+in $D_G(p)\setminus D_G(q)$. The marked leaves in every
+subtree along the path below $x$ are exactly those under $y$,
+since an intermediate branching node for marked leaves would
+be a virtual node. Therefore all the counts equal
+$a_G(y)b_G(y)$. The sibling leaf sets along the path are
+disjoint and their union is $D_G(x)\setminus D_G(y)$.
+\end{proof}
+
+Every node's descendants are an interval in the leaf order
+of its respective tree. A query counting observed leaves in
+a gene interval and a species interval is a range count on
+the sequence of species-order ranks in gene leaf order.
+A wavelet matrix~\cite{wavelet} with ranks localized to the gene's
+observed species answers it in $O(\log n)$ time. Two such
+queries on $D_G(x)$ and $D_G(y)$ give that virtual edge's
+contribution for one sector. The total count uses the whole
+gene interval. Heavy-path ancestry queries give the needed
+LCAs in $O(\log n)$ using linear storage, since a jump across
+a light edge at least doubles the subtree size upward.
+
+\begin{theorem}[Sparse grouped counting]
+The virtual-tree method fills all $R$ bins in
+$O(L H^2\log n+R)$ time and $O(L+n)$ working words, excluding
+the output. For $H=O(\log n)$ this is
+$O(L\log^3 n+R)$, regardless of the gene-tree heights.
+\end{theorem}
+\begin{proof}
+For each gene, first list species nodes with an observed
+leaf in each child. These are exactly the LCAs of some
+consecutive observed leaves in species order.
+Compute and index the list in $O(L\log n)$ time and $O(L)$
+space over all genes. Group remaining work by paired vertex
+using these lists. For a given pair $(G,v)$, sort and index
+its marked leaves in $O(s_{Gv}\log n)$ time, obtaining them
+from the gene's sorted species ranks without scanning
+unobserved taxa. Build its gene virtual tree and use
+Lemma~\ref{lem:paths} with each of at most $H$ sectors.
+This costs $O(s_{Gv}H\log n)$.
+Every observed leaf is marked for at most $H$
+possible species ancestors, so $\sum_{G,v}s_{Gv}\le LH$.
+
+With bit-packed rank arrays, gene indices occupy
+$O(|G|\log |G|)$ bits for each gene, plus $O(|G|)$ words for
+rank counters and leaf indexes. These fit in $O(|G|)$
+words with word size at least $\log n$. The processing of
+one row uses at most $O(L+n)$ further words, and rows can be
+streamed into scoring or retained in an $O(R)$ table for
+repeated parameter fitting.
+\end{proof}
+
+\section{Fixed-topology branch fitting}
+Put $D_{vu}=N_{vu}-C_{vu}$, and let
+$f_{vu}(t)=C_{vu}\log(1-\tfrac23 e^{-t})-D_{vu}(\log3+t)$.
+For $t\ge0$,
+\[
+ f'_{vu}(t)=\frac{2C_{vu}e^{-t}}{3-2e^{-t}}-D_{vu},
+ \qquad
+ f''_{vu}(t)=\frac{-6C_{vu}e^{-t}}{(3-2e^{-t})^2}.
+\]
+Thus the objective is concave in nonnegative internal
+edge lengths. Its Hessian in node depths is a negative
+weighted graph Laplacian on internal ancestor pairs with
+positive concordant counts. To compute the edge gradient,
+add $f'_{vu}(t_{vu})$ at $v$ and subtract it at $u$.
+One species postorder sum over all descendant gradients
+gives the derivative on each edge in $O(R+n)$ time.
+
+Let $e$ be an observed internal edge, meaning some bin
+of positive $N_{vu}$ spans it. Let $B_e=\sum_{vu:\,e\in[u,v]}D_{vu}$.
+If $B_e=0$, the objective strictly increases as the length
+of $e$ increases while all others are fixed, so no finite
+maximizer exists. The original paper describes this when
+all relevant triples support the species topology.
+If each observed edge has $B_e>0$, set all unobserved
+lengths to zero. For any vector of lengths with likelihood
+at least $\mathcal L_0=\mathcal L(0)$,
+\[
+         0\le \ell_e\le -\mathcal L_0/B_e .
+\]
+Indeed all terms of (1) are nonpositive and their discordant
+path penalties alone contribute at most $-B_e\ell_e$.
+The finite box contains every fit at least as good as zero,
+and hence an optimum exists. This gives a necessary and
+sufficient finite-fit condition after suppressing flat parameters.
+If the positive-concordance pair graph on internal nodes,
+contracted across unobserved edges, is connected, the
+Laplacian is strictly definite after fixing the root depth,
+and the optimum is unique.
+
+The reference optimizer uses projected ascent within the box.
+The gradient supports an objective-gap certificate by concavity.
+For length vector $\ell$ and gradient $g$, the gap is at most
+$\max_{y\text{ in box}} g\cdot(y-\ell)$, the sum of
+coordinatewise endpoint choices. This formula is exact for the
+mathematical kernel; the reference reports its floating-point
+evaluation. Backtracking tests whether the final directional
+derivative along a trial step is at least half the initial one,
+which implies sufficient ascent by concavity. The gradient is
+Lipschitz on the box, because $|f''_{vu}|\le6C_{vu}$.
+On a projected step $s$ of size parameter $h$,
+$g\cdot s\ge\|s\|^2/h$, so for sufficiently small $h$ the
+line search test always holds. The implementation reports the
+certificate even if its iteration budget is reached.
+
+The accompanying test compares the same fixed-tree kernel with a
+pinned MP-EST v3 run. The new methods specialize to valid fixed
+species topologies and one lineage per species. Replacing the full
+native topology search and surveying speed on genome-scale input
+remain open.
+
+\paragraph{Credits.}
+Anik Saha and Md. Shamsuzzoha Bayzid posed the redesign question.
+Liang Liu, Lili Yu and Scott V. Edwards developed MP-EST.
+The-Anh Vu-Le directed the work. OpenAI Codex helped develop
+the proofs and drafted the manuscript, code, checks and Lean targets.
+
+\begin{thebibliography}{9}
+\bibitem{astralx}
+A. Saha and M. S. Bayzid. ASTRAL-X: Scaling Coalescent-Based
+Species Tree Inference to 300,000 Taxa. September 20, 2026 version.
+\href{https://doi.org/10.64898/2026.07.31.742122}{doi:10.64898/2026.07.31.742122}.
+
+\bibitem{mpest}
+L. Liu, L. Yu and S. V. Edwards. A maximum pseudo-likelihood
+approach for estimating species trees under the coalescent model.
+\emph{BMC Evol. Biol.} 10, 302, 2010.
+\href{https://doi.org/10.1186/1471-2148-10-302}{doi:10.1186/1471-2148-10-302}.
+
+\bibitem{wavelet}
+F. Claude, G. Navarro and A. Ord\'o\~nez.
+The wavelet matrix: An efficient wavelet tree for large alphabets.
+\emph{Information Systems} 47, 15--32, 2015.
+\href{https://doi.org/10.1016/j.is.2014.06.002}{doi:10.1016/j.is.2014.06.002}.
+\end{thebibliography}
+\end{document}

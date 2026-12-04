@@ -1,0 +1,30 @@
+{
+  "id": "lean--astral-x.4-mpest-transfer--lean",
+  "target_type": "answer",
+  "target_id": "answer--astral-x.4-mpest-transfer",
+  "package": "answers/packages/astral-x.4-mpest-transfer/lean",
+  "declarations": [
+    "TripletLikelihoodDraft.rectangle_difference",
+    "TripletLikelihoodDraft.telescope_sibling_intervals",
+    "TripletLikelihoodDraft.gathered_log_terms",
+    "TripletLikelihoodDraft.kernel_derivative",
+    "TripletLikelihoodDraft.kernel_concave",
+    "TripletLikelihoodDraft.edge_directional_sum",
+    "TripletLikelihoodDraft.discordance_box",
+    "TripletLikelihoodDraft.concordant_ray_increase",
+    "TripletLikelihoodDraft.box_gap_certificate"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Nine unfinished declarations cover interval grouping, objective and gradient, a finite-fit bound and the gap certificate."
+}

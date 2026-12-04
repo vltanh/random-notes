@@ -1,0 +1,22 @@
+{
+  "challenge_module": "TripletLikelihood.Challenge",
+  "solution_module": "TripletLikelihood.Solution",
+  "theorem_names": [
+    "TripletLikelihoodDraft.rectangle_difference",
+    "TripletLikelihoodDraft.telescope_sibling_intervals",
+    "TripletLikelihoodDraft.gathered_log_terms",
+    "TripletLikelihoodDraft.kernel_derivative",
+    "TripletLikelihoodDraft.kernel_concave",
+    "TripletLikelihoodDraft.edge_directional_sum",
+    "TripletLikelihoodDraft.discordance_box",
+    "TripletLikelihoodDraft.concordant_ray_increase",
+    "TripletLikelihoodDraft.box_gap_certificate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

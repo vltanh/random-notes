@@ -9,6 +9,7 @@
   "statement": "Redesign other coalescent-based summary methods on the computational principles of STELAR-X and ASTRAL-X to make them scale to ultra-large datasets.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub transfers compact tree indexing to fixed-topology MP-EST, removing the cubic triplet table and computing the exact score and branch gradient. Native topology search and large-scale performance remain open.",
   "credits": [
     {
       "contributor": "vltanh",

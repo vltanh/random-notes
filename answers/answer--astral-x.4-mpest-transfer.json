@@ -1,0 +1,27 @@
+{
+  "id": "answer--astral-x.4-mpest-transfer",
+  "title": "Compact fixed-topology MP-EST from rooted-triplet profiles",
+  "statement": "Grouping the fixed-topology MP-EST pseudolikelihood by ancestor pairs eliminates its cubic table. Virtual gene trees and bit-packed range counts take $O(LH^2\\log n+R)$ time and $O(L+n)$ working words for $L$ observed leaves, $n$ species, species-tree height $H$ and $R$ ancestor pairs. Exact branch gradients give a finite-fit criterion and an objective-gap certificate.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/astral-x.4-mpest-transfer",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anik Saha and Md. Shamsuzzoha Bayzid posed the question. Liang Liu, Lili Yu and Scott V. Edwards developed MP-EST. The paper records research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.07.31.742122",
+    "https://doi.org/10.1186/1471-2148-10-302",
+    "https://doi.org/10.1016/j.is.2014.06.002",
+    "https://github.com/lliu1871/mp-est/blob/bfadbfaddfc2661da7f000909008271a124eeec0/src/mpest.c"
+  ]
+}

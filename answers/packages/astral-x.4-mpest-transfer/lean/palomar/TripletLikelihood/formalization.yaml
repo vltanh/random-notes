@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Compact fixed-topology MP-EST from rooted-triplet profiles"
+  description: >-
+    Exact grouped MP-EST evaluation, virtual-tree intervals and
+    fixed-topology branch length fitting.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "62F10", "92D15"]
+
+sources:
+  - title: "Compact fixed-topology MP-EST from rooted-triplet profiles"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 1–3"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "ASTRAL-X: Scaling Coalescent-Based Species Tree Inference to 300,000 Taxa"
+    authors: ["Anik Saha", "Md. Shamsuzzoha Bayzid"]
+    id: "doi:10.64898/2026.07.31.742122"
+    type: preprint
+    location: "Discussion, Section 4"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "A maximum pseudo-likelihood approach for estimating species trees under the coalescent model"
+    authors: ["Liang Liu", "Lili Yu", "Scott V. Edwards"]
+    id: "doi:10.1186/1471-2148-10-302"
+    type: article
+    location: "Equations (5)–(8)"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 9
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "TripletLikelihoodDraft.rectangle_difference"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.telescope_sibling_intervals"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.gathered_log_terms"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.kernel_derivative"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.kernel_concave"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.edge_directional_sum"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.discordance_box"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.concordant_ray_increase"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+    - declaration: "TripletLikelihoodDraft.box_gap_certificate"
+      file: "palomar/TripletLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/TripletLikelihood/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, algorithm design, native replay, exact array checks and draft Lean targets."
+  notes: "The-Anh Vu-Le directed the work. Anik Saha and Md. Shamsuzzoha Bayzid posed the redesign question. Liang Liu, Lili Yu and Scott V. Edwards developed MP-EST."
+
+fidelity:
+  divergences: >-
+    The draft isolates interval and score identities, differentiability
+    and concavity, and branch optimization bounds. The manuscript
+    proves the indexing algorithm, its complexity and the tree-level
+    interpretation.
+
+review:
+  status: "source audit and executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and external peer review are pending."
+
+alignment:
+  namespace: "TripletLikelihoodDraft"
+  target_count: 9
+  status: "source text matched; elaboration pending"
