@@ -1,0 +1,21 @@
+{
+  "challenge_module": "QuartetBlob.Challenge",
+  "solution_module": "QuartetBlob.Solution",
+  "theorem_names": [
+    "QuartetBlobDraft.anchor_same_arc_comparison",
+    "QuartetBlobDraft.circular_split_boundary",
+    "QuartetBlobDraft.read_split_fingerprint",
+    "QuartetBlobDraft.theta_switch_union",
+    "QuartetBlobDraft.different_center_overlap",
+    "QuartetBlobDraft.same_endpoint_overlap",
+    "QuartetBlobDraft.fingerprint_cardinality_check",
+    "QuartetBlobDraft.exact_quartet_fingerprint_equivalence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

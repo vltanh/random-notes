@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\title{Exact level-two bloblet reconstruction in the size of the quartet table}
+\author{The-Anh Vu-Le \and OpenAI Codex (AI assistance)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Allman et al.\ proposed inferring individual phylogenetic network
+blobs after obtaining their tree of blobs. For a binary, outer-labeled
+planar, galled level-one or level-two bloblet on \(n\) taxa, we give a
+deterministic \(O(n^4)\)-time algorithm from complete displayed-quartet
+sets. It returns a binary representative with exactly the input
+displayed quartets or rejects the table. Its working space is
+\(O(n^2)\) beyond the quartet table. A double-quartet anchor pair
+determines the circular order. Every candidate's split support is then
+the union of at most four interval-restricted families of circular
+splits and four chord splits. A prefix table checks a candidate in
+constant time. The representative determines the published canonical
+form, which may have more than one binary representative.
+\end{abstract}
+
+\section{Observation and network class}
+
+Allman et al.~\cite[\S1, pp.~3--4]{allman} distinguish the tree of
+blobs from their internal structure. Here the target is a single
+bloblet, with one representative leaf attached to every core
+attachment. We use \(\B_2\) of Holtgrefe et al.~\cite[Definitions
+2.1--2.4]{holt}: a binary semidirected, outer-labeled planar, galled
+network with one internal blob and at most two hybrid nodes in it.
+We assume \(n\ge4\) leaves and one or two hybrid nodes.
+A hybrid in this class is a core attachment by
+\cite[Definition 2.3 and the following remark]{holt}, with its two
+core edges pointing into it and a leaf as its child. A displayed
+tree selects one incoming edge at each hybrid and suppresses
+degree-two vertices after pruning unlabeled tips. We receive
+\(\Q\), the full set of resolved quartets displayed by these trees,
+indexed by all four-element subsets. No multiplicity is supplied.
+
+Holtgrefe et al.~\cite[Theorem 5.5 and Proposition 5.4]{holt}
+prove that displayed-quartet equivalence in this class is exactly
+equality of a canonical mixed-graph form. Their \S6 sketches
+inference through the NANUQ distance and split graphs. Our
+algorithm computes a binary representative of the equivalence
+class directly. The output need not be the mixed graph explicitly.
+The canonical form contracts or undirects particular structures,
+including replacing a 4-blob or split-symmetric 5-blob by its
+undirected representative cycle. Some quartet supports admit
+representatives at both levels.
+
+\section{All candidates and an order from the input}
+
+Suppress degree-two vertices in the undirected core. The cycle rank
+of the core is the number of hybrid nodes: in a rooted partner the
+sum of indegrees is one per nonroot vertex plus one per hybrid,
+and forgetting directions, suppressing the root, and deleting
+pendant leaves preserve the cycle rank. For one hybrid the
+core is a cycle. For two hybrids the core has exactly two
+degree-three vertices, since its minimum degree is two and
+the sum of degrees in excess of two is twice the cycle rank minus two.
+Suppressing the degree-two vertices gives a theta graph with
+three paths between the degree-three vertices. The only other
+cubic multigraph on those two vertices has a loop at each and a
+bridge between them, which violates the core definition.
+
+Two of the theta paths form the outer face boundary and the
+third contains no attachment because all leaves are exterior.
+Every degree-two core vertex is a leaf attachment, so that third
+path is a single chord. The two hybrid vertices cannot lie
+on the same outer path: every cycle containing both incident
+edges of one of them would then contain the other hybrid's edges
+and violate the gall condition. Conversely one hybrid on each
+outer path gives a galled network. Root the chord and orient
+its two outer paths toward their hybrids from both endpoints.
+The root has paths to each hybrid through both endpoints and is
+the least stable ancestor of the full leaf set. This gives a
+rooted partner certifying the semidirected configuration.
+With one hybrid, the analogous rooted partner comes from
+rooting any core edge and orienting around the cycle toward
+the hybrid.
+
+Fix the circular order of the leaves, up to reversal and rotation.
+A gap lies between successive leaves. A level-two candidate is
+specified by two distinct chord endpoint gaps and one hybrid
+leaf on each of the two open arcs between them. A level-one
+candidate needs only its hybrid leaf. This enumerates all
+candidates in \(O(n^4)\) choices, with \(O(1)\) words per choice.
+
+\begin{lemma}\label{lem:order}
+For exact quartet input from the stated class, one can determine the
+outer circular order in \(O(n^4)\) time and \(O(n)\) auxiliary space.
+\end{lemma}
+\begin{proof}
+There exists a pair \(a,b\) of distinct leaves such that every quartet
+containing both displays exactly two quartet trees. At level two
+take the two hybrid leaves. Every core edge in the rooted partner
+is ancestral to at least one of them, so any four-taxon restriction
+containing the pair retains the core, apart from suppressions at
+unselected attachments. At level one every core edge is ancestral
+to its hybrid leaf, so pair that leaf with any other. In both
+cases the induced network has a 4-blob and is outer-labeled planar,
+so it displays the two noncrossing quartet trees in its restricted
+circular order by Rhodes et al.~\cite[Lemma 5.1]{rhodes}.
+Check all \(O(n^2)\) pairs, with \(O(n^2)\) lookups per pair.
+
+Any qualifying pair, whether or not it consists of hybrid leaves,
+determines the order. For distinct remaining leaves \(x,y\), the
+missing quartet is the crossing. It is \(ab\mid xy\) exactly when
+\(x,y\) are on opposite open arcs from \(a\) to \(b\). With one other
+leaf as a pivot, this partitions the remaining leaves into the
+two arcs. Within either arc, interpreted in its direction from
+\(a\) to \(b\), \(x\) precedes \(y\) precisely when the missing
+quartet is \(ay\mid bx\): the induced order along that arc is
+then \(a,x,y,b\). Sort both arcs by this comparison, then reverse
+one of them to obtain a circular traversal. This reconstructs the
+input's actual order up to rotation and reversal. For arbitrary
+input one can check all the resulting comparisons on the
+qualifying pair within the same complexity bound.
+\end{proof}
+
+\section{Reading and testing the split fingerprint}
+
+Let \(x_0,\ldots,x_{n-1}\) be in circular order, with gap \(i\)
+just before \(x_i\); indices are cyclic. A nontrivial split is
+identified by its two distinct, nonadjacent gaps \(\{i,j\}\),
+so that one side is the clockwise interval from \(x_i\) through
+\(x_{j-1}\). The gap convention labels the split without choosing
+a particular side.
+
+\begin{lemma}\label{lem:interval}
+The gap pair \(\{i,j\}\) occurs as a split of some displayed tree
+if and only if the quartet
+\(x_{i-1}x_j \mid x_i x_{j-1}\) is in \(\Q\).
+Consequently \(O(n^2)\) lookups recover the union of all
+displayed nontrivial splits.
+\end{lemma}
+\begin{proof}
+The split separates the two chosen sides, proving one direction.
+For the converse, a resolved quartet in an induced displayed tree
+has a full-tree edge inducing that resolution. Every split of the
+displayed tree is circular in the given order, since deleting edges
+from the exterior-leaf embedding and suppressing vertices preserves
+that order. Any circular split inducing \(x_{i-1}x_j \mid
+x_i x_{j-1}\) has a cut between the adjacent labels \(x_{i-1},x_i\)
+and another between \(x_{j-1},x_j\). The two gaps therefore
+specify the full split uniquely.
+\end{proof}
+
+For a gap \(g\) and a cyclic interval \(I\) of gaps, write
+\[
+ R(g,I) = \{\{g,t\}: t\in I,\ \{g,t\}\text{ a nontrivial gap pair}\}.
+\]
+Call this set a star with center \(g\). At level one the split
+fingerprint is the union of two stars over all gaps, centered
+on the two neighboring gaps of the hybrid leaf. To see this,
+delete one of the two hybrid incoming edges. The opened cycle
+is a path, and each path edge separates an interval bounded
+by the deleted gap and the gap at that edge.
+
+At level two let \(u,v\) be the chord endpoint gaps. Let \(I,J\)
+be the closed gap intervals on the different outer paths,
+so that \(I\cap J=\{u,v\}\). Let \(G\) and \(H\) be the
+two neighboring gap choices of each hybrid, respectively.
+The fingerprint is
+\[
+ \bigcup_{g\in G}R(g,I)
+ \ \cup\ \bigcup_{h\in H}R(h,J)
+ \ \cup\ \{\{g,h\}: g\in G,\ h\in H,\ \{g,h\}
+             \text{ nontrivial}\}.
+\]
+Indeed every switching deletes one hybrid incoming edge
+on each path. The two portions of each path end in the
+chosen gaps, and deleting an edge in either portion separates
+a cyclic interval whose other end is the chosen gap. This
+yields the four stars. Deleting the chord in that switching
+separates the two vertices originally at its ends and gives
+the pair of chosen gaps. If a path portion is empty the
+corresponding interval has no leaves and contributes no
+nontrivial split. Multiple core edges in a single gap
+from a chord endpoint at that gap lead to that same split.
+
+Precompute prefix counts along each gap row for all
+nontrivial pairs and for the target split support of
+Lemma~\ref{lem:interval}. One cyclic range sum gives each
+star's cardinality and its intersection cardinality with the
+target. Two stars with distinct centers can overlap only at
+the pair of those centers. Two stars with the same center
+can only be on different paths and at a common endpoint.
+Since their intervals share only \(u,v\), the overlap is
+then at most \(\{u,v\}\). Enumerate the at most six pairwise
+collision keys. For each distinct collision key subtract its
+multiplicity minus one in the two counts, checking target
+membership for the intersection count. Add each distinct
+chord pair only if it is not already in a star.
+There are a constant number of operations. The support
+matches precisely when its size and its intersection size
+both equal the target size.
+
+\begin{theorem}\label{thm:result}
+Given a dense indexed displayed-quartet table of a bloblet in the
+stated class, the algorithm returns a member of its exact displayed-
+quartet equivalence class in deterministic \(O(n^4)\) time, using
+\(O(n^2)\) working space beyond the input. With the final verification
+step, it rejects any quartet table with no representative in the class.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:order} to recover the order and
+Lemma~\ref{lem:interval} to build the target. Try all level-one
+and level-two candidates and compare their fingerprints in
+constant time. The generating network's fingerprint occurs
+in the enumeration. For any match, equality of the split unions
+implies equality of the quartet sets, since a quartet exists
+if and only if some full-tree split restricts to it.
+
+For arbitrary input, reject if the order or the fingerprint
+search fails. Otherwise independently form the at most
+four displayed trees of the first matching representative.
+Compute their leaf-pair distance matrices by tree traversals
+in \(O(n^2)\) time, and obtain each induced quartet by the
+four-point rule in constant time. Verify exact agreement with
+the table in \(O(n^4)\) time. If that representative fails,
+none of the other matching candidates can have a different
+quartet set, because they share its split support. If any
+valid representative existed, the anchor argument would have
+recovered its true circular order and the fingerprint lemma
+would have recovered its split support; thus rejection is sound.
+The target arrays and the final distance matrices cost \(O(n^2)\)
+space, and candidates and quartets can be enumerated without
+storing another full table. This counts index operations with
+constant-time indexed lookup in the dense input.
+\end{proof}
+
+\section{Scope of the output}
+
+The input is displayed-quartet support, not raw quartet concordance
+factors. Rhodes et al.~\cite[Proposition 6.5]{rhodes} give a
+population-factor bridge on outer-labeled planar blobs under
+the displayed-tree model (DT), the common-inheritance network
+multispecies coalescent (NMSCcom), and the independent-inheritance
+model with the stated \(\mathrm{NoAnomQ}\) condition.
+Finite samples and other metric or inheritance conditions require
+their own support estimator. The collisions in
+\cite[Proposition 7.5]{rhodes} give exact limits in the population
+factor observation model. Allman et al.~\cite[Theorem 5.7]{allman25}
+obtain identifiability beyond level two in certain galled
+tree-child classes using different data and assumptions.
+The full level-three quinnet results of Holtgrefe et al.~\cite{quinnet}
+likewise use induced subnetwork topology, a richer input than
+the displayed quartets here.
+
+The algorithm resolves the internal shape to the strongest class
+available from this quartet observation on these bloblets. It
+does not infer edge lengths, exact hybrid count in ambiguous
+classes, or topologies beyond the stated class. The implementation
+supports both levels or a request to search only one level.
+The executable reference uses hashed access to the quartet table
+and independently checks the result.
+
+\begin{thebibliography}{9}
+\bibitem{allman} E. S. Allman, H. Ba\~nos, J. D. Mitchell and J. A. Rhodes.
+The tree of blobs of a species network: identifiability under the coalescent.
+\emph{J. Math. Biol.} 86, 10 (2023).
+\href{https://doi.org/10.1007/s00285-022-01838-9}{doi:10.1007/s00285-022-01838-9}.
+\bibitem{holt} N. Holtgrefe et al.
+Distinguishing phylogenetic level-2 networks with quartets and
+inter-taxon quartet distances.
+\emph{Bull. Math. Biol.} 87, 168 (2025).
+\href{https://doi.org/10.1007/s11538-025-01549-4}{doi:10.1007/s11538-025-01549-4}.
+\bibitem{rhodes} J. A. Rhodes, H. Ba\~nos, J. Xu and C. An\'e.
+Identifying circular orders for blobs in phylogenetic networks.
+\emph{Adv. Appl. Math.} 163, 102804 (2025).
+\href{https://doi.org/10.1016/j.aam.2024.102804}{doi:10.1016/j.aam.2024.102804}.
+\bibitem{allman25} E. S. Allman, C. An\'e, H. Ba\~nos and J. A. Rhodes.
+Beyond level-1: identifiability of a class of galled tree-child networks.
+\emph{Bull. Math. Biol.} 87, 166 (2025).
+\href{https://doi.org/10.1007/s11538-025-01545-8}{doi:10.1007/s11538-025-01545-8}.
+\bibitem{quinnet} N. Holtgrefe, K. T. Huber, L. van Iersel and V. Moulton.
+Encoding level-3 semi-directed phylogenetic networks by quarnets and quinnets.
+\href{https://arxiv.org/abs/2610.07855}{arXiv:2610.07855v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "id": "answer--allman2023.2-quartet-blob-recovery",
+  "title": "Exact level-two bloblet reconstruction in the size of the quartet table",
+  "statement": "A binary outer-labeled planar galled one- or two-hybrid bloblet on $n\\ge4$ leaves can be reconstructed up to displayed-quartet equivalence from its complete displayed quartet set in deterministic $O(n^4)$ operations and $O(n^2)$ additional space. The reference independently checks the input quartet set against its output.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/allman2023.2-quartet-blob-recovery",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "The paper and Palomar metadata credit The-Anh Vu-Le, OpenAI Codex and the prior source authors.",
+  "dependencies": [],
+  "references": []
+}

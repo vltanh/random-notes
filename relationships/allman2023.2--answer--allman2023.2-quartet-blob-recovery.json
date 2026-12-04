@@ -1,0 +1,13 @@
+{
+  "id": "allman2023.2--answer--allman2023.2-quartet-blob-recovery",
+  "question_id": "allman2023.2",
+  "answer_id": "answer--allman2023.2-quartet-blob-recovery",
+  "type": "partial_answer",
+  "scope": "Constructive exact reconstruction for single binary outer-labeled planar galled level-one or level-two bloblets with one representative leaf per attachment. Holtgrefe et al. Theorem 5.5 identifies the displayed-quartet equivalence class with the canonical form. The method takes exact displayed-quartet support. Finite-sample support estimation and reconstruction for more general blobs remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "anchor_same_arc_comparison": "Solution",
+  "circular_split_boundary": "Solution",
+  "read_split_fingerprint": "Solution",
+  "theta_switch_union": "Solution",
+  "different_center_overlap": "Solution",
+  "same_endpoint_overlap": "Solution",
+  "fingerprint_cardinality_check": "Solution",
+  "exact_quartet_fingerprint_equivalence": "Solution"
+}

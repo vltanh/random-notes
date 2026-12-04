@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Exact level-two bloblet reconstruction in the size of the quartet table"
+  description: >-
+    Exact reconstruction of a binary outer-labeled planar galled bloblet from
+    its displayed-quartet support. A circular gap representation converts
+    quartet data to the union of displayed splits and tests a switched theta
+    candidate by a constant number of interval and overlap operations.
+  authors: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["The-Anh Vu-Le"]
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C85", "68W40", "92D15"]
+sources:
+  - title: "Exact level-two bloblet reconstruction in the size of the quartet table"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf"
+    relationship: other
+    note: "Draft manuscript in the standalone archive, analyzed in the circular gap encoding."
+  - title: "The tree of blobs of a species network: identifiability under the coalescent"
+    authors: ["Elizabeth S. Allman", "Héctor Baños", "Jonathan D. Mitchell", "John A. Rhodes"]
+    type: article
+    id: "doi:10.1007/s00285-022-01838-9"
+    location: "https://doi.org/10.1007/s00285-022-01838-9"
+    relationship: background
+    note: "Section 1 pp. 3–4 proposes internal blob inference beyond the simple cases."
+    author_endorsement: not-contacted
+  - title: "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances"
+    authors: ["Niels Holtgrefe", "Elizabeth S. Allman", "Héctor Baños", "Leo van Iersel", "Vincent Moulton", "John A. Rhodes", "Kristina Wicke"]
+    type: article
+    id: "doi:10.1007/s11538-025-01549-4"
+    location: "https://doi.org/10.1007/s11538-025-01549-4"
+    relationship: background
+    note: "Definitions 2.1–2.4 and Figure 5 define the class, and Theorem 5.5 gives the canonical-form equivalence."
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: >-
+    Eight paper-aligned statements using circular positions, unordered nontrivial
+    gap keys and the path portions produced by switching a theta candidate.
+  sorry_count: 8
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2"]
+      framework: "OpenAI Codex"
+      tool_setup: "Codex drafted the algorithm, manuscript, proofs, reference, independent tests and Lean statements under The-Anh Vu-Le's direction."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  notes: "Lean and Comparator compilation were deferred."
+fidelity:
+  divergences: >-
+    The Lean draft models the circular split encoding and switched path portions.
+    It does not yet express orientation in a general network graph, structural
+    reduction to a cycle or theta, existence of the anchor pair, the full algorithm,
+    its arithmetic costs or the cited population-CF results.
+review:
+  status: self-assessed
+  notes: "The paper statements were compared with the draft. All eight Solution proofs are unfinished."
+alignment:
+  namespace: "QuartetBlobDraft"
+  statements:
+    - source: "Lemma 1, order comparison within an arc in circular coordinates"
+      lean: "QuartetBlobDraft.anchor_same_arc_comparison"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Lemma 2, circular split witness on four boundary taxa"
+      lean: "QuartetBlobDraft.circular_split_boundary"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Lemma 2, reading the union of nontrivial displayed splits"
+      lean: "QuartetBlobDraft.read_split_fingerprint"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Section 3, theta switching support formula"
+      lean: "QuartetBlobDraft.theta_switch_union"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Section 3, different-center overlap rule"
+      lean: "QuartetBlobDraft.different_center_overlap"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Section 3, shared-endpoint overlap rule"
+      lean: "QuartetBlobDraft.same_endpoint_overlap"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Section 3, exact cardinality test"
+      lean: "QuartetBlobDraft.fingerprint_cardinality_check"
+      module: "QuartetBlob.Solution"
+      status: stated
+    - source: "Theorem 1 proof, quartet equivalence and equality of circular split unions"
+      lean: "QuartetBlobDraft.exact_quartet_fingerprint_equivalence"
+      module: "QuartetBlob.Solution"
+      status: stated
+acknowledgements: "The-Anh Vu-Le directed the research. OpenAI Codex drafted the work. Allman and colleagues posed the original question."

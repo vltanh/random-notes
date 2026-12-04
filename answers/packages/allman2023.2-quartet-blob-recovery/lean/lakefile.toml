@@ -1,0 +1,22 @@
+name = "QuartetBlob"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+defaultTargets = ["QuartetBlob", "Palomar"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "QuartetBlob"
+globs = ["QuartetBlob.+"]
+
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["QuartetBlob.Challenge", "QuartetBlob.Solution"]

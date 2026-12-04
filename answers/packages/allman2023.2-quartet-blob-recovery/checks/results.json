@@ -1,0 +1,9 @@
+{
+  "exhaustively_regenerated_bloblets": 737,
+  "all_classes_vs_candidates_fingerprints": 88538,
+  "distinct_ambiguous_classes": 116,
+  "ambiguous_classes_containing_both_levels": 27,
+  "shared_star_center_cases": 160,
+  "randomized_order_and_blob_checks": 48,
+  "invalid_tables_rejected": 2
+}

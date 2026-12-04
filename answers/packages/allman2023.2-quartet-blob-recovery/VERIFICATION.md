@@ -1,0 +1,7 @@
+# Verification
+
+Run `python -B checks/verify.py` and compare with [results.json](checks/results.json).
+
+The checker independently constructs the displayed trees by removing incoming hybrid edges. It obtains quartets by the four-point rule on their leaf-to-leaf distance matrices, independently of the interval-star code. It exhaustively regenerated 737 candidate bloblets on four through eight leaves and compared exact split fingerprints with all 88,538 combinations of observed classes and candidate representatives on those taxon sets. The tests found 116 ambiguous quartet classes, including 27 with representatives of both levels, and checked 160 shared star centers at chord endpoints. Forty-eight randomized ordered bloblets used nine through fourteen leaves. Two malformed inputs were rejected. The CLI was checked on the four-label example in the README.
+
+The TeX draft was compiled to PDF. Palomar schema, matching Challenge/Solution statements, pinned dependencies, checksum, deterministic archive and extracted verifier replay were checked. Lean and Comparator compilation were deferred. Each of Challenge and Solution has eight placeholders. The Lean statements use the circular gap representation. They cover the same-arc comparison, boundary lookup, switching support union, both types of overlap and the exact support/cardinality equivalences. The graph-theoretic structural reduction, anchor-pair existence, executable end-to-end complexity and the population CF bridge remain proofs or cited results in the manuscript.

@@ -9,6 +9,7 @@
   "statement": "Expand the methodology for inferring the structure of individual blobs beyond few taxa and simple (level-1) scenarios, and delineate the theoretical and practical limits to such inference.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Published results determine the canonical form of outer-labeled planar galled level-two networks from displayed quartets and give population concordance-factor collisions outside general exact identification. A draft on GitHub gives exact $O(n^4)$ reconstruction of a quartet-equivalent binary representative for a bloblet in the planar galled class. The input is complete displayed-quartet support.",
   "credits": [
     {
       "contributor": "vltanh",
