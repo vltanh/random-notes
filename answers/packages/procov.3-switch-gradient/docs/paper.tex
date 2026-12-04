@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Batched likelihood gradients for covarion mixtures with lineage-specific switching}
+\author{The-Anh Vu-Le (research direction) and OpenAI Codex (analysis and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+PROCOV's discussion asks for switching rates that vary
+across both sites and lineages without a large computational
+penalty. We give a finite latent-site mixture of branch-specific
+covarion processes, with a factored exact likelihood and
+an adjoint gradient for all branch, hidden switch, and
+mixture-weight parameters. All site patterns are combined
+before matrix exponential differentiation. Each edge,
+latent class, and character eigenmode needs only one
+small Fr\'echet-adjoint calculation, regardless of the
+number of switch directions requested. The implementation
+agrees with independent dense likelihood differences and
+fits a synthetic branch switch contrast.
+\end{abstract}
+
+\section{Question and prior work}
+
+Wang, Susko and Roger~\cite[Discussion, p.~11]{procov}
+point out that PROCOV assumes homogeneous switches both
+between ON and OFF and among ON rates across the alignment
+and tree. They ask to model switches that vary across
+sites and lineages and implement the extension without
+too much extra computation. Their general model has a
+joint hidden-rate and amino-acid generator described in
+Wang et al.~\cite[Eqs.~(1)--(5)]{wang}. The released
+PROCOV 2.0 implementation uses the symbol eigensystem
+in \texttt{diagonalize\allowbreak{}Matrix}, and then expands
+each edge transition for the BLAS partial calculations
+in \texttt{likenode.c}. The lineage-membership draft
+\cite{lineages} retains the spectral blocks and allows
+lineage-specific eligibility changes. The present question
+is about jointly varying switch rates across branches and
+across the independent sites within a single analysis.
+
+Zhou et al.~\cite[The Models and posterior Eq.~(2)]{zhou}
+already allow the ON/OFF rates to vary across sites
+using a Dirichlet process mixture and posterior stochastic
+mapping. Their rates are stationary along the tree
+conditional on a site category. Ji et
+al.~\cite[Eqs.~(3)--(5)]{ji} use preorder and postorder
+partials to compute all branch gradients with work linear
+in tree size. Their later work~\cite[Eqs.~(9), (13)]{change}
+differentiates branch-specific character generators
+with across-site rate variation. We use these recursions
+and the matrix exponential Fr\'echet derivative of
+Al-Mohy and Higham~\cite[Algorithm 6.4]{frechet}.
+The contribution here is the application to covarion
+switch matrices structured by character modes and a
+single matrix adjoint per branch, site category, and
+mode after pooling all pattern contributions.
+
+\section{A mixture that varies along both axes}
+
+Fix a directed rooted tree with \(E\) edges. Let \(R\)
+be a reversible \(a\)-state character generator with
+strictly positive equilibrium vector \(\pi\), and let
+\(k\) be the number of hidden rate classes. Draw a
+latent class \(c\in\{1,\dots,C\}\) with probability
+\(w_c>0\) independently at each site, and retain that label
+along the tree at that site. The hidden rate state can
+switch independently on different branches conditional
+on the edge's starting state and the site label. With
+hidden row generator \(S_{ec}\), diagonal substitution
+multipliers \(D_{ec}\), and branch time \(t_{ec}\), the
+joint rate matrix and transitions are
+\[
+ Q_{ec}=S_{ec}\otimes I_a+D_{ec}\otimes R,
+ \qquad P_{ec}=e^{t_{ec}Q_{ec}}.
+\]
+One can tie the branch times and substitution multipliers
+over classes while leaving switching both class- and
+edge-specific. A typical lower-dimensional model scales
+a base switch matrix by a branch effect and a class effect.
+The program accepts the general arrays, so any such shared
+parameters can be differentiated by the chain rule.
+
+Let \(l_{pc}>0\) be the rooted tree likelihood for pattern
+\(p\) in class \(c\), with probability row
+\(h_c\otimes\pi\) at the root. After dependence on missing
+symbol values is encoded by a node evidence vector, usual
+rooted pruning gives \(l_{pc}\). For \(n_p\) sites with
+pattern \(p\), let
+\[
+  L=\sum_p n_p\log\left(\sum_c w_c l_{pc}\right),
+  \qquad
+  r_{pc}=\frac{w_c l_{pc}}{\sum_z w_z l_{pz}}.
+\]
+No approximation is made to this finite mixture.
+A constant \(S_{ec}\) in both indices recovers the
+homogeneous switch model. Variation in \(c\) alone gives
+a finite mixture version of the across-site switch model.
+Variation in \(e\) alone gives lineage-specific switching
+with one category. The parameterization governs switching
+even if the set of structurally variable sites is fixed.
+
+\section{Pooling the small-block adjoints}
+
+Write \(R=V\Lambda V^{-1}\), with a real
+eigensystem obtained using reversibility. As in the
+companion model, regrouping by the symbol mode
+reduces \(t_{ec}Q_{ec}\) to blocks
+\[
+    B_{ecj}=t_{ec}(S_{ec}+\lambda_jD_{ec}),\qquad
+    M_{ecj}=e^{B_{ecj}} .
+\]
+The edge applies the small \(M_{ecj}\) in the common
+symbol basis. Neither the hidden blocks nor the hidden
+generators need to be reversible or jointly diagonalizable.
+
+For each pattern and class, let \(u_{pec}\) be the
+outside partial at the parent of edge \(e\), including
+its evidence and all sibling subtrees. Let \(v_{pec}\)
+be the inside partial at the child. Both are column
+vectors indexed by the joint hidden and character states,
+and \(l_{pc}=u_{pec}^{T}P_{ec}v_{pec}\). Define
+\(\widetilde u_{pecj}\) from \(u_{pec}^{T}(I_k\otimes V)\)
+and \(\widetilde v_{pecj}\) from
+\((I_k\otimes V^{-1})v_{pec}\), written as column vectors
+per mode. For each block form
+\[
+     W_{ecj} =
+       \sum_p \frac{n_p r_{pc}}{u_{pec}^{T}P_{ec}v_{pec}},
+                  \widetilde u_{pecj}\widetilde v_{pecj}^{T}.
+\]
+Numerically the two partials can be scaled independently
+because their scales cancel in this ratio. Prefix and
+suffix products of child edge messages give all sibling
+products without division, even when node evidence has
+zeros. If a category has zero likelihood due to a fixed
+structural restriction and is kept in that zero sector in
+the parameter neighborhood, its responsibility and
+score contribution are zero. We use the differentiable
+formula for positive likelihoods or structurally constant
+zero contributions.
+
+\begin{theorem}[One matrix adjoint per block]
+Write \(\mathcal{L}_{\exp}(B,U)=D\exp(B)[U]\) and
+\(A_{ecj}=\mathcal{L}_{\exp}(B_{ecj}^{T},W_{ecj})\).
+With Frobenius gradients, the full differential for
+edge-class parameters is
+\[
+ \begin{split}
+ \nabla_{S_{ec}}L &= t_{ec}\sum_j A_{ecj},\\
+ \nabla_{\operatorname{diag}D_{ec}}L
+                    &=t_{ec}\sum_j\lambda_j\operatorname{diag}A_{ecj},\\
+ \frac{\partial L}{\partial t_{ec}}
+                    &=\sum_j\langle A_{ecj},S_{ec}+\lambda_jD_{ec}\rangle_F .
+ \end{split}
+\]
+For the row generator parameter \(s_{ij}=S_{ij}\) with
+\(i\ne j\), adding one to that free rate subtracts one
+from \(S_{ii}\). Its derivative is
+\((\nabla_S L)_{ij}-(\nabla_S L)_{ii}\).
+For softmax logits \(\beta_c\) the derivative is
+\(\sum_p n_p(r_{pc}-w_c)\).
+\end{theorem}
+\begin{proof}
+The patterned likelihood differential in a block
+direction \(U\) is obtained by replacing its edge mode
+transition with \(\mathcal{L}_{\exp}(B,U)\) while
+leaving all other edge transitions fixed. The
+mixture derivative contributes the multiplier
+\(n_pr_{pc}/l_{pc}\). By linearity, summing those
+differentials gives \(\langle W,\mathcal{L}_{\exp}(B,U)\rangle_F\).
+The integral formula
+\[
+ \mathcal{L}_{\exp}(B,U)=\int_0^1 e^{(1-s)B}Ue^{sB}\,ds
+\]
+and cyclicity of the trace give
+\(\langle W,\mathcal{L}_{\exp}(B,U)\rangle_F
+=\langle\mathcal{L}_{\exp}(B^T,W),U\rangle_F\).
+This adjoint is independent of the requested parameter
+direction once all pattern terms have been accumulated.
+Apply the chain rule to \(B=t(S+\lambda_jD)\) and sum
+over modes. For the softmax weights, direct
+differentiation of the mixture yields the stated
+responsibility-minus-weight expression.
+\end{proof}
+
+\begin{proposition}[Arithmetic cost and scale ambiguity]
+For \(P\) distinct patterns, after the reversible symbol
+basis is computed, full likelihood and gradient use
+\[
+ O\bigl(ECak^3+PEC(a^2k+ak^2)\bigr)
+\]
+dense arithmetic operations with fixed accuracy matrix
+exponential and derivative arithmetic. Cached block
+matrices and their accumulated score statistics use
+\(O(ECak^2)\) storage, and one pattern can be processed
+at a time. If \(S_{ec}=\sigma_e\rho_c S_0\), the
+common multiplicative scale of the two vectors cannot
+be estimated. The model is invariant under
+\((\sigma,\rho)\mapsto(\sigma/b,b\rho)\) for \(b>0\).
+\end{proposition}
+\begin{proof}
+Each edge-class-mode computes one exponential and one
+Fr\'echet adjoint on a \(k\times k\) matrix. This
+precomputation and finalization costs the first term.
+The two tree passes and the outer-product accumulations
+use the same order of work per edge as the factored
+pruning pass. Sibling prefix and suffix products over a
+node's children take work proportional to its degree.
+No direction-specific exponential is needed. Finally
+the product \(\sigma_e\rho_c\) stays fixed under
+rescaling, leaving every joint generator unchanged.
+One may set a reference class scale to one before
+fitting the product model.
+\end{proof}
+
+\section{Verification and scope}
+
+The replay computes the full-symbol-by-hidden matrix
+exponentials independently and compares likelihoods and
+366 central-difference directional derivatives against
+the factored calculation. Fixtures include a polytomy,
+observed internal states, and missing leaf symbols.
+The differences test all free switch entries, all
+substitution multipliers, branch durations and class
+logits. An expected-frequency synthetic alignment at
+a fixed four-tip tree recovers the log lineage scale
+\(-.25\) and class log contrast \(.58\) in a two-parameter
+fit. This optimization test checks the local chain rule
+and numerical usability. It does not establish global
+identifiability or arbitrary-start convergence.
+The Python core uses the same common symbol basis as
+the native formula and does not require a full dense
+transition in the likelihood pass.
+
+This draft provides an executable gradient for a fixed
+rooted tree and finite characteristics mixture. It
+leaves native PROCOV command-line and topology-search
+integration, automatic category-number selection, and
+general identifiability unresolved. Huai-Chun Wang,
+Edward Susko and Andrew J. Roger posed the question.
+
+\begin{thebibliography}{9}
+\bibitem{procov}
+H.-C. Wang, E. Susko, and A. J. Roger. PROCOV: maximum likelihood
+estimation of protein phylogeny under covarion models and site-specific
+covarion pattern analysis. \emph{BMC Evolutionary Biology}, 9:225,
+2009. \url{https://doi.org/10.1186/1471-2148-9-225}.
+\bibitem{wang}
+H.-C. Wang, M. Spencer, E. Susko, and A. J. Roger.
+Testing for covarion-like evolution in protein sequences.
+\emph{Molecular Biology and Evolution}, 24(1):294--305, 2007.
+\url{https://doi.org/10.1093/molbev/msl155}.
+\bibitem{lineages}
+T.-A. Vu-Le and OpenAI Codex. Rooted covarion likelihood
+with lineage-specific variable-site proportions. Draft, 2026.
+\url{https://github.com/vltanh/phylogenetics-open-questions/pull/1942}.
+\bibitem{zhou}
+Y. Zhou, H. Brinkmann, N. Rodrigue, N. Lartillot, and H. Philippe.
+A Dirichlet process covarion mixture model and its assessments using
+posterior predictive discrepancy tests.
+\emph{Molecular Biology and Evolution}, 27(2):371--384, 2010.
+\url{https://doi.org/10.1093/molbev/msp248}.
+\bibitem{ji}
+X. Ji et al. Gradients do grow on trees: a linear-time
+\(O(N)\)-dimensional gradient for statistical phylogenetics.
+\emph{Molecular Biology and Evolution}, 37(10):3047--3060, 2020.
+\url{https://doi.org/10.1093/molbev/msaa130}.
+\bibitem{change}
+X. Ji et al. Detecting evolutionary change-points with
+branch-specific substitution models and shrinkage priors.
+2025. \url{https://arxiv.org/abs/2507.08386}.
+\bibitem{frechet}
+A. H. Al-Mohy and N. J. Higham.
+Computing the Fr\'echet derivative of the matrix exponential,
+with an application to condition number estimation.
+\emph{SIAM Journal on Matrix Analysis and Applications},
+30(4):1639--1657, 2009.
+\url{https://doi.org/10.1137/080716426}.
+\end{thebibliography}
+\end{document}

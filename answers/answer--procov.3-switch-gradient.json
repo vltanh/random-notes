@@ -1,0 +1,69 @@
+{
+  "id": "answer--procov.3-switch-gradient",
+  "title": "Batched likelihood gradients for covarion mixtures with lineage-specific switching",
+  "statement": "A finite covarion mixture allows hidden switch rates to vary across site classes and lineages. Preorder and postorder partials yield an exact likelihood gradient using one small matrix exponential adjoint per edge, category and mode after pooling the contribution of all patterns. The prototype fits a synthetic lineage and category switch-rate contrast.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/procov.3-switch-gradient",
+  "sources": [
+    {
+      "paper": "procov",
+      "location": "Discussion, p. 11",
+      "shows": "Requests a computationally practical model of heterogeneous switching across sites and lineages."
+    },
+    {
+      "paper": "wang2007",
+      "location": "Figure 1C and Equations (1)–(5)",
+      "shows": "Specifies the generator and likelihood of the original protein covarion model."
+    },
+    {
+      "citation": {
+        "title": "A Dirichlet process covarion mixture model and its assessments using posterior predictive discrepancy tests",
+        "authors": "Yan Zhou, Henner Brinkmann, Nicolas Rodrigue, Nicolas Lartillot, Hervé Philippe",
+        "year": 2010,
+        "venue": "Molecular Biology and Evolution 27(2), 371–384",
+        "url": "https://doi.org/10.1093/molbev/msp248"
+      },
+      "location": "The Models and posterior Equation (2)",
+      "shows": "Uses a Dirichlet mixture to fit ON/OFF rates varying across sites, stationary within a category."
+    },
+    {
+      "citation": {
+        "title": "Gradients Do Grow on Trees: A Linear-Time O(N)-Dimensional Gradient for Statistical Phylogenetics",
+        "authors": "Xiang Ji, Zhenyu Zhang, Andrew Holbrook, Akihiko Nishimura, Guy Baele, Andrew Rambaut, Philippe Lemey, Marc A. Suchard",
+        "year": 2020,
+        "venue": "Molecular Biology and Evolution 37(10), 3047–3060",
+        "url": "https://doi.org/10.1093/molbev/msaa130"
+      },
+      "location": "Equations (3)–(5)",
+      "shows": "Combines preorder and postorder partials to obtain all branch-specific derivatives."
+    },
+    {
+      "citation": {
+        "title": "Computing the Fréchet derivative of the matrix exponential, with an application to condition number estimation",
+        "authors": "Awad H. Al-Mohy, Nicholas J. Higham",
+        "year": 2009,
+        "venue": "SIAM Journal on Matrix Analysis and Applications 30(4), 1639–1657",
+        "url": "https://doi.org/10.1137/080716426"
+      },
+      "location": "Algorithm 6.4",
+      "shows": "Gives the matrix exponential derivative computed by scaled and squared Padé approximation."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Huai-Chun Wang, Edward Susko and Andrew J. Roger posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1942",
+    "https://arxiv.org/abs/2507.08386"
+  ]
+}

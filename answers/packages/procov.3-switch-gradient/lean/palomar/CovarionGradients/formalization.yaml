@@ -1,0 +1,123 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Batched likelihood gradients for covarion mixtures with lineage-specific switching",
+    "description": "A finite covarion mixture allows hidden switch rates to vary across site classes and lineages. Preorder and postorder partials yield an exact likelihood gradient using one small matrix exponential adjoint per edge, category and mode after pooling the contribution of all patterns. The prototype fits a synthetic lineage and category switch-rate contrast.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "math.PR"
+    ],
+    "msc2020": [
+      "92D15",
+      "60J27"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Batched likelihood gradients for covarion mixtures with lineage-specific switching",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "PROCOV: maximum likelihood estimation of protein phylogeny under covarion models and site-specific covarion pattern analysis",
+      "authors": [
+        "Huai-Chun Wang",
+        "Edward Susko",
+        "Andrew J. Roger"
+      ],
+      "type": "paper",
+      "id": "doi:10.1186/1471-2148-9-225",
+      "location": "Discussion, p. 11",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Supplies a finite mixture of lineage-specific switching processes and an efficient standalone likelihood-gradient implementation for fixed rooted trees. Native PROCOV topology-search integration, model selection and general identifiability remain open.",
+    "sorry_count": 7,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source comparison and independent dense directional-difference replay, including synthetic optimization."
+      }
+    ],
+    "notes": "Huai-Chun Wang, Edward Susko and Andrew J. Roger posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Seven proof bodies, Lean compilation, and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states the matrix adjoint, gradient with pooled pattern partials, logits and scale invariance. The tree recursion and arithmetic complexity are in the paper. Seven declaration proofs are unfinished."
+  },
+  "alignment": {
+    "namespace": "CovarionGradients",
+    "statements": [
+      {
+        "source": "Section 3, Fréchet derivative of matrix exponential",
+        "lean": "CovarionGradients.frechet_exponential_derivative",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1 proof, Frobenius adjoint identity",
+        "lean": "CovarionGradients.frechet_adjoint",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1 proof, pool site statistics before differentiating",
+        "lean": "CovarionGradients.sum_sites_before_adjoint",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, combined edge and switch parameter differential",
+        "lean": "CovarionGradients.block_parameter_gradient",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, free row-generator direction",
+        "lean": "CovarionGradients.off_diagonal_rate_gradient",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, softmax responsibility gradient",
+        "lean": "CovarionGradients.logit_gradient",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 1, multiplicative switch-scale ambiguity",
+        "lean": "CovarionGradients.scale_invariance",
+        "module": "CovarionGradients.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

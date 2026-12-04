@@ -9,6 +9,7 @@
   "statement": "Model heterogeneity of the covarion switching rates across sites and lineages (they are assumed homogeneous), and implement it in PROCOV without much increase in computational load.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a finite-class, branch-specific covarion likelihood and an exact batched gradient with one small Fréchet adjoint per edge, class and symbol mode. Native PROCOV integration remains open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,17 @@
+{
+  "id": "procov.3--answer--procov.3-switch-gradient",
+  "question_id": "procov.3",
+  "answer_id": "answer--procov.3-switch-gradient",
+  "type": "partial_answer",
+  "scope": "Supplies a finite mixture of lineage-specific switching processes and an efficient standalone likelihood-gradient implementation for fixed rooted trees. Native PROCOV topology-search integration, model selection and general identifiability remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

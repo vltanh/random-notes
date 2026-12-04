@@ -1,0 +1,20 @@
+{
+  "challenge_module": "CovarionGradients.Challenge",
+  "solution_module": "CovarionGradients.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CovarionGradients.frechet_exponential_derivative",
+    "CovarionGradients.frechet_adjoint",
+    "CovarionGradients.sum_sites_before_adjoint",
+    "CovarionGradients.block_parameter_gradient",
+    "CovarionGradients.off_diagonal_rate_gradient",
+    "CovarionGradients.logit_gradient",
+    "CovarionGradients.scale_invariance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
