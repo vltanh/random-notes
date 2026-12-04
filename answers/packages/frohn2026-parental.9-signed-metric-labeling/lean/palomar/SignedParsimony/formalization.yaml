@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: Parental parsimony as signed metric labeling at reticulation depth one
+  description: Hybrid boundary tables, signed binary cut representation, and branching on balance deletion.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  - q-bio.PE
+  msc2020:
+  - '90C10'
+  - 92D15
+sources:
+- title: Parental parsimony as signed metric labeling at reticulation depth one
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Manuscript, executable minimum cut and integer-program comparisons accompany the draft.
+- title: The parental parsimony problem on binary, tree-child phylogenetic networks
+  authors:
+  - Martin Frohn
+  type: preprint
+  location: SSRN 7070483, Formulation 1 and section 6
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Seven theorem statements have unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, exact reduction proofs, independent computation, and Lean drafting.
+fidelity:
+  divergences: Exact boundary optima are specified declaratively. Signed interactions are scaled to integers by a factor of two. Running-time proofs and the algorithm using edge bipartization are documented in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: exact_boundary_tables
+  lean: SignedParsimonyChallenge.exact_boundary_tables
+- id: binary_boundary_table
+  lean: SignedParsimonyChallenge.binary_boundary_table
+- id: binary_signed_exact
+  lean: SignedParsimonyChallenge.binary_signed_exact
+- id: balanced_iff_metric_representation
+  lean: SignedParsimonyChallenge.balanced_iff_metric_representation
+- id: branch_on_balance_deletion
+  lean: SignedParsimonyChallenge.branch_on_balance_deletion
+- id: negative_pairs_matching
+  lean: SignedParsimonyChallenge.negative_pairs_matching
+- id: normal_unbalanced
+  lean: SignedParsimonyChallenge.normal_unbalanced

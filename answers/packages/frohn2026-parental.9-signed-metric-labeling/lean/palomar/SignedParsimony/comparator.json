@@ -1,0 +1,20 @@
+{
+  "challenge_module": "SignedParsimony.Challenge",
+  "solution_module": "SignedParsimony.Solution",
+  "theorem_names": [
+    "SignedParsimonyChallenge.exact_boundary_tables",
+    "SignedParsimonyChallenge.binary_boundary_table",
+    "SignedParsimonyChallenge.binary_signed_exact",
+    "SignedParsimonyChallenge.balanced_iff_metric_representation",
+    "SignedParsimonyChallenge.branch_on_balance_deletion",
+    "SignedParsimonyChallenge.negative_pairs_matching",
+    "SignedParsimonyChallenge.normal_unbalanced"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "frohn2026-parental.9--answer--frohn2026-parental.9-signed-metric-labeling",
+  "question_id": "frohn2026-parental.9",
+  "answer_id": "answer--frohn2026-parental.9-signed-metric-labeling",
+  "type": "partial_answer",
+  "scope": "Gives a pairwise formulation for finite Hamming alphabets at reticulation depth one, and a sharp binary metric-representability criterion and exact fixed-parameter method. General transition metrics and higher reticulation depth are outside its scope.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "lean--frohn2026-parental.9-signed-metric-labeling--lean",
+  "target_type": "answer",
+  "target_id": "answer--frohn2026-parental.9-signed-metric-labeling",
+  "package": "answers/packages/frohn2026-parental.9-signed-metric-labeling/lean",
+  "declarations": [
+    "SignedParsimonyChallenge.exact_boundary_tables",
+    "SignedParsimonyChallenge.binary_boundary_table",
+    "SignedParsimonyChallenge.binary_signed_exact",
+    "SignedParsimonyChallenge.balanced_iff_metric_representation",
+    "SignedParsimonyChallenge.branch_on_balance_deletion",
+    "SignedParsimonyChallenge.negative_pairs_matching",
+    "SignedParsimonyChallenge.normal_unbalanced"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Seven unfinished theorem statements describe native lineage sets, boundary tables, signed energies and cut representability. Lean compilation and Comparator are deferred."
+}

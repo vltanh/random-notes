@@ -9,6 +9,7 @@
   "statement": "Study the connection between the PPS and the NP-hard metric labeling problem, which may reveal structural similarities with applications such as image segmentation and computer vision.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub eliminates pendant hybrid subtrees into exact pairwise label costs at reticulation depth one. For binary characters it characterizes exact binary cut representation by signed balance and gives a fixed-parameter algorithm in the number of interactions deleted to reach balance.",
   "credits": [
     {
       "contributor": "vltanh",

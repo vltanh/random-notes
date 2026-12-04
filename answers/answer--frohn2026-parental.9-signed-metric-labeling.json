@@ -1,0 +1,29 @@
+{
+  "id": "answer--frohn2026-parental.9-signed-metric-labeling",
+  "title": "Parental parsimony as signed metric labeling at reticulation depth one",
+  "statement": "On binary tree-child networks of reticulation depth at most one, a pendant subtree at a hybrid induces an exact pairwise cost between the hybrid parents. For binary characters the resulting signed energy can be represented as nonnegative binary metric labeling after independent bit flips exactly when its aggregated signed graph is balanced. Minimum cuts solve balanced instances, and deletion to balance yields an exact fixed-parameter algorithm.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/frohn2026-parental.9-signed-metric-labeling",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Martin Frohn posed the question. OpenAI Codex derived the pairwise reduction and cut criterion, implemented and checked the exact solver, and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.2139/ssrn.7070483",
+    "https://academic.oup.com/sysbio/article/67/3/518/4767820",
+    "https://www.cs.cornell.edu/home/kleinber/focs99-mrf.pdf",
+    "https://doi.org/10.1109/TPAMI.2004.1262177",
+    "https://www.sciencedirect.com/science/article/pii/S0022000006000316",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1955"
+  ]
+}

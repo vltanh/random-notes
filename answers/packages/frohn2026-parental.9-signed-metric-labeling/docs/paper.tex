@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Parental parsimony as signed metric labeling at reticulation depth one}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On binary tree-child networks of reticulation depth at most one, every pendant hybrid subtree can be eliminated from parental parsimony into an exact pairwise cost on its two parents. For a binary character the resulting objective is a signed weighted disagreement cost with unary terms. A positive tree edge may be canceled by a hybrid term, while negative interactions form a matching. The objective reduces to ordinary nonnegative binary metric labeling after independent label flips exactly when the aggregated signed graph is balanced. We give a polynomial-time minimum-cut algorithm in this case and an exact fixed-parameter algorithm in the minimum number of edges whose removal yields balance.
+\end{abstract}
+
+\section{Parental states and pairwise costs}
+Frohn asks how the parental parsimony problem (PPS) relates to metric labeling \cite[\S6, p.~18]{frohn}. Standard metric labeling assigns labels to vertices with unary costs and adds a nonnegative edge weight times the metric distance of the two labels at each edge \cite[\S1.2]{kt}. We derive an exact pairwise model for the native unweighted Hamming PPS at reticulation depth at most one. The scope includes binary semi-simplex tree-child networks. The 2-approximation of \cite{frohn} addresses the optimization by approximation. Van Iersel, Jones and Scornavacca already realize an opposite-label preference by a reticulation with one descendant leaf of each state in their Tree-Influenced Bipartition reduction \cite[Theorem 2 and Appendix A.2]{ijs}.
+
+Let $N$ be a binary tree-child network, $S$ a finite state alphabet, and $c$ a leaf character. We use Frohn's lineage-set formulation, equivalent to his integer program by Proposition 1 and Formulation 1 \cite{frohn}. At each vertex $v$ there is a nonempty set $A_v\subseteq S$. The root set is a singleton and a leaf set is pinned to its observed state. For every nonroot vertex the capacity and contribution are
+\[
+ |A_v|\le\sum_{u\in P(v)} |A_u|,
+ \qquad
+ \left| A_v\setminus\bigcup_{u\in P(v)} A_u\right|,
+\]
+where $P(v)$ is the parent set. In the source formulation nonemptiness of internal sets follows from tree-child paths to leaves and the capacity bounds. This is an integer elimination argument for the PPS itself, independent of any LP relaxation.
+
+Delete all incoming arcs to reticulations. The component containing the original root is a directed tree, which we call the root component. When no reticulation is ancestral to another, each other component is a pendant tree rooted at a reticulation $h$. Both parents of each $h$ lie in the root component. Every vertex in the root component has just one state by the root capacity and its tree path to a leaf. Vertices in other components can carry at most two states, by the sum of the two single-parent capacities at the reticulation and the single-parent inequalities below it.
+
+\begin{theorem}[Exact pairwise elimination]\label{thm:tables}
+For every assignment of states to the root component respecting its observed leaves, the minimum PPS cost over all remaining variables equals
+\[
+ \sum_{uv\in E_0}[x_u\ne x_v]+\sum_h V_h(x_{u_h},x_{v_h}),
+ \tag{1}
+\]
+where $E_0$ is the root-component arc set, $u_h,v_h$ are the parents of the reticulation $h$, and each symmetric table $V_h$ is computable using a polynomial-time subset dynamic program.
+\end{theorem}
+\begin{proof}
+For every vertex $v$ in a pendant component and each set $A$ with $1\le |A|\le2$, let $D_v(A)$ be the optimal charge strictly below $v$ given $A_v=A$. At a leaf it is zero for its correct singleton and $+\infty$ otherwise. At an internal vertex
+\[
+ D_v(A)=\sum_{w:\,v\to w}\min_{\substack{B\subseteq S\\1\le |B|\le |A|}}
+              \bigl(|B\setminus A|+D_w(B)\bigr).
+\]
+For parents with labels $a,b$ the charge at $h$ and below is minimized by
+\[
+ V_h(a,b)=\min_{1\le |A|\le2} \bigl(|A\setminus\{a,b\}|+D_h(A)\bigr).
+\]
+There are $O(|S|^2)$ sets per pendant vertex, each checked against at most $O(|S|^2)$ child sets, so the direct table calculation costs $O(|V(N)||S|^4)$. The two supplied parent states exhaust all coupling with the root component, and distinct pendant components have disjoint constraints. This proves (1) for every root labeling and gives a minimizing extension using minimizers in the tables.
+\end{proof}
+
+\section{The binary signed interaction graph}
+Take $S=\{0,1\}$. Let $\alpha_h$ indicate that a state-one leaf occurs below $h$, and let $\beta_h$ indicate that a state-zero leaf occurs there. The table has the particularly simple form
+\[
+ V_h(0,0)=\alpha_h,\qquad V_h(1,1)=\beta_h,\qquad
+ V_h(0,1)=V_h(1,0)=0.
+ \tag{2}
+\]
+If the parents differ, carry both states at the hybrid and all internal descendants at no cost. If the parents agree in a state not sufficient for the required leaves, some other state must first appear at an expense of at least one; introducing it at the hybrid attains one and permits copying both thereafter. If every descendant leaf has the common parental state, a singleton extension attains zero. The case $\alpha_h=\beta_h=1$ is the reticulation interaction in the earlier hardness gadget \cite[Lemma 7]{ijs}.
+
+With $x_u,x_v\in\{0,1\}$, equation (2) gives
+\[
+ V_h(x_u,x_v)=
+ \alpha_h+\frac{\beta_h-\alpha_h}{2}(x_u+x_v)
+       -\frac{\alpha_h+\beta_h}{2}|x_u-x_v|.
+ \tag{3}
+\]
+After fixing the observed root-component leaves, collect constants, unary terms, and all interactions on each unordered free pair. A root-component tree edge contributes coefficient $+1$ and a hybrid-parent pair contributes $-(\alpha_h+\beta_h)/2$ to its disagreement term. Drop zero totals. Thus (1) is exactly a constant, unary costs, and a weighted disagreement function $\sum_{uv} w_{uv}|x_u-x_v|$ with real signs. The coefficients here are half-integers. Negative pairs form a matching because each parent has at most one reticulation child in a binary tree-child network. At an adjacent parent pair the reticulation term reduces a positive tree coefficient to $1/2$ if all its descendant leaves have one state, or cancels it if both states occur.
+
+Call this aggregated signed graph balanced if every cycle has even negative-edge parity. Equivalently there is a bit $p_v$ at each vertex such that $p_u\oplus p_v=[w_{uv}<0]$ on every remaining interaction. A breadth-first search can check these conditions and return the bits or a parity obstruction.
+
+\begin{theorem}[Criterion for exact cut representation]\label{thm:balance}
+The binary objective (1) on the free root-component variables admits a nonnegative weighted binary metric-labeling representation up to an additive constant and independent bit flips exactly when its aggregated signed graph is balanced. The necessity also holds for any representation that minimizes over additional binary variables in a nonnegative metric-labeling objective, with the flipped root-component variables retained. In the balanced case a single minimum cut finds an optimal PPS assignment.
+\end{theorem}
+\begin{proof}
+Set $x_v=y_v\oplus p_v$. On an edge with endpoints flipped differently, the disagreement indicator changes to one minus its original indicator, changing the coefficient's sign and adding a constant. A balancing assignment thus makes all interactions nonnegative. Unary costs can be made nonnegative by subtracting their individual minima into the offset. The resulting nonnegative uniform-metric energy is an $s$--$t$ cut problem: add the two unary terminal capacities for each variable, and opposite directed capacities of the interaction weight for each pair. Undo the flips and extend to the pendant components by the constructions above.
+
+Conversely, if a negative coefficient remains, fix all variables other than its pair. The difference $E(0,1)+E(1,0)-E(0,0)-E(1,1)$ for this residual table is twice that negative coefficient. Hence the objective fails the submodularity inequality. A binary metric-labeling objective with nonnegative edge weights is submodular, and minimization over auxiliary binary variables preserves submodularity. For the latter assertion, take minimizing auxiliary assignments at the two inputs; their coordinatewise meet and join are candidates at the meet and join of the inputs. Applying submodularity of the enlarged objective proves it for the minimized function. This is the pointwise cut representation criterion of Kolmogorov and Zabih \cite[Theorems 4.1 and 6.1]{kz}. It follows that a proposed flip must make every aggregate coefficient nonnegative, which is the balance condition.
+\end{proof}
+
+\begin{corollary}\label{cor:classes}
+A normal binary tree-child network of reticulation depth one with at least one reticulation has an unbalanced interaction graph for every binary character. For a binary level-one network of reticulation depth at most one, the graph is balanced exactly when all galls are triangles. Beyond level one, balance may hold even with a nonadjacent parent pair.
+\end{corollary}
+\begin{proof}
+In a normal network, adjacent parents create a shortcut arc, so no tree coefficient cancels. The positive tree arcs between internal root-component vertices are connected. Any reticulation's negative interaction then closes a cycle with a positive path. For level-one networks the undirected galls are disjoint in edges. In a nontriangular gall the tree path between the two parents has two or more edges, none within another gall whose hybrid potential could cancel its weight. Its negative interaction again creates an unbalanced cycle. If all galls are triangles all residual weights are nonnegative.
+
+For the last assertion use four successive tree vertices $c,u,v,d$ on a spine ending at a state-zero leaf. The adjacent pair $u,v$ is parental to a reticulation whose child subtree has one leaf of each state; their edge cancels. The outer pair $c,d$ is parental to a reticulation with a state-zero leaf. Its negative interaction joins the two components of the positive subgraph, without a signed cycle. This binary tree-child network has reticulation depth one.
+\end{proof}
+
+The representation obstruction concerns pointwise nonnegative binary metric labeling in these retained variables. It leaves room for other exact algorithms. In particular, an unbalanced signed graph on a level-one network need not entail computational hardness.
+
+\section{Small deletions to balance}
+\begin{theorem}\label{thm:fpt}
+If deletion of $k$ aggregate interactions leaves the signed graph balanced, the binary PPS instance can be solved by at most $2^k$ minimum cuts, given such a deletion set. The problem is fixed-parameter tractable in the minimum such $k$.
+\end{theorem}
+\begin{proof}
+Choose one endpoint of every deleted interaction and enumerate all assignments to the chosen set. In each branch the deleted interactions become unary terms or constants. The remaining pairwise part is a subgraph of the balanced graph, so the scope of Theorem~\ref{thm:balance} applies. Minimize among these branches and reconstruct the witnessing lineage sets. There are at most $k$ chosen vertices. Deleting all negative interactions always gives a valid input for this procedure.
+
+To find a deletion set with minimum cardinality, subdivide each positive edge once and leave each negative edge undivided. A proper two-coloring of the subdivided graph enforces equality on original positive endpoints and inequality on negative endpoints. Deleting an original negative edge means deleting one edge there, and deleting a positive interaction means deleting either half of its two-edge path. Conversely a feasible deletion on the subdivided graph maps to at most that many original deleted interactions. Thus the minimum deletion cardinality equals the edge bipartization number of this graph. The fixed-parameter algorithm of Guo et al. \cite[\S3]{gg} applies to find a set, after which we use the stated enumeration.
+\end{proof}
+
+The implementation computes signed capacities relative to a binary labeling in units of twice the PPS cost. It accepts a supplied balancing deletion set and also implements the default of deleting all negative interactions for branching. It reconstructs optimal full lineage sets. This gives an exact relation between PPS and nonnegative metric labeling on an explicit subclass, and an exact signed pairwise generalization throughout the binary semi-simplex class. The finite-alphabet table elimination holds on that network class with any Hamming alphabet. General transition metrics and higher reticulation depth are outside these statements.
+
+\begin{thebibliography}{9}
+\bibitem{frohn} M. Frohn. The parental parsimony problem on binary, tree-child phylogenetic networks. \href{https://doi.org/10.2139/ssrn.7070483}{SSRN 7070483}, Proposition 1, Formulation 1, and \S6.
+\bibitem{ijs} L. van Iersel, M. Jones and C. Scornavacca. Improved maximum parsimony models for phylogenetic networks. \emph{Systematic Biology} 67 (2018), 518--542. \href{https://academic.oup.com/sysbio/article/67/3/518/4767820}{Article and Theorem 2}.
+\bibitem{kt} J. Kleinberg and E. Tardos. Approximation algorithms for classification problems with pairwise relationships: Metric labeling and Markov random fields. \emph{Journal of the ACM} 49 (2002), 616--639. \href{https://www.cs.cornell.edu/home/kleinber/focs99-mrf.pdf}{Author-hosted paper}.
+\bibitem{kz} V. Kolmogorov and R. Zabih. What energy functions can be minimized via graph cuts? \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence} 26 (2004), 147--159. \href{https://doi.org/10.1109/TPAMI.2004.1262177}{DOI:10.1109/TPAMI.2004.1262177}.
+\bibitem{gg} J. Guo, J. Gramm, F. H\"uffner, R. Niedermeier and S. Wernicke. Compression-based fixed-parameter algorithms for feedback vertex set and edge bipartization. \emph{Journal of Computer and System Sciences} 72 (2006), 1386--1396. \href{https://www.sciencedirect.com/science/article/pii/S0022000006000316}{Publisher's record}.
+\end{thebibliography}
+\end{document}
