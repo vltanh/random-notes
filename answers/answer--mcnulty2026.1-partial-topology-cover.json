@@ -1,0 +1,28 @@
+{
+  "id": "answer--mcnulty2026.1-partial-topology-cover",
+  "title": "Bipartition cover guarantees from partial species trees",
+  "statement": "Within-edge coalescent completion events are positively associated under the multispecies coalescent, giving product bipartition-cover bounds that improve the published topology-free union bound. A subset and stochastic-order frontier program computes the worst product over every binary refinement of specified clades and lower branch lengths. A six-taxon example needs five loci for a 90 percent guarantee when only the two root clades are known, versus seven under the topology-free bound.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/mcnulty2026.1-partial-topology-cover",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Zachary McNulty proposed the partial-topology direction. The draft documents research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2604.09509v2",
+    "https://doi.org/10.1186/s12859-016-1266-4",
+    "https://doi.org/10.1073/pnas.1601074113",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9464369/",
+    "https://doi.org/10.1017/S0305004100034241"
+  ]
+}

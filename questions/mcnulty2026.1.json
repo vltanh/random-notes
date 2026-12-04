@@ -9,6 +9,7 @@
   "statement": "Incorporate partial information about the species-tree topology into the bipartition cover bound to obtain sharper finite-sample guarantees, since the topology-free balanced bound is not globally tight (its two extremal ingredients are attained by different topologies) and stays conservative for typical, e.g. Yule, trees.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub computes a finite-sample cover guarantee uniform over the binary refinements of a partially resolved species tree. A six-taxon example reduces the 90 percent sufficient budget from seven loci to five by specifying only the two root clades.",
   "credits": [
     {
       "contributor": "vltanh",

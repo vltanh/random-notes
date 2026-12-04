@@ -1,0 +1,17 @@
+{
+  "candidate_refinements": 2502,
+  "fully_resolved_trees": 1065,
+  "single_block_calculations": 9180,
+  "six_taxon_90_percent_loci_published_unknown_known_root": [
+    7,
+    7,
+    5
+  ],
+  "spectral_kernel_entries": 180,
+  "strict_joint_refinement_examples": 3105,
+  "strict_partial_topology_comparisons": 12,
+  "two_locus_six_taxon_worst_products": [
+    "32291651691/107374182400",
+    "8258391/26214400"
+  ]
+}

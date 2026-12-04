@@ -1,0 +1,7 @@
+# Verification
+
+From the package root run `python checks/verify.py`. The verifier derives Kingman transition probabilities independently from the spectral product formula and checks 180 entries. It enumerates locus count assignments and performs direct multi-locus mask unions on 1,065 fully resolved rooted trees, obtaining 9,180 singleton block comparisons. The exact full block probability is strictly larger than the product of singleton probabilities in 3,105 of the tree/locus tests. The verifier explicitly enumerates 2,502 candidate refinements and confirms the Pareto program gives the true minimum of the product guarantee. [Recorded results](checks/results.json)
+
+At $q=1/2$ for six tips, the published bound and the minimum over the uninformative star each require seven loci for a 90% guarantee. Knowing just the two unresolved clades at the root yields a robust product guaranteeing 90% with five loci. The calculation is independent of the refinements within the two triples. Use `python code/bound.py examples/six-root-clades.json 5` to recover the exact value and an attaining refinement.
+
+The manuscript PDF was rendered from the checked-in TeX. The standalone archive contains the exact code, synthetic fixtures, Lean draft and immutable dependency pins. The eleven formal targets encode finite Harris and inclusion–exclusion arguments, stochastic-order algebra and the frontier guarantee. The continuous-time MSC realization is proved in the paper. All eleven targets remain `sorry`, and Lean and Comparator execution were deferred as requested.

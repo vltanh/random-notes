@@ -1,0 +1,24 @@
+{
+  "challenge_module": "PartialCover.Challenge",
+  "solution_module": "PartialCover.Solution",
+  "theorem_names": [
+    "PartialCoverDraft.product_measure_harris",
+    "PartialCoverDraft.associated_block_product",
+    "PartialCoverDraft.exact_block_inclusion_exclusion",
+    "PartialCoverDraft.topology_free_product_improves",
+    "PartialCoverDraft.rank_dominated_product",
+    "PartialCoverDraft.coupled_count_recursion",
+    "PartialCoverDraft.count_order_after_merge",
+    "PartialCoverDraft.paired_root_factor_monotone",
+    "PartialCoverDraft.paired_root_factor_is_union",
+    "PartialCoverDraft.frontier_retains_worst",
+    "PartialCoverDraft.partial_topology_improves"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

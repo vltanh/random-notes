@@ -1,0 +1,13 @@
+{
+  "id": "mcnulty2026.1--answer--mcnulty2026.1-partial-topology-cover",
+  "question_id": "mcnulty2026.1",
+  "answer_id": "answer--mcnulty2026.1-partial-topology-cover",
+  "type": "resolution",
+  "scope": "Gives a strictly sharper cover guarantee from rooted clade constraints under the original independent-locus multispecies coalescent model and exact gene trees. It extends to specified lower edge lengths and stays valid for each binary refinement, using sufficient within-edge completion events.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

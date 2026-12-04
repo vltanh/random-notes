@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Bipartition cover guarantees from partial species trees}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A gene-tree collection covers a species tree when every species split is
+present at some locus. McNulty's topology-free bound uses a sufficient
+within-branch coalescence event and a union bound over missing splits.
+Under the same multispecies coalescent model these sufficient events,
+including their multi-locus unions, are positively associated. This gives
+a stronger product lower bound and exact count recursions to improve it
+with small blocks of splits. We minimize the product bound over all binary
+refinements of a partially resolved rooted tree by a subset dynamic
+program with stochastic-order pruning. In an exact six-taxon example,
+knowing only the two root clades reduces the 90 percent sufficient budget
+from seven loci to five.
+\end{abstract}
+
+\section{Setting and the published bound}
+
+Let \(T\) be a rooted binary species tree on \(k\) labeled taxa, with at least
+four taxa for a nontrivial cover problem. Sample one gene lineage per taxon
+at each of \(N\) independent loci under the same multispecies coalescent
+(MSC). Branch lengths are in coalescent units. The cover event is that each
+of the \(k-3\) nontrivial unrooted splits of \(T\) occurs in at least one
+of the gene trees. This is the event in Uricchio, Warnow and
+Rosenberg~\cite[definition in Results and Lemma 1]{uricchio} and
+McNulty~\cite[Sections 2.1--2.2]{mcnulty}. McNulty's discussion of
+overestimation and conclusion ask how to improve the guarantee when
+some of the species topology is known~\cite[Section 3.3 and Section 4,
+pp.~8--10]{mcnulty}.
+
+For a proper rooted clade with stem edge \(e\), let \(Y_e\) be its
+count of lineages at the upper end of that edge, before joining any sister
+population. Completion means \(Y_e=1\). A completed clade gives its
+unrooted split in the gene tree, since all its lineages coalesced before
+encountering any other lineage. For a split with two stem edges, which
+arises at a binary root with both daughters nontrivial, completion on
+either edge suffices. All other nontrivial splits have one such edge.
+These events supply a lower bound on bipartition cover. Coalescences in
+ancestral populations can also yield a matching split.
+
+Write \(t_0>0\) for a global minimum edge length, and \(w_m\) for McNulty's
+probability of completion at the stem of the recursively balanced
+\(m\)-taxon tree with every length \(t_0\). His theorem implies
+\[
+ \Pr(\mathrm{cover})\ge
+ \max\left\{0,1-\sum_{m=2}^{k-2}(1-w_m)^N\right\}.
+\]
+The proof combines a decreasing completion bound in descendant count
+with a caterpillar extremum for the descendant counts. The following
+product result uses the same completion criterion.
+
+\section{Positive association gives a product bound}
+
+Let \(K_t(a,b)\) be the Kingman probability of leaving \(b\) lineages
+after starting an edge with \(a\). For an internal vertex \(v\) with
+children \(l,r\), the count before the edge of \(v\) is \(Y_l+Y_r\).
+The transition on that edge uses \(K_{t_v}\); disjoint descendant populations
+are independent. A leaf has exiting count one.
+
+\begin{theorem}[Product and block bounds]\label{thm:associated}
+For each nontrivial split \(s\), let \(p_s\) be its one-locus completion
+probability, allowing either stem at the binary root. Then
+\begin{equation}
+ \Pr(\mathrm{cover})\ge
+ P(T,N):=\prod_s\bigl[1-(1-p_s)^N\bigr].\label{eq:product}
+\end{equation}
+For any partition \(\mathcal B\) of the splits, let \(p_B(N)\) be the
+probability that each split in \(B\) completes at some locus.
+Then \(\prod_{B\in\mathcal B}p_B(N)\) is a valid lower bound for cover.
+It is nondecreasing under coarsening of \(\mathcal B\).
+\end{theorem}
+
+\begin{proof}
+For each locus and species edge, take an independent \(U\sim\mathrm{Unif}(0,1)\).
+Generate the exit count by the quantile of \(K_t(a,\cdot)\) at \(U\) given
+entering count \(a\). The count is nondecreasing in \(U\), and it is
+nondecreasing in \(a\) by the stochastic monotonicity of Kingman's death
+chain. For example, couple chains with ordered counts to jump together
+at the smaller rate, with the excess rate assigned to the larger count;
+when the counts meet they have identical rates. Induction from the tips
+shows that each exiting count is nondecreasing in each uniform variable.
+Every completion event and every union or intersection used to express a
+locus or block cover is coordinatewise decreasing.
+
+Harris's product-measure inequality~\cite{harris} gives nonnegative
+covariance for two such indicators. In this application the elementary
+proof is to induct on the independent coordinates and condition on the
+last one. In one variable the covariance equals half the expected product
+of the two function increments between independent copies, and this is
+nonnegative for two functions monotone in the same direction. The
+conditional expectation functions preserve the direction. Applying this
+to each block and the intersection of preceding blocks proves the product
+lower bound; applying it to two blocks proves the coarsening claim.
+Independence across loci gives the singleton factor in
+Equation~\eqref{eq:product}.
+\end{proof}
+
+At the binary root with two nontrivial sides let \(p_l,p_r\) be the branch
+completion marginals. These stem events depend on disjoint populations and
+are independent. The root split has \(p_s=1-(1-p_l)(1-p_r)\), which contributes
+one factor \(1-[(1-p_l)(1-p_r)]^N\). When either side is a single taxon,
+this root split is trivial and contributes no factor.
+
+\paragraph{Topology-free improvement.}
+Select one representative edge for each nontrivial split, choosing the
+smaller root side whenever both root sides are nontrivial, as in
+McNulty~\cite[Section 2.1 and Lemma 2.1]{mcnulty}.
+Order the representative descendant counts as
+\(\alpha_1\le\cdots\le\alpha_{k-3}\). Lemma 2.1 implies
+\(\alpha_j\le j+1\), by applying the increasing-sum inequality to upper-tail
+indicators. By Lemma 2.8 and Theorem 2.9 the completion probability of the
+representative of size \(\alpha_j\) is at least \(w_{\alpha_j}\ge w_{j+1}\).
+Using both root sides only raises its completion probability. It follows that
+\begin{equation}
+ P(T,N)\ge P_0(k,t_0,N):=
+  \prod_{m=2}^{k-2}\bigl[1-(1-w_m)^N\bigr].
+ \label{eq:free}
+\end{equation}
+For \(0<t_0<\infty, N\ge1, k\ge5\), this is strictly above the clipped
+union bound. Each miss probability lies strictly between zero and one
+and there are at least two factors. The strict inequality follows by
+expanding two factors and using the elementary inequality
+\(1-\prod_i(1-x_i)\le\sum_i x_i\) for the rest. Equation~\eqref{eq:free}
+uses the published \(w_m\) and requires no additional species topology.
+
+\section{Exact block probabilities on a resolved tree}
+
+Let \(A\) be a subset of the splits of a block. Let \(E(A)\) be the union of
+their completion-witness edges, including both root stem edges if the
+root split lies in \(A\). Denote by \(q_A\) the one-locus probability
+that no edge in \(E(A)\) completes. Compute it in a postorder pass.
+At a vertex, convolve the two child count subprobabilities and pass
+their sum through \(K_{t_v}\). On a forbidden edge set its new
+mass at count one to zero. At the root multiply the remaining
+subprobability sums of the two children. The recurrence follows by
+conditioning on the two independent daughter states; the zeroing
+keeps precisely the paths on which no forbidden edge completed.
+The block probability is
+\begin{equation}
+ p_B(N)=\sum_{A\subseteq B}(-1)^{|A|}q_A^N,\label{eq:block}
+\end{equation}
+by inclusion--exclusion over the splits missed by every locus.
+With a precomputed kernel, an elementary pass takes \(O(k^3)\) arithmetic
+operations and the block uses \(2^{|B|}\) passes. Singleton blocks give
+Equation~\eqref{eq:product}; a single full block gives the exact probability
+that the collection covers all splits by these completion events.
+Theorem~\ref{thm:associated} permits multiplication of probabilities of small
+blocks even when some of their edges are nested.
+
+\section{Robust bounds from partial topology}
+
+Now the known clades are given as a rooted tree with some multifurcating
+vertices. Its admissible topologies are all rooted binary refinements
+that preserve its clades. Distinct unresolved vertices may be refined
+independently. Each known proper clade may have a specified lower stem
+length, at least \(t_0\). Additional edges introduced by a resolution have
+lower length \(t_0\). Allowing any branch lengths above these bounds
+includes the uncertainty contemplated by the case of a common minimum.
+
+Use the lower length on each edge in the calculation. A longer edge
+gives a stochastically smaller count when the input is fixed. In the
+quantile construction one may therefore use the same uniforms on a fixed
+refinement to couple every admissible length assignment with the
+minimum-length calculation. Every completion probability, and every
+completion-cover event, is at least as large for the longer assignment.
+If additional time constraints preclude simultaneous attainment of all
+length minima, the calculation remains a lower bound by the same coupling.
+
+\begin{theorem}[Minimum over binary refinements]\label{thm:refine}
+Given the partial topology, edge lower lengths and \(N\), a subset
+dynamic program computes the minimum of \(P(T,N)\) over its binary
+refinements with those lengths and one attaining refinement. The minimum is
+a valid cover guarantee for all admissible topologies and lengths. It is
+at least \(P_0\), and cannot decrease when further clades or stronger
+edge lower lengths are supplied.
+\end{theorem}
+
+\begin{proof}
+Represent a refined subtree by a pair \((F,c)\). Here \(F\) is its exit
+count law after the stem and \(c\) is the product of cover factors strictly
+below the stem. A leaf has \((\delta_1,1)\). For compatible child pairs
+\((F_l,c_l),(F_r,c_r)\), define
+\[
+ F=(F_l*F_r)K_{t_v},\qquad
+ c=c_lc_r\,a(F_l)\,a(F_r),
+\]
+where \(a(F)=1-(1-F(1))^N\) on a nontrivial child edge, and \(a(F)=1\)
+on a tip edge. The root combines the children's products with the
+single factor for the root split or with one when the split is trivial.
+This accounts for every distinct nontrivial unrooted split once.
+
+At an unresolved vertex with \(d\) known children, keep a table for each
+nonempty subset of these children. A singleton starts with the child's
+own profiles. For a larger subset consider every unordered bipartition
+into two nonempty proper subsets and every pair of child profiles.
+This realizes every compatible rooted binary grouping. Each merged
+profile corresponds to a real refinement; retain a witnessing topology.
+
+For the same subset, discard profile \((F',c')\) if another available
+profile \((F,c)\) has \(F\ge_{\mathrm{st}}F'\) and \(c\le c'\).
+In any context, replacing the discarded profile with this one keeps
+the exit law stochastically larger, since convolution with an
+independent count and the Kingman transition preserve stochastic order.
+Every ancestor completion probability and every factor involving
+the replacement decreases or stays equal. At the root the paired
+completion factor is nondecreasing in each completion probability.
+The replacement therefore gives an equally adverse or worse
+guarantee in the full context. This proves that pruning retains at
+least one optimum. Take the minimum at the root. Validity and the
+bound by \(P_0\) follow from Theorem~\ref{thm:associated} and
+Equation~\eqref{eq:free}. Additional information eliminates some admissible
+refinements or increases their lower-length completion probabilities.
+\end{proof}
+
+For a vertex of degree \(d\), the number of subset-split pairs is
+\(O(3^d)\) before profile pairing. If the largest stored frontier has
+\(L\) profiles per subset, the number of pair candidates at that vertex
+is \(O(3^d L^2)\). A kernel convolution takes \(O(k^2)\)
+arithmetic operations, and a dominance comparison takes \(O(k)\)
+using cumulative counts. A linear scan of the stored frontier per
+candidate suffices. The worst-case frontier size can grow with the
+number of refinements. The procedure computes an exact bound; it uses
+local unresolved degrees and repeated distributions to reduce the search.
+With rational values of \(e^{-t_v}\) the reference implementation uses
+exact arithmetic. Kingman rates are integers, so entries of
+\(K_{t_v}\) are polynomials in \(e^{-t_v}\), obtained by first-death
+conditioning.
+
+\section{An exact example and relation to prior work}
+
+Take six tips and \(t_0=\log 2\). The published union bound first reaches
+\(0.9\) at seven independent loci. The minimum of the associated product
+over all rooted binary trees also reaches \(0.9\) at seven loci. Now
+specify that the two root children contain three tips each, without
+resolving either triple. The robust product becomes
+\(1076097855802014903/1152921504606846976\) at five loci, about \(0.9334\);
+it is below \(0.9\) at four loci. The completion probabilities of both
+three-tip root sides are used. This gives a strict gain from partial
+topology at unchanged branch lengths and confidence.
+
+The accompanying checks compare the count kernel with a spectral formula.
+They also independently enumerate locus count assignments on 1,065 fully
+resolved species trees and compare the subset-frontier minima with 2,502
+candidate refinements. Exact full-block calculations agree with direct
+enumeration of completed split masks. The tests use synthetic inputs.
+
+Uricchio et al.~\cite[Discussion]{uricchio} point out that exact
+monophyly probabilities can give exact individual split marginals when
+the species topology and lengths are fixed. Mehta, Bryant and Rosenberg
+compute these monophyly probabilities~\cite[Equations 1--4]{mehta}.
+Their observables include ancestral events beyond our within-edge completion
+witnesses. The product and block bounds above use monotone completion
+events to handle simultaneous coverage over independent loci. The
+refinement result optimizes a valid finite-sample lower bound with an
+unresolved species topology. The exact probability of actual coverage
+by all possible genealogical histories can be larger.
+
+\paragraph{Credits.}
+Zachary McNulty posed the partial-topology question. The-Anh Vu-Le directed
+the research. OpenAI Codex assisted with the proof development, source review,
+implementation, verification and Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{mcnulty}
+Z. McNulty. An Improved Bipartition Cover Bound for the Multispecies
+Coalescent Model. arXiv:2604.09509v2, July 28, 2026.
+\href{https://arxiv.org/abs/2604.09509v2}{Primary preprint}.
+\bibitem{uricchio}
+L. H. Uricchio, T. Warnow and N. A. Rosenberg.
+An analytical upper bound on the number of loci required for all splits
+of a species tree to appear in a set of gene trees.
+\emph{BMC Bioinformatics}, 17(Suppl 14):417, 2016.
+\href{https://doi.org/10.1186/s12859-016-1266-4}{doi:10.1186/s12859-016-1266-4}.
+\bibitem{harris}
+T. E. Harris. A lower bound for the critical probability in a certain
+percolation process. \emph{Proceedings of the Cambridge Philosophical Society},
+56:13--20, 1960. \href{https://doi.org/10.1017/S0305004100034241}{Primary paper}.
+\bibitem{mehta}
+R. S. Mehta, D. Bryant and N. A. Rosenberg.
+The probability of monophyly of a sample of gene lineages on a species tree.
+\emph{PNAS}, 113:8001--8008, 2016.
+\href{https://doi.org/10.1073/pnas.1601074113}{doi:10.1073/pnas.1601074113}.
+\end{thebibliography}
+\end{document}
