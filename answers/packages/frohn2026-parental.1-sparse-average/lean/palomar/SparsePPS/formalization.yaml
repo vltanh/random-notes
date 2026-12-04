@@ -1,0 +1,59 @@
+version: v0.4
+project:
+  name: Average quality of parental parsimony bounds under sparse random insertions
+  description: Native LP elimination and finite expected score bounds at depth one.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  - q-bio.PE
+  msc2020:
+  - '90C10'
+  - 92D15
+sources:
+- title: Average quality of parental parsimony bounds under sparse random insertions
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Mathematical proofs and exact finite-model checks accompany the statements.
+- title: The parental parsimony problem on binary, tree-child phylogenetic networks
+  authors:
+  - Martin Frohn
+  type: preprint
+  location: SSRN 7070483, Formulation 1, Algorithm 2 and section 5
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Five unfinished theorem statements. Lean compilation and Comparator are deferred.
+  sorry_count: 5
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, mathematical proofs, independent finite checks, and draft Lean.
+fidelity:
+  divergences: The native statements use rational masses. The average result states the finite conditional-moment transfer, with the insertion, Algorithm 2 locality and height estimates supplying the hypotheses in the paper.
+review:
+  status: unreviewed
+theorems:
+- id: exact_elimination
+  lean: SparsePPSChallenge.exact_elimination
+- id: half_integral_optimum
+  lean: SparsePPSChallenge.half_integral_optimum
+- id: additive_bound
+  lean: SparsePPSChallenge.additive_bound
+- id: one_hybrid_sharp
+  lean: SparsePPSChallenge.one_hybrid_sharp
+- id: average_transfer
+  lean: SparsePPSChallenge.average_transfer

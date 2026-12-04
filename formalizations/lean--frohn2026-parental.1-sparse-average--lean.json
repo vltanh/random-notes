@@ -1,0 +1,26 @@
+{
+  "id": "lean--frohn2026-parental.1-sparse-average--lean",
+  "target_type": "answer",
+  "target_id": "answer--frohn2026-parental.1-sparse-average",
+  "package": "answers/packages/frohn2026-parental.1-sparse-average/lean",
+  "declarations": [
+    "SparsePPSChallenge.exact_elimination",
+    "SparsePPSChallenge.half_integral_optimum",
+    "SparsePPSChallenge.additive_bound",
+    "SparsePPSChallenge.one_hybrid_sharp",
+    "SparsePPSChallenge.average_transfer"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Five unfinished statements cover exact fractional elimination, half-integrality, the additive bound, its sharp example, and finite expectation transfer. Lean compilation and Comparator are deferred."
+}

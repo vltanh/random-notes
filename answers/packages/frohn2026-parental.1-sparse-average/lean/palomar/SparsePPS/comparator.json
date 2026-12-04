@@ -1,0 +1,18 @@
+{
+  "challenge_module": "SparsePPS.Challenge",
+  "solution_module": "SparsePPS.Solution",
+  "theorem_names": [
+    "SparsePPSChallenge.exact_elimination",
+    "SparsePPSChallenge.half_integral_optimum",
+    "SparsePPSChallenge.additive_bound",
+    "SparsePPSChallenge.one_hybrid_sharp",
+    "SparsePPSChallenge.average_transfer"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Average quality of parental parsimony bounds under sparse random insertions}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the binary-character, reticulation-depth-one case of Frohn's random insertion experiment. The native parental parsimony LP has additive error at most the number of reticulations, even though its worst-case multiplicative gap is unbounded across this class. We give an exact half-integral elimination of the LP to the ordinary tree above the reticulations. We bound the paper's approximation scheme by isolating the unchanged Fitch computations. Under the pinned simulator's ideal birth--death and insertion draws, both expected relative errors are $O(r\log n/n)$ for $r\le n/8$ requested insertions. The topology proof handles the simulator's retention of extinct tips. Exact finite laws for one insertion check the reductions.
+\end{abstract}
+
+\section{Model and result}
+Frohn's computational study asks for an average-case analysis of the native LP and ApproxPPS \cite[\S5, p.~17]{frohn}. We consider binary labels sampled independently and uniformly at the original leaves. The random network process starts with a rooted binary tree, then repeatedly proposes ordered pairs of distinct current vertices uniformly. A valid pair $(u,v)$ subdivides the two incoming arcs of $u,v$ and directs a new arc from the first subdivision to the second. It must preserve binary tree-child structure and reticulation depth at most one. We use the precise acceptance rules of \texttt{genTreeChildNet.py} in the pinned repository \cite{code}, including its prohibition on a preexisting $u\to v$ arc. Each of the $r$ requests tries at most $10{,}000$ independent proposals, as in the generator. An unsuccessful request makes no change. Taking uniform accepted pairs whenever any valid pair exists also satisfies the bounds below.
+
+For the initial tree the pinned generator calls \texttt{ngesh.gen\_tree} with birth rate $1$, death rate $0.5$, and \texttt{num\_leaves} set to $n$. Ngesh 1.2.1 uses binary speciation and retains extinct tips by default. Its \texttt{num\_leaves} parameter counts all tips and the current attempt is discarded if at most two are extant when the target count is reached. We thus use the ideal distribution from repeated independent attempts at the accepted birth--death experiment, retaining all tips. We also treat an ordinary Yule tree as an alternative initial topology. The results concern independent ideal draws. The finite pseudorandom seed distribution is outside the model. Ngesh distinguishes its all-tip stopping rule from its optional extant-lineage pruning \cite{ngesh}.
+
+Write $I,L,A$ for the exact integer score, the native LP score and the score of Frohn's SSRN Algorithm~2 on the resulting instance. For any of the scores below define relative error to be zero when $I=0$, and otherwise use denominator $I$, as in the source. Our use of ApproxPPS refers to the paper algorithm and its allowed tie choices.
+
+\begin{theorem}[Sparse-insertion mean errors]\label{thm:average}
+For an initial tree with a distribution of height $H$ independent of the subsequent draws, and $n\ge8$, $0\le r\le n/8$,
+\begin{align*}
+ \mathbb{E}\!\left[\frac{I-L}{I}\right]
+   &\le \frac{16r+80r\,\mathbb{E}H}{n},\\
+ \mathbb{E}\!\left[\frac{A-I}{I}\right]
+   &\le \frac{16r(8\mathbb{E}H+28)+80r\,\mathbb{E}H}{n}.
+\end{align*}
+In particular, both errors are $O(r\log n/n)$ for the all-tip Ngesh law above and for the Yule law. The first statement applies to exactly the native formulation and the second to Algorithm~2 with binary characters.
+\end{theorem}
+
+\section{Exact depth-one elimination and an additive LP bound}
+The \emph{upper tree} consists of the vertices with no reticulation on any root path to them. Each of its vertices has a tree-only path to an original leaf, by the tree-child property. Its leaves are original leaves and its remaining vertices may have just one upper child. The deleted components each consist of a reticulation and a pendant child tree, are disjoint, and each has two parents in the upper tree. Write $F$ for the ordinary Fitch parsimony score on the upper tree with its surviving labels. Unary vertices may be retained.
+
+In the native LP, write $p_v$ for the indicator mass of state one. The cardinality constraints force total state mass exactly one at every upper vertex: the root mass is at most one and cannot rise along an upper edge, while a tree-only path to a leaf forces at least one. Fix $p_v$ at the observed upper leaves. For each reticulation $h$, let $B_h\subseteq\{0,1\}$ be the states observed in its pendant leaves and $u_h,v_h$ its two parents.
+
+\begin{theorem}[Fractional elimination]\label{thm:elimination}
+The native LP optimum is the minimum, for $p_v\in[0,1]$ on all free upper vertices, of
+\begin{equation}
+ \sum_{u\to v\text{ upper}} |p_u-p_v|
+ +\sum_h \bigl( [1\in B_h](1-p_{u_h}-p_{v_h})_+
+                   +[0\in B_h](p_{u_h}+p_{v_h}-1)_+\bigr).
+ \label{eq:objective}
+\end{equation}
+Its integer counterpart minimizes the same expression over $p_v\in\{0,1\}$. A fractional minimizer has every coordinate in $\{0,1/2,1\}$. For any such network with $j$ reticulations,
+\[
+ F\le L\le I\le F+j.
+\]
+The bound $I-L\le j$ is attained for $j=1$ on a normal level-one network.
+\end{theorem}
+\begin{proof}
+Since each upper vertex has total mass one, its native charge toward a single upper child, including a leaf, equals $|p_u-p_v|$ at optimum. For a state $s$ observed below $h$, pick one leaf carrying $s$ and telescope the relaxed cost inequalities for $s$ along its path starting at $h$. Total charge for this state is at least its positive deficit from the combined mass of $s$ at the two parents. For two observed states these lower bounds use distinct native columns and distinct leaf rows. The sum is attained by setting exactly the observed-state indicators at $h$ and all its nonleaf descendants. The two parental masses sum to two, which suffices for the activation cardinality rows. The same construction with binary masses proves the integer identity and realizes each upper assignment. This fractional elimination extends the related integer reduction \cite{signed}.
+
+Split the free cube by the planes $p_u=p_v$ and $p_u+p_v=1$ appearing in the objective. On each closed cell the objective is linear and has a minimizing vertex. At a vertex the active equations express each component's variables as $t$ or $1-t$. A component is either pinned by a cube endpoint or by a fixed leaf, or contains a parity contradiction forcing $t=1/2$. With neither, it has a free simultaneous perturbation and the point is not a vertex. This proves half-integrality.
+
+The upper-tree objective on its own has fractional minimum $F$: threshold all $p_v$ at one common uniform value. Expected integer cost is the fractional sum, since the probability of disagreement is $|p_u-p_v|$ on each edge. The original LP is at most its integer optimum. For a Fitch-optimal upper assignment, the penalty in (\ref{eq:objective}) is at most one per reticulation. This gives the displayed inequalities.
+
+For equality, use a root whose children $u,v$ both parent one reticulation. Give $u,v$ each an ordinary child that roots a cherry with leaf states $0,1$, and give the reticulation a child rooting a third such cherry. Both upper cherries cost one each. Setting all free upper variables to $1/2$ gives $L=2$. Equal parental states in an integer solution cost one at the reticulation, and unequal parental states require at least one change on the path between them through the root. Thus $I=3$.
+\end{proof}
+
+\section{An additive bound for the paper approximation}
+Let $K$ be the number of vertices on the union of the upper paths from the root to every parent of a reticulation, and let $j$ be the number of reticulations. For $j=0$ use $K=0$.
+\begin{lemma}[Unchanged Fitch subtrees]\label{lem:approx}
+For the binary-character algorithm from the source,
+\[
+ 0\le A-I\le \min\{I,4K+12j\}.
+\]
+For a network obtained by at most $r$ valid insertions in a tree of height $H$,
+$K\le 2r(H+2)$.
+\end{lemma}
+\begin{proof}
+The bound by $I$ follows from Proposition~3 of \cite{frohn}. To obtain the second bound, call an upper subtree hanging off the union of parent paths an upper fringe. Each is an ordinary tree whose internal edges persist through Algorithm~2. Its bottom-up sets come from exactly the ordinary Fitch rules in lines 7--14 of Algorithm~1, invoked by line 9. Shrinking the set of a fringe root in lines 19--20 selects a state already in its Fitch set. The resolve procedure also selects from a child's current set, matching the parent if possible. It preserves singleton choices. This is Fitch backtracking, including any early backtracking initiated at a singleton, since no later choice can alter an already resolved state. Hence the internal cost of each fringe equals its free-root minimum for every permitted choice. That sum lower-bounds $I$ by the same restriction to the upper tree used in Theorem~\ref{thm:elimination}.
+
+Every lower pendant tree is either monochromatic or split by its two observed states in Algorithm~2, lines 3--5. In the latter case the two retained child trees in the reticulation extension are monochromatic. There is no change on their internal edges because the tree propagation and subsequent resolution preserve their singleton sets. The reticulation graph edits in lines 15--18 and 33--45 only affect the attachments of these trees, the attachments of upper fringes, and the ancestral vertices and auxiliary vertices of the reticulation extensions. In particular an upper fringe contains neither a reticulation parent nor a vertex introduced in the extension. None of these edits alters its internal tree.
+
+Contract each upper fringe and each monochromatic lower tree to a boundary vertex in the displayed extension, keeping edge subdivisions for counting. There are at most $2K$ upper fringe boundaries and $2j$ lower boundaries. The other vertices come from the $K$ upper path vertices, at most $j$ original reticulations and at most four additional vertices per reticulation from the two extension types in \cite[(i)--(iii), Fig.~6]{frohn}; this is an upper count even if a lower root has already been counted as a boundary. Edge deletions, endpoint switches, and suppression do not increase the vertex count, and the final displayed extension is a tree. Thus at most $3K+7j$ possible changes remain outside the contracted interiors, and in particular at most $4K+12j$. The parental score of the recovered solution is bounded by the score of this displayed extension, as in inequality (1) in the source. For $j=0$ the ordinary algorithm is Fitch itself.
+
+Every upper parent path follows the original tree, with inserted subdivisions, since it cannot traverse a reticulation. The union of at most $2j$ such paths uses at most $2j(H+1)$ original vertices and at most $2j$ new vertices, giving the claimed bound.
+\end{proof}
+
+\section{Random insertions and independently labelled leaves}
+Let $m$ be the number of leaves remaining in the upper tree. We first show that
+\begin{equation}
+ \Pr(m<n/2\mid T) \le 80rH/n
+ \label{eq:prob}
+\end{equation}
+for each initial tree $T$ of height $H$. Before the first request taking $m$ below $n/2$, the accepted ordered pairs include every pair of distinct upper leaves except those in which the receiver has a reticulation sibling. At most $2r$ upper leaves can have such a sibling, since there are at most $2r$ parents of reticulations. Eligible upper-leaf pairs satisfy the other rules, and the insertion can put only its recipient leaf at depth one. Thus there are at least $(m-1)(m-2r)\ge n^2/16$ valid ordered pairs. Conditional on an acceptance the distribution is uniform over this set of all valid pairs: each trial independently proposes uniformly and the earlier rejections do not favor any valid pair. A finite cap adds a failure event. Since the graph has at most $2n+2r-1$ vertices, the conditional probability of any specified receiving vertex, including the possibility of no successful insertion, is at most $40/n$.
+
+An accepted receiver belongs to the original tree. A previous receiving subdivision is a reticulation and excluded by indegree, and a previous donor subdivision has an old reticulation below it, so inserting just above it violates the depth cap. These reticulation descendants persist after subdivisions. A receiving original vertex $v$ removes at most the number $k_v$ of original leaves below it from the upper tree. All upper paths stay on the original tree and its subdivisions. The sum of $k_v$ over nonroot original vertices is the sum of depths of all original leaves, at most $nH$. Before the first crossing, the expected number lost per request is therefore at most $40H$. Stop counting losses after crossing. The expected stopped loss is at most $40rH$. On the crossing event stopped loss is more than $n/2$, giving (\ref{eq:prob}).
+
+In any upper tree on $m$ leaves, construct $k=\lfloor m/2\rfloor$ disjoint leaf pairs whose paths are edge-disjoint. Process up from the leaves, pairing two available leaves whenever they reach the same node and otherwise passing along a single unmatched leaf. Each edge carries at most one unmatched leaf and is used in at most one completed pair. An opposite-state pair contributes at least one to $F$. Conditional on the full network, the number $X$ of such pairs with different labels has distribution $\mathrm{Binomial}(k,1/2)$ and $I\ge F\ge X$. Consequently
+\[
+ \mathbb{E}\!\left[\frac{1}{\max(1,X)}\right]
+  \le 2\mathbb{E}\!\left[\frac{1}{1+X}\right]
+  = \frac{4(1-2^{-(k+1)})}{k+1}.
+\]
+When $m\ge n/2$, this is at most $16/n$. Conditional on such a network, Theorem~\ref{thm:elimination} and Lemma~\ref{lem:approx} give expected relative errors at most $16r/n$ and $16r(8H+28)/n$, respectively. On the remaining event both relative errors are at most one. Averaging over the initial tree and using (\ref{eq:prob}) proves the finite inequalities in Theorem~\ref{thm:average}.
+
+\section{Height of the all-tip birth--death topology}
+\begin{lemma}[Simulator height]\label{lem:height}
+The ideal Ngesh stopping law above has $\mathbb{E}H=O(\log n)$. The same bound holds for a Yule tree.
+\end{lemma}
+\begin{proof}
+At each event, birth has probability $2/3$, death probability $1/3$, and the lineage is uniform among the extant tips. Extend the event word formally past extinction so it is an infinite independent word. Write $D_b$ for the number of death symbols before birth number $b$. It is a sum of $b$ independent geometric failure counts. Put $a=(10/9)(5/6)^{3/4}<1$. The moment generating bound using $\mathbb E[(6/5)^{D_b}]=(10/9)^b$ gives
+$\Pr(D_b>3b/4)\le a^b$.
+
+Let $S$ mean the attempt is accepted. On survival of the count walk it reaches $n-1$ births, and the late extant-count filter holds when $D_{n-1}\le3(n-1)/4$ and $n\ge8$. Survival forever from one lineage in this biased random walk has probability $1-(1/3)/(2/3)=1/2$, by the elementary gambler's-ruin formula applied to upper barriers and letting the barrier grow. Thus $\Pr(S)\ge1/2-a^{n-1}$, at least $1/4$ for large $n$. Conditional on $S$, the probability that $D_b>3b/4$ for any $b\ge B$ is at most $4a^B/(1-a)$. All conditioning here uses only the birth--death word, so lineage choices remain uniform among the active tips.
+
+For a fixed good word, track $W=\sum_x2^{d(x)}$ over all tips, living and extinct. After at most $B$ births, $W\le(B+1)2^B$. At birth $b$ an active tip of depth $d$ is replaced by two of depth $d+1$, increasing $W$ by $3\cdot2^d$. Before this birth the number of active tips is $b-D_b\ge b/4$ for $b\ge B$. Conditional on the current tree and the word the expected increase is at most $12W/b$. Death marks a tip and leaves $W$ unchanged. Multiplying the growth factors bounds $\mathbb{E}[W\mid\text{word}]$ by $(B+1)2^B e^{12}n^{12}$. Take $B=\lceil4\log(n)/(-\log a)\rceil$. On good words, $H\le\log_2 W$ and Jensen's inequality give an $O(\log n)$ bound. On bad words $H\le n-1$, and their contribution is $O(n a^B)$. If $B$ exceeds the number of births the same estimate follows from $H\le B$. The Yule case uses the same calculation with $D_b=0$ and no conditioning. The retained dead tips contribute to the height, and their extinction events affect the number of active tips available for each birth.
+\end{proof}
+
+\section{Finite exact checks}
+The implementation visits the possible birth and death choices with rational weights, conditioning on at least three surviving lineages when it reaches the all-tip target. For one accepted insertion it averages over all valid ordered pairs and all binary tip labels, using Theorem~\ref{thm:elimination}. The same calculation can use the Yule shape law. The exact mean LP deficit for the ideal Ngesh model is $1/16$ for both $n=3$ and $n=4$ and $283211/7551360$ for $n=5$. The corresponding probabilities of a positive deficit are $1/8$, $109/550$, and $817687/6607440$. These are the retry-to-acceptance values; a capped unsuccessful single insertion instead leaves a tree and introduces no deficit. At $n=5$ the Yule expectation is $469/12160$, showing the relevance of the retained-tip convention even on a small tree. The tests also compare the reduced problems with the native integer and LP rows, including the sharp one-reticulation example. The asymptotic bounds do not give a full distribution for the original study's denser insertions, other alphabets, or greater depth.
+
+\begin{thebibliography}{9}
+\bibitem{frohn} M. Frohn. The parental parsimony problem on binary, tree-child phylogenetic networks. \href{https://doi.org/10.2139/ssrn.7070483}{SSRN 7070483}, Algorithms 1--2, Proposition 3, Formulation 1 and \S5.
+\bibitem{code} M. Frohn. ApproxPPS, \href{https://github.com/mfrohn/ApproxPPS/tree/46cc7421620648e0501fd599a7c6f9b7531d5b61}{source revision \texttt{46cc74216206}}, particularly \texttt{genTreeChildNet.py} and \texttt{bpps\_model\_LP.mos}.
+\bibitem{ngesh} T. Tresoldi. Ngesh, a Python library for synthetic phylogenetic data. \emph{J. Open Source Software} 6 (2021), 3173. \href{https://doi.org/10.21105/joss.03173}{Article}; \href{https://pypi.org/project/ngesh/1.2.1/}{pinned release 1.2.1}, \texttt{src/ngesh/random\_tree.py}.
+\bibitem{signed} Formal Phylogenetics research draft. Parental parsimony as signed metric labeling at reticulation depth one. \href{https://github.com/vltanh/phylogenetics-open-questions/pull/1961}{Draft PR \#1961}.
+\end{thebibliography}
+\end{document}

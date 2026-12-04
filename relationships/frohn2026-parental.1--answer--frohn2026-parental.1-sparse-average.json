@@ -1,0 +1,17 @@
+{
+  "id": "frohn2026-parental.1--answer--frohn2026-parental.1-sparse-average",
+  "question_id": "frohn2026-parental.1",
+  "answer_id": "answer--frohn2026-parental.1-sparse-average",
+  "type": "partial_answer",
+  "scope": "Proves vanishing expected relative errors in the sparse binary depth-one regime under the ideal all-tip source generator and accepted ordered insertions. It treats the native LP and the paper’s Algorithm 2. Denser regimes, higher depth and larger alphabets remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}
