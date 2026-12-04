@@ -1,0 +1,61 @@
+version: v0.4
+project:
+  name: Identifying the hybrid component of a cycle from pairwise coalescence-time cutoffs
+  description: Dated single-cycle orientation, independent-rate identifiability, and finite trimmed estimation.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - q-bio.PE
+  - math.ST
+  msc2020:
+  - 92D15
+  - 62G05
+sources:
+- title: Identifying the hybrid component of a cycle from pairwise coalescence-time cutoffs
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript includes a source crosswalk and executable examples.
+- title: "BROOQS: Quartet-based Resolution of Level-1 Hybridization Cycles without Tests of Symmetry"
+  authors:
+  - Shayesteh Arasti
+  - Siavash Mirarab
+  type: preprint
+  location: October 26 2026 revision, sections 2.2.2 and 4
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Six draft statement targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, mathematical proofs, exact and probabilistic synthetic checks, and Lean drafting.
+fidelity:
+  divergences: The statements start from the parental-route lower endpoints and dated cycle paths. The extension using published normal-network reconstruction and empirical gene-tree path extraction are recorded in the paper.
+review:
+  status: unreviewed
+theorems:
+- id: route_cutoff
+  lean: HybridCutoffChallenge.route_cutoff
+- id: exact_decode
+  lean: HybridCutoffChallenge.exact_decode
+- id: tolerant_decode
+  lean: HybridCutoffChallenge.tolerant_decode
+- id: rate_ratio_identifiability
+  lean: HybridCutoffChallenge.rate_ratio_identifiability
+- id: trimmed_bound
+  lean: HybridCutoffChallenge.trimmed_bound
+- id: sample_bound
+  lean: HybridCutoffChallenge.sample_bound

@@ -1,0 +1,17 @@
+{
+  "id": "brooqs.5--answer--brooqs.5-hybrid-cutoff",
+  "question_id": "brooqs.5",
+  "answer_id": "answer--brooqs.5-hybrid-cutoff",
+  "type": "partial_answer",
+  "scope": "Solves population hybrid orientation for every positive dated single cycle of known order and any placement of the root, including a shortcut. Identifies the cutoff ratios under an independent positive locus-wide rate multiplier of unknown law. Gives finite-data trimming guarantees for calibrated observations or a positive lower rate endpoint. Finite recovery for arbitrary unknown rate laws, within-locus clock variation and general multi-blob inference remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

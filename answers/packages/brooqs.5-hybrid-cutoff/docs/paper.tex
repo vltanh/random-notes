@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\essinf}{ess\,inf}
+\DeclareMathOperator{\Bin}{Bin}
+\title{Identifying the hybrid component of a cycle from pairwise coalescence-time cutoffs}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a dated network with one positive reticulation cycle and a known cyclic order, we identify the hybrid component from lower endpoints of pairwise gene coalescence-time distributions. This covers every placement of the root, including four-component cycles in which the source itself is a parent of the hybrid. We show that ratios of the latent endpoints remain identifiable under an arbitrary independent positive locus-wide rate multiplier. An order-statistic estimator gives a finite-locus bound in calibrated units and in a restricted rate-variation setting, including bounded measurement errors and a fixed number of adversarially corrupted loci.
+\end{abstract}
+
+\section{Data and scope}
+BROOQS resolves circular order from quartet topology frequencies but uses an optional log-distance variance heuristic for four-cycle orientation. Arasti and Mirarab's \S2.2.2, pp.~9--10, compares three representatives after excluding a known root component. Their Discussion, p.~20, asks for a more robust rule when gene tree branch lengths are given, particularly with rate variation across loci \cite{brooqs}. We use branch lengths of the sampled genealogies, with a clock within each locus. The observations may be unrooted weighted gene trees. With contemporaneous leaves, half the leaf-to-leaf tree distance equals the coalescence time in the locus's clock units.
+
+Fix \(d\ge4\) and a cyclic order of the \(d\) labeled components. The network has one binary level-one cycle, formed by two directed paths from a source \(s\) to a hybrid vertex \(h\). Its remaining attachments are trees. Every labeled component has one contemporaneous representative. All time intervals on edges are strictly positive. Both inheritance probabilities are positive. The standard NMSC runs a Kingman coalescent in each population, with a positive constant pair rate on each edge and in the ancestral root population. Calendar times increase backwards. Coalescence times are iid across loci and may be dependent across pairs within each locus.
+
+The source is either in the interior of a semidirected cycle edge joining two nonhybrid vertices, or is a labeled nonhybrid cycle vertex \(A\) whose attached component contains the network root. In the first case neither \(s\) nor any vertex above it has a sampled component outside the cycle. In the second case the representative in \(A\) joins the common ancestral route from the cycle at an age \(a_A>t_s\). This canonical description results from retaining one representative per tree attachment, omitting the ancestral stem above their common population, and preserving all relevant population boundaries. The decoder infers the root entry pattern.
+
+Let \(T_{ij}\) be the gene MRCA time for a pair of different labels and \(\ell_{ij}=\essinf T_{ij}\). Agreeing with GLASS and Maximum Tree for species trees, minima are estimates of the first population-sharing time \cite{glass,mt}. Conditional on which parent the hybrid lineage chooses, the sampled lineages follow only the population edges of that parental tree. The original population boundaries and rates still apply. This is the single-lineage case of the parental-history representation \cite{zhu}, also used in the proof of Allman et al.\ Proposition~24 \cite{allman}. A pair that lacks the hybrid has the same ancestry along the two parent choices. More generally, conditional on any parental choice of positive probability, the lower endpoint is the age of the first population in which the two lineages are together. They cannot coalesce earlier, and a pair rate bounded below by a positive constant gives positive probability in every right neighborhood of that age. Hence \(\ell_{ij}\) is the minimum of the two first-meeting ages. This uses the earliest support of the pairwise genealogical distribution.
+
+\section{Reading the endpoints}
+For any label set \(V\) with at least two elements, make the graph on \(V\) whose edges attain the largest \(\ell_{ij}\) in that set. Let its incident set consist only of the vertices contained in an edge.
+
+\begin{theorem}[Root-independent orientation]\label{thm:decode}
+The lower endpoints and the circular order identify the hybrid component \(h\) and whether the root enters through a sampled component. If it does, the endpoints also identify that component.
+\end{theorem}
+\begin{proof}
+If the source lies in an edge, each of its paths to \(h\) has at least one ordinary labeled vertex. Nonhybrid labels on different paths first meet at \(s\). Two ordinary labels on one path meet no later than the older of their two vertex ages, which is strictly below \(t_s\). For every ordinary vertex \(v\), the hybrid can choose the path containing \(v\), so \(\ell_{hv}=t_v<t_s\). Thus the global maximum graph is complete bipartite between the two nonhybrid path vertex sets. Its sole omitted label is \(h\).
+
+If the source is a labeled vertex \(A\), then \(\ell_{Aj}=a_A\) for all \(j\ne A\), because any of their parental lineages coalesces with \(A\) only from the common ancestral route above the source. All other endpoints are at most \(t_s<a_A\). The maximum graph is a spanning star with center \(A\). Remove that label and repeat the maximum test. If both paths from \(A=s\) to \(h\) have ordinary vertices, the complete bipartite maximum graph omits just \(h\), by the same reasoning as in the edge case.
+
+The remaining case is a path with no ordinary vertex, so \(s\to h\) is an edge. On the other path write its ordinary vertices in order toward \(h\) as \(v_1,\ldots,v_{d-2}\). Their ages strictly decrease. For two ordinary vertices, the endpoint is the age of the older one. For each \(v_k\), \(\ell_{hv_k}=t_{v_k}\) because its path is a possible parent route. Thus the new maximum graph is a spanning star at \(v_1\), and the unique minimum pair is \(\{h,v_{d-2}\}\). In the given circular order \(h\) is adjacent to \(A\) and \(v_{d-2}\) is not, since \(d\ge4\). This identifies \(h\). The observed patterns distinguish the three cases.
+\end{proof}
+
+The same statistic gives branch information. Once \(h\) is known, \(\ell_{hv}\) gives the age of each ordinary cycle vertex \(v\) other than the root-side source \(A\), if any. The source age is the bipartite maximum in the first or second case of the proof. Their differences recover the time lengths of the tree edges on the cycle whose endpoint ages are both visible. The endpoints do not locate the hybridization time within its permitted range. The third case leaves \(t_s\) outside this cutoff-based recovery.
+
+\section{Relation to shortest-distance network reconstruction}
+The identity \(d_{\min}(i,j)=2\ell_{ij}\) holds more generally for a finite dated binary NMSC network with one contemporaneous representative per leaf and positive path probabilities. Here \(d_{\min}\) is the minimum time length of a simple up-down path. Each such path consists of two disjoint ascending legs meeting at their peak, except for the shared peak. For either leaf, every parental choice along its leg has positive probability. The two legs remain in different populations until the peak. Their lineages then share an ancestral population and can coalesce arbitrarily soon. Conversely the first encounter of two ancestral lineages gives two such legs, so their eventual coalescence cannot precede the youngest possible peak. A time-weighted path with peak age \(t\) has length \(2t\).
+
+Bordewich et al.\ Theorem~2.3 reconstructs every equidistant normal network from its exact shortest-distance matrix, up to their weight equivalence, in cubic time \cite{bordewich}. Therefore the normal-network population reconstruction from calibrated cutoffs follows from that theorem. Their input describes a model-derived network distance. Here the observed input consists of gene tree times, and the first-meeting argument links the two. Our third orientation case has a shortcut \(s\to h\) and lies outside their normal class. Its cutoff matrix is also realized by the parental tree retaining the long route into \(h\). The known circular order carries extra information in that case.
+
+\section{Across-locus rate variation}
+Let the observed distance divided by two be \(Y_{ij}=R\,T_{ij}\). Here \(R>0\) is a common random multiplier per locus, has the same law at all loci, and is independent of the genealogy. No distribution or moments of \(R\) are required in the next theorem. The scale of all calendar times remains unknown.
+
+\begin{theorem}[Endpoint ratios]\label{thm:ratios}
+The marginal laws of \(Y_{ij}\) identify all ratios \(\ell_{ij}/\ell_{kl}\). Therefore they also identify the hybrid component and the root-side component when it exists, given the circular order.
+\end{theorem}
+\begin{proof}
+Index pairs by \(i\), and fix one reference pair \(0\). For a complex number \(z\) put \(M_i(z)=\mathbb E[T_i^z]\), using the real logarithm of \(T_i\). All \(M_i\) are entire. The times are bounded below by positive \(\ell_i\), and above the ancestral root age the coalescence tail is exponential. These bounds dominate the integrand and its derivatives on compact complex sets.
+
+Let \(\varphi_i(t)=\mathbb E[e^{it\log Y_i}]\). Independence implies \(\varphi_i(t)=\varphi_R(t)M_i(it)\), where \(\varphi_R\) is the characteristic function of \(\log R\). By continuity, both \(\varphi_R(t)\) and \(M_0(it)\) are nonzero close to zero. Hence \(\varphi_i(t)/\varphi_0(t)=M_i(it)/M_0(it)\) on an open interval around zero. If two candidate models give the same marginal observations, these ratios agree there. Their corresponding entire cross-products \(M_i(z)M'_0(z)\) and \(M'_i(z)M_0(z)\) agree everywhere by the identity theorem. Evaluation at \(z=-p\), \(p>0\), is always valid for the true times. Moreover
+\[
+\lim_{p\to\infty} \bigl(M_i(-p)\bigr)^{1/p}=\|T_i^{-1}\|_\infty=1/\ell_i.
+\]
+Taking the ratio at \(-p\) and then its \(p\)-th root identifies \(\ell_0/\ell_i\). The graphs in Theorem~\ref{thm:decode} depend only on this system of ratios.
+\end{proof}
+
+The proof applies to the pair-time marginals of any network in the preceding section with a positive rate above the root. Thus a second consequence of Bordewich et al.\ Theorem~2.3 is that the heterogeneous-rate marginals identify the entire equidistant normal topology and its weight equivalence class up to overall scale. For the shortcut case the known cycle order is used as in Theorem~\ref{thm:decode}.
+
+For example, if the observed inverse moments exist for all positive \(p\), the ratio of two observed inverse moments equals \(M_i(-p)/M_0(-p)\) by cancellation. The proof also covers positive rates with support down to zero for which those observed moments diverge. That conclusion is a population identifiability result. It supplies no stable finite-data analytic continuation procedure for arbitrary laws of \(R\).
+
+\section{A trimmed finite-locus estimator}
+In calibrated time units take \(R=1\). Alternatively suppose the unobserved multiplier has positive lower endpoint \(r=\essinf R>0\) and is independent of each genealogy. In either case the observed endpoint is \(m_{ij}=r\ell_{ij}\). Indeed every product is at least \(r\ell_{ij}\), and a product arbitrarily close to it has positive probability by independence and the support definitions.
+
+For \(n\) independent loci suppose that up to \(B\) complete locus observations are replaced by arbitrary values, \(n>2B\). All other observed entries can differ by a deterministic amount at most \(\zeta\) from their ideal value \(Y_{ij}\). Let \(\widehat m_{ij}\) be the \((B+1)\)-st smallest observed value. Define \(\Delta\) as the smallest strictly positive difference among the true \(m_{ij}\) for all pairs. This exists under our positive model. Use a given tolerance \(\varepsilon+2\zeta\) to group near-maximal or near-minimal values. The decoder uses this tolerance anew when restricted to the non-root subset.
+
+\begin{theorem}[Finite-locus guarantee]\label{thm:finite}
+Let \(q_{ij}=\Pr\{Y_{ij}\le m_{ij}+\varepsilon\}\), where \(\varepsilon>0\). If \(\Delta>2(\varepsilon+2\zeta)\), the probability that the tolerant decoder fails is at most
+\[
+\sum_{i<j}\Pr\{\Bin(n,q_{ij})\le 2B\}.
+\]
+This allows the corrupted loci to be chosen after inspecting the ideal observations. Pairs at a locus may be dependent.
+\end{theorem}
+\begin{proof}
+Only the \(B\) replacements can lie below \(m_{ij}-\zeta\). If at least \(2B+1\) ideal entries lie below or at \(m_{ij}+\varepsilon\), at least \(B+1\) of these remain and are at most \(m_{ij}+\varepsilon+\zeta\). Thus the trimmed estimate lies in \([m_{ij}-\zeta,m_{ij}+\varepsilon+\zeta]\). A union bound covers any failure of these count conditions. On the resulting event, any two entries shift relative to each other by at most \(\varepsilon+2\zeta\). If they tie at a true maximum or minimum the estimates are within tolerance. Otherwise a true gap of at least \(\Delta\) stays above tolerance. All extreme graphs and the terminal minimum pair are therefore the true ones.
+\end{proof}
+
+For calibrated observations a concrete probability bound comes from a parental route attaining \(\ell_{ij}\) with probability \(b_{ij}>0\). If the first shared population lasts at least \(a_{ij}>0\) and its pair rate is \(c_{ij}>0\), then
+\[
+q_{ij}\ \ge\ b_{ij}\bigl(1-e^{-c_{ij}\min(a_{ij},\varepsilon)}\bigr).
+\]
+In uncalibrated units choose \(u,v>0\) with \((r+u)(\ell_{ij}+v)\le r\ell_{ij}+\varepsilon\). Multiplying the analogous time bound using \(v\) by \(\Pr\{R\le r+u\}\) yields a lower bound on \(q_{ij}\). Known lower bounds on route mass, branch length, rate and lower-tail mass can therefore set a finite-locus budget. In the calibrated model with fixed \(B\) and \(\zeta=0\), a tolerance \(n^{-1/3}\) gives a summable failure bound at every fixed positive network by the displayed local lower bound. A standard binomial estimate gives a polynomial in \(n\) times \(\exp(-c n^{2/3})\) for some \(c>0\), hence strong consistency. Rates with an arbitrarily thin lower tail require additional assumptions to use that particular tolerance sequence.
+
+The implementation reads one matrix per locus. Maintaining the smallest \(B+1\) entries for each pair costs \(O(d^2n\log(B+2))\) time. It scans pair entries within tolerance and checks the required graph patterns in \(O(d^2)\) time. The guarantee assumes a valid single-cycle model and a correct cycle order. It does not cover arbitrary per-edge clock changes, correlation between the rate and genealogy, large biased errors at an uncontrolled number of loci, or branch-length estimation from fixed-length sequence data.
+
+\begin{thebibliography}{9}
+\bibitem{brooqs} S. Arasti and S. Mirarab. BROOQS: Quartet-based resolution of level-1 hybridization cycles without tests of symmetry. bioRxiv, October 26, 2026 revision. \href{https://doi.org/10.64898/2026.08.31.748319}{DOI 10.64898/2026.08.31.748319}.
+\bibitem{allman} E. S. Allman, H. Baños, M. Garrote-Lopez and J. A. Rhodes. Identifiability of level-1 species networks from gene tree quartets. Bull. Math. Biol. 86, 110 (2024). \href{https://doi.org/10.1007/s11538-024-01339-4}{DOI 10.1007/s11538-024-01339-4}.
+\bibitem{zhu} J. Zhu and J. H. Degnan. Displayed trees do not determine distinguishability under the network multispecies coalescent. Syst. Biol. 66, 283--298 (2017). \href{https://doi.org/10.1093/sysbio/syw097}{DOI 10.1093/sysbio/syw097}.
+\bibitem{bordewich} M. Bordewich, K. T. Huber, V. Moulton and C. Semple. Recovering normal networks from shortest inter-taxa distance information. J. Math. Biol. 77, 571--594 (2018). \href{https://doi.org/10.1007/s00285-018-1218-x}{DOI 10.1007/s00285-018-1218-x}.
+\bibitem{glass} E. Mossel and S. Roch. Incomplete lineage sorting: consistent phylogeny estimation from multiple loci. IEEE/ACM Trans. Comput. Biol. Bioinf. 7, 166--171 (2010). \href{https://arxiv.org/abs/0710.0262}{Primary manuscript}.
+\bibitem{mt} L. Liu, L. Yu and D. K. Pearl. Maximum tree: a consistent estimator of the species tree. J. Math. Biol. 60, 95--106 (2010). \href{https://doi.org/10.1007/s00285-009-0260-0}{DOI 10.1007/s00285-009-0260-0}.
+\end{thebibliography}
+\end{document}

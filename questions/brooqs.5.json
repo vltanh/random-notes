@@ -9,6 +9,7 @@
   "statement": "Develop more robust methods for identifying the hybrid component in 4-cycles using branch lengths and, more broadly, for incorporating gene tree branch lengths in resolving blobs.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub identifies the hybrid of a dated single cycle of known order from pairwise coalescence-time cutoffs and gives a robust finite-locus rule. Ratios of the cutoffs remain identifiable for unknown independent locus-wide rates. Within-locus clock variation and general multi-blob inference remain open.",
   "credits": [
     {
       "contributor": "vltanh",

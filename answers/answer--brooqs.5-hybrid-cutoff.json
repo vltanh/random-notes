@@ -1,0 +1,32 @@
+{
+  "id": "answer--brooqs.5-hybrid-cutoff",
+  "title": "Identifying the hybrid component of a cycle from pairwise coalescence-time cutoffs",
+  "statement": "Pairwise coalescence-time support endpoints identify the hybrid component of any positive dated single cycle with known component order. The cutoff ratios remain identifiable at arbitrary independent locus-wide rates. A trimmed estimator has a finite-locus guarantee given positive endpoint separation, bounded errors and a corruption budget.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/brooqs.5-hybrid-cutoff",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Shayesteh Arasti and Siavash Mirarab posed the question. OpenAI Codex derived the support and rate arguments, implemented the checked decoder, and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.08.31.748319",
+    "https://doi.org/10.1007/s00285-018-1218-x",
+    "https://doi.org/10.1109/TCBB.2008.66",
+    "https://doi.org/10.1007/s00285-009-0260-0",
+    "https://doi.org/10.1534/genetics.118.301831",
+    "https://doi.org/10.1093/molbev/msad178",
+    "https://doi.org/10.1007/s11538-024-01339-4",
+    "https://doi.org/10.1093/sysbio/syw097",
+    "https://doi.org/10.1007/s11538-025-01533-y"
+  ]
+}

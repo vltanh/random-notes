@@ -1,0 +1,19 @@
+{
+  "challenge_module": "HybridCutoff.Challenge",
+  "solution_module": "HybridCutoff.Solution",
+  "theorem_names": [
+    "HybridCutoffChallenge.route_cutoff",
+    "HybridCutoffChallenge.exact_decode",
+    "HybridCutoffChallenge.tolerant_decode",
+    "HybridCutoffChallenge.rate_ratio_identifiability",
+    "HybridCutoffChallenge.trimmed_bound",
+    "HybridCutoffChallenge.sample_bound"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
