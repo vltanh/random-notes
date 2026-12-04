@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{A four-split obstruction to metric realization by Algorithm A2}
+\author{The-Anh Vu-Le with OpenAI Codex}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Phipps and Bereg ask whether Algorithm A2 always realizes the distance
+of its circular weighted split system. We give a six-taxon instance
+with a permitted minimum partition where the returned graph's distance
+exceeds the target by twice the least of three split weights. The
+recursive call on that partition has two terminals and a single split.
+For an arbitrary partition, we give an exact test of the inscription
+step and prove a sufficient condition that preserves all distances when
+a partition leaves every original gap's split endpoints together.
+\end{abstract}
+
+\section{Source and definitions}
+
+Phipps and Bereg~\cite[\S4, footnote 2 and \S6, p.~546]{phipps}
+ask for a proof that their Algorithm A2 always realizes \(d_S\).
+We use the input circular order and the split distance of their
+Equation~(1). A gap is the open arc between successive original taxa.
+A split \(s\) has endpoints in distinct gaps and assigns weight \(w_s>0\)
+to a pair of points on opposite sides. Its contribution to \(d_S\) is
+\(w_s\) for such a pair and zero otherwise. A pair of splits is
+incompatible if its four ends alternate in distinct gaps. It is joint
+if the splits share one gap, and incident if it is incompatible or
+joint. The incompatibility and incident graphs are \(G\) and \(G_T\),
+respectively.
+
+For the single-component nonclique branch, A2's \S4.3 and Figure~20(b)
+separate coincident endpoints so joint splits remain noncrossing. Each
+partition element is a taxon or pseudotaxon between consecutive
+endpoints. The aim is to choose a minimum number of elements for which
+the set of labels on each open arc between successive elements is a
+clique in \(G_T\), computed on original taxa. We use the boundary
+split-weight rule of Algorithm A1, Step 4a (p.~537), on the enlarged
+boundary \(X\cup Z\) where \(Z\) is the partition. Thus every boundary
+edge has the sum of the weights of the endpoints in its open arc.
+This gives the split labels used for boundary edges in A2's \S4.5.
+In \S4.4, the recursive target on \(Z\) omits the splits with constant
+side and adds the weights of identical restrictions. It is exactly the
+weighted Hamming pseudometric of the extended split-side coordinates,
+restricted to \(Z\). An empty corner or repeated coordinate can have
+zero length.
+
+\section{The counterexample}
+
+\begin{theorem}\label{thm:witness}
+There are six taxa and four circular splits of arbitrary positive
+weights for which a minimum partition permitted by \S4.3 leads
+Algorithm A2 to return a graph with distance
+\[
+    d_S(x_0,x_3)+2\min(w_a,w_b,w_d)
+\]
+between \(x_0\) and \(x_3\). The incompatibility graph is connected,
+so this input enters Steps 3--5 directly. A clockwise greedy scan
+starting at the first displayed partition element produces this
+partition.
+\end{theorem}
+
+\begin{proof}
+Write \(g_i\) for the gap after \(x_i\), with indices modulo six.
+Take split gap pairs
+\[
+   a=(g_0,g_2),\qquad b=(g_0,g_3),\qquad
+   c=(g_1,g_4),\qquad d=(g_3,g_5).
+\]
+The four splits have respectively \(x_1x_2\), \(x_1x_2x_3\),
+\(x_2x_3x_4\), and \(x_4x_5\) as one side. Their six side
+vectors are pairwise distinct. The incompatibility edges are
+\(ac,bc,cd\). The pairs \(ab\) and \(bd\) are joint. The
+only nonincident pair is \(ad\).
+
+Mark the first and second endpoints of a split by subscripts \(1,2\).
+Figure~20(b)'s noncrossing convention requires the order \(b_1,a_1\)
+in \(g_0\) and \(b_2,d_1\) in \(g_3\).
+With pseudotaxa \(p\) and \(q\), the entire endpoint and taxon order is
+\[
+ x_0,\ b_1,\ p,\ a_1,\ x_1,\ c_1,\ x_2,\ a_2,\ x_3,\ b_2,\
+ q,\ d_1,\ x_4,\ c_2,\ x_5,\ d_2 .
+\]
+The \(p\)-to-\(q\) arc has split labels \(\{a,b,c\}\), and the
+\(q\)-to-\(p\) arc has labels \(\{b,c,d\}\). Both are cliques.
+A single point leaves \(a,d\) in the same arc, so two points is the
+minimum. A greedy scan starting immediately after \(b_1\) can extend
+through \(b_2\). The next endpoint \(d_1\) conflicts with \(a\), so
+the scan cuts precisely at \(q\), then takes the remaining arc.
+
+The recursive terminals \(p\) and \(q\) differ exactly on \(b,c\).
+Their projected instance has a single split with weight \(w_b+w_c\),
+so A2 returns one edge between them by Step 2. Before pruning, the
+three simple paths from \(x_0\) to \(x_3\) of potentially minimum
+weight are the two outer arcs and the path using the \(p q\) edge
+from \(x_0\) through \(p\) and \(q\) to \(x_3\). Their lengths are
+\[
+  w_b+w_c+2w_a,\qquad w_b+w_c+2w_d,\qquad w_b+w_c+2w_b.
+\]
+The fourth simple path, which uses \(q\) before \(p\), has
+length \(w_b+3w_c+2w_a+2w_d\).
+The target \(d_S(x_0,x_3)\) is \(w_b+w_c\).
+The inner edge is a tree branch in the recursive output. The outer
+edges eligible for deletion preserve shortest-path weights by
+the condition in \S4.5. In particular the displayed strict gap
+persists. More generally, deletion of edges cannot reduce the
+pre-pruning distance.
+\end{proof}
+
+With unit weights the target is \(2\) and the output distance is \(4\).
+A different minimum partition on this input, obtained by replacing
+\(q\) with \(x_3\), realizes all original distances before pruning.
+The paper leaves the starting point and the tie between legal
+minimum partitions unspecified. Theorem~\ref{thm:witness} concerns
+the universal guarantee under the published rule. A 2019 Internet Archive capture of the authors' software page
+identifies \texttt{PhippsNetwork\_1\_01.zip}. The executable was
+unavailable from the archive and current UTD mirrors, so its
+particular tie-breaking rule remains untested.
+
+\section{An exact test and a sufficient condition}
+
+Let \(B\) denote the shortest-path distance on the weighted boundary
+cycle, and let \(H\) be any network meeting the cycle only at \(Z\).
+Write \(d\) for the extended split-side distance on \(X\cup Z\).
+
+\begin{proposition}\label{prop:formula}
+If \(Z\) is nonempty and the terminal distances in \(H\) are exactly
+\(d|_Z\), then for \(x,y\in X\) the distance in \(P\cup H\) is
+\[
+   \min\!\left(
+     B(x,y),\ \min_{p,q\in Z} \{B(x,p)+d(p,q)+B(q,y)\}
+   \right).
+\]
+Every entry of this minimum is at least \(d(x,y)\).
+\end{proposition}
+\begin{proof}
+Boundary travel crosses each split at least as many times as its
+parity between the endpoints, so \(B\geq d\).
+A walk which enters \(H\) has a first and last contact \(p,q\) with
+\(H\). Its middle portion has cost at least \(d(p,q)\), by breaking
+it into boundary and inner segments and using the triangle inequality.
+The boundary portions cost at least \(B(x,p)\) and \(B(q,y)\). A walk
+entirely on the boundary costs at least \(B(x,y)\). Conversely each
+term has a realizing walk, using a shortest inner path between the
+two contacts when needed. Nonnegative weights imply that the
+shortest walk has the same length as a shortest path. The final
+inequality follows also directly from the triangle inequality.
+\end{proof}
+
+Proposition~\ref{prop:formula} gives an exact partition test before
+recursion. After precomputing \(B\) and \(d\), test all \(n\) original
+taxa by first computing
+\(M(x,q)=\min_p[B(x,p)+d(p,q)]\) for \(x\in X,\ q\in Z\),
+then minimizing \(M(x,q)+B(q,y)\) over \(q\). This takes
+\(O(n|Z|^2+n^2|Z|)\) arithmetic operations. An edge of weight \(w\)
+may safely be pruned if there is an alternative walk between its
+endpoints of length at most \(w\). In this case each use of the edge
+in a shortest walk can be replaced by the alternative.
+
+\begin{theorem}\label{thm:gap}
+Suppose the labels in every partition arc are pairwise incident and
+all endpoints from any one original gap occur in a single partition
+arc. If \(H\) realizes \(d|_Z\), the inscribed union realizes \(d\)
+on \(X\).
+\end{theorem}
+\begin{proof}
+Fix distinct original taxa \(x,y\) and call the two open arcs from
+\(x\) to \(y\) the two sides. A nonseparating split has both endpoints
+on a single side. Two splits wholly on opposite sides are nonincident:
+they neither cross nor share an original gap. Call a boundary leg
+clean if it encounters only separating endpoints. Each separating
+split has one endpoint on each side.
+
+First suppose \(x,y\) lie in the interior of the same partition
+arc. If the boundary piece between them inside that arc is clean,
+it has the required length. Otherwise there is a nonseparating
+split \(a\) wholly within the piece. Both outward boundary legs
+from \(x,y\) to the two ends of their partition arc are clean,
+since a nonseparating split touching either outward leg would be
+wholly on the side opposite \(a\) and so violate the clique
+condition. These two legs are disjoint parts of one side. Thus no
+separating split is counted twice on the legs.
+
+Now suppose the taxa lie in distinct partition arc interiors.
+At either taxon, at least one boundary leg to an adjacent partition
+point is clean. If both legs encountered nonseparating splits
+their endpoints would be on opposite sides, contradicting
+incidence in the taxon's partition arc. When there are clean legs
+on the same side, take them. The legs are disjoint and each
+separating split occurs at most once on that side. The only
+remaining case, up to reversing orientation, has both taxa forced
+to travel clockwise. Let \(a\) be a nonseparating split obstructing
+the counterclockwise leg at \(x\) and \(b\) one obstructing it at
+\(y\). Thus \(a\) and \(b\) are wholly on opposite sides.
+Suppose a separating split \(s\) is encountered on both clockwise
+legs. It is incident to \(b\) since their endpoints occur in
+\(y\)'s partition arc. If \(s,b\) cross, \(b\) has an endpoint
+between \(x\) and the endpoint of \(s\) on the clockwise leg
+from \(x\), so this endpoint of \(b\) lies in \(x\)'s partition arc.
+If \(s,b\) are joint, their common gap is on the side containing
+both endpoints of \(b\); hence it contains the endpoint of \(s\)
+on the clockwise leg from \(x\). By the gap hypothesis it also
+puts an endpoint of \(b\) in \(x\)'s partition arc. Either case
+contradicts nonincidence of \(a,b\). If \(x\) or \(y\) is already a
+partition point, use its zero-length leg; any other taxon has a
+clean leg by the same opposite-side argument.
+
+In every case requiring an inner walk, the two clean legs use
+a separating split at most once in total. For each split their
+total parity plus the parity between their partition points is
+the required \(x,y\) parity. It follows that one inner shortest
+walk and the two legs pay exactly the required weight on each
+split, since a clean leg either pays the separating split in full
+or leaves it to the inner distance. Proposition~\ref{prop:formula}
+gives the matching lower bound.
+\end{proof}
+
+The gap hypothesis holds when original gaps contain at most one
+endpoint, or when the partition consists entirely of original taxa.
+This is a sufficient condition for one inscription step.
+A recursive algorithm must also arrange progress on its smaller
+instances or use a separate realization algorithm when a shorter
+partition is unavailable.
+
+\section{Prior work and verification}
+
+Phipps and Bereg's Theorem~1 treats zero- and one-face realizations
+with the incident-clique criterion on nonisolated splits. The
+input above has a connected incompatibility graph and a nonclique
+incident graph, so it lies beyond that single-face criterion.
+Bryant and Huson's publication~\cite{neighbor} discusses the
+existence of planar drawings of circular split networks and cites
+Phipps and Bereg; it does not assert the correctness of the A2
+partition. Chen and Tan~\cite[\S3.1]{dual} give a planar split
+dual realizing the metric with possibly many faces. Their
+construction and the optimal-edge result of
+Chen, Pylyavskyy and Tan~\cite[Theorem 36, version 2]{minedges}
+do not use the A2 minimum-partition rule.
+
+The accompanying Python checker enumerates exact partitions on
+small circular systems and compares the inscription formula and
+the graph computation with integer weights. The Lean statements
+and pinned Palomar package are drafts with explicit unfinished
+proofs. The authors used OpenAI Codex for research, construction,
+checking, and drafting assistance.
+
+\begin{thebibliography}{9}
+\bibitem{phipps} P. Phipps and S. Bereg.
+Optimizing phylogenetic networks for circular split systems.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.} 9(2), 535--547, 2012.
+\href{https://doi.org/10.1109/TCBB.2011.109}{doi:10.1109/TCBB.2011.109}.
+\bibitem{neighbor} D. Bryant and D. H. Huson.
+NeighborNet: improved algorithms and implementation.
+\emph{Front.\ Bioinform.} 3, 1178600, 2023.
+\href{https://doi.org/10.3389/fbinf.2023.1178600}{doi:10.3389/fbinf.2023.1178600}.
+\bibitem{dual} Y. Chen and Z. Tan.
+Cut-preserving vertex sparsifiers for planar and quasi-bipartite graphs.
+\emph{ICALP}, article 53, 2025.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2025.53}{doi:10.4230/LIPIcs.ICALP.2025.53}.
+\bibitem{minedges} Y. Chen, P. Pylyavskyy, and Z. Tan.
+Paths and intersections: repelling pairs.
+\href{https://arxiv.org/abs/2607.02883v2}{arXiv:2607.02883v2}, 2026.
+\end{thebibliography}
+\end{document}

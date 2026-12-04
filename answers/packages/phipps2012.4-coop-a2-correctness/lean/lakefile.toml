@@ -1,0 +1,25 @@
+name = "CoopInscription"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["CoopInscription", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "CoopInscription"
+globs = ["CoopInscription.+"]
+
+# Last: Lake gives a module to the last library whose patterns match it, and CoopInscription.+
+# also matches the Challenge and the Solution.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["CoopInscription.Challenge", "CoopInscription.Solution"]

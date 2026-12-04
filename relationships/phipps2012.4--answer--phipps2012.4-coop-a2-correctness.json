@@ -1,0 +1,17 @@
+{
+  "id": "phipps2012.4--answer--phipps2012.4-coop-a2-correctness",
+  "question_id": "phipps2012.4",
+  "answer_id": "answer--phipps2012.4-coop-a2-correctness",
+  "type": "resolution",
+  "scope": "Refutes the universal correctness assertion for the published A2 procedure by a permitted greedy minimum partition and the specified single-split base case. A different minimum partition succeeds on this input. The legacy Java release's tie-breaking remains untested.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

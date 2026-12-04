@@ -9,6 +9,7 @@
   "statement": "Give a careful analysis of Algorithm A2 and a rigorous proof that the network it outputs always realizes the metric dS (only a proof sketch is claimed).",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a six-taxon counterexample to the universal guarantee under the published minimum-partition rule. A legal greedy run returns distance 4 for a pair at target distance 2. The draft characterizes exactness of an inscription and proves it for clique partitions that keep each original gap intact. The legacy executable's tie-breaking remains untested.",
   "credits": [
     {
       "contributor": "vltanh",

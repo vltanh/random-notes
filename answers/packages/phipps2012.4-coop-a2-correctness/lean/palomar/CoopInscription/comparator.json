@@ -1,0 +1,18 @@
+{
+  "challenge_module": "CoopInscription.Challenge",
+  "solution_module": "CoopInscription.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CoopInscription.inscription_formula",
+    "CoopInscription.unsplit_gaps_sound",
+    "CoopInscription.witness_admissible",
+    "CoopInscription.witness_distance",
+    "CoopInscription.replaceable_edges_preserve"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

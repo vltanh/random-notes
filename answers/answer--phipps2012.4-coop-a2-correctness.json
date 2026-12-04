@@ -1,0 +1,72 @@
+{
+  "id": "answer--phipps2012.4-coop-a2-correctness",
+  "title": "A four-split obstruction to metric realization by Algorithm A2",
+  "statement": "For six taxa and a system of four positive circular splits, a legal minimum partition in Algorithm A2 returns a graph whose distance exceeds the target by twice the least weight of three of the four splits. A permitted greedy scan produces the partition. An exact test characterizes metric realization by an inscribed union, and the inscription is exact when each partition arc is an incident clique, every original gap lies in one partition arc, and the inner graph realizes its restricted metric.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/phipps2012.4-coop-a2-correctness",
+  "sources": [
+    {
+      "paper": "phipps2012",
+      "location": "Equation (1), A1 Step 4a, A2 Steps 2–5, §4.3–4.5, Figure 20, and §6",
+      "shows": "Defines the split metric, boundary weights, chord endpoint ordering, legal partitions, recursive restriction, and pruning."
+    },
+    {
+      "citation": {
+        "title": "PhippsNetwork",
+        "authors": "Paul Phipps, Sergey Bereg",
+        "year": 2019,
+        "venue": "University of Texas at Dallas, archived project page",
+        "url": "https://web.archive.org/web/20190724091910/http://www.utdallas.edu/~sxb027100/PhippsNetwork/"
+      },
+      "location": "Instructions, July 2019 capture",
+      "shows": "Identifies release PhippsNetwork_1_01.zip; the linked release is unavailable."
+    },
+    {
+      "citation": {
+        "title": "NeighborNet: improved algorithms and implementation",
+        "authors": "David Bryant, Daniel H. Huson",
+        "year": 2023,
+        "venue": "Frontiers in Bioinformatics 3:1178600",
+        "url": "https://doi.org/10.3389/fbinf.2023.1178600"
+      },
+      "location": "Sections 5.1–5.2, (N1)–(N3) and Figure 5",
+      "shows": "Gives metric-faithful circular split graph constructions and contextualizes their relation to Phipps and Bereg."
+    },
+    {
+      "citation": {
+        "title": "Cut-Preserving Vertex Sparsifiers for Planar and Quasi-Bipartite Graphs",
+        "authors": "Yu Chen, Zihan Tan",
+        "year": 2025,
+        "venue": "ICALP, article 53",
+        "url": "https://doi.org/10.4230/LIPIcs.ICALP.2025.53"
+      },
+      "location": "Section 3.1 and Lemma 9",
+      "shows": "Uses the split-face duality between planar terminal cuts and paths."
+    },
+    {
+      "citation": {
+        "title": "Paths and Intersections: Repelling Pairs",
+        "authors": "Yu Chen, Pavlo Pylyavskyy, Zihan Tan",
+        "year": 2026,
+        "venue": "arXiv v2",
+        "url": "https://arxiv.org/abs/2607.02883v2"
+      },
+      "location": "Theorem 26",
+      "shows": "Constructs minimum-edge Okamura–Seymour realizations by a different method."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Paul Phipps and Sergey Bereg posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}

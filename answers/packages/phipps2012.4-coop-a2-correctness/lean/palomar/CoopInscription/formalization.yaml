@@ -1,0 +1,112 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A four-split obstruction to metric realization by Algorithm A2",
+    "description": "A2 partition counterexample and exact inscription conditions.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C10",
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A four-split obstruction to metric realization by Algorithm A2",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Optimizing Phylogenetic Networks for Circular Split Systems",
+      "authors": [
+        "Paul Phipps",
+        "Sergey Bereg"
+      ],
+      "type": "paper",
+      "id": "doi:10.1109/TCBB.2011.109",
+      "location": "Algorithm A2, Sections 4 and 6",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Concrete weighted counterexample, inscription, and safe pruning.",
+    "sorry_count": 5,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary source audit, exact graph replay, and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean uses finite circle positions and nonnegative real weights. The concrete result models the single recursive edge and pre-pruning distance; the written argument also tracks the chosen greedy scan and the permitted deletion rule. Five proof bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "CoopInscription",
+    "statements": [
+      {
+        "source": "Proposition 1, exact boundary and restricted-metric formula",
+        "lean": "CoopInscription.inscription_formula",
+        "module": "CoopInscription.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, soundness for gap-preserving partitions",
+        "lean": "CoopInscription.unsplit_gaps_sound",
+        "module": "CoopInscription.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, legal minimum partition of a single incompatible component",
+        "lean": "CoopInscription.witness_admissible",
+        "module": "CoopInscription.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, weighted distance excess on the six-taxon input",
+        "lean": "CoopInscription.witness_distance",
+        "module": "CoopInscription.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, safe edge deletion by endpoint replacement",
+        "lean": "CoopInscription.replaceable_edges_preserve",
+        "module": "CoopInscription.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}
