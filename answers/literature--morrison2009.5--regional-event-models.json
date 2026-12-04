@@ -1,0 +1,69 @@
+{
+  "id": "literature--morrison2009.5--regional-event-models",
+  "title": "Published regional selection of alignment and event models",
+  "statement": "Published pairwise models infer which sequence regions use slow or fast substitution–indel regimes, which enter a dedicated tandem-repeat model, and whether candidate local inversions are better explained by an inversion-aware model. These procedures solve distinct regional assignments under their specified inputs and event classes.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "morrison2009",
+      "location": "Current computerized algorithms, p. 140",
+      "shows": "Asks how to infer where different historical-event models should apply. It motivates the question with apparent substitutions from inversions and apparent indels from repeats, translocations, deletions and insertions."
+    },
+    {
+      "citation": {
+        "title": "Regional context in the alignment of biological sequence pairs",
+        "authors": "Raymond Sammut, Gavin Huttley",
+        "year": 2011,
+        "venue": "Journal of Molecular Evolution 72, 147–159",
+        "url": "https://doi.org/10.1007/s00239-010-9409-0"
+      },
+      "location": "The HMM–PHMM Topology; The Transition Matrix; Figures 1–4; Conclusions",
+      "shows": "A two-state regional HMM switches through a silent connector between two parameterized pair HMMs. Both model substitutions and indels, with distinct regime parameters and geometric indel lengths. Forward likelihood sums over hidden paths and the paper computes posterior probabilities."
+    },
+    {
+      "citation": {
+        "title": "Probabilistic approaches to alignment with tandem repeats",
+        "authors": "Michal Nánási, Tomáš Vinař, Broňa Brejová",
+        "year": 2014,
+        "venue": "Algorithms for Molecular Biology 9, article 3",
+        "url": "https://doi.org/10.1186/1748-7188-9-3"
+      },
+      "location": "Pair HMMs for alignment with tandem repeats, Figure 2; Decoding criteria for the SFF Model; Implementation and Table 1",
+      "shows": "The sunflower field pair HMM connects ordinary alignment states to motif-specific submodels. Annotated posterior and block decoding infer repeat and nonrepeat regions; block boundaries have explicit posterior scores. The main model draws copies independently in the two sequences and uses separate postprocessing for within-repeat alignment. The implemented block decoder uses candidate intervals."
+    },
+    {
+      "citation": {
+        "title": "Pico-inplace-inversions between human and chimpanzee",
+        "authors": "Minmei Hou, Ping Yao, Angela Antonou, Mitrick A. Johns",
+        "year": 2011,
+        "venue": "Bioinformatics 27, 3266–3275",
+        "url": "https://doi.org/10.1093/bioinformatics/btr566"
+      },
+      "location": "Sections 2.2.1–2.2.3, Equations (1)–(3), Figure 4 and Discussion",
+      "shows": "Compares a substitution-block/indel null against an inversion alternative for windows around candidate reverse hits in a supplied alignment. The local likelihood ratio evaluates whether an inversion-aware explanation is favored at that candidate."
+    },
+    {
+      "citation": {
+        "title": "GR-Aligner: an algorithm for aligning pairwise genomic sequences containing rearrangement events",
+        "authors": "Te-Chin Chu, Tsunglin Liu, D. T. Lee, Greg C. Lee, Arthur Chun-Chieh Shih",
+        "year": 2009,
+        "venue": "Bioinformatics 25, 2188–2193",
+        "url": "https://doi.org/10.1093/bioinformatics/btp372"
+      },
+      "location": "Section 2 and Figure 1",
+      "shows": "Uses conserved direct and inverse hits to locate simple inversion and transposition breakpoints before local realignment. The method supplies explicit regional rearrangement candidates via scoring rules."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "The cited authors establish the methods and their reported results. Formal Phylogenetics compared their inputs and event classes with Morrison’s question.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/905"
+  ]
+}

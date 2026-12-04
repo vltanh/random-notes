@@ -9,6 +9,7 @@
   "statement": "Statistical alignment with several event models: work out which models to apply to which parts of the sequences.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Published pairwise methods infer local substitution–indel regimes and assign explicit tandem-repeat submodels, and a local likelihood ratio tests inversion candidates. Simple rearrangement finders localize additional breakpoints. Joint statistical inference across all of the motivating historical event types remains open.",
   "credits": [
     {
       "contributor": "vltanh",

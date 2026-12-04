@@ -1,0 +1,13 @@
+{
+  "id": "morrison2009.5--literature--morrison2009.5--regional-event-models",
+  "question_id": "morrison2009.5",
+  "answer_id": "literature--morrison2009.5--regional-event-models",
+  "type": "partial_answer",
+  "scope": "Published methods assign local substitution–indel regimes and tandem-repeat submodels in pairwise statistical alignment and test candidate local inversions in prealigned inputs. Simple inversion and transposition regions can also be proposed using scored conserved hits. A joint statistical alignment that selects across Morrison’s full range of historical event classes remains open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}
