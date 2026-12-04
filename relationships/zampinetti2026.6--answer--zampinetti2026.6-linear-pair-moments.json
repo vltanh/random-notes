@@ -1,0 +1,17 @@
+{
+  "id": "zampinetti2026.6--answer--zampinetti2026.6-linear-pair-moments",
+  "question_id": "zampinetti2026.6",
+  "answer_id": "answer--zampinetti2026.6-linear-pair-moments",
+  "type": "partial_answer",
+  "scope": "An estimator with linear pass plus scalar inversion, confidence bands, and native on-demand integration for the common calibrated SCONCE2 pair family. Scope excludes learning the evolutionary and emission calibrations and empirical accuracy under misspecification.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

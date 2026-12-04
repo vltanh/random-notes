@@ -1,0 +1,28 @@
+{
+  "id": "answer--zampinetti2026.6-linear-pair-moments",
+  "title": "A linear-pass distance query for a calibrated copy-number model",
+  "statement": "Known SCONCE2 evolution and emission calibrations yield finite read categories and unbiased spectral scores reusable across pairs. The pair times follow from a linear pass through the precomputed scores and scalar inversion. Weighted confidence bounds cover read noise, genomic dependence, and arbitrary hidden starts, with within-chromosome blocks. The reference implementation uses the native SRNJ on-demand callback.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/zampinetti2026.6-linear-pair-moments",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Vittorio Zampinetti, Harald Melin, Alva Hallin and Jens Lagergren posed the question. Sandra Hui and Rasmus Nielsen developed SCONCE2. OpenAI Codex developed the estimation, finite-data certificates, synthetic checks and Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.07.30.739152",
+    "https://doi.org/10.1186/s12859-022-04890-w",
+    "https://doi.org/10.1214/07-AOP384",
+    "https://github.com/Lagergren-Lab/srnj/tree/84dd7453ab2d66ae5c98ba361f34f279ccba97b5",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1888"
+  ]
+}

@@ -9,6 +9,7 @@
   "statement": "Develop probabilistic, model-based distance estimators for copy-number evolution such as SCONCE2, whose per-pair cost becomes affordable when SRNJ needs only $O(n \\log n)$ estimates.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft implements an on-demand estimator in the calibrated SCONCE2 model. A linear pass and scalar inversion recover the three pair times after per-cell preprocessing, with finite-sample bounds under the model and a native SRNJ callback. Calibration, model misspecification, and real-data performance remain open.",
   "credits": [
     {
       "contributor": "vltanh",

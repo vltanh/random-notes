@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{A linear-pass distance query for a calibrated copy-number model}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an on-demand estimator for the three evolutionary times of the
+published SCONCE2 pair model. With known common rates and read-count
+calibrations, finitely many read-depth bins per window suffice for an
+unbiased spectral score. Scores are precomputed once per cell. A pair
+query uses three weighted sums and a scalar inversion, with linear cost
+in genome windows and no pairwise likelihood optimization. We bound
+finite-data errors using conditional read noise and the dependence of the
+genomic hidden chain. The bounds allow arbitrary initialization and
+site-specific calibrated emissions. Joint time intervals follow with
+an explicit inverse modulus. The reference implementation connects to
+the upstream SRNJ distance-provider interface.
+\end{abstract}
+
+\section{Problem and assumptions}
+
+The conclusion of Zampinetti et al.\ \cite[p.~27, lines 561--580]{srnj}
+requests probabilistic copy-number estimates affordable in an on-demand
+pair-query regime. Their reported pair forward cost for SCONCE2 is
+$O(mK^4)$ for $m$ windows and cap $K$, before repeated likelihood evaluations
+\cite[p.~4, lines 102--110]{srnj}. We give a query for the same
+published evolutionary and emission families in a calibrated subproblem.
+Hui and Nielsen estimate rates across cells in their original pipeline,
+and then optimize a separate likelihood for each pair
+\cite[pp.~17--18, Eqs.~(12)--(13)]{sconce}.
+
+Fix $K\ge2$ and known common rates $\alpha,\beta,\gamma\ge0$ with
+$\alpha+\beta>0$. Let $q=K+1$. There are $q^2$ states of adjacent
+window copy numbers for one cell. Write $P_t=\exp(tQ)$ for the
+transition matrix of the symmetric, bin-swap-invariant generator in
+Eq.~(2) of Hui and Nielsen \cite{sconce}. Its off-diagonal rates
+for single-coordinate jumps of magnitude one and larger are
+$\alpha+\beta$ and $\beta$, respectively. Its same-sign
+same-size two-coordinate jumps use these rates multiplied by $\gamma$.
+The single-coordinate nearest-neighbor jumps make the chain
+irreducible. The root state is $z_0=(2,2)$.
+
+A pair of cells has shared time $C\ge0$ and two terminal times
+$L_A,L_B\ge\tau>0$, for a supplied common lower bound $\tau$.
+Write $T_A=C+L_A$, $T_B=C+L_B$ and assume $T_A,T_B\le U$.
+In the genomic HMM, states $S_i=(U_{A,i},U_{B,i})$ contain
+both cells at a window. The transition $M$ is Eq.~(6) of Hui and
+Nielsen. The table $J$ in their Eq.~(5) couples $S_i,S_{i+1}$
+by evolving an adjacent-window ancestor for time $C$, then each
+adjacent-window tip independently for its terminal time. In the
+HMM, $M$ is the row normalization of $J$.
+$J$ is symmetric by the bin swap and has positive entries by
+irreducibility and positive terminal times. Hence its row mass
+$\pi$ is the unique stationary distribution and $J=\operatorname{diag}(\pi)M$.
+Observation emissions are independent given the hidden chain,
+with known, valid negative-binomial parameters distinct among the
+copy states of each cell and window. Positive calibrated depths
+and size factors in Eqs.~(8)--(11) yield distinct state means.
+
+\section{Calibration and the three moments}
+
+\begin{lemma}[Finite read-depth calibration]
+At any window with $q$ distinct negative-binomial laws there exist
+$q-1$ finite integer cutpoints such that the matrix
+$E_{u,b}=\Pp(\text{read category } b\mid U=u)$ of the
+resulting $q$ consecutive read categories is invertible.
+For the row vector $D_b$ of $E^{-1}$,
+$\E[D_b\mid U=u]=e_u$ (the coordinate unit vector).
+\end{lemma}
+\begin{proof}
+The generating functions $(p/(1-(1-p)z))^r$ of distinct
+negative-binomial parameters $(p,r)$ are linearly independent.
+In a putative nonzero relation, choose a nearest positive
+singularity from terms with nonzero coefficients and, among its terms,
+the largest shape $r$. Multiply by $(1-(1-p)z)^r$ and
+let $z$ increase to that singularity. The nonzero coefficient
+survives alone, a contradiction. This applies also when some
+probabilities agree, since distinct shapes then give distinct powers.
+Thus the vectors of mass at the successive integer read counts span
+$\mathbb R^q$. Their cumulative sums at finite cutpoints span the same
+space. Choose $q-1$ cumulative columns completing the all-ones
+column to a basis, and difference the sorted columns to form $E$.
+The last assertion is $EE^{-1}=I$.
+\end{proof}
+
+Select a real eigenfunction $f$ of $Q$ with eigenvalue $-\kappa<0$
+and $f(z_0)\ne0$. Such an eigenfunction exists because the nonconstant
+eigenspaces span the orthogonal complement of the constants and
+the point indicator of $z_0$ is nonconstant. Scale $f(z_0)=1$.
+Let $F$ be its $q\times q$ table indexed by the two copy numbers.
+Preprocess each cell. For each disjoint adjacent-window block
+$i=0,1,\ldots,N-1$, using windows $2i,2i+1$, store the observed score
+\[
+ A_i=D_{b_{2i}} F D_{b_{2i+1}}^\mathsf T,
+\]
+and the minimum and maximum of this expression over the respective
+read categories. The two $D$ matrices can differ by window.
+In expectation conditional on the hidden chain, this score equals
+$f(Z_A)$, where $Z_A$ is the adjacent-window hidden state of
+cell $A$ in that block. Define $B_i$ for the other cell.
+Conditional independence between cells gives
+$\E[A_i B_i\mid S]=f(Z_A)f(Z_B)$.
+
+Under the stationary two-window law $J$, the corresponding moment targets
+are
+\[
+ u_A=e^{-\kappa T_A},\qquad u_B=e^{-\kappa T_B},\qquad
+ v=u_Au_B H(C),\qquad H(t)=e^{2\kappa t}(P_t f^2)(z_0).
+\]
+The first two follow by propagation of $f$. The product follows
+by conditioning on the adjacent-window ancestral state and propagating
+$f$ independently down the two terminal branches. This is the inversion
+of the related population identification draft \cite{pop}, here used
+without materializing any pair transition table from reads.
+
+\begin{lemma}[Uniform inverse modulus]
+For all $t\ge0$,
+\[
+   H'(t)=e^{2\kappa t}(P_t\Gamma(f))(z_0)\ge
+   \Gamma(f)(z_0)/q^2>0,qquad
+   \Gamma(f)(z)=\sum_y Q_{z,y}(f(y)-f(z))^2 .
+\]
+In particular its inverse on $[H(0),H(U-\tau)]$ is Lipschitz
+with constant $q^2/\Gamma(f)(z_0)$.
+\end{lemma}
+\begin{proof}
+Expanding $Q(f^2)-2fQf$ gives the expression for $\Gamma(f)$.
+Since $Qf(z_0)=-\kappa\ne0$ there is a positive-rate neighbor with a
+different $f$ value, so $\Gamma(f)(z_0)>0$. In an orthonormal
+eigenbasis of the symmetric generator the return probability
+$P_t(z_0,z_0)$ is a sum of nonnegative terms and the constant
+eigenvector contributes $1/q^2$. Combining the derivative identity
+with this term proves the bound, including at $t=0$.
+\end{proof}
+
+\section{Finite-data moment bounds}
+
+The dependence coefficient below can be obtained from the calibrated
+generator without the unknown pair times. Define
+\[
+ b_y=\min_{a,w}\frac{P_\tau(a,(w,y))}
+                       {\sum_{y'}P_\tau(a,(w,y'))},\qquad
+ \rho=1-\left(\sum_y b_y\right)^2<1 .
+\]
+For any terminal time $t\ge\tau$, the conditional distribution of
+the second copy number given first copy number $w$ and starting
+state $z$ is a mixture of these $P_\tau$ conditional laws over
+states $a$ at time $t-\tau$. The mixing weights depend on $w$;
+the common lower bound $b_y$ holds for all terms. Given the
+ancestor and the two first-window copies, the two cells'
+second-window laws are independent. Therefore every row of
+$M$ dominates $b\otimes b$. This yields the Dobrushin
+bound $\TV(M(s,\cdot),M(t,\cdot))\le\rho$ for all $s,t$.
+Any valid stronger bound may be used in its place.
+
+\begin{theorem}[Weighted moment oracle]
+Consider any one block statistic $Y_i$ among $A_i,B_i,A_iB_i$.
+Use a deterministic observable range width $R_i$ for each block,
+and a common width $R$ for its conditional mean given the chain.
+Then for weights $w_i\ge0$ with $\sum_i w_i=1$, the estimate
+$\widehat y=\sum_iw_iY_i$ and the corresponding stationary
+target $y$ satisfy, with probability at least $1-\eta$,
+\[
+ \left|\widehat y-y\right|\le
+ \sqrt{\frac{\log(2/\eta)}2\sum_i
+    w_i^2\left(R_i^2+R^2\left(1+\frac\rho{1-\rho^2}\right)^2\right)}
+ + R\sum_i w_i\rho^{2i}.
+ \tag{1}
+\]
+For stationary initialization the final term is zero.
+The weights proportional to
+$[R_i^2+R^2(1+\rho/(1-\rho^2))^2]^{-1}$ minimize the
+displayed variance proxy, and are computable in one pass.
+\end{theorem}
+\begin{proof}
+Write $X_i=(S_{2i},S_{2i+1})$ and $g_i(X_i)=\E[Y_i\mid S]$.
+For the three statistics considered, $g_i$ is actually the same
+function within each target and $R$ is the range of $f$ or of its
+product on two states. For the product statistic, $R_i$ is
+obtained by taking the extrema of the products of the two
+score intervals' endpoints. Conditional on the full chain,
+the rewards in the disjoint blocks are independent. Hoeffding's
+lemma bounds the conditional moment-generating function of
+$\sum_i w_i(Y_i-g_i(X_i))$ by
+$\exp(\theta^2\sum_i w_i^2 R_i^2/8)$.
+
+Reveal the hidden blocks in order. Conditional on the block
+at index $i$, for $j>i$ the distribution of $X_j$ depends
+on $S_{2i+1}$ through $2(j-i)-1$ steps to its start and
+one subsequent transition. Thus the conditional range of the
+$i$th Doob martingale increment of $\sum_jw_jg_j(X_j)$
+is at most
+\[
+  R\left(w_i+\sum_{j>i}w_j\rho^{2(j-i)-1}\right).
+\]
+Indeed the future start laws differ in total variation by
+at most $\rho^{2(j-i)-1}$, and appending the next state
+cannot increase this variation. The Euclidean norm of the
+vector of increment range bounds is at most
+$R(1+\rho/(1-\rho^2))\|w\|_2$ by summing the norms of
+the shifted weight vectors. Applying conditional Hoeffding
+to the increments and integrating the earlier emission bound
+gives a joint centered mgf. The two-sided Chernoff inequality
+gives the square-root term in (1).
+
+At the start of block $i$ the latent law differs from stationarity
+in total variation by at most $\rho^{2i}$. After appending its
+second window this gives the final bias term. Finally,
+$(\sum_iw_i)^2\le(\sum_i w_i^2 V_i)(\sum_iV_i^{-1})$
+for the positive variance proxies $V_i$, with equality at
+the stated weights. The martingale argument is of the type
+used by Kontorovich and Ramanan \cite[Sec.~1.2]{kr}.
+\end{proof}
+
+The numerical example uses the optimized weights as a variance bound.
+With varying depth, one can use equal weights or any weights
+fixed before the reads are observed. For nonstationary data the
+displayed optimized weights need not minimize the sum of stochastic
+radius and bias. For independent chromosomes, the same proof applies to the pooled
+moment sums using chronological order within each chain. In (1) use
+the within-chromosome block index in the bias term. The martingale
+range has no future-chromosome contribution, so the squared
+Euclidean norm bound adds over chromosomes. Each chromosome
+can start from a different hidden law. The implementation supports
+this partition and scores only within-chromosome blocks.
+
+\section{Distance intervals and cost}
+
+Allocate $\eta=\delta/3$ to each moment. Intersect the intervals
+on $u_A,u_B$ with $[e^{-\kappa U},e^{-\kappa\tau}]$ and use
+$-\log(\cdot)/\kappa$ to get bands for $T_A,T_B$.
+Divide the $v$ band by the positive interval product of the
+$u$ bands and intersect with the possible range of $H$.
+Invert monotonically to obtain a band for $C$, intersected with
+$[0,\min(T_A^{\rm hi},T_B^{\rm hi})-\tau]$.
+Interval differences and sums then cover $L_A=T_A-C$,
+$L_B=T_B-C$ and $L_A+L_B$. The confidence is simultaneous at
+least $1-\delta$ for each fixed pair. For data-dependent pair
+choices on a fixed $n$-cell panel, use $\delta/\binom n2$ as
+the pair budget to obtain simultaneous coverage, without evaluating
+any unqueried pair. A point query clips the time marginals to their
+feasible ranges and the shared-time fit to
+$0\le C\le\min(T_A,T_B)-\tau$.
+
+The inverse is stable on this bounded parameter domain. The
+root-to-tip time map on the clipped mean interval is Lipschitz with
+constant $e^{\kappa U}/\kappa$. The ratio map is Lipschitz on
+the compact subset with $u_A,u_B\ge e^{-\kappa U}>0$ and bounded
+$v$, and the uniform inverse modulus controls the final bisection.
+In particular, uniformly bounded read score ranges imply
+shrinking fixed-pair intervals at rate $O(N^{-1/2})$ plus bisection
+tolerance under equal weights or the proxy weights above.
+The eigenfunction and cutpoint choice affect the constants.
+
+The preprocessing computes and stores one score and two extrema per
+cell and block. Excluding the calibration lookup or search, matrix
+operations cost $O(mq^3)$ per cell in general; repeated calibrations
+permit caching and array lookup. Diagonalize the $q^2\times q^2$
+generator once for all queried pairs. Precompute the coefficients
+of $(P_t f^2)(z_0)$ in the resulting exponential sum.
+Then a pair query costs $O(m+q^2\log((U-\tau)/\varepsilon+2))$
+time to tolerance $\varepsilon$, with $O(m)$ working
+storage in the reference vectorized implementation. A streamed
+implementation can accumulate the weighted variance proxies and
+numerators in fixed storage. Returning $(C,L_A,L_B)$ serves the
+native SRNJ callback. For a run making $O(n\log n)$ distinct
+queries the total query work scales accordingly, after per-cell
+calibration and scoring. This bound concerns the moment oracle.
+It neither assumes all-pairs moment computation nor the cost of
+surrogate-based orienting strategies.
+
+\paragraph{Checks and scope.}
+Tests use known-calibration synthetic models with interacting
+bin moves and uneven times, 144 population cases, and stationary
+and nonstationary HMM simulations with heterogeneous emissions.
+The optional pinned SRNJ replay takes the three distances on demand
+and verifies orientation and caching of a reversed pair. General
+finite-data likelihood fitting, uncalibrated input, and robustness
+to misspecified segment dynamics remain separate. The displayed
+confidence formula concerns exact real arithmetic and valid input
+calibration; the supplied NumPy/SciPy implementation uses floating
+point and does not certify its own numerical roundoff.
+
+\section*{Credits}
+Vittorio Zampinetti, Harald Melin, Alva Hallin and Jens Lagergren posed
+the question. Sandra Hui and Rasmus Nielsen developed SCONCE2.
+The-Anh Vu-Le directed this research. OpenAI Codex (GPT-6.2) assisted
+with the analysis, algorithm, implementation, checks and Lean draft.
+
+\begin{thebibliography}{8}
+\bibitem{srnj} V. Zampinetti, H. Melin, A. Hallin and J. Lagergren.
+Scalable and robust phylogenetic tree reconstruction from copy-number
+data with Sparse Rooted Neighbor Joining. bioRxiv (2026).
+\href{https://doi.org/10.64898/2026.07.30.739152}{doi:10.64898/2026.07.30.739152}.
+\bibitem{sconce} S. Hui and R. Nielsen.
+SCONCE2: jointly inferring single cell copy number profiles and tumor
+evolutionary distances. BMC Bioinformatics 23, 348 (2022).
+\href{https://doi.org/10.1186/s12859-022-04890-w}{doi:10.1186/s12859-022-04890-w}.
+\bibitem{pop} Formal Phylogenetics research draft.
+Additivity of breakpoint and likelihood distances for copy-number trees.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1888}{Draft PR 1888} (2026).
+\bibitem{kr} L. Kontorovich and K. Ramanan.
+Concentration inequalities for dependent random variables via the
+martingale method. Annals of Probability 36(6), 2126--2158 (2008).
+\href{https://doi.org/10.1214/07-AOP384}{doi:10.1214/07-AOP384}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: A linear-pass distance query for a calibrated copy-number model
+  description: Finite read-score calibration, bounded spectral inversion and a weighted confidence bound for an on-demand SCONCE2-model estimator.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - q-bio.PE
+  - math.ST
+  msc2020:
+  - 62M05
+  - 60J28
+  - 92D15
+sources:
+- title: A linear-pass distance query for a calibrated copy-number model
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript and synthetic checks are bundled.
+- title: Scalable and robust phylogenetic tree reconstruction from copy-number data with Sparse Rooted Neighbor Joining
+  authors:
+  - Vittorio Zampinetti
+  - Harald Melin
+  - Alva Hallin
+  - Jens Lagergren
+  type: preprint
+  location: Conclusion, pp. 26–27
+  relationship: background
+  author_endorsement: not-contacted
+- title: "SCONCE2: jointly inferring single cell copy number profiles and tumor evolutionary distances"
+  authors:
+  - Sandra Hui
+  - Rasmus Nielsen
+  type: article
+  location: pp. 13–16, equations (2)–(11)
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Seven statement targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, statistical proof, synthetic implementation checks and Lean drafting.
+fidelity:
+  divergences: The tail target represents a single genomic chain with finite bin categories and one unused trailing hidden state. Independent chromosome pooling, bisection and runtimes are in the paper and implementation.
+review:
+  status: unreviewed
+theorems:
+- id: threshold_calibration
+  lean: PairMomentsChallenge.threshold_calibration
+- id: conditional_score_unbiased
+  lean: PairMomentsChallenge.conditional_score_unbiased
+- id: shared_moment_formula
+  lean: PairMomentsChallenge.shared_moment_formula
+- id: shared_inverse_modulus
+  lean: PairMomentsChallenge.shared_inverse_modulus
+- id: shared_minorization
+  lean: PairMomentsChallenge.shared_minorization
+- id: preferred_proxy_weights
+  lean: PairMomentsChallenge.preferred_proxy_weights
+- id: genome_block_tail
+  lean: PairMomentsChallenge.genome_block_tail

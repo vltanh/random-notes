@@ -1,0 +1,20 @@
+{
+  "challenge_module": "PairMoments.Challenge",
+  "solution_module": "PairMoments.Solution",
+  "theorem_names": [
+    "PairMomentsChallenge.threshold_calibration",
+    "PairMomentsChallenge.conditional_score_unbiased",
+    "PairMomentsChallenge.shared_moment_formula",
+    "PairMomentsChallenge.shared_inverse_modulus",
+    "PairMomentsChallenge.shared_minorization",
+    "PairMomentsChallenge.preferred_proxy_weights",
+    "PairMomentsChallenge.genome_block_tail"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
