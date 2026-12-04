@@ -1,0 +1,17 @@
+{
+  "id": "stelar-x.2--literature--stelar-x.2-astral-x-transfer",
+  "question_id": "stelar-x.2",
+  "answer_id": "literature--stelar-x.2-astral-x-transfer",
+  "type": "resolution",
+  "scope": "The released quartet-based ASTRAL-X demonstrates the four proposed STELAR-X design transfers in ASTRAL. The accompanying bioRxiv preprint documents the methods and conditions of its tests.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

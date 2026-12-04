@@ -9,6 +9,7 @@
   "statement": "Incorporate the design principles of STELAR-X (compact data representation, tailored double hashing, efficient weight aggregation, GPU-accelerated precomputation) into other coalescent-based methods, in particular quartet-based approaches such as ASTRAL.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Released ASTRAL-X implements the proposed transfer to quartet-based inference. Its companion preprint documents compact ranges, seeded sum-and-XOR signatures, efficient quartet weight aggregation and GPU precomputation.",
   "credits": [
     {
       "contributor": "vltanh",

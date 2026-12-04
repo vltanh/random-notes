@@ -1,0 +1,43 @@
+{
+  "id": "literature--stelar-x.2-astral-x-transfer",
+  "title": "Released ASTRAL-X transfers the STELAR-X design to quartet inference",
+  "statement": "ASTRAL-X v1.1.0 implements compact interval and complement encodings, seeded sum-and-XOR signatures, frequency-weighted quartet scoring and GPU precomputation of candidate tripartition weights, while retaining ASTRAL's shared-unrooted-quartet objective.",
+  "publication": "published",
+  "standing": "current",
+  "package": "answers/packages/stelar-x.2-astral-x-transfer",
+  "sources": [
+    {
+      "citation": {
+        "title": "ASTRAL-X v1.1.0",
+        "authors": "Anik Saha and Md Shamsuzzoha Bayzid",
+        "year": 2026,
+        "venue": "Public software release, October 12, 2026",
+        "url": "https://github.com/aaniksahaa/ASTRAL-X/releases/tag/v1.1.0"
+      },
+      "location": "Tagged source 8db67d6730322b7c84d2cac52fae5e16721716c6. Cluster, ClusterHash, TaxonHasher, PartitionTable, WeightTable, GPUWeightCalculator and GPUDPBuilder.",
+      "shows": "The release implements compact cluster representations, hash deduplication and residual lookup, frequency-weighted and postorder quartet aggregation, and batched GPU computation of weights and additional transitions."
+    },
+    {
+      "paper": "astral-x",
+      "location": "September 20, 2026 bioRxiv version, §§2.1, 2.4, 2.7–2.10 and Figure 6a",
+      "shows": "Documents the unchanged quartet criterion, the specific STELAR-X design transfer, the adapted GPU and scoring algorithms, and the authors' scaling experiment."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Anik Saha and Md. Shamsuzzoha Bayzid posed and implemented the transfer. The catalogue records the released software as the resolution and identifies the companion methods paper as a preprint.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.07.31.742122",
+    "https://github.com/aaniksahaa/ASTRAL-X/blob/8db67d6730322b7c84d2cac52fae5e16721716c6/src/astralx/weight/WeightTable.java",
+    "https://github.com/aaniksahaa/ASTRAL-X/blob/8db67d6730322b7c84d2cac52fae5e16721716c6/src/astralx/gpu/GPUWeightCalculator.java"
+  ]
+}
