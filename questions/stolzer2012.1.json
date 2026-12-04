@@ -9,6 +9,7 @@
   "statement": "Obtain an optimal, temporally feasible reconciliation when all candidate optimal solutions have infeasible timing constraints.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft optimizes the original DTLI chart over feasible timing rankings by carrying one maximum parent rank from ancestral transfers. It gives exact higher-cost feasible histories in binary and polytomy examples for which all unrestricted optima are infeasible.",
   "credits": [
     {
       "contributor": "vltanh",

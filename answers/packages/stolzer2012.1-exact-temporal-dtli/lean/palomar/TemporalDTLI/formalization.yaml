@@ -1,0 +1,122 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact temporal optimization in the Stolzer DTLI model",
+    "description": "Exact timing-aware optimization of a fixed DTLI production chart.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C85",
+      "68W40",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact temporal optimization in the Stolzer DTLI model",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Inferring duplications, losses, transfers and incomplete lineage sorting with nonbinary species trees",
+      "authors": [
+        "Maureen Stolzer",
+        "Han Lai",
+        "Minli Xu",
+        "Deepa Sathaye",
+        "Benjamin Vernot",
+        "Dannie Durand"
+      ],
+      "type": "paper",
+      "id": "doi:10.1093/bioinformatics/bts386",
+      "location": "Sections 2.1 and 2.2",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Timing windows, rank extension, inherited bounds, and exact chart minima.",
+    "sorry_count": 6,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary sources, checked chart replays and pinned native comparison."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Exact and native checks ran; Lean and Comparator were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean takes the additive production chart as input with natural-number costs. Rational costs can be scaled to integers. Local DTLI chart generation, runtime bounds, and the native comparison are described in the paper and replay. Six theorem proof bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "TemporalDTLI",
+    "statements": [
+      {
+        "source": "Lemma 1, exact type 2 and type 3 rank windows",
+        "lean": "TemporalDTLI.window_edges",
+        "module": "TemporalDTLI.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, equivalence of acyclicity and full ranking",
+        "lean": "TemporalDTLI.acyclic_rank",
+        "module": "TemporalDTLI.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, extending active-node rankings",
+        "lean": "TemporalDTLI.active_rank_extends",
+        "module": "TemporalDTLI.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, ancestor timing and inherited bounds",
+        "lean": "TemporalDTLI.incoming_bound_equiv",
+        "module": "TemporalDTLI.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, soundness and completeness of fixed-rank minimization",
+        "lean": "TemporalDTLI.fixed_rank_optimum",
+        "module": "TemporalDTLI.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, minimization over rankings and root states",
+        "lean": "TemporalDTLI.undated_optimum",
+        "module": "TemporalDTLI.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

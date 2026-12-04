@@ -1,0 +1,72 @@
+{
+  "id": "answer--stolzer2012.1-exact-temporal-dtli",
+  "title": "Exact temporal optimization in the Stolzer DTLI model",
+  "statement": "Retain every source DTLI production before unconstrained minimization. For a species ranking, each subtree's timing state is the maximum rank of any donor or recipient parent from ancestral transfers. Factoring in this value yields an exact minimum over temporally feasible productions. Enumerating the linear extensions on the $r$ active internal species vertices gives the undated optimum with at most $r!$ ranked passes, each $O((r+1)P)$ after rank preparation for $P$ chart productions. Two exact fixture optima rise from 17 to 20 and from 16 to 19 when timing is enforced.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/stolzer2012.1-exact-temporal-dtli",
+  "sources": [
+    {
+      "paper": "stolzer2012",
+      "location": "Equation (5), Algorithm 2.1.1, and Section 2.2, pp. i412–i413",
+      "shows": "Defines the local DTLI chart, its original scoring rule and the temporal feasibility graph."
+    },
+    {
+      "citation": {
+        "title": "Inferring duplications, losses, transfers and incomplete lineage sorting with nonbinary species trees",
+        "authors": "Maureen Stolzer, Han Lai, Minli Xu, Deepa Sathaye, Benjamin Vernot, Dannie Durand",
+        "year": 2012,
+        "venue": "Author manuscript and supplement",
+        "url": "https://www.cs.cmu.edu/~durand/papers/stolzerDTLIRec.pdf"
+      },
+      "location": "Supplement S1.3, Algorithm S1.3.1 and Fig. S7",
+      "shows": "Specifies the loss heuristic and distinguishes its timing constraints from the earlier DT model."
+    },
+    {
+      "citation": {
+        "title": "Exact reconciliation of undated trees",
+        "authors": "Leo van Iersel, Céline Scornavacca, Steven Kelk",
+        "year": 2014,
+        "venue": "arXiv:1410.7004",
+        "url": "https://arxiv.org/abs/1410.7004"
+      },
+      "location": "ILP formulation",
+      "shows": "Optimizes a time-consistent DTL reconciliation in the absence of input dates."
+    },
+    {
+      "citation": {
+        "title": "Inferring incomplete lineage sorting, duplications, transfers and losses with reconciliations",
+        "authors": "Yao-Ban Chan, Vincent Ranwez, Céline Scornavacca",
+        "year": 2017,
+        "venue": "Journal of Theoretical Biology 432, 1–13",
+        "url": "https://doi.org/10.1016/j.jtbi.2017.08.008"
+      },
+      "location": "Sections 3–4 and discussion",
+      "shows": "Defines a dated IDTL model and explicitly describes why its undated postfilter can return no solution."
+    },
+    {
+      "citation": {
+        "title": "Notung 2.9.1.5",
+        "authors": "Maureen Stolzer and collaborators",
+        "year": 2020,
+        "venue": "Official software distribution",
+        "url": "https://amberjack.compbio.cs.cmu.edu/Notung/download.html"
+      },
+      "location": "Notung-2.9.1.5.zip",
+      "shows": "Provides the pinned native executable used to check the synthetic fixtures."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Maureen Stolzer and colleagues posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}

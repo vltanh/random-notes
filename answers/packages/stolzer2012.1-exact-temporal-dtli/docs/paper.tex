@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact temporal optimization in the Stolzer DTLI model}
+\author{The-Anh Vu-Le with OpenAI Codex}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Stolzer et al.\ leave open how to find an optimal temporally
+feasible duplication--transfer--loss--incomplete-lineage-sorting
+reconciliation when all unrestricted optima fail timing.
+We retain their local event chart and enforce their timing
+constraints during optimization. For each linear extension of
+the relevant species-node order, one inherited integer suffices
+at each dynamic-programming state. Minimizing over these orders
+returns the exact temporally feasible parsimony optimum.
+Two synthetic fixtures, including a nonbinary species tree,
+have no feasible unrestricted optimum and require a higher cost.
+The original Notung check rejects every unrestricted optimum
+on both fixtures.
+\end{abstract}
+
+\section{Source model}
+
+The input of Stolzer et al.~\cite[\S2.1]{stolzer} is a rooted
+binary gene tree \(G\), a rooted possibly nonbinary species tree
+\(S\), and a map from gene leaves to species leaves. Their local
+state at gene vertex \(g\) is \(z=(s,\widehat W)\), where \(s\)
+is the mapped species vertex and \(\widehat W\) records the
+species children with vertically inherited descendants.
+In Algorithm~2.1.1 (\texttt{firstPass}, \texttt{costCalc} and
+\texttt{table}), a local production selects both child states,
+sets the parent state, labels the event, and assesses the
+heuristic loss count. A production has local cost
+\[
+ c(\alpha)=\kappa(E(\alpha))
+               +\lambda(n_L(c_1)+n_L(c_2)),
+\]
+with \(\kappa(D)=\delta\), \(\kappa(T)=\tau\) and
+\(\kappa(S)=\kappa(C)=0\) (\(C\) denotes deep coalescence).
+Retain every candidate production compared in line 31,
+before lines 32--36 eliminate any nonminimum entries.
+The leaf productions impose the input mapping. The score of a
+complete history is the sum of its production costs.
+
+An event of type \(T\) contributes an edge to \(\Lambda\)
+exactly when the source mapping on a child edge is incomparable
+with the destination mapping, as in the definition immediately
+before the DTLI inference problem. In particular the same-species
+test in line 17 can generate a locally charged \(T\) event
+without an incomparable transfer edge. We apply timing to
+\(\Lambda\), using the mapping of the paper.
+
+The published procedure uses an unrestricted dynamic program, then
+tests its minimum-score histories for temporal feasibility.
+Section~2.2 (p.~i413) asks for the optimum over feasible
+histories even when all unrestricted minimizers fail.
+We keep the original state definitions, permitted event productions,
+and local loss heuristic, so the optimized score is exactly the
+score of the chart in Equation~(5). The formulation inherits the
+source's stated limitation that for larger polytomies the scoring
+loss rule is heuristic relative to minimizing over all choices
+of loss placements~\cite[Supplement, \S S1.3]{authors}.
+An alternative additive loss scoring rule can be substituted at
+the production tables.
+
+\section{Timing for a fixed species order}
+
+Let \(\rho\) be a ranking that extends the species ancestry order,
+with smaller ranks denoting earlier species divergences.
+For a transfer \(\tau=(g,d,r)\in\Lambda\) with donor \(d\),
+recipient \(r\), and gene parent \(g\), define
+\[
+  L_\rho(\tau)=\max\{\rho(P_S(d)),\rho(P_S(r))\},
+  \qquad
+  U_\rho(\tau)=\min\{\rho(d),\rho(r)\}.
+\]
+The two parents exist since incomparable vertices are neither
+the species root nor ancestors of one another.
+
+\begin{lemma}\label{lem:windows}
+A species ranking respects the timing graph in Stolzer et al.,
+\S2.2, precisely when, in addition to species ancestry, it
+satisfies
+\[
+    L_\rho(\tau)<U_\rho(\tau)\quad(\tau\in\Lambda)
+    \quad\text{and}\quad
+    L_\rho(\tau)<U_\rho(\tau')
+\]
+for every transfer \(\tau'\) whose gene parent descends from
+the gene parent of \(\tau\).
+\end{lemma}
+\begin{proof}
+Type 1 is species ancestry. In type 3 it suffices to require
+that \(P_S(d)\) is earlier than \(r\) and \(P_S(r)\) is earlier
+than \(d\). All earlier strict ancestors on the corresponding
+lines follow by species ancestry. The two parent--child
+inequalities already hold, so the four comparisons are exactly
+\(L_\rho(\tau)<U_\rho(\tau)\). In type 2 all four arcs from
+the parents of \(d,r\) to the later transfer's endpoint vertices
+must hold. They are exactly \(L_\rho(\tau)<U_\rho(\tau')\).
+Including a transfer as its own descendant repeats its local
+inequality.
+\end{proof}
+
+We work with the graph on species vertices obtained by adding
+these arcs to the species parent arcs. Section~2.2 lists transfer
+endpoints as timing vertices and uses their parents in type 2.
+Keeping those parents and the underlying species ancestor
+precedences is equivalent to suppressing unused vertices with
+their implied precedence paths retained. Species ancestry here
+is strict for a precedence arc. In particular trivial self
+ancestry supplies no timing arc.
+
+All additional arcs have tails at internal species vertices.
+Leaves can be placed together at a final rank; an arbitrary tie
+breaking among those sink vertices changes none of the strict
+inequalities. Let \(A\) be the active internal species vertices:
+the internal endpoints and both parents of every incomparable
+transfer that occurs in a candidate production. Only their ranks
+and the last rank of the leaves occur in the two bounds.
+Any linear extension of the ancestral partial order on \(A\)
+extends the full internal species order. Otherwise, combining
+the proposed order on \(A\) with the species order would yield
+a directed cycle. Contracting each maximal segment of that cycle
+between active vertices to its ancestral comparison would
+contradict the chosen order on \(A\). Consequently it suffices
+to enumerate linear extensions on the active set.
+
+\begin{theorem}\label{thm:exact}
+For a fixed ranking, an exact temporally feasible optimum of the
+Stolzer DTLI chart can be computed in
+\(O((r+1)P)\) time after preparing the transfer windows, where
+\(r=|A|\) and \(P\) counts local productions.
+Minimizing over the at most \(r!\) rankings of \(A\) obtains
+an exact optimum for the undated input. If no feasible completion
+exists the algorithm reports infeasibility.
+\end{theorem}
+\begin{proof}
+For a gene vertex \(g\) maintain a bound \(b\), equal to
+the largest \(L_\rho\) over transfers whose gene parents are
+strict ancestors of \(g\), or initially \(-1\).
+For a local production without a transfer let \(b'=b\).
+For one with transfer \(\tau\), require
+\[
+       \max\{b,L_\rho(\tau)\}<U_\rho(\tau),
+       \qquad b'=\max\{b,L_\rho(\tau)\}.
+\]
+The binary gene branching gives at most one incomparable
+transfer per production. At each child of \(g\) use the same
+updated bound \(b'\): the type 2 definition uses gene ancestry
+irrespective of which child receives a transfer.
+For a fixed \(b\) and chart state \(z\), minimize
+\[
+  K^\rho_g[z,b]=
+       \min_{\alpha:\,z\text{ is the parent state}}
+       \bigl[
+          c(\alpha)+K^\rho_{c_1}[z_1,b']+
+                       K^\rho_{c_2}[z_2,b']
+       \bigr]
+\]
+over permitted local productions. A compatible leaf has cost
+zero; missing or excluded choices have cost infinity.
+Type 2 makes no comparison between transfers with incomparable
+gene parents, so the two child computations are independent
+after conditioning on \(b'\). Induction on the subtree verifies
+that \(K^\rho_g[z,b]\) is the exact minimum among completions
+satisfying every local and ancestral inequality.
+Minimize over root states with bound \(-1\) and store an
+argmin at every state to recover the event history.
+
+An acyclic timing graph has a topological ranking and any ranking
+satisfying the timing inequalities makes the graph acyclic.
+The restriction to \(A\) preserves feasibility by the preceding
+extension argument. Hence some enumerated ranking witnesses every
+feasible history. The bound can take the sentinel value or a rank
+of a transfer parent, yielding at most \(r+1\) values.
+Each production is examined at most once per bound. One can
+process the rankings sequentially and retain the best traceback.
+\end{proof}
+
+This is a parameter bound in the size of the explicit chart.
+For tree input the number of species-child subsets is controlled
+by the original maximum-outdegree parameter. If \(Q\) is the sum
+of the species-state counts across species vertices, the
+construction of Algorithm~2.1.1 has at most
+\(3|V_G|Q^2\) productions, before filtering. The factoring of
+the timing state does not enumerate histories, even when the
+number of optimal histories is exponential.
+
+\section{Exact replays}
+
+Two small examples test the gap between unrestricted and feasible
+optima. Leaves with repeated letter labels stand for distinct
+gene copies with the same species assignment. In Newick format:
+\[
+\begin{array}{c|l|l}
+\text{case}&\text{species tree}&\text{gene tree}\\\hline
+1&(A,(B,(C,D)))&(((D,A),((B,B),(C,(D,A)))),D)\\
+2&((E,C,A),(B,D))&((C,(D,((B,((E,E),D)),A))),C)
+\end{array}
+\]
+For case 1 use \((\delta,\lambda,\tau)=(5,3,3)\); for
+case 2 use \((4,3,3)\). Exhaustive traversal of all chart
+productions through the feasible optimum gives:
+\[
+\begin{array}{c|r|r|r|r}
+\text{case}&\text{unrestricted}
+&\text{unrestricted histories}&\text{feasible optimum}
+&\text{optimal feasible histories}\\\hline
+1&17&2\text{ cyclic}&20&6\\
+2&16&1\text{ cyclic}&19&9
+\end{array}
+\]
+The ranked program selects a feasible traceback in each case.
+The brute-force replay constructs the timing graph and deletes
+zero-indegree vertices, independently of the inherited-bound
+recurrence. It also compares the ranked and direct searches across
+120 other synthetic instances. The chart generator follows
+Algorithm~2.1.1 and the vertical, skipped-species, and duplication
+loss contributions in Supplement~S1.3. On a transferred child
+edge there is no ancestral path from recipient to donor, so
+skipped-species losses along such a path are absent.
+
+We ran the official Notung~2.9.1.5 binary on both synthetic
+fixtures. It reports exactly two and one candidate optima,
+respectively, and raises an array-index error while checking
+the empty feasible set. No feasible history is returned.
+On a feasible control with two transfers and no duplications
+or losses, the released implementation and the ranked program
+both report cost six. The checker records the pinned package
+checksum and supports an optional exact replay of this native
+comparison. The native comparisons check the unrestricted
+candidate counts and the feasible control, while the higher-cost
+optima come from the exact chart replays.
+
+\section{Relationship to published methods}
+
+Tofigh, Hallett and Lagergren~\cite{tofigh} address the
+duplication--transfer model. Stolzer et al.'s Supplement~S1.3
+gives examples showing why its timing checks for costs need
+not enforce their full event-history timing graph.
+Van Iersel et al.~\cite{ilp} give integer linear programming for
+a time-consistent undated DTL model. Chan, Ranwez and
+Scornavacca~\cite[\S\S3--4 and 6]{chan} give a time-consistent
+IDTL method with a dated binary species tree, including
+transfer-loss histories. Their undated construction explicitly
+may return no feasible reconciliation when its unrestricted
+optima are time-inconsistent. Theorem~\ref{thm:exact} concerns
+the Stolzer production chart, its nonbinary species tree,
+and all three types of constraints in its own Section~2.2.
+
+This package contains source and PDF, exact executable checks
+and draft Lean statements with unfinished proofs. The-Anh
+Vu-Le directed this work with OpenAI Codex assistance in
+research, checking, and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{stolzer}
+M. Stolzer, H. Lai, M. Xu, D. Sathaye, B. Vernot, and D. Durand.
+Inferring duplications, losses, transfers and incomplete lineage
+sorting with nonbinary species trees.
+\emph{Bioinformatics} 28(18), i409--i415, 2012.
+\href{https://doi.org/10.1093/bioinformatics/bts386}{doi:10.1093/bioinformatics/bts386}.
+\bibitem{authors}
+M. Stolzer et al.
+Author manuscript and Supplement S1, \S S1.3.
+\href{https://www.cs.cmu.edu/~durand/papers/stolzerDTLIRec.pdf}{Author copy}.
+\bibitem{tofigh}
+A. Tofigh, M. Hallett, and J. Lagergren.
+Simultaneous identification of duplications and lateral gene transfers.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.} 8(2), 517--535, 2011.
+\href{https://doi.org/10.1109/TCBB.2010.14}{doi:10.1109/TCBB.2010.14}.
+\bibitem{ilp}
+L. van Iersel, C. Scornavacca, and S. Kelk.
+Exact reconciliation of undated trees.
+\href{https://arxiv.org/abs/1410.7004}{arXiv:1410.7004}, 2014.
+\bibitem{chan}
+Y.-B. Chan, V. Ranwez, and C. Scornavacca.
+Inferring incomplete lineage sorting, duplications, transfers and losses
+with reconciliations.
+\emph{J.\ Theor.\ Biol.} 432, 1--13, 2017.
+\href{https://doi.org/10.1016/j.jtbi.2017.08.008}{doi:10.1016/j.jtbi.2017.08.008}.
+\end{thebibliography}
+\end{document}

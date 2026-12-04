@@ -1,0 +1,17 @@
+{
+  "id": "stolzer2012.1--answer--stolzer2012.1-exact-temporal-dtli",
+  "question_id": "stolzer2012.1",
+  "answer_id": "answer--stolzer2012.1-exact-temporal-dtli",
+  "type": "resolution",
+  "scope": "Gives an exact algorithm for the fixed rooted binary gene tree and undated possibly nonbinary species tree of the Stolzer DTLI model with its published additive local costs. It returns a least-cost feasible history even when all unrestricted optima are cyclic. The loss rule is the one used by the original chart.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}
