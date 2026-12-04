@@ -1,0 +1,27 @@
+{
+  "id": "answer--parsons2026.2-exclusion-inconsistency",
+  "title": "Inconsistency of exclusion-only quartet scoring under DLCoal",
+  "statement": "Under the source's correct tags and branch-specific widths, the exclusion-only DLCoal objective is inconsistent. On a resolved ultrametric AB|CD model with positive duplication and loss rates, finite coalescent counting and all-history error bounds give a larger expected score for AC|BD.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/parsons2026.2-exclusion-inconsistency",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and Erin K. Molloy posed the question. OpenAI Codex developed the explicit DLCoal counterexample, exact enumerators, probability bounds and Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://www.biorxiv.org/content/10.64898/2026.01.20.700722v2",
+    "https://doi.org/10.1101/gr.123901.111",
+    "https://doi.org/10.1093/molbev/msaa139",
+    "https://doi.org/10.1093/bioinformatics/btab414"
+  ]
+}

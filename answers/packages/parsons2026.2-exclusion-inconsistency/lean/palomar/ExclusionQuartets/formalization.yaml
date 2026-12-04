@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Inconsistency of exclusion-only quartet scoring under DLCoal
+  description: Exact genealogy counts and strict expectation reversal for a positive-rate resolved example.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.ST
+  - q-bio.PE
+  msc2020:
+  - 60J28
+  - 92D15
+sources:
+- title: Inconsistency of exclusion-only quartet scoring under DLCoal
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript and independent exact checks are bundled.
+- title: On the correctness of gene tree tagging under a unified model of gene duplication, loss, and coalescence
+  authors:
+  - Rachel A. Parsons
+  - Yunzhuo Liu
+  - Parth Dua
+  - Alexey Markin
+  - Erin K. Molloy
+  type: preprint
+  location: Version 2, pp. 14 and 22
+  relationship: background
+  author_endorsement: not-contacted
+- title: Unified modeling of gene duplication, loss, and coalescence using a locus tree
+  authors:
+  - Matthew D. Rasmussen
+  - Manolis Kellis
+  type: article
+  location: DLCoal model and Methods
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Five theorem targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 5
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, exact finite counting, probability proof and Lean drafting.
+fidelity:
+  divergences: The expectation target uses the exact coupled-mean inequalities as hypotheses. The generative construction, proof of those bounds from DLCoal, other tally cases, and strong law application are in the manuscript and tests.
+review:
+  status: unreviewed
+theorems:
+- id: six_lineage_counts
+  lean: ExclusionQuartetsChallenge.six_lineage_counts
+- id: fixed_tuple_grouping_excess
+  lean: ExclusionQuartetsChallenge.fixed_tuple_grouping_excess
+- id: reference_lower_bound
+  lean: ExclusionQuartetsChallenge.reference_lower_bound
+- id: positive_loss_expected_gap
+  lean: ExclusionQuartetsChallenge.positive_loss_expected_gap
+- id: eventual_discordant_preference
+  lean: ExclusionQuartetsChallenge.eventual_discordant_preference

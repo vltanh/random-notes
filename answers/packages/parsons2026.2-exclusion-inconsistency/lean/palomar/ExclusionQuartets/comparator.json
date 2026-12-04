@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ExclusionQuartets.Challenge",
+  "solution_module": "ExclusionQuartets.Solution",
+  "theorem_names": [
+    "ExclusionQuartetsChallenge.six_lineage_counts",
+    "ExclusionQuartetsChallenge.fixed_tuple_grouping_excess",
+    "ExclusionQuartetsChallenge.reference_lower_bound",
+    "ExclusionQuartetsChallenge.positive_loss_expected_gap",
+    "ExclusionQuartetsChallenge.eventual_discordant_preference"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

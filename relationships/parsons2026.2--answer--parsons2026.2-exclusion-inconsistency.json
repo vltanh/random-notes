@@ -1,0 +1,17 @@
+{
+  "id": "parsons2026.2--answer--parsons2026.2-exclusion-inconsistency",
+  "question_id": "parsons2026.2",
+  "answer_id": "answer--parsons2026.2-exclusion-inconsistency",
+  "type": "resolution",
+  "scope": "A full negative answer for the unrestricted, correctly tagged exclusion-only model in version 2, using its permitted branch-specific widths. The counterexample has a binary ultrametric species tree and all evolutionary rates positive. The equal-width and agglomerating variants are outside this result.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

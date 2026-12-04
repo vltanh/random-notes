@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Inconsistency of exclusion-only quartet scoring under DLCoal}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the correct duplication tags of Parsons et al., exclusion-only
+quartet scoring can prefer a discordant species split in expectation.
+In a six-lineage Kingman coalescent it favors pairing the two species
+that each have two surviving lineages. Different terminal population
+widths make those lineages persist more often for a discordant pair.
+We give explicit positive duplication and loss rates on a resolved
+ultrametric tree, control all other histories, and prove statistical
+inconsistency of the population objective.
+\end{abstract}
+
+\section{Scoring rule and counterexample}
+
+Parsons et al.\ \cite[Def.~1, p.~9]{parsons} tag an internal
+gene vertex as a duplication if its two child clades contain
+a pair of gene copies that are paralogs under their true
+locus tree. The tag is computed in the whole gene tree.
+Their exclusion-only objective counts each choice of four
+copies with distinct species whose every three-copy MRCA has a
+speciation tag \cite[p.~7, lines 139--157]{parsons}. Every
+qualifying choice contributes one vote to its unrooted induced
+quartet. There is no agglomeration in this objective.
+
+Their April 2026 version isolates a case where a coalescent
+lineage swap preserves the raw gene-tree probability but changes
+a speciation quartet into a duplication quartet
+\cite[p.~14 and Conclusion, p.~22]{parsons}. We use the ordinary
+birth--death locus process and bounded multilocus coalescent of
+Rasmussen and Kellis \cite{dlcoal}, and the one initially present
+locus and branch-specific widths in Parsons et al.\
+\cite[p.~5, lines 91--116]{parsons}. Coalescence in an ancestral
+locus above the species root is unbounded. Write $Q_g(S)$
+for the exclusion-only count on a split $S$ in the correctly
+tagged gene tree $g$.
+
+\begin{theorem}\label{thm:counter}
+Fix $0<\lambda\le10^{-7}$, and let the common loss rate
+be $\mu=\lambda^4$. Take the rooted species tree
+$((A,B),(C,D))$ with both internal edge lengths
+$\varepsilon=\lambda^3$ and all four terminal edge lengths one.
+In a common time unit the pair coalescence rates on terminal
+branches $A,C$ are one and on $B,D$ are two. The two interior
+pair coalescence rates are one. Then
+\[
+  \E\bigl[Q_g(AC\mid BD)-Q_g(AB\mid CD)\bigr]>\frac{\lambda^2}{10^4}.
+\]
+For every fixed member of this family, the probability that
+the true split maximizes the exclusion-only sample objective
+tends to zero as the number of independent gene families grows.
+\end{theorem}
+
+The time unit can be rescaled with the reciprocal rates and
+population widths. For example, in diploid units with pair rate
+$1/(2N_e)$ per generation, assign each terminal edge duration
+$T$ generations, populations $T/2$ for $A,C$, $T/4$ for $B,D$,
+and $T/2$ on the two internal edges of duration $T\varepsilon$.
+For rational $\lambda$ in the displayed range, $T$ can make all
+these lengths and population sizes integral. The per-generation
+duplication and loss rates become $\lambda/T$ and $\mu/T$.
+The result concerns the specified exclusion-only objective with
+variable population widths. Equal-width models, agglomeration and
+untagged quartet methods are separate.
+
+\section{The six-lineage calculation}
+
+Suppose all duplications were terminal. Two different copies
+from one species are then paralogs, and copies from different
+species are orthologs. A gene vertex is a duplication exactly
+when a species label occurs across both of its child clades.
+In particular if some copies of one species have already
+coalesced into one ancestral lineage below the species root, that
+ancestral lineage carries just one species label for labeling
+branching nodes above the root. Every choice of one descendant
+from it gives the same ancestral quartet score. A terminal
+gene subtree with one species cannot contain a three-species
+MRCA in the selected quartet.
+
+\begin{lemma}\label{lem:tally}
+Consider an unbounded root coalescent entered by two separate
+lineages of $A$ and of $B$, and one each of $C,D$, with the
+terminal-only paralogy rule. For a fixed marked choice of
+one copy from each species, there are $2700$ equiprobable
+ranked merger histories. Their accepted counts are
+\[
+\begin{array}{c|rrr}
+ & AB\mid CD & AC\mid BD & AD\mid BC\\
+\hline
+\text{balanced restricted tree} & 102 & 84 & 84\\
+\text{pectinate restricted tree} & 134 & 122 & 122\\
+\hline
+\text{total} & 236 & 206 & 206.
+\end{array}
+\]
+The expected excess of grouping $A$ and $B$ relative to
+one alternative is $1/90$ per marked quartet, or $2/45$
+when all four choices are counted.
+\end{lemma}
+\begin{proof}
+At a stage with $j$ extant lineages each unordered pair is
+equally likely to merge. Thus the common history probability
+is $1/(15\cdot10\cdot6\cdot3\cdot1)=1/2700$.
+The following finite recurrence enumerates the histories
+and their tags. Write $\mathcal F$ for the list of current
+rooted trees, each carrying its full leaf set and a
+restriction to the marked copies. Start with the six
+singleton trees. For every unordered pair $U,V$ in
+$\mathcal F$, join them under a vertex tagged by whether
+their full species sets intersect, replace them by the join,
+and recur. The restricted join retains the tagged node
+when $U$ and $V$ both contain marked copies. Otherwise it
+keeps the sole nonempty restriction. At the last forest
+of size one, test the root tag for a balanced restriction,
+and the root and triple-clade root for a pectinate restriction.
+In each accepted case any retained rooted cherry gives its
+unrooted quartet split. Summing the resulting unit vectors
+gives the table.
+
+An independent recurrence branches by the full coalescent
+root split. With $j$ leaves, an oriented root side of size
+$k$ is uniform on $1,\ldots,j-1$ and then uniform among
+its $\binom jk$ leaf subsets. This follows by counting
+merger histories within each side and interleaving the two
+sequences before the final merger. If a root split keeps
+all marks together, recurse there. A split distributing
+marks across a tagged root contributes zero. At an untagged
+root the two--two case is resolved immediately. In the
+one--three case recurse on the marked triple; its first
+split among marks is tested in the same way, and its
+cherry determines the quartet split. The bundled integer
+and rational implementations of these two recurrences
+give the same totals. Copy-label symmetry gives the same
+expectation for every marked choice. Finally
+$(236-206)/2700=1/90$ and there are four choices.
+\end{proof}
+
+If at most one species enters the root with multiple
+ancestral lineages, the singleton lineages of the other
+three species are exchangeable. For any fixed marked
+choice, permuting those three species preserves the
+distribution of tags and acts transitively on the three
+splits. This also holds when one or more singleton root
+lineages each contain several copies of their own species
+that already coalesced below the root. Such a lineage
+still carries just its species label at every scored node
+above the root. Hence these histories give equal expected
+counts for all splits.
+
+\section{The two-event contribution}
+
+First use a reference calculation with no shared internal
+branches below the root and no losses. The four terminal
+locus processes are independent pure birth with rate
+$\lambda$ for time one. On a terminal branch with pair
+coalescence rate $c$, let $p_c(\lambda)$ be the joint
+probability that exactly one birth occurs and its two
+sampled gene copies enter the root as separate lineages.
+If the birth occurs at elapsed forward time $x$ from
+the top of the terminal branch, its density with no
+other births is
+$\lambda e^{-\lambda x}e^{-2\lambda(1-x)}$.
+The daughter edge has just one sampled copy so its
+bounded coalescence requirement is satisfied. Backward
+from the duplication both lineages are in the mother
+locus for $x$ time units. They stay separate with
+probability $e^{-cx}$. Consequently
+\[
+ p_c(\lambda)=\lambda e^{-2\lambda}\int_0^1e^{(\lambda-c)x}\,dx.
+ \tag{1}
+\]
+This probability does not depend on which child is the daughter.
+
+With at most two births, the only histories with two
+species having multiple independent root lineages have
+one birth each on two different terminal branches, with
+both pairs surviving separately. The reference branch
+configuration then gives Lemma~\ref{lem:tally} with
+those two species in the double-copy roles.
+If these two species form a pair in $AC\mid BD$,
+the expected contrast is $2/45$; if they form a pair
+in $AB\mid CD$ it is $-2/45$; in the remaining cases
+it is zero. The other two branches have no birth.
+Summing the six branch pairs gives the exact contribution
+of families with at most two births:
+\[
+ \Delta_{\le2}=\frac{2}{45}e^{-2\lambda}
+       \bigl(p_1(\lambda)-p_2(\lambda)\bigr)^2.
+ \tag{2}
+\]
+The integral of $e^{-x}-e^{-2x}$ over $[0,1]$ is
+$(1-e^{-1})^2/2>1/8$. Using $e^{\lambda x}\ge1$ in
+(1) and $e^{-6\lambda}>1/2$ in (2) gives
+\[
+  \Delta_{\le2}>\lambda^2/2880.
+ \tag{3}
+\]
+
+\section{Uniform bounds and the resolved model}
+
+Let $C$ be the number of ways to select one copy from
+each species. It bounds the absolute per-family contrast.
+In the pure-birth reference, each terminal count $Z_i$
+is geometric on $\{1,2,\ldots\}$ with success
+$p=e^{-\lambda}$. Setting $q=1-p\le\lambda$, independence
+and $\sum_{j\ge0}(j+1)z^j=(1-z)^{-2}$ give
+\[
+ \E[C\,\mathbf 1_{\text{at least 3 births}}]
+  =p^4\sum_{s\ge3}\binom{s+7}{7}q^s
+  \le\frac{120\lambda^3}{1-11\lambda/4}
+  <121\lambda^3 .
+ \tag{4}
+\]
+The ratio of successive summands for $s\ge3$ is at most
+$11q/4$.
+
+Reinsert the internal branches of length $\varepsilon$,
+still with no losses. The probability of no internal birth
+is $p_I=e^{-2\lambda\varepsilon}\ge1/2$.
+Conditional on this event, the terminal processes have
+the reference law. On families with at most two births
+there are at most six gene lineages across the two
+shared branches and $C\le4$. Conditional on the terminal
+histories, the probability of any coalescence on the two
+shared branches is at most $15\varepsilon$, because the
+sum of their pair hazards is at most $\binom62$.
+Use the same root merger draws as the reference whenever
+no merger occurs on those branches. The absolute change
+of the contrast in the remaining cases is at most $2C\le8$.
+Thus the loss of the conditional two-event contribution
+is at most $120\varepsilon$. The many-birth bound (4)
+still bounds the adverse conditional contribution from
+terminal families with at least three births, since their
+copy counts are unchanged by coalescence.
+
+For the histories with internal births, write
+$x=\lambda\varepsilon$, $u=e^{-x}$. The two internal
+branch tip counts $M_L,M_R$ are independent geometric
+with success $u$. A terminal count descended from $M$
+copy lineages has mean $M e^\lambda$, and the terminal
+processes are independent conditional on the two counts.
+Consequently the contribution in absolute value from
+at least one internal birth is bounded by
+\[
+ \E[C\,\mathbf 1_{\{M_L>1\text{ or }M_R>1\}}]
+  =e^{4\lambda}\left[\left(\frac{2-u}{u^2}\right)^2-u^2\right]
+  \le22\lambda\varepsilon.
+ \tag{5}
+\]
+Indeed $(2-u)/u^2\le(1+x)/(1-x)^2\le1+4x$ for
+$x\le1/100$, $u^2\ge1-2x$, and $e^{4\lambda}\le2$.
+Combining (3)--(5) gives a lower bound
+\[
+ \frac12\left(\lambda^2/2880-120\varepsilon-121\lambda^3\right)
+    -22\lambda\varepsilon
+ \tag{6}
+\]
+for the resolved pure-birth model. The expression in
+parentheses is positive at the stated rates, so replacing
+$p_I$ by $1/2$ is valid.
+
+Finally add the loss rate $\mu$. Couple the locus process
+to the pure-birth one by marking its edges at rate $\mu$
+and pruning descendants of each encountered loss.
+If there is no mark, both loci and all gene-tree draws
+can be shared. With a mark, the absolute contrast
+difference is at most $2C$ using the pure-birth count,
+since the pruned process can only have fewer copies.
+Let $L=\sum_i Z_i$ in the resolved pure-birth model.
+The total lineage length before the terminal sampling
+times is at most $(1+\varepsilon)L\le2L$, since without
+losses every extant lineage has at least one terminal
+descendant. A conditional union bound on marks and
+$C\le L^4$ give a loss error at most $4\mu\E[L^5]$.
+Marginally each $Z_i$ is geometric with success
+$e^{-\lambda(1+\varepsilon)}$: follow the lineage population
+along the root-to-tip path to species $i$. The ratio of
+successive terms in its fifth moment is bounded by
+$32\lambda(1+\varepsilon)<1/2$, so $\E[Z_i^5]\le2$.
+By convexity $\E[L^5]\le4^4\sum_i\E[Z_i^5]\le2048$.
+Thus the reduction from (6) is at most $8192\mu$.
+
+Substituting $\varepsilon=\lambda^3$ and $\mu=\lambda^4$
+gives the claimed strict lower bound since
+\[
+  \frac1{5760}-\frac{241}{2}\lambda-(22+8192)\lambda^2
+  >\frac1{10^4}
+  \qquad(0<\lambda\le10^{-7}).
+\]
+All expected counts are finite by the same pure-birth
+domination. The strong law gives the claimed failure of
+the sample maximizer. The sign of the contrast is also
+unchanged when conditioning on seeing all four species
+or on survival of the family, as the contrast is zero
+whenever a species is missing. The leading term of this
+family is
+$\tfrac{2}{45}(\int_0^1(e^{-x}-e^{-2x})\,dx)^2\lambda^2$;
+the other contributions above are $O(\lambda^3)$.
+
+\section*{Credits}
+Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and
+Erin K. Molloy posed the question. Matthew Rasmussen and
+Manolis Kellis developed DLCoal. The-Anh Vu-Le directed this
+research. OpenAI Codex (GPT-6.2) assisted with the construction,
+proof, exact counting and Lean draft.
+
+\begin{thebibliography}{5}
+\bibitem{parsons}
+R. A. Parsons, Y. Liu, P. Dua, A. Markin and E. K. Molloy.
+On the correctness of gene tree tagging under a unified
+model of gene duplication, loss, and coalescence.
+bioRxiv, version 2, 12 April 2026.
+\href{https://doi.org/10.64898/2026.01.20.700722}{doi:10.64898/2026.01.20.700722}.
+\bibitem{dlcoal}
+M. D. Rasmussen and M. Kellis. Unified modeling of gene
+duplication, loss, and coalescence using a locus tree.
+Genome Research 22(4), 755--765 (2012).
+\href{https://doi.org/10.1101/gr.123901.111}{doi:10.1101/gr.123901.111}.
+\end{thebibliography}
+\end{document}

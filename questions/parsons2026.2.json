@@ -9,6 +9,7 @@
   "statement": "Is the exclusion-only version of ASTRAL-pro's objective function (excluding duplication quartets and counting all speciation quartets) statistically consistent under DLCoal with correct tagging? Under no coalescence below the root speciation, swapping exchangeable lineages can turn a speciation quartet into a duplication quartet, so the usual exchangeability argument fails and a more delicate argument is needed.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft refutes general exclusion-only consistency for correctly rooted and tagged DLCoal gene trees. With branch-specific population widths and positive duplication and loss rates, the expected exclusion-only score favors a discordant quartet on a resolved ultrametric four-species tree.",
   "credits": [
     {
       "contributor": "vltanh",
