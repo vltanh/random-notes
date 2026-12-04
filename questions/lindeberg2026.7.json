@@ -9,6 +9,7 @@
   "statement": "Can the canonical DAG realizing R⁺ serve as a scaffold for finding a largest realizable subset, identifying minimal conflicts, or measuring how far a relation is from realizable, and does it already realize as many constraints of R as possible?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives the unique greatest subrelation realized by the canonical DAG and a sharp gap to the unrestricted optimum. It also uses individual closure proofs to branch on exact repair conflicts.",
   "credits": [
     {
       "contributor": "vltanh",

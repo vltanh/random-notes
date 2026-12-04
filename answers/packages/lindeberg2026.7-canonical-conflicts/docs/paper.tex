@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\can}{\mathcal{G}}
+\newcommand{\tc}{\operatorname{tc}}
+\title{What the canonical LCA DAG can repair}
+\author{The-Anh Vu-Le, research direction \\ OpenAI Codex, research assistance}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Lindeberg et al. ask whether the canonical DAG constructed
+from the closure of a nonrealizable LCA relation can find
+large realizable subsets or expose conflicts. The subset
+realized by the fixed canonical DAG has a unique greatest
+member, obtained by removing exactly the raw edges whose
+endpoints become equivalent only after closure. Its optimum
+can be as small as one comparison when the unrestricted
+optimum is all but one. We prove the sharp ratio and give
+a proof-based conflict branching algorithm that finds an
+exact repair by recomputing an obstruction at each residual
+relation.
+\end{abstract}
+
+\section{Question and definitions}
+On a finite labeled leaf set \(X\), a label \(ab\) denotes
+\(\{a,b\}\), with \(aa=\{a\}\). A relation \(R\)
+compares the unique least common ancestors of labels.
+The source's Definition 4 interprets a raw comparison
+\(pRq\) as strict when \(q\) has no raw return path to
+\(p\), and as equality otherwise \cite{lindeberg}.
+All incident labels and all singletons must have defined
+LCAs in a realization.
+
+The supplemented support of \(R\) contains all incident
+labels and all singletons. The operator \(R^+\) takes the
+least extension reflexive on supplemented support and
+closed under transitivity and cross-consistency.
+The latter admits \(p\to q\) when \(p\) is supported and
+each of its endpoints is seen in a predecessor label of
+\(q\) (Definitions 12--13 and Theorem 16).
+Theorem 31 of \cite{lindeberg} characterizes realizability
+by the following two conditions.
+\begin{itemize}
+\item (X1) No comparison from a distinct label can target a
+singleton.
+\item (X2) If a raw edge \(pRq\) has \(qR^+p\), then
+\(q\) reaches \(p\) in raw \(R\).
+\end{itemize}
+Lemma 23 shows that (X1) passes to \(R^+\).
+Proposition 28 constructs the canonical DAG \(\can_R\)
+from the quotient of \(R^+\) by its mutual comparisons
+under (X1). Every supported label's LCA is its class, and
+the weak order of these LCAs is exactly \(R^+\) on the
+supported labels. Example 30 illustrates that \(\can_R\)
+can realize \(R^+\) even when \(R\) fails (X2).
+
+In Section 9, pp. 22--23, the source asks whether
+\(\can_R\) can find a largest realizable subset or identify
+minimal conflicts, and whether it already realizes the
+maximum possible number of comparisons \cite{lindeberg}.
+We count retained raw edges and use the original definition
+of realization for every candidate subrelation.
+
+\section{The optimal subset for a fixed canonical DAG}
+For a relation satisfying (X1), put
+\[
+    B(R)=\{(p,q)\in R : (q,p)\in R^+,
+                         \ (q,p)\notin \tc(R)\},
+    \qquad K(R)=R\setminus B(R).
+\]
+
+\begin{theorem}[Exact canonical repair]
+\label{thm:kept}
+If \(R\) satisfies (X1), the subsets of \(R\) realized by
+\(\can_R\) have a unique greatest member, namely \(K(R)\).
+It is obtained by removing exactly the raw edges whose
+endpoints belong to a common class of \(R^+\) and to
+different strongly connected components of raw \(R\).
+\end{theorem}
+\begin{proof}
+An edge of \(B(R)\) has equal LCAs in \(\can_R\).
+It has no raw reverse path in \(R\) or any subset of
+\(R\). Every subset containing that edge therefore
+requires strictness the DAG cannot realize.
+
+Conversely, retain \(K(R)\). Every raw edge internal to
+a strongly connected component of \(R\) is in \(K(R)\).
+Every raw return path for an internal edge can be chosen
+within that component, so these paths all survive.
+The edges that \(K(R)\) contains within an equality
+class of \(R^+\) are precisely such internal edges.
+Every retained edge between distinct \(R^+\)-classes
+strictly increases the LCA in \(\can_R\) and has no
+raw reverse path. This verifies Definition 4 for the
+whole retained relation. Any candidate realized by
+\(\can_R\) is contained in it by the first part.
+\end{proof}
+
+Thus the canonical optimum and its deletion count
+\(|B(R)|\) require only raw strongly connected components,
+plus closure, and an edge scan. Constructing the quotient
+Hasse diagram is unnecessary for this computation.
+
+\begin{lemma}[A nonempty relation has a retained edge]
+\label{lem:nonempty}
+If \(R\) satisfies (X1) and is nonempty, so is \(K(R)\).
+\end{lemma}
+\begin{proof}
+If raw \(R\) contains a directed cycle, its edges all
+survive. Otherwise a non-isolated raw source \(p\) has
+an outgoing edge \(p\to q\) and no incoming edge.
+In the closure of an (X1) relation, the predecessors of
+a label with no nonreflexive raw incoming edge use
+only endpoints of that label. To see this at \(p\),
+restrict the \(p\)-column of \(R^+\) to predecessor
+labels contained in \(p\). This still contains \(R\)
+and is reflexive on supplemented support. For transitivity
+into \(p\), an intermediate label is \(p\) or a singleton
+within \(p\). A singleton only has itself as predecessor
+by Lemma 23. Cross-consistency holds because the endpoint
+union of the restricted column is contained in \(p\).
+All other columns keep the rules from \(R^+\). Hence
+the restricted relation contains \(R^+\) by minimality.
+Now \(q\) is a nonsingleton by (X1), and \(q\ne p\)
+implies \(q\not\subseteq p\). There is no comparison
+\(q R^+ p\), so \(p\to q\) survives.
+\end{proof}
+
+\begin{theorem}[Sharp gap to the unrestricted optimum]
+\label{thm:sharp}
+For every nonrealizable \(R\) satisfying (X1) with
+\(m=|R|\ge 2\), the ratio between the size kept by the
+fixed canonical DAG and the unrestricted maximum is at
+least \(1/(m-1)\). The bound is attained for every
+\(m\ge 2\), even on acyclic raw relations whose optimum
+has a rooted binary caterpillar realization. The
+canonical deletion count can exceed the minimum
+deletion count by a factor of \(m-1\).
+\end{theorem}
+\begin{proof}
+The lower bound follows from Lemma~\ref{lem:nonempty}
+and nonrealizability of \(R\). The deletion bound follows
+from the same lemma and the need for at least one deletion.
+
+For tightness, choose distinct leaves \(a,c,z,b_0,\ldots,b_{m-2}\)
+and set \(r=cz\), \(q=ac\), and \(p_i=ab_i\).
+Use the \(m\) arcs of the raw path
+\[
+   r\to p_0\to p_1\to \cdots\to p_{m-2}\to q.
+\]
+For each \(i\), the \(p_i\)-column sees the leaf \(c\)
+from \(r\) and the leaf \(a\) from its own reflexivity.
+Since \(q\) is supported, cross-consistency gives
+\(qR^+p_i\). The raw path makes every \(p_i\) and
+\(q\) mutually equivalent in \(R^+\). Each raw edge
+among them fails (X2). The only other edge \(r\to p_0\)
+survives because \(r\) is a raw source and \(p_0\)
+contains \(a\notin r\). Thus \(K(R)=\{r\to p_0\}\).
+
+Delete \(r\to p_0\). A rooted caterpillar starting at
+the cherry \(ab_0\), with successive side leaves
+\(b_1,\ldots,b_{m-2},c,z\), makes the remaining LCA
+chain strictly increasing. The retained relation is
+realizable and has \(m-1\) edges, which is optimal
+because the input is nonrealizable.
+\end{proof}
+
+\section{Proof-guided exact repair}
+
+A closure derivation can store a set of input edges
+that implies its conclusion on the same leaf set.
+An input edge records itself. Reflexivity of a singleton
+records no edge, while reflexivity of a nonsingleton
+records one witness for its support. Transitivity unions
+the parent explanations. Cross-consistency unions the
+endpoint-predecessor explanations and a support witness
+for its source label. Every union is sound because
+support and \(+\)-closure are monotone under addition
+of input comparisons. These records can be kept during
+saturation or recovered by backtracking a derivation.
+
+\begin{theorem}[Conditional conflict and exact branching]
+\label{thm:branch}
+Let \(S\) be any current nonrealizable residual relation.
+For an edge forbidden by (X1), its singleton set is a
+conflict. Otherwise choose a bad edge \(e=(p,q)\in B(S)\)
+and a derivation of \(qS^+p\). The union \(C\) of \(\{e\}\)
+with the derivation's input explanation is a conflict.
+Every realizable \(T\subseteq S\) omits an edge of \(C\).
+For a deletion budget \(k\ge 1\), a repair within that
+budget exists exactly when deleting some \(f\in C\)
+leaves a residual repairable with budget \(k-1\).
+\end{theorem}
+\begin{proof}
+An (X1)-forbidden edge cannot belong to a realizable
+relation. In the other case, if \(T\) contains \(C\)
+then its closure contains \(q\to p\). No raw return
+path from \(q\) to \(p\) exists in \(S\), so none exists
+in \(T\subseteq S\). The retained edge \(e\) therefore
+violates (X2). The deletion-budget equivalence follows
+by taking an omitted edge of \(C\) from any feasible
+\(T\). The converse adds the chosen edge to the total
+deletion set.
+\end{proof}
+
+The explanation for a chosen bad edge can be reduced to
+an inclusion-minimal core for that edge by testing the
+removal of each other edge. The entailment test
+\(q\to p\) in the core's plus closure is monotone, so a
+failed removal need not be reconsidered. This minimality
+is relative to the designated edge. It does not assert
+that no smaller conflicting subset can be found for
+another edge.
+
+Exact search can strip the (X1)-forbidden edges at entry
+and use \(|B(R)|\) on the remaining relation as a
+feasible upper bound on further deletions. At each node
+recompute a proof core on the current residual. Search
+the smaller budgets in order, branching on the edges
+of the current core. Each node does polynomial work
+in the leaf and comparison counts, including optional
+core reduction. If the cores used have size at most
+\(b\), a budget-\(k\) search has at most
+\(1+b+\cdots+b^k\) nodes. The source's polynomial test
+alone places no small bound on \(b\).
+
+The branch rule parallels conflict-directed diagnosis
+\cite{reiter}. Here the conflict guarantee is relative
+to \(S\) because a larger relation could restore a reverse
+path and change the raw requirement to equality. For
+example on three leaves use \(p=ab\), \(q=ac\), the
+two opposite pair arcs, and the arcs \(cc\to p\),
+\(bb\to q\). The star tree realizes this relation.
+After removing \(q\to p\), the remaining pair arc is
+raw strict and cross-consistency still gives the lost
+reverse comparison. Thus realizability can fail after
+deletion, even though the current-conflict branching
+rule remains sound.
+
+\paragraph{Attribution.}
+Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E.
+Scholz, and Marc Hellmuth posed the question. The-Anh Vu-Le
+directed the research. OpenAI Codex assisted with the proof,
+implementation, tests, and formal draft.
+
+\begin{thebibliography}{9}
+\bibitem{lindeberg}
+A. Lindeberg, A. Alfonsson, V. Moulton, G. E. Scholz, and
+M. Hellmuth.
+Inferring DAGs and phylogenetic networks from least common ancestors.
+\textit{Theoretical Computer Science} 1082 (2026), 116114.
+\href{https://doi.org/10.1016/j.tcs.2026.116114}{doi:10.1016/j.tcs.2026.116114}.
+\bibitem{reiter}
+R. Reiter.
+A theory of diagnosis from first principles.
+\textit{Artificial Intelligence} 32 (1987), 57--95.
+\href{https://doi.org/10.1016/0004-3702(87)90062-2}{doi:10.1016/0004-3702(87)90062-2}.
+\end{thebibliography}
+\end{document}

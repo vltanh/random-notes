@@ -1,0 +1,25 @@
+{
+  "id": "answer--lindeberg2026.7-canonical-conflicts",
+  "title": "What the canonical LCA DAG can repair",
+  "statement": "For any (X1) relation, the unique greatest subrelation realized by the canonical DAG removes exactly the raw edges with reverse plus comparison and no reverse raw path. On nonrealizable m-edge inputs its retained size can be one, against an unrestricted optimum of m-1, and this ratio is sharp. Bad-edge closure derivations certify conflicts relative to the current residual and give a correct bounded-budget exact repair algorithm.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lindeberg2026.7-canonical-conflicts",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E. Scholz and Marc Hellmuth posed the question. The manuscript credits research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2026.116114",
+    "https://doi.org/10.1016/0004-3702(87)90062-2"
+  ]
+}

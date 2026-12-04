@@ -1,0 +1,13 @@
+{
+  "id": "lindeberg2026.7--answer--lindeberg2026.7-canonical-conflicts",
+  "question_id": "lindeberg2026.7",
+  "answer_id": "answer--lindeberg2026.7-canonical-conflicts",
+  "type": "resolution",
+  "scope": "Answers the source question for ordinary relations satisfying (X1). Gives the exact fixed-scaffold optimum, sharp comparison with unrestricted repair and proof-guided search with fixed-edge core minimality. The neighboring tuple formulation is outside this question.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}
