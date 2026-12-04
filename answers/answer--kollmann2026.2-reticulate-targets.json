@@ -1,0 +1,29 @@
+{
+  "id": "answer--kollmann2026.2-reticulate-targets",
+  "title": "Cherry-picking covers of reticulation-bearing subnetworks",
+  "statement": "For a rooted binary level-one reference and the full binary subnetwork target family, orchard covering is finite exactly when every gall arm has at most one interior vertex. Tree-child covering is finite exactly for trees and networks whose sole gall is a root triangle. Failing references have two-leaf obstruction targets. A constructive recurrence gives exact ordinary orchard values with forks and triangles and an optional root diamond.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/kollmann2026.2-reticulate-targets",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Bálint Kollmann, Yukihiro Murakami and Takatora Suzuki posed the question. OpenAI Codex derived the characterization and minimum-value recurrence, implemented and checked the algorithms, and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.19916v2",
+    "https://arxiv.org/abs/2305.00033",
+    "https://doi.org/10.1089/cmb.2023.0317",
+    "https://doi.org/10.1016/j.tcs.2020.12.031",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1934",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1941"
+  ]
+}

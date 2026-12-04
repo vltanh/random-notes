@@ -1,0 +1,22 @@
+{
+  "challenge_module": "ReticulateTargets.Challenge",
+  "solution_module": "ReticulateTargets.Solution",
+  "theorem_names": [
+    "ReticulateTargetsChallenge.level_one_targets_tree_child",
+    "ReticulateTargetsChallenge.nonterminal_obstruction",
+    "ReticulateTargetsChallenge.short_arm_common_survivor",
+    "ReticulateTargetsChallenge.finite_orchard_subnetwork_cover",
+    "ReticulateTargetsChallenge.finite_tcs_subnetwork_cover",
+    "ReticulateTargetsChallenge.tcs_subnetwork_obstruction",
+    "ReticulateTargetsChallenge.equal_finite_subnetwork_optima",
+    "ReticulateTargetsChallenge.survival_fork_triangle",
+    "ReticulateTargetsChallenge.exact_subnetwork_cover_value"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

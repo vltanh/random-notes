@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\co}{c_{\rm or}^{\rm net}}
+\newcommand{\ct}{c_{\rm tc}^{\rm net}}
+\title{Cherry-picking covers of reticulation-bearing subnetworks}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the target family in the covering-number problem from displayed trees to all binary subnetworks of a fixed rooted binary level-one network. An unrestricted orchard cover is finite exactly when each gall arm has at most one interior vertex. If this fails, a binary two-leaf target retaining a gall is uncovered. For tree-child sequences, finite covering holds exactly for trees and networks whose sole gall is a root triangle. We give explicit common-survivor reductions when unrestricted covering is finite, and an exact covering recurrence for arbitrary forks and triangles with an optional diamond at the root.
+\end{abstract}
+
+\section{Retaining cycles in the targets}
+Kollmann, Murakami and Suzuki define their network covering variants for displayed tree targets and ask about allowing target subnetworks that are themselves orchard or tree-child \cite[\S7 and Appendix A]{kms}. We use simple rooted binary level-one networks, with an outdegree-two root or a singleton. A gall has two directed arms from a source to a hybrid; each interior arm vertex has a pendant side attachment, and the hybrid has a pendant child attachment. We call these attachment positions ports. A terminal port is the port at the last interior vertex of a nonempty arm. A triangle has one direct source-to-hybrid arc and one arm with a single interior vertex. A diamond has a single interior vertex on each arm. The usual level-one decomposition uses binary forks and gall blocks with disjoint child attachments \cite[\S\S2.1 and 4.2]{ltl}.
+
+For a nonempty label set $Y$ in the reference $N$, keep one or both incoming arcs at each hybrid, then prune to the vertices and arcs ancestrally leading to $Y$ and suppress unary vertices. This is the partial-switching description of the simple binary subnetworks considered here. If pruning a gall makes its parallel paths coincide, the resulting simple target agrees with the target obtained by choosing a single incoming arc there. These resulting simple subnetworks are exactly the simple binary topologically embedded subnetworks of $N$. Indeed, deletion of reticulation arcs and pruning is the characterization of Janssen and Murakami \cite[Definition 11 and Lemma 10]{jm}. In the level-one decomposition the status of each gall is independently determined by its kept incoming arcs and the occupied ports. An occupied hybrid port may retain both arms only if at least one side port is occupied. The normalized block is a fork, a shortened gall, or a single surviving attachment. Thus every resulting target is itself binary level one and tree-child. In particular it is orchard, so the two proposed families of binary orchard and binary tree-child subnetworks coincide for these references.
+
+For a minimal cherry-picking sequence (CPS) of $N$ each pick is effective on the current full network. An ordinary pick $(x,y)$ deletes cherry leaf $x$. A reticulated cherry pick deletes the arc from the parent of $y$ to the reticulation which is the parent of $x$. Apply the same ordered pairs to a target with no-ops allowed. A tree-child sequence (TCS) additionally prohibits a first coordinate from occurring as a later second coordinate. Let $\co(N)$ and $\ct(N)$ be the least numbers of minimal CPSs and TCSs, respectively, whose reductions cover all these binary subnetworks, with value $\infty$ if some target is uncovered. A common-survivor reduction ends with the same label in the two networks.
+
+Janssen and Murakami's Corollary 3 already gives a one-sequence cover of same-leaf-set tree-child subnetworks under their hypotheses \cite{jm}. Here proper leaf subsets are included, even two-leaf targets. The companion finiteness and minimum-value drafts \cite{draftfinite,draftvalues} fix the smaller family of tree targets. The agreement objective in \cite{ltl} concerns finding one common subnetwork reachable by reductions, which differs from covering all subnetworks of one reference.
+
+\section{Finite covers and two-leaf certificates}
+\begin{lemma}[Port isolation]\label{lem:isolation}
+A pick using labels from two different ports of a block can act in the full network only after both of those attachments have reached a single representative leaf. The full reductions inside each attachment can be taken before the local block picks. If a target occupies several ports and is reduced by a sequence, each occupied target attachment must be reduced by its internal picks to the corresponding full representative.
+\end{lemma}
+\begin{proof}
+The cut arcs isolate internal picks from picks at the block. While a port is unresolved, its representative cannot be a leaf directly attached to the local skeleton. An effective pick between two ports needs the specified leaves at their two block positions, as siblings or in a reticulated cherry. Internal operations can be moved earlier past a local operation between other ports: it uses different labels and neither deletes the last label of its own attachment nor changes the other ports' positions. The same independence holds in a target. In particular, if a target port retains a label different from the full representative, no effective external pick can connect it to another target port. To participate in an external cherry or reticulated cherry that port's target would have to be a singleton matching the representative. One cannot remove the last occupied label of the remaining ports without a pick involving this port. This proves the multiple-port necessity. For one occupied port the block picks are no-ops on the target.
+\end{proof}
+
+A label that disappears from the full network while the target remains nonsingleton cannot occur in a successful common reduction if it still occurs in the target. No later effective full pick uses it, yet the last target reduction from two leaves must use it. This observation applies equally to tree and reticulate targets.
+
+\begin{theorem}[Orchard finiteness]\label{thm:finite}
+For a simple rooted binary level-one reference, $\co(N)<\infty$ if and only if every gall arm has at most one interior vertex. If a nonterminal side port exists, an uncovered target is a triangle on two leaves, one from that port and one from the hybrid port. In the finite case each binary subnetwork admits a common-survivor minimal CPS.
+\end{theorem}
+\begin{proof}
+Choose labels $a$ and $h$ from a nonterminal side port and the hybrid port of a failing gall. Keep both arms and restrict to these two labels. Every other gall collapses, and the chosen block shortens to a triangle with $h$ below its hybrid. The first effective pick on this target must be $(h,a)$, deleting a hybrid arc while retaining both labels. No full local reticulation pick can use that pair. A first local cut must use the hybrid representative and a terminal side representative of the cut arm. Neither terminal port supplies $a$. Before this cut a pair between the chosen ports has no effect in the full network, and afterwards the local block is a tree. If a later full pick $(h,a)$ is effective, it is ordinary and deletes $h$, whereas the target still needs both leaves. No reticulation outside the block can provide this pair, by port isolation. If either target label disappeared even earlier, the target is already impossible to reduce. This proves the obstruction.
+
+For sufficiency, inductively reduce each occupied attachment with its target restriction to a common leaf, and each unoccupied attachment arbitrarily. Lemma~\ref{lem:isolation} justifies operating inside the corresponding attachments. The target quotient has one representative per occupied port. If it occupies only one port, finish the full block while preserving that representative. Such a finish is always possible: first remove a reticulation if present, then orient tree picks to preserve the chosen label. When the full block is a fork, its one ordinary pick handles the two-port target. When it is a triangle or diamond and the target is a tree, use a switching that displays that tree and cut the unused incoming hybrid arc if its side port exists. A diamond offers both cuts. In a triangle there is only one cut, and both switches give the same displayed tree on the port labels. After the cut the target is still a restriction of the full quotient tree, with a label possibly removed by the pick in the target. A full tree and any nonempty restriction can be reduced to the same leaf, by keeping a present label whenever the other label of a full cherry is absent from the target.
+
+When the target retains the gall, choose an occupied side port. With such short arms the pair of its representative and the hybrid representative removes the same incoming arc in both networks. Both quotients then become trees and the target is a restriction. A common-survivor finish follows by the same tree argument. Every full pick has been effective, and the construction proves the statement.
+\end{proof}
+
+Both the structural test and the choice of witness ports can be computed from the bridge decomposition in linear time. A passing reference gives a constructive recursion for an embedded target; the accompanying implementation finds the final choices by enumerating the constant-size local sequences and applying them to the quotient. It also works directly from the target network by recursive restrictions to the port labels.
+
+\begin{theorem}[Tree-child finiteness]\label{thm:tcs}
+For a simple rooted binary level-one reference, $\ct(N)<\infty$ if and only if $N$ is a tree or its sole gall is a root triangle. Every failure has an uncovered two-leaf subnetwork. In the passing cases $\ct(N)=\co(N)$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:finite} excludes any nonterminal port. If a gall lies strictly below the root, choose a hybrid-port label and a label outside that gall and its attachments. Their displayed two-leaf tree is uncovered. Indeed, the hybrid representative is the first coordinate in the gall's reticulation pick, so it cannot survive the gall under the TCS condition: surviving would require it to be a second coordinate in the last ordinary pick of the block. Only the eventual gall representative can be paired with a label outside. This excludes all proper galls.
+
+In a sole root diamond choose the left representative and hybrid representative for a target retaining a triangle. Any successful sequence must cut on the occupied arm first. Cutting the other arc has no effect on the target and leaves a tree in the reference. The target's first effective reticulate pick would then delete the hybrid leaf in the full network prematurely. After cutting the occupied arm in both, the reference has the hybrid representative as a sibling of the opposite side attachment. To pick the two target representatives together later, the reference must first delete the opposite representative toward the hybrid representative. That would use the hybrid representative as second coordinate after the reticulation pick used it as first. The target is therefore uncovered. The port isolation argument also applies when the root attachments have more than one leaf.
+
+Every minimal tree sequence is a TCS. In a sole root triangle, all attachment sequences are ordinary tree sequences. Write $a,h$ for the full side and hybrid representatives. The two picks $(h,a),(h,a)$ are legal and form a TCS. They cover both local two-port targets, the ordinary pair and the retained triangle, and they leave every one-port quotient reduced. Use optimal survival covers at the two tree attachments and take all Cartesian products with these two local picks. Every query is covered. Conversely a product of pairwise incompatible survival witness families at the two attachments gives the same ordinary lower bound, as in Theorem~\ref{thm:value} below.
+\end{proof}
+
+\section{An exact minimum with a root diamond}
+\begin{theorem}\label{thm:value}
+Suppose all blocks are forks or triangles, with the additional option of a single diamond at the root. Compute child survival weights for the enlarged target family starting with weight 1 at each leaf. At a fork the weight is $\max(xy,x+y)$, and at a triangle with side weight $x$ and hybrid weight $z$ it is $xz+z$. The orchard minimum at a fork or triangle root is the product of its child weights (and is one at a leaf). At a diamond root with weights $x,y,z$ for the left, right and hybrid attachments it is
+\[
+\co(N)=xyz+z\max(x,y)+
+\begin{cases}
+\min(x,y),&z=1,\\
+1,&x=y=1,\ z>1,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+In particular a three-leaf diamond requires three sequences for binary subnetworks and one for displayed tree targets.
+\end{theorem}
+
+\begin{proof}
+For the survival recurrences at a fork and a triangle, construct optimal survival covers and equally large pairwise incompatible families of tree targets inductively. The known fork construction \cite[\S3]{kms} uses the cross product of child portfolios and alternates the final port by row and column when $x,y\ge2$. If one child is a singleton, keep the other port in the product and add one sequence ending at the singleton. The product of two occupied families gives the lower bound $xy$, and the union of the two one-port families gives $x+y$. At a triangle, taking all products and ending at the side with $(h,a),(h,a)$ covers both possible mixed quotient targets. The hybrid-only targets need $z$ added sequences ending at the hybrid. The mixed tree target deletes $h$ in the first local pick, so its product witnesses and the hybrid-only witnesses are incompatible. Neither argument assumes that targets within the ports are trees for the upper bounds. For ordinary reduction at these roots one fixed block sequence covers all quotient targets, giving the product, which is also necessary by choosing a tuple of incompatible child witnesses.
+
+Consider a diamond and denote the port representatives by $a,b,h$. There are two triangle targets on $AH$ and $BH$ retaining the hybrid, two full tree displays $ah\mid b$ and $bh\mid a$, and the full diamond itself. The other targets are the three ordinary pairs and the singletons. All complete local sequences fall into three types:
+\[
+\begin{array}{c|l|l}
+ & \text{First two picks} & \text{Key quotient targets reduced} \\ \hline
+R &(h,a),(h,b)\ \text{or the arm swap}
+  & ah\mid b,\ bh\mid a,\ AB\\
+P_A &(h,a),(b,h) & bh\mid a,\ \text{retained triangle on }AH\\
+P_B &(h,b),(a,h) & ah\mid b,\ \text{retained triangle on }BH
+\end{array}
+\]
+In each row the final ordinary pair is between the remaining representatives, in either direction. Every row covers the full diamond, the ordinary $AH$ and $BH$ pairs and the singletons. For example in $P_A$ the first pick cuts the hybrid arc in the $AH$ triangle, the second is a no-op there, and the last reduces its remaining pair. In $R$ on the same triangle, no later pair contains both $a$ and $h$. Direct evaluation of the other cases gives the table.
+
+Index the optimal survival portfolios of the ports by $i\in[x]$, $j\in[y]$, $k\in[z]$, and index the corresponding incompatible child witness families in the same ranges. By port isolation the full tree displays require each index triple to have an $R$ or both $P_A,P_B$, the retained triangles require a $P_A$ for each $(i,k)$ and a $P_B$ for each $(j,k)$, and the displayed ordinary $AB$ pair requires an $R$ for each $(i,j)$. These requirements are necessary by applying the sequences to combinations of child witnesses. A candidate sequence can be given an arbitrary index at a child where it serves no witness, permitting extra coverage in the resulting abstract grid and hence preserving the lower bound. Conversely any grid satisfying these conditions yields a valid cover by concatenating the indexed child survival sequences with the corresponding block picks. Every triple appears, giving coverage also for singleton and other pair targets and the full retained diamond.
+
+For a fixed $k$, let $D_k$ be the set of cells without an $R$. Such a cell needs both $P_A$ and $P_B$. Let $d_k=|D_k|$ and let $r_k,c_k$ count the distinct rows and columns represented in $D_k$. The layer needs at least
+\[
+xy+d_k+(x-r_k)+(y-c_k)\;\ge\;xy+\max(x,y)
+\]
+sequences. The first term gives one per cell, the second supplies the extra sequence in each cell without $R$, and the other two give the triangle types still needed for rows and columns absent in $D_k$. The inequality uses $r_k+c_k-d_k\le\min(x,y)$. The $AB$ requirement demands $\bigcap_k D_k=\varnothing$. If $z=1$, its single set $D_1$ must be empty, yielding exactly $xy+x+y$ when the missing triangle rows are added. If $x=y=1$ and $z>1$, one layer must be empty and the others can all use the single double-pick cell. This gives $2z+1$.
+
+Otherwise choose $D_k$ to be a matching of size $\min(x,y)$ in the row-column grid. Choose two disjoint such matchings in the first two layers, for example by shifting the index in the larger coordinate by one modulo its size; other layers may repeat a matching. This makes the intersection empty. Fill each remaining cell with $R$, and each selected cell with both triangle types. Add a single $P_A$ to each row missing from the chosen matching, and a single $P_B$ to each missing column. The lower bound in each layer is attained, proving the formula.
+\end{proof}
+
+The displayed tree and binary subnetwork families thus give different finiteness and minimum values already at level one. A full finite orchard cover with several interior diamonds, and the higher-level or nonbinary target classes, remain outside the minimum-value theorem.
+
+\begin{thebibliography}{9}
+\bibitem{kms} B. Kollmann, Y. Murakami and T. Suzuki. How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree? \href{https://arxiv.org/abs/2608.19916v2}{arXiv:2608.19916v2}, \S3, \S7 and Appendix A.
+\bibitem{ltl} K. Landry, O. Tremblay-Savard and M. Lafond. Finding agreement cherry-reduced subnetworks in level-1 networks. \href{https://arxiv.org/abs/2305.00033}{arXiv:2305.00033}, \S\S2.1 and 4.2.
+\bibitem{jm} R. Janssen and Y. Murakami. On cherry-picking and network containment. \emph{Theoretical Computer Science} 856 (2021), 121--150. \href{https://doi.org/10.1016/j.tcs.2020.12.031}{DOI:10.1016/j.tcs.2020.12.031}, Definition 11, Lemma 10 and Corollary 3.
+\bibitem{draftfinite} Formal Phylogenetics research draft. Finite orchard covering for rooted binary level-one networks. \href{https://github.com/vltanh/phylogenetics-open-questions/pull/1934}{PR 1934}.
+\bibitem{draftvalues} Formal Phylogenetics research draft. Computing minimum cherry-picking covers on short-cycle networks. \href{https://github.com/vltanh/phylogenetics-open-questions/pull/1941}{PR 1941}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: Cherry-picking covers of reticulation-bearing subnetworks
+  description: Level-one finite-cover characterization and exact short-block values for reticulate targets.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - '05C20'
+  - 92D15
+sources:
+- title: Cherry-picking covers of reticulation-bearing subnetworks
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The package includes the manuscript and executable exact checks.
+- title: How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree?
+  authors:
+  - Bálint Kollmann
+  - Yukihiro Murakami
+  - Takatora Suzuki
+  type: preprint
+  location: arXiv 2608.19916v2, section 7 and Appendix A
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Nine draft theorem statements with unfinished proofs. Lean and Comparator are deferred.
+  sorry_count: 9
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, structural and arithmetic proofs, exact computation, and Lean drafting.
+fidelity:
+  divergences: The model defines a subnetwork via simple partial-switching pruning and leaf-preserving isomorphism. The value recurrence uses rooted block syntax for its restricted domain. Runtime and sequence construction are documented in the manuscript and the Python source.
+review:
+  status: unreviewed
+theorems:
+- id: level_one_targets_tree_child
+  lean: ReticulateTargetsChallenge.level_one_targets_tree_child
+- id: nonterminal_obstruction
+  lean: ReticulateTargetsChallenge.nonterminal_obstruction
+- id: short_arm_common_survivor
+  lean: ReticulateTargetsChallenge.short_arm_common_survivor
+- id: finite_orchard_subnetwork_cover
+  lean: ReticulateTargetsChallenge.finite_orchard_subnetwork_cover
+- id: finite_tcs_subnetwork_cover
+  lean: ReticulateTargetsChallenge.finite_tcs_subnetwork_cover
+- id: tcs_subnetwork_obstruction
+  lean: ReticulateTargetsChallenge.tcs_subnetwork_obstruction
+- id: equal_finite_subnetwork_optima
+  lean: ReticulateTargetsChallenge.equal_finite_subnetwork_optima
+- id: survival_fork_triangle
+  lean: ReticulateTargetsChallenge.survival_fork_triangle
+- id: exact_subnetwork_cover_value
+  lean: ReticulateTargetsChallenge.exact_subnetwork_cover_value

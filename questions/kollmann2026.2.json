@@ -9,6 +9,7 @@
   "statement": "Extend the covering number framework from trees to networks by generalizing either or both inputs of CoveringNumber: the network class (e.g. orchard or tree-child networks) and the family of subnetworks to be reduced (e.g. all tree-child or all orchard subnetworks).",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub characterizes finite orchard and tree-child covers of all binary subnetworks of a binary level-one reference. Failures have two-leaf certificates. It also gives exact orchard minima for forks and triangles with an optional root diamond.",
   "credits": [
     {
       "contributor": "vltanh",
