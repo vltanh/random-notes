@@ -1,0 +1,27 @@
+{
+  "id": "lean--francis2026.5-representative-ladder",
+  "target_type": "answer",
+  "target_id": "answer--francis2026.5-representative-ladder",
+  "package": "answers/packages/francis2026.5-representative-ladder/lean",
+  "declarations": [
+    "RepresentativeLadderChallenge.two_early_one_late",
+    "RepresentativeLadderChallenge.one_early_two_late",
+    "RepresentativeLadderChallenge.late_adjacent_pairs",
+    "RepresentativeLadderChallenge.relabelling_lower_bound"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four draft statements give the mixed and late switching cases and the weighted relabelling bound. The normality, counting, asymptotic and complexity arguments remain at manuscript level. Lean and Comparator compilation were deferred."
+}

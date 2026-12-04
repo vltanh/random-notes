@@ -1,0 +1,13 @@
+{
+  "id": "francis2026.5--answer--francis2026.5-representative-ladder",
+  "question_id": "francis2026.5",
+  "answer_id": "answer--francis2026.5-representative-ladder",
+  "type": "resolution",
+  "scope": "Resolves the stated request for a representative normal network under the explicit weighted coverage objective. Accepts arbitrary conflicting rooted triples, returns a binary normal network with a deterministic approximation guarantee, and supports reticulation caps. Exact optimum and statistical recovery are separate objectives.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

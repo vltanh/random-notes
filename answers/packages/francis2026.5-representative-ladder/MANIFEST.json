@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1338,
+      "sha256": "0a87a5c0609f1085ac6edfe2ed342defade63e23b554e309b4fd13a437c056fd"
+    },
+    {
+      "path": "RepresentativeLadder-source.tar.gz",
+      "bytes": 77405,
+      "sha256": "05bbdd0879b9367bb4b03cbdad6c0372d72fb1e1371fa0655ca8e4d2e6874c35"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 558,
+      "sha256": "bc2bc21932eb3942a1a1555cffe2e953bce23fc77f5854ec9476f904c2503688"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 4172,
+      "sha256": "9d166b7cc9a14974ae49b2e531a3f095433cae805c83609db87f5e6ec4761624"
+    },
+    {
+      "path": "checks/example.json",
+      "bytes": 205,
+      "sha256": "bfad6c73847038bdd8bfa9efe09d5e638a07e18841b3322095ad7f68554fc15e"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 6797,
+      "sha256": "1c1d61b3f1b75dd94b4d0eeeb4a80fcd1069515c1f8430d9e61a3278b29e3237"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 2364,
+      "sha256": "15d2196c63a16dec54f5842892fe3bdfd44c852cd08c54c194353d8f6394f7d3"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 64379,
+      "sha256": "fd28dbeef2b7032098e553db5613dee98a98d3ef81089ad553a8bf67bf5a2838"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 14194,
+      "sha256": "807500782bc35f2a6827b32d4a2712651deaade6ba29c4befb797f9dceab97dc"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 482,
+      "sha256": "c85cc668c05d88dade6b55a21aae07b45afa791ec8844ff17f3b556e8cee7589"
+    },
+    {
+      "path": "lean/RepresentativeLadder/Defs.lean",
+      "bytes": 3715,
+      "sha256": "9aff0e800d13e793c0579797a85f02f679ecb18f1b20d3b52ad46c9b3aa27984"
+    },
+    {
+      "path": "lean/RepresentativeLadder.lean",
+      "bytes": 33,
+      "sha256": "49049b53fb4392df92a1d2aeefe0f178f9ac7aca012ec39e29b43a8ce0b6edac"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 666,
+      "sha256": "2fca40c84a55318f2d2a0b314fd9e8f1ce2122d5f0f6cc311ddc4000829e2004"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/RepresentativeLadder/Challenge.lean",
+      "bytes": 1797,
+      "sha256": "8fdd133bd4c0260c1735ea9113aad6b0fd492414e1c42ab1b5c4e5a440901d40"
+    },
+    {
+      "path": "lean/palomar/RepresentativeLadder/Solution.lean",
+      "bytes": 1797,
+      "sha256": "8fdd133bd4c0260c1735ea9113aad6b0fd492414e1c42ab1b5c4e5a440901d40"
+    },
+    {
+      "path": "lean/palomar/RepresentativeLadder/comparator.json",
+      "bytes": 488,
+      "sha256": "4ed37d5ecffee90421abb33123ddf4e375e6b5027af569d8d8937574495e987c"
+    },
+    {
+      "path": "lean/palomar/RepresentativeLadder/formalization.yaml",
+      "bytes": 1502,
+      "sha256": "6f6deb27674e18ad3b62a1da697b38dbdcc3180f36e0f8bfe7472b6cfa267712"
+    },
+    {
+      "path": "src/representative.py",
+      "bytes": 11236,
+      "sha256": "23a560701588f5a1180da89ca7dd49c4fdc1cba65bdb4c739642b3fe025114fe"
+    }
+  ]
+}

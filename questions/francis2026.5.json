@@ -9,6 +9,7 @@
   "statement": "Establish a general method that takes a given collection of rooted triples and outputs a normal network representative of the data.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a deterministic fit under nonnegative weighted rooted-triple coverage, with an explicit binary normal ladder certificate approaching $0.8856$ of total input weight and finite guarantees at fixed reticulation budgets. The criterion allows arbitrary contradictory observations.",
   "credits": [
     {
       "contributor": "vltanh",

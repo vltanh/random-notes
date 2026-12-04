@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rows}{\mathcal R}
+\title{Representing conflicting rooted triples by normal networks}
+\author{The-Anh Vu-Le}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-time method to represent arbitrary
+nonnegatively weighted rooted triples by a binary normal network.
+A guarded ladder of reticulations displays all three rooted topologies
+on three distinct focal slots when the slots come from both designated
+sides, and at least two when they all lie on the late right side.
+Its explicit full-table certificate, combined with conditional
+expectation, gives a guaranteed input weight fraction approaching
+$(4\sqrt 2-3)/3>0.8856$. The network uses $O(\sqrt n)$ reticulations
+for the displayed asymptotic guarantee. An exact finite certificate and
+an optional reticulation cap describe the fit of the construction.
+\end{abstract}
+
+\section{Objective and prior results}
+Francis and Semple \cite[Section 1, p.~2]{FS} ask for a method
+that outputs a normal network representative of an arbitrary rooted
+triple collection, including conflicting triples. We use weighted
+coverage as the criterion. For a fixed taxon set $X$ of size $n$ and
+nonnegative rational weights $w_{ab\mid c}$, the score of a binary
+normal network $N$ is
+\[
+W(N)=\sum_{ab\mid c\in\rows(N)} w_{ab\mid c}.
+\]
+Only specified weights are nonzero. Multiplicities can be encoded
+as weights and more than one resolution on a taxon three-set can
+have positive weight. This formulation uses the full binary normal
+class. No near-pattern exclusion is imposed. Normal means tree-child
+and shortcut-free, where a shortcut is an arc with an alternative
+directed path between its endpoints.
+
+Byrka, Gawrychowski, Huber and Kelk \cite[Theorem 1]{BGHK}
+proved the general relabelling principle for maximizing covered
+triplet weight on any choice of template. Their level-one template
+is worst-case optimal in its class, and their Theorem 3 attains a
+$0.61$ fraction in the level-two class. Those results do not require
+normality. For example, if side B is empty in their Figure 5
+gadget, the direct arc from the root to the first reticulation is
+a shortcut. We use their general relabelling principle, provide a
+new higher-level normal template and give explicit finite coverage
+certificates. The level of our ladder can grow with $n$.
+
+\section{The ladder}
+For $s\ge1$ make two spines from a common root. The left spine is
+$L_0,\ldots,L_{2s-1}$ and the right spine is
+$R_0,\ldots,R_{2s}$. Add cross arcs $L_i\to R_i$ for
+$0\le i<2s$ and a final arc $L_{2s-1}\to R_{2s}$. Each $R_i$
+is a reticulation. A leaf is the child of $R_{2s}$.
+To attach a list of new leaves on an arc, subdivide by an ordered
+chain of tree vertices and attach one list leaf to each vertex.
+
+There are $s$ early slots $C_i$ on the cross arcs $L_i\to R_i$
+for $0\le i<s$, and $s$ late slots $E_j$ on right-spine arcs
+$R_j\to R_{j+1}$ for $s\le j<2s$. Give each slot a nonempty
+list of leaves; let $C$ and $E$ be the vectors of their cardinalities.
+Give a single guard leaf to the root arc into $R_0$, to each
+right-spine arc $R_i\to R_{i+1}$ for $i<s$, and to the final
+left cross arc. The terminal leaf below $R_{2s}$ is also a guard.
+This totals $s+3$ guards.
+
+\begin{lemma}\label{lem:normal}
+The ladder is binary normal with exactly $2s+1$ reticulations.
+\end{lemma}
+\begin{proof}
+The subdivisions give each right-spine reticulation a tree child or
+a leaf. Every left-spine vertex has a tree child, via the next spine
+vertex or the guard on its terminal cross arc. The root has two
+tree children. For every $R_i$, its right parent cannot reach its left
+parent because there is no path from the right spine back to the
+left. Its left parent cannot reach its right parent either.
+At $i=0$ the right parent is on the private root arm. At $i>0$
+the right parent lies above $R_i$ on the right chain ending at $R_i$,
+and all cross arcs reachable from the left parent first enter the
+right spine at stage $i$ or later. The final left guard chain leads
+only to $R_{2s}$. Hence the parents of every reticulation are
+incomparable. A shortcut in a binary network must enter a
+reticulation and would make its parents comparable. This proves normality.
+\end{proof}
+
+A switching chooses one incoming arc at each reticulation. The
+arborescence after switching displays a rooted triple whenever the
+pair's lowest common ancestor lies properly below the ancestor of
+all three. The baseline is the switching that always chooses the
+right-spine parent. The left cross paths remain attached to the
+left spine up through their last pendant leaves even when an
+incoming reticulation arc is deleted.
+
+\begin{lemma}\label{lem:mixed}
+For three leaves in distinct focal slots the following topologies
+are displayed.
+\begin{enumerate}
+\item For three early slots, the two later leaves pair.
+\item For three late slots, the first two pair in one switching
+and the last two in another.
+\item For a mixture of early and late slots, all three topologies
+are displayed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The baseline yields (1) and pairs the two later leaves in (2).
+For the first two late leaves to pair, choose the left parent at
+the third leaf's stage and keep the right choices through the earlier
+two. The first two remain on the root's right side and the third
+lies on the left.
+
+For two early leaves and one late leaf, the baseline pairs the
+early leaves on the left. Choose the left parent of the
+reticulation of either early slot, and retain right choices at later
+reticulations. The late leaf then reaches that early leaf's own
+cross arm before reaching the left spine, so it pairs with that
+early leaf.
+
+For one early leaf $x$ and two late leaves $y,z$ in stages $j<k$,
+the baseline pairs $y,z$. Choosing the left parent at $x$'s stage
+joins $y$ to $x$ through the cross arm. Choose the left parent
+again at $R_k$ so $z$ reaches the left spine through a later cross
+arm. This makes $xy\mid z$. Alternatively keep the right choices
+through $R_j$ and choose the left parent at $R_k$. The leaves
+$x,z$ are then on the left and $y$ is on the root's right side.
+\end{proof}
+
+\section{Finite guarantee}
+For a vector $x$ of positive slot sizes, let $e_j(x)$ denote its
+$j$th elementary symmetric sum. Certify the baseline resolution of
+every three-set, the first-two resolution on three distinct late
+slots, and all resolutions on distinct mixed slots. Lemma
+\ref{lem:mixed} proves that the resulting certificate is a subset
+of the network's display set. Its size is exactly
+\begin{equation}
+ B(n,s)=\binom n3+e_3(E)+2\bigl(e_2(C)e_1(E)+e_1(C)e_2(E)\bigr).
+ \label{eq:count}
+\end{equation}
+Indeed, three distinct late slots supply one extra triple per
+three-set. The two mixed types supply two extras each. The
+certificate includes one baseline triple in every remaining case,
+including cases with guards and repeated slots.
+
+The implementation also evaluates a tree and a one-reticulation
+normal gall. The gall has two nonempty arms with pendant leaves
+and a pendant tree of $b$ leaves below its reticulation. Its score
+on the full triple table is $\binom n3+b\binom{n-b}{2}$. A
+three-set gains a second resolution exactly when it contains one
+leaf from below the reticulation and two arm leaves. With both
+arm leaves on the same side, use the same-side switching and the
+opposite-side switching. With one on each side, the hybrid-side
+leaf pairs with each in turn. In all other cases the placements
+are fixed by the arm tree or the pendant cluster. The guard
+condition in this template is the nonemptiness of both arms.
+
+\begin{theorem}\label{thm:fit}
+For $n\ge3$ let $n_0=n-s-3$ for a chosen $s$ and set
+$c=\lfloor(\sqrt{2}-1)n_0\rfloor$, $e=n_0-c$. If $c,e\ge s$,
+balance each total across its $s$ slots. There is a deterministic
+algorithm returning a binary normal network that covers at least
+$B(n,s)/(3\binom n3)$ of the total input weight. The algorithm can
+choose the best available certificate over these ladders, the
+one-reticulation galls and a tree, optionally subject to a
+reticulation cap. Its arithmetic cost is $O(n^3+nm)$ and its working
+space is $O(n^2+m)$ for $m$ distinct input rows. In particular, with
+$s=\lfloor\sqrt n\rfloor$ and $n\ge25$, it attains at least
+\[
+\frac{4\sqrt 2-3}{3}
+ -\frac{3(s+3)}{n}-\frac{3}{s}-\frac{5}{n_0}
+\]
+of the total weight with $2s+1$ reticulations, or a larger
+certificate if another template is chosen.
+\end{theorem}
+\begin{proof}
+We first bound the ladder count. Draw three independent bulk
+leaves uniformly from its $n_0$ early and late leaves. Put
+$p=c/n_0$. The ideal normalized score is $1/3$ if all are early,
+$2/3$ if all are late, and $1$ if the types mix. Its expectation is
+$1-(2p^3+(1-p)^3)/3$. Give an actual draw score zero if leaves
+repeat, and otherwise use the number of certified topologies
+divided by three. The actual score is at least the ideal unless
+some pair lands in the same slot. The probability of that event
+is at most $3(1/s+1/n_0)$, since each slot has size at most
+$n_0/s+1$. Conditioning the actual score on drawing distinct
+leaves cannot decrease it, since repeat draws score zero. For
+a uniform three-set of all labels, a guard is present with
+probability at most $3(s+3)/n$. The score conditional on having
+no guard is the distinct bulk expectation, and the score lies
+in $[0,1]$. These facts give the claimed losses except for rounding.
+The ideal cubic has derivative of magnitude at most two and
+is maximized at $p=\sqrt 2-1$. Rounding down therefore loses
+at most $2/n_0$. The resulting value at the maximizer is
+$(4\sqrt 2-3)/3$. The balanced sizes are positive at
+$s=\lfloor\sqrt n\rfloor$ and $n\ge25$, since
+$n_0\ge4s-3$ and both proportions yield at least $s$ leaves.
+
+For any of the chosen templates let $D(i,j,k)$ be the indicator
+that $ij\mid k$ is certified on the template positions, counting
+the first two positions as unordered when computing $B$. Under
+a uniform bijection from labels to slots each input triple has
+probability $2B/(n(n-1)(n-2))=B/(3\binom n3)$ of appearing in the
+certificate. Expected covered weight is the same fraction of
+total weight. The method of conditional expectations from
+\cite[Theorem 1]{BGHK} fixes the labels one at a time, choosing a
+label that maximizes the conditional expected certificate weight.
+Each step preserves or increases that expectation. Certified
+weight is a lower bound on actual covered weight. Since optimum
+covered weight is at most total input weight, the same fraction
+is also a relative approximation guarantee.
+
+Here are space-efficient counts for implementing this step.
+For unused positions $U$ maintain
+\[
+ A_{\mathrm{pair}}(i,j)=\sum_{k\in U}D(i,j,k),\qquad
+ A_{\mathrm{out}}(i,j)=\sum_{k\in U}D(i,k,j).
+\]
+They count completions with two positions fixed. Summing over
+another unused position counts completions with one fixed, and
+summing again counts completions with zero fixed. Initialize in
+$O(n^3)$ arithmetic and delete a position by subtracting its
+contribution in $O(n^2)$. Tests of $D$ are constant time from
+slot types and an array of pairwise baseline ancestor depths.
+That array takes at most $O(n^3)$ arithmetic and $O(n^2)$
+space to build by tracing paths. At a labelling step, first
+delete the next position from $U$. For each input triple,
+its contribution for all candidate labels outside that triple
+is a common term. Each of its at most three unused labels
+then receives the appropriate correction, obtained from these
+counts divided by the number of injective completions for the
+remaining roles. If the common term has no feasible completion
+because all remaining labels occur on the row, all candidates
+receive their actual contribution. This computes all candidate
+gains in $O(m+n^2)$ arithmetic per position. All comparisons
+are exact by clearing rational weight denominators and using a
+common falling factorial denominator for each step. Candidate
+ladder counts can be found in $O(n)$ arithmetic by computing
+the first three power sums of each balanced vector from its
+two distinct entry sizes. This proves the complexity assertion.
+For $n<3$ there are no observations and the unique tree suffices.
+\end{proof}
+
+\section{Verification and scope}
+The checker enumerates all switchings of 33 small normal templates
+and independently verifies 6,014 certified rows and 605 mixed
+three-sets. It checks 24 weighted relabellings by direct
+conditional permutation sums, and checks seven weighted
+network fits. The exact certificate for the selected ladder is
+at least $0.676143$ at $n=100$, $0.818135$ at $n=1000$, and
+$0.878871$ at $n=100000$. These last numbers evaluate
+\eqref{eq:count}, without timing the full fitting algorithm at
+those sizes. The asymptotic claim permits growing reticulation
+count, and it gives a lower guarantee for the normal class.
+Global optimum fit and statistical recovery under a sampling
+model remain separate objectives. In particular a certificate
+can intentionally omit triples that are displayed by the returned
+graph.
+
+\paragraph{Credits.}
+Andrew Francis and Charles Semple posed the question. Byrka,
+Gawrychowski, Huber and Kelk established the relabelling method
+used here. The-Anh Vu-Le directed the research. OpenAI Codex
+assisted with the construction, proof, prototype and Lean draft.
+Four proofs in the standalone project remain unfinished. Lean
+and Comparator compilation were deferred.
+
+\begin{thebibliography}{9}
+\bibitem{FS} A. Francis and C. Semple.
+Binary normal networks without near reticulations can be reconstructed
+from their rooted triples. \emph{J. Math. Biol.} 93:69, 2026.
+\href{https://doi.org/10.1007/s00285-026-02483-2}{doi:10.1007/s00285-026-02483-2}.
+\bibitem{BGHK} J. Byrka, P. Gawrychowski, K. T. Huber and S. M. Kelk.
+Worst-case optimal approximation algorithms for maximizing triplet
+consistency within phylogenetic networks. \emph{J. Discrete Algorithms}
+8:65--75, 2010.
+\href{https://doi.org/10.1016/j.jda.2009.01.004}{doi:10.1016/j.jda.2009.01.004}.
+\end{thebibliography}
+\end{document}

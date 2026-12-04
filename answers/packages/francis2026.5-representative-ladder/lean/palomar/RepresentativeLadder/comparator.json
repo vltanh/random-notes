@@ -1,0 +1,13 @@
+{
+  "challenge_module": "RepresentativeLadder.Challenge",
+  "solution_module": "RepresentativeLadder.Solution",
+  "theorem_names": [
+    "RepresentativeLadderChallenge.two_early_one_late",
+    "RepresentativeLadderChallenge.one_early_two_late",
+    "RepresentativeLadderChallenge.late_adjacent_pairs",
+    "RepresentativeLadderChallenge.relabelling_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

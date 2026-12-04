@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Representing conflicting rooted triples by normal networks
+  description: Draft switching and relabelling statements for francis2026.5
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [The-Anh Vu-Le]
+classification:
+  arxiv: [math.CO, q-bio.PE]
+  msc2020: ['05C05', '92D15']
+sources:
+- title: Representing conflicting rooted triples by normal networks
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Lemma 2 and Theorem 3
+- title: Binary normal networks without near reticulations can be reconstructed from their rooted triples
+  authors: [Andrew Francis, Charles Semple]
+  id: doi:10.1007/s00285-026-02483-2
+  type: article
+  location: https://doi.org/10.1007/s00285-026-02483-2
+  relationship: background
+  note: Section 1 p. 2
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Exact switching enumeration and weighted relabelling checks
+status:
+  scope: Draft statements for the three focal switching cases and the weighted uniform relabelling lower bound.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Normality, exact finite count, asymptotic analysis and the deterministic implementation remain at manuscript level. Integer weights in Lean express rational weights after clearing denominators.
