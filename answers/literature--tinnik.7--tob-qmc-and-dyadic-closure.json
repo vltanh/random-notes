@@ -1,0 +1,45 @@
+{
+  "id": "literature--tinnik.7--tob-qmc-and-dyadic-closure",
+  "title": "Alternative algorithms for estimating the tree of blobs",
+  "statement": "TOB-QMC estimates a refinement from gene trees and contracts unsupported edges using selected quartet tests. Its three-fixed, one-varying disjoint-cover procedure needs $O(n)$ queried sets around each edge and has a level-one correctness guarantee given the true refinement and a valid quartet oracle. For a different biological input, Dyadic Closure recovers a reduced level-one network from a binary sequence alignment under its CFN model and sample-size bound. Contracting its remaining cycles and suppressing degree-two vertices gives the reduced tree of blobs. From an exact quarnet-split oracle, Frohn et al. give a separate $O(n^3)$-time combinatorial reconstruction of the tree of blobs at arbitrary level.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "citation": {
+        "title": "Quartet-based species tree methods enable fast and consistent tree of blobs reconstruction under the network multispecies coalescent",
+        "authors": "Junyan Dai, Yunheng Han, Erin K. Molloy",
+        "year": 2026,
+        "venue": "Genome Research, advance online publication",
+        "url": "https://doi.org/10.1101/gr.282203.126"
+      },
+      "location": "Method Overview, Definition 1, Theorems 1–2 and Supplementary Algorithm 1",
+      "shows": "Theorem 1 assumes independent identically distributed, error-free unrooted NMSC gene trees, a binary network, positive nonreticulation edge lengths, nonnegative reticulation edge lengths, strictly interior inheritance proportions and T-quartet nonanomaly. Under these conditions every exact weighted-quartet optimum is eventually a refinement almost surely. Theorem 2 uses a binary level-one network, a valid refinement and a treelikeness oracle on a disjoint cover. The implemented refinement step uses TREE-QMC."
+    },
+    {
+      "paper": "frohn2026",
+      "location": "Definition 2.4 and text before Proposition 2.5, Algorithm 3, Theorem 5.5 and Eq. (10)",
+      "shows": "Dyadic Closure estimates quartet profiles from a binary CFN alignment. Under Eq. (10), it returns the mixed graph of Proposition 2.5 with probability $1-o(1)$. This graph contracts 2- and 3-cycles and removes only the reticulation-edge directions in 4-cycles. Those operations preserve the underlying reduced bridge-split tree. Contracting remaining cycles and suppressing degree-two vertices produces the reduced unrooted tree of blobs."
+    },
+    {
+      "paper": "frohn2025",
+      "location": "Definition 2, Algorithm 1 and Theorem 5; Theorem 13 and Conclusion p. 19",
+      "shows": "Theorem 5 and Algorithm 1 add taxa by querying which nontrivial cut split, if any, is shown by each selected induced four-taxon subnetwork. They reconstruct the tree of blobs of a binary semidirected network in $O(n^3)$ time and $O(n^3)$ queries without a bound on level. For level-one networks Theorem 13 recovers a canonical network in $O(n\\log n)$ quarnet-split queries, from which its reduced tree of blobs follows by blob contraction."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Dai, Han and Molloy developed and evaluated TOB-QMC. The Frohn teams developed Dyadic Closure and the exact quarnet-split reconstruction. OpenAI Codex audited the scope and target correspondence.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/molloy-lab/TREE-QMC/blob/53b15e5c365ebee1114575c7999eb7660163a385/tutorial/tree-of-blobs/README.md",
+    "https://doi.org/10.5061/dryad.cjsxksnnp",
+    "https://doi.org/10.1007/s00026-026-00830-0",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/15",
+    "https://www.biorxiv.org/content/10.1101/2025.11.05.686850v2"
+  ]
+}

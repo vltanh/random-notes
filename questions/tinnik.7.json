@@ -9,6 +9,7 @@
   "statement": "Develop other algorithms for inferring the tree of blobs of a species network from biological data.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Published alternatives recover the reduced tree of blobs from gene trees via TOB-QMC or from a binary alignment via Dyadic Closure followed by blob contraction, with level-one guarantees under the stated models. ECToBlob is also implemented using quartet count factors and a refinement. Other exact reconstruction procedures use population genetic distances or quarnet-split queries.",
   "credits": [
     {
       "contributor": "vltanh",

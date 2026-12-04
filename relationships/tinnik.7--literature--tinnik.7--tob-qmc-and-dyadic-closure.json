@@ -1,0 +1,13 @@
+{
+  "id": "tinnik.7--literature--tinnik.7--tob-qmc-and-dyadic-closure",
+  "question_id": "tinnik.7",
+  "answer_id": "literature--tinnik.7--tob-qmc-and-dyadic-closure",
+  "type": "resolution",
+  "scope": "The source asks for another algorithm from biological data. TOB-QMC supplies one from gene trees and Dyadic Closure followed by blob contraction supplies one from binary CFN site alignments satisfying the sample-size bound. For TOB-QMC, exact WQC optima on iid NMSC gene trees eventually give a valid refinement under binary-network and T-quartet nonanomaly hypotheses. The implementation uses TREE-QMC for this step. The level-one contraction theorem conditions on a valid refinement and a treelikeness oracle. Its statistical argument requires model assumptions for the chosen quartet test, including distinct expected concordance factors on non-tree-like quartets, and a first test level tending to zero. The separate exact quarnet algorithm takes induced-network cut splits as input at arbitrary level.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tinnik.7--literature--xu2023.3",
+  "question_id": "tinnik.7",
+  "answer_id": "literature--xu2023.3",
+  "type": "partial_answer",
+  "scope": "Rhodes et al. (2025), Proposition 6.2, construct the exact reduced unrooted tree of blobs as the distance split tree for outer-labeled planar rooted binary networks. The average genetic distance models are DT, common-inheritance NMSC and independent-inheritance NMSC with NoAnomAD. Propositions 6.9–6.10 and Corollary 6.12 recover the reduced rooted target by combining rooted triple trees of blobs decoded from population pairwise logDet. That result assumes binary ultrametric networks, a constant mutation rate, generic parameters and the displayed-tree or common-inheritance model, or independent inheritance with NoAnomLD as stated in the corollary. These are reconstruction mechanisms on population summaries; a general noisy-distance algorithm is a separate statistical question.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

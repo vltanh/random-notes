@@ -1,0 +1,32 @@
+{
+  "id": "literature--tinnik.7--ectoblob",
+  "title": "ECToBlob refinement and edge contraction",
+  "statement": "ECToBlob contracts edges of a supplied refinement of the tree of blobs. Its star test can make initial contractions, then the algorithm combines topology-specific $T_1$ quartet p-values to contract edges and select a tree. For gene-tree models satisfying Assumption 1, suitable decreasing test levels yield a consistent estimator from a refinement, with no level bound in Theorem 8.2. The method is implemented in MSCquartets 3.3.",
+  "publication": "draft",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "ectoblob",
+      "location": "Assumption 1 and Proposition 5.1, Algorithm 7.1 and Theorem 8.2, Remarks 8.3–8.4 and §9",
+      "shows": "Algorithm 7.1 takes quartet counts and a supplied refinement. Assumption 1 is a topology-specific equivalence for the uniform star and strict $T_1$ concordance-factor patterns, at generic parameters. Theorem 8.2 proves consistency under this assumption, using chi-square upper tails at $\\log n$ for the two test levels. Proposition 5.1 verifies the assumption for nonanomalous NMSC when vertices in nontrivial blobs have degree two or three."
+    },
+    {
+      "paper": "mscquartets3",
+      "location": "ECToBlob, pp. 2–3 and Fig. 1",
+      "shows": "Reports the released implementation and comparisons of the two tree-of-blobs algorithms."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Rhodes, Allman, Ané and Baños specify and prove the method in a preprint. The Bioinformatics software article documents its released implementation.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.05.28.728501",
+    "https://doi.org/10.1093/bioinformatics/btag775",
+    "https://github.com/cran/MSCquartets/tree/0b3cfb335de347e9268491c56d0a14631cacffa0"
+  ]
+}

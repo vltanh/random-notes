@@ -1,0 +1,13 @@
+{
+  "id": "tinnik.7--literature--tinnik.7--ectoblob",
+  "question_id": "tinnik.7",
+  "answer_id": "literature--tinnik.7--ectoblob",
+  "type": "partial_answer",
+  "scope": "Documents a second gene-tree algorithm with successful empirical use in the authors' study and an implementation in MSCquartets 3.3. The proof applies to a starting refinement with topology-specific quartet identifiability and iid gene trees, with varying test levels. An input missing true splits cannot regain those splits by contractions. The analysis is from the authors' preprint.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}
