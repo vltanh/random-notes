@@ -1,0 +1,29 @@
+{
+  "id": "answer--francis2026.4-incomplete-triples",
+  "title": "Exact completion of partial rooted-triple observations in the near-reticulation-free normal class",
+  "statement": "A finite pseudo-Boolean test decides whether a binary normal network without near-reticulations displays arbitrary specified positive rooted triples and avoids any specified negative triples on a fixed taxon set. It returns a minimum-reticulation witness using the sharp bound $r\\leq\\lfloor(n-1)/2\\rfloor$. An optional exact test checks uniqueness by probing single unknown rows. Every binary tree on at least three leaves has another completion when its entire support is observed only as positives.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/francis2026.4-incomplete-triples",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Andrew Francis and Charles Semple posed the question and proved complete-support injectivity. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the bound, algorithm, executable tests and Lean draft.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1007/s00285-026-02483-2",
+    "https://doi.org/10.1137/0210030",
+    "https://doi.org/10.1007/s00453-021-00802-1",
+    "https://doi.org/10.1137/S0097539704446529",
+    "https://arxiv.org/abs/0910.4067",
+    "https://doi.org/10.1371/journal.pone.0106531"
+  ]
+}

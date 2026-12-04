@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1401,
+      "sha256": "015549c309fa3cad2ba732bd100825b8bdedf346c617e4a3916b50cd4db2a329"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 557,
+      "sha256": "92b81560aa2f5a5fe94a818023421b7cc92ea622ca8de7007beeea1e990f78ff"
+    },
+    {
+      "path": "SparseTriples-source.tar.gz",
+      "bytes": 76808,
+      "sha256": "852224c05d3a9a52ebe0e08b9d08ba2bec82c70ca5c2e3913eca4583e9fefdc3"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 4137,
+      "sha256": "6ce6f7c474b9443ccd286eb1dd03d39448c54a1123d4c73c94b25a684fbdb4ae"
+    },
+    {
+      "path": "checks/example.json",
+      "bytes": 89,
+      "sha256": "97d189522c8029b454ef4f54f6255d86d04a501f8ba35f69b6a421eb479efeaf"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 8403,
+      "sha256": "ae4f143c666aa9f87ce7336a6b0160f117a154c0483ea7ee1631608a50845698"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 3113,
+      "sha256": "262eb530ae521762b999a710da6de5f84bb40bedb53f6e981eb429c834afd96f"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 64077,
+      "sha256": "a482cd9f002ce3e2b6e3ae70e2b31143f407736bd14351be2a84c05f4aef8f42"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 15239,
+      "sha256": "92606d6dc0b48897fa2f3300dda28910a242e6ddc7ea276ae3e0ac3d21ab1d55"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 497,
+      "sha256": "87db0f9bd21aadd8b9fe8d056efee650985e9072a7405716a4dd590143d3833c"
+    },
+    {
+      "path": "lean/SparseTriples/Defs.lean",
+      "bytes": 1651,
+      "sha256": "93912df758c576d74ac1dfa14435863d9d61a1afc328e5db9b58d634973307c0"
+    },
+    {
+      "path": "lean/SparseTriples.lean",
+      "bytes": 26,
+      "sha256": "ad2a89d816eb7bf6b5c7ba26649e7d2f4d000f94a4b64d8487b04216e77eb0d8"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 617,
+      "sha256": "248b9d3e351dec927d8b78a0a7fb902009375d71fadb7948776eade314fa6d87"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/SparseTriples/Challenge.lean",
+      "bytes": 1391,
+      "sha256": "33f499d5dde018614f3315c37e2c9471f147d6970ea3272827aeefda8e226ed6"
+    },
+    {
+      "path": "lean/palomar/SparseTriples/Solution.lean",
+      "bytes": 1391,
+      "sha256": "33f499d5dde018614f3315c37e2c9471f147d6970ea3272827aeefda8e226ed6"
+    },
+    {
+      "path": "lean/palomar/SparseTriples/comparator.json",
+      "bytes": 449,
+      "sha256": "7492b7e22272c3d9d60b49b44ad1e94ab1c4ceca648fb4b729d27639fefedbc4"
+    },
+    {
+      "path": "lean/palomar/SparseTriples/formalization.yaml",
+      "bytes": 1626,
+      "sha256": "55b48f1a314037b6bb9732da7d13fa4e8f4ca65f2777f1e2cec332a87d4cb5c8"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 20,
+      "sha256": "2bc40e2fcd7a609ec720d16ae245d16061a265276184c9c9bb7460cc5a0e6d56"
+    },
+    {
+      "path": "src/incomplete_triples.py",
+      "bytes": 13675,
+      "sha256": "7b6f21c15def78add9fcdab08398d27d949546592f2b09f67b4fcd947066e573"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Exact compatibility of incomplete rooted triples
+  description: Local finite graph statements accompanying francis2026.4
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [The-Anh Vu-Le]
+classification:
+  arxiv: [math.CO, q-bio.PE]
+  msc2020: ['05C05', '92D15']
+sources:
+- title: An exact compatibility test for incomplete rooted triples of normal networks
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Lemma 1 and Theorems 2 and 3
+- title: Binary normal networks without near reticulations can be reconstructed from their rooted triples
+  authors: [Andrew Francis, Charles Semple]
+  id: doi:10.1007/s00285-026-02483-2
+  type: article
+  location: https://doi.org/10.1007/s00285-026-02483-2
+  relationship: background
+  note: Section 7 p. 18 and Theorem 1.3
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Executable checker against small switching catalogues
+status:
+  scope: Draft declarations for the forest capacity arithmetic, positive row witness equivalence, sound arc-set exclusion and the unknown-row difference principle.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The forest construction and extremizing ladder, graph-type constraints, complete solver algorithm and tree augmentation are proved in the manuscript. The unknown-row statement assumes full-support injectivity as supplied by Francis and Semple.

@@ -1,0 +1,13 @@
+{
+  "id": "francis2026.4--answer--francis2026.4-incomplete-triples",
+  "question_id": "francis2026.4",
+  "answer_id": "answer--francis2026.4-incomplete-triples",
+  "type": "resolution",
+  "scope": "Completes arbitrary sparse positive observations, optionally with explicitly forbidden triples, by exact compatibility search on the fixed leaf set and full stated network class. The implementation decides existence and can test uniqueness without supplying complete triple observations. The worst-case constrained search can be exponential and small synthetic checks do not establish practical scale on large empirical instances.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

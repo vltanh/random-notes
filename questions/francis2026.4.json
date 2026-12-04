@@ -9,6 +9,7 @@
   "statement": "Find a practical test, not requiring the complete set of displayed rooted triples, for whether a set of rooted triples comes from a normal network with no near reticulations.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives an exact executable compatibility test for arbitrary incomplete required or forbidden rooted triples on the specified taxa. It uses a sharp reticulation bound and a constraint solver to find a minimum-reticulation realization when feasible, with an optional test for uniqueness. Worst-case search time is exponential.",
   "credits": [
     {
       "contributor": "vltanh",

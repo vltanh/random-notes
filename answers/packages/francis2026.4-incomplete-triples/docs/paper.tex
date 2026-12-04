@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rows}{\mathcal R}
+\title{An exact compatibility test for incomplete rooted triples of normal networks}
+\author{The-Anh Vu-Le}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact feasibility test for sparse rooted-triple observations
+on binary normal networks without near-reticulations. The test takes
+arbitrary sets of required and, optionally, forbidden triples on a
+fixed leaf set. A pseudo-Boolean master problem selects the graph
+and three compatible ancestral paths per required triple. Shortcut
+and forbidden-triple violations are excluded by individual subgraph
+certificates. A sharp reticulation bound of $\lfloor(n-1)/2\rfloor$
+limits the search, which returns a completion of minimum reticulation
+count or certifies infeasibility. Uniqueness under the same observations
+can be decided by probing single unknown triples. Every binary tree on
+at least three leaves has a different normal network displaying all
+its triples, even with no near-reticulations.
+\end{abstract}
+
+\section{Observations and scope}
+For a binary rooted network $N$ on a fixed label set $X$, let
+$\rows(N)$ be its displayed rooted-triple set. The normal class is
+tree-child and has no shortcut arc. A near-sibling pattern consists
+of a tree vertex whose two children are a reticulation and a tree
+parent of another reticulation. A near-stack consists of a reticulation,
+its tree child, and a reticulation reachable by an arc from that
+child. We use precisely these definitions from Francis and Semple
+\cite[Section 2]{FS}. Write $\mathcal N_X$ for their binary normal
+class with neither pattern.
+
+Francis and Semple ask for a practical test from incomplete rooted
+triple information \cite[Section 7, p.~18]{FS}. An observation here
+is a pair $(P,M)$ of required and forbidden triples on $X$. The
+completion condition is
+\[
+P\subseteq \rows(N),\qquad M\cap\rows(N)=\varnothing,\qquad
+N\in\mathcal N_X.
+\]
+All unlisted states are free. Positive-only observations are $M=\varnothing$.
+Labels with no observations remain in $X$. Feasibility means that
+a network in the class could have displayed these observations.
+The uniqueness test concerns that model and can return two distinct
+completions. It supplies no sampling-based confidence statement.
+
+\section{An extremal bound}
+\begin{lemma}\label{lem:bound}
+A network in $\mathcal N_X$ with $n$ leaves has at most
+$\lfloor(n-1)/2\rfloor$ reticulations. This bound is attained for every $n$.
+\end{lemma}
+\begin{proof}
+Write $r$ for the reticulation count. Delete all arcs entering
+reticulations to obtain a rooted forest with $r+1$ components. These
+have one root per original root or reticulation, and their leaf sets
+partition $X$ by tree-childness. The original root cannot be a
+reticulation parent, since the arc into that reticulation would have
+a shortcut through its second parent. In each component rooted at a
+reticulation, remove that initial vertex and start at its unique
+child. This child cannot be a tree parent of a reticulation by the
+near-stack exclusion.
+
+The unary vertices of the resulting trees are exactly the $2r$
+tree parents of reticulations. They are distinct since tree-childness
+prevents any vertex from parenting two reticulations. Two consecutive
+unary vertices would create near-siblings if their reticulation
+children were distinct, and a shortcut if they were the same. No
+component root is unary. Suppressing the unary vertices yields a
+forest of binary trees with $n$ leaves and $r+1$ components. Each
+remaining edge has at most one suppressed vertex, so
+$2r\leq 2n-2(r+1)$ and $r\leq\lfloor(n-1)/2\rfloor$.
+
+For $n=2r+1$ start with the three-leaf network whose root splits
+into two tree parents of a common reticulation, with one private
+leaf on each parent and one beneath the reticulation. Repeatedly
+replace the leaf beneath the last reticulation by the root of another
+such network. The replacement arc is the only entrance to its new
+component, so no new shortcut is introduced and tree-childness is
+preserved. Reticulations in consecutive components have directed
+distance at least three and their tree parents are never adjacent.
+The result has $r$ reticulations and neither near pattern. The same
+construction begins with a single leaf if $r=0$. Adding an outgroup
+leaf above the whole network gives the even case.
+\end{proof}
+
+\section{The exact test}
+\begin{theorem}\label{thm:decision}
+Any pair of required and forbidden rooted-triple sets on $n$ labels
+can be tested for a completion in $\mathcal N_X$ without completing
+its missing rows. A feasible output has minimum reticulation count.
+For each tested count, the initial pseudo-Boolean problem has
+$O((|P|+1)n^2)$ size, and all further conflicts are conjunctions of
+arcs excluded by disjunctive clauses.
+\end{theorem}
+
+\paragraph{Graph variables.}
+For a candidate count $r$, degree balance implies $n+r-1$ vertices
+of out-degree two, including the root, and $n+2r-1$ internal
+vertices in total. Use $2n+2r-1$ numbered vertices with root $0$ and
+the labelled leaves occupying the final $n$ indices in label order.
+The possible arcs $u\to v$ require $u<v$. This loses no graph since
+any admissible network admits such a topological order.
+Degrees constrain each internal nonroot vertex to type $(1,2)$
+or $(2,1)$, and each leaf to $(1,0)$. Constrain the root to
+type $(0,2)$, the number of reticulations to $r$, each tree
+vertex to at most one reticulation child, and each reticulation
+and the root to zero reticulation children. All vertices are
+reachable from the root because every nonroot vertex has a parent.
+Mark all parents of reticulations. On each selected arc directed
+into a marked vertex, prohibit a marked or reticulate tail. This
+enforces both near exclusions on normal graphs. Adjacent marked
+vertices sharing a reticulation child would also be excluded,
+as required by normality.
+
+\paragraph{Positive witnesses.}
+For each $ab\mid c\in P$ separately, mark three directed paths
+from $0$ to $a,b,c$. Each is a unit-flow path of selected arcs with
+at most one incoming and at most one outgoing arc at intermediate
+vertices. Acyclicity and conservation exclude disconnected flow.
+For each vertex, at most one entering arc is marked by any of the
+three flows. Hence the three paths form a rooted arborescence,
+without divergence followed by reconvergence. Require some vertex
+used by the $a$- and $b$-paths that the $c$-path avoids.
+Then in the union the pair's least common ancestor is strictly
+below that of all three leaves, so the network displays $ab\mid c$.
+
+Conversely, an embedded $ab\mid c$ gives four directed paths
+forming a subdivision of that triple. Prepend any path from $0$
+to its top fork. It is disjoint from all vertices strictly below
+the top fork by acyclicity. Its three root-to-leaf routes therefore
+satisfy the constraints. Each positive triple uses separate route
+variables, so witnesses can use different choices at reticulations.
+This proves the equivalence row by row. The graph layer and each
+route certificate require $O(n^2)$ variable occurrences in
+pseudo-Boolean constraints when shared subexpressions are used.
+
+\paragraph{Shortcut and negative witnesses.}
+After solving, test normality by trying to find a directed path
+between each pair of parents of a reticulation. A shortcut must
+enter a reticulation, and such an alternate parent path together
+with the two incoming arcs exhibits it. If a forbidden rooted
+triple is displayed, find an embedded subdivision and collect its
+arcs. In either case exclude that entire arc set $E_0$ with the
+clause $\bigvee_{e\in E_0}\neg e$. Every candidate graph containing
+the marked arcs would still have the offending shortcut or embedding.
+Thus these clauses preserve all feasible witnesses. The implementation
+uses the constant-head directed acyclic graph search for resolved
+triples, related to the binary display test of Jansson et al.\cite[Section 2.1.2]{JMRS}. Start at any fork with an outgroup and
+pair head, then move the least topologically ranked unfinished head.
+The pair head may split into two heads at a binary fork. Heads
+cannot collide and after advancement the forgotten vertex is behind
+all other unfinished heads, so it cannot be reused. The search with
+two or three heads considers $O(n^3)$ states, keeps one predecessor
+transition per state to recover witness arcs, and accepts distinct
+target leaves in the designated roles. Any embedding can be traced
+by advancing its paths in this order.
+
+Each conflict eliminates the current graph regardless of flow
+assignments, so the procedure eventually certifies infeasibility
+or returns a valid graph. Search from $r=0$ upward to the bound
+of Lemma~\ref{lem:bound}. At $r=0$, the Aho et al. BUILD test
+\cite{ASSU} can immediately return a binary tree refinement when
+it respects $M$, or rule out trees if the positive rows are
+incompatible. If a particular BUILD refinement violates $M$, the
+zero-reticulation master problem searches the other refinements.
+If all three topologies on one three-set are required, counts $0$
+and $1$ are impossible because they have at most two switchings.
+Return unknown if an optional solver timeout prevents resolving an
+iteration. This proves Theorem~\ref{thm:decision}. Solver time and
+the number of conflicts can grow exponentially. The master problem
+does not generate witnesses for unobserved rows.
+
+\section{Uniqueness from the same observations}
+\begin{theorem}\label{thm:ambiguity}
+After finding $N\in\mathcal N_X$ compatible with $P,M$, one call
+for each unknown triple, with that triple's status forced opposite
+to its status in $N$, decides whether $N$ is the only completion.
+Every rooted binary tree with at least three labels has another
+completion of its full triple set when that set is treated as
+positive-only observations.
+\end{theorem}
+\begin{proof}
+An alternative completion must differ in its full dataset by
+Theorem 1.3 of \cite{FS}. It can differ only on a row whose status
+is unknown. Conversely, a feasible flipped-row call exhibits a
+different displayed set and hence a different realization. When
+some calls time out and none return a second witness, report unknown.
+
+For the second assertion choose a tree fork with a nonleaf child
+and denote the three corresponding subtrees by $A,B,C$, where the
+tree joins $A,B$ before $C$. Replace the fork and its internal
+child by a three-branch one-reticulation network. Place $A$ and
+$C$ on the two tree parents of the reticulation, and $B$ below
+the reticulation. The root of the replacement has those two
+parents as children. All three subtrees are nonempty and pendant.
+The result is normal and has no near patterns since it has one
+reticulation. Selecting the parent on the $A$ side gives exactly
+the original tree. The other parent displays $bc\mid a$ on any
+choice of representatives from $A,B,C$, which the original tree
+does not display. Thus even a complete observed tree support
+can be compatible with distinct networks when absences are unknown.
+\end{proof}
+
+\section{Verification and limits}
+The implementation uses Z3 4.15.4.0 with degree, path and near-pattern
+constraints and lazy conflict insertion. An independent checker uses
+explicit switching signatures and reverse cherry lifts. Results agree
+on all 27 signed masks for three taxa and 72 seeded signed masks for
+four taxa, against the six and 69 realizable full signatures,
+respectively. It also verifies eight ladder witnesses for
+Lemma~\ref{lem:bound}. A nondense five-leaf positive-only test requires
+two reticulations, and a seven-leaf signed example with nine present
+and three absent rows is feasible with one. The seven-leaf ladder
+with all 44 present and 61 absent rows hit a 3-second limit on an
+individual solver call and returned unknown. These small synthetic
+checks do not establish large-instance performance.
+
+An exact sparse-input algorithm cannot be inferred from the
+dense galled-network algorithm of Jansson and Sung \cite{JS}.
+For the subclass with at most one reticulation, sparse positive-only
+completion is already NP-complete by the reduction in Jansson,
+Nguyen and Sung \cite[Lemmas 16--18 and Theorem 7]{JNS}. Their
+yes witness is a single simple gall whose arms each contain a
+tree parent carrying a leaf (Fig.~7 and Lemma~16). Thus its
+reticulation parents are incomparable, the witness is binary
+normal, and a second reticulation for a near pattern is absent.
+Every admissible candidate with at most one reticulation is
+galled, so the no direction applies to that restricted class.
+Its certificate is the graph with one embedding per positive row.
+This reduction places no hardness claim on unrestricted reticulation
+count within $\mathcal N_X$. Practical heuristic algorithms for
+sparse level-one inputs and height fitting in broader classes include
+\cite{HIKS,TripNet}. Their regimes and guarantees differ from the
+exact feasible-class test here.
+
+\paragraph{Credits.}
+Andrew Francis and Charles Semple posed the question and proved
+the complete-support injectivity theorem. The-Anh Vu-Le directed
+this work. OpenAI Codex assisted with the bound, algorithm, prototype,
+checks and draft Lean statements. Four draft Lean proofs remain
+unfinished, and Lean and Comparator compilation were deferred.
+
+\begin{thebibliography}{9}
+\bibitem{FS} A. Francis and C. Semple.
+Binary normal networks without near reticulations can be reconstructed
+from their rooted triples. \emph{J. Math. Biol.} 93:69, 2026.
+\href{https://doi.org/10.1007/s00285-026-02483-2}{doi:10.1007/s00285-026-02483-2}.
+\bibitem{ASSU} A. V. Aho, Y. Sagiv, T. G. Szymanski and J. D. Ullman.
+Inferring a tree from lowest common ancestors with an application to
+the optimization of relational expressions. \emph{SIAM J. Comput.}
+10:405--421, 1981. \href{https://doi.org/10.1137/0210030}{doi:10.1137/0210030}.
+\bibitem{JMRS} J. Jansson, K. Mampentzidis, R. Rajaby and W.-K. Sung.
+Computing the rooted triplet distance between phylogenetic networks.
+\emph{Algorithmica}, 2021.
+\href{https://doi.org/10.1007/s00453-021-00802-1}{doi:10.1007/s00453-021-00802-1}.
+\bibitem{JS} J. Jansson and W.-K. Sung.
+Inferring a level-1 phylogenetic network from a dense set of rooted
+triplets. \emph{Theoret. Comput. Sci.} 363:60--68, 2006.
+\href{https://doi.org/10.1016/j.tcs.2006.06.022}{doi:10.1016/j.tcs.2006.06.022}.
+\bibitem{JNS} J. Jansson, N. B. Nguyen and W.-K. Sung.
+Algorithms for combining rooted triplets into a galled phylogenetic
+network. \emph{SIAM J. Comput.} 35:1098--1121, 2006.
+\href{https://doi.org/10.1137/S0097539704446529}{doi:10.1137/S0097539704446529}.
+\bibitem{HIKS} K. T. Huber, L. van Iersel, S. Kelk and R. Suchecki.
+A practical algorithm for reconstructing level-1 phylogenetic networks.
+\href{https://arxiv.org/abs/0910.4067}{arXiv:0910.4067}.
+\bibitem{TripNet} H. Poormohammadi, C. Eslahchi and R. Tusserkani.
+TripNet: A method for constructing rooted phylogenetic networks from
+rooted triplets. \emph{PLoS ONE} 9:e106531, 2014.
+\href{https://doi.org/10.1371/journal.pone.0106531}{doi:10.1371/journal.pone.0106531}.
+\end{thebibliography}
+\end{document}

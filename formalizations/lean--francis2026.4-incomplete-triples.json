@@ -1,0 +1,27 @@
+{
+  "id": "lean--francis2026.4-incomplete-triples",
+  "target_type": "answer",
+  "target_id": "answer--francis2026.4-incomplete-triples",
+  "package": "answers/packages/francis2026.4-incomplete-triples/lean",
+  "declarations": [
+    "SparseTriplesChallenge.forest_capacity",
+    "SparseTriplesChallenge.routes_iff_embedding",
+    "SparseTriplesChallenge.embedding_cut_sound",
+    "SparseTriplesChallenge.alternative_changes_unknown"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four drafts state forest capacity arithmetic, positive path witness equivalence, forbidden embedding monotonicity and alternative-support row detection. Full finite solver correctness, construction of the forest and tree augmentation remain in the manuscript. Lean and Comparator compilation were deferred."
+}
