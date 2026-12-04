@@ -1,0 +1,28 @@
+{
+  "id": "answer--lin2026-strong.4-tolerant-quartets",
+  "title": "Polynomial-query tolerant testing of full quartet consistency",
+  "statement": "Normalized edit distance to a tree-induced full quartet system admits a nonadaptive additive estimator using a number of queries independent of taxon count and polynomial in inverse accuracy. The tolerant tester uses O(g^-24 log^8(2/g) log(1/δ)) quartet queries for threshold gap g and error δ. An adaptive lower bound of order e₂ g^-2 log(1/δ) holds for thresholds below 2/3 and sufficiently large populations.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lin2026-strong.4-tolerant-quartets",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Chuang-Chieh Lin posed the tolerant-testing question. The-Anh Vu-Le directed the draft. OpenAI Codex assisted with proofs, exact sample optimization, synthetic checks and draft Lean.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.00987v2",
+    "https://arxiv.org/abs/2608.00203v1",
+    "https://arxiv.org/abs/0911.5526v2",
+    "https://doi.org/10.1137/S0097539799361683",
+    "https://doi.org/10.1137/110820555"
+  ]
+}

@@ -1,0 +1,48 @@
+version: v0.4
+project:
+  name: Polynomial-query tolerant testing of full quartet consistency
+  description: Draft algebraic statements accompanying lin2026-strong.4
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [The-Anh Vu-Le]
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: ['05C05', '68Q25']
+sources:
+- title: Polynomial-query tolerant testing of full quartet consistency
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Accompanying research draft
+- title: Strong Testability of Full Quartet Consistency with Polynomial Query Bounds
+  authors: [Chuang-Chieh Lin]
+  id: arxiv:2608.00987v2
+  type: preprint
+  location: https://arxiv.org/abs/2608.00987v2
+  relationship: background
+  note: Section 7, p. 23, tolerant quartet consistency question
+  author_endorsement: not-contacted
+- title: A Subsampling Theorem for Constraint Satisfaction Problems with Large Arity
+  authors: [Martino Bernasconi, Matteo Castiglioni, Andrea Celli, Gabriele Farina, Giulio Malavolta]
+  id: arxiv:2608.00203v1
+  type: preprint
+  location: https://arxiv.org/abs/2608.00203v1
+  relationship: background
+  note: Theorem 3.3, exact sample and population size hypotheses
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Primary literature audit and synthetic exact enumeration
+status:
+  scope: Four finite probability and normalization statements. The tree decomposition, CSP theorem, exact DP and full statistical guarantees remain at manuscript level.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The copy statement uses finite averages over all ordered tuples, assigning zero if original indices repeat, exactly matching the denominator used in the proof. Global reconstruction and concentration remain at manuscript level.

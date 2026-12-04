@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Polynomial-query tolerant testing of full quartet consistency}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A full quartet system specifies one split for every four-set.
+Its normalized distance to tree consistency admits a two-sided
+additive estimator whose query count is polynomial in inverse
+accuracy and independent of the taxon count. We compress trees into
+bounded-size templates that preserve all quartets having distinct
+group labels and apply a dense constraint subsampling theorem.
+Virtual copies eliminate the latter theorem's population size
+condition. The estimator solves an exact subset recurrence on its
+sample. Independent corruptions of a fixed tree give a quadratic
+inverse-gap lower bound for tolerance thresholds in the interior.
+\end{abstract}
+
+\section{Model and main result}
+Let $X$ be a known taxon set, $n=|X|\ge4$. A query on $Y\in\binom X4$
+returns one of its three unordered pair splits $Q(Y)$.
+For a binary unrooted $X$-tree $T$ let $Q_T$ be its quartet system.
+As in Lin~\cite{lin}, write
+\[
+ d(Q)=\min_T \frac{1}{\binom n4}
+            \sum_{Y\in\binom X4}\mathbf 1\{Q(Y)\ne Q_T(Y)\},
+ \qquad s(Q)=1-d(Q).
+\]
+Lin's Section~7, p.~23, asks for tolerant testing between positive
+thresholds: given $0<e_1<e_2<1$, accept $d(Q)\le e_1$ and reject
+$d(Q)\ge e_2$ with probability at least $1-\delta$ in each case.
+
+\begin{theorem}[Tolerant tester]\label{thm:main}
+For $g=e_2-e_1>0$ and $0<\delta\le1/3$, there is a nonadaptive
+tolerant tester using
+\[
+ O\!\left(g^{-24}\log^8(2/g)\log(1/\delta)\right)
+\]
+quartet queries. It estimates $d(Q)$ to additive error less than
+$g/2$ by taking the median of exact agreement optima on independently
+drawn samples of $O(g^{-6}\log^2(2/g))$ leaves. Repeated taxon draws are
+allowed, with a specified scoring correction. When the population
+is smaller than a single sample, its exact optimum can be used.
+The exponent uses the dense CSP subsampling bound of Bernasconi
+et al.~\cite{bernasconi}; the published constant-arity bound of
+Barak et al.~\cite{barak} also yields polynomial query complexity.
+The sample optimization is exponential in the sample size.
+\end{theorem}
+
+\section{Bounded templates}
+Allow each four-set to carry either a split or an empty reward.
+An empty reward contributes zero under every tree and the denominator
+still counts it. This auxiliary model is used only on samples.
+For any version of the input, let $s$ be the maximum normalized reward.
+
+A template consists of an unrooted binary tree on $K$ distinct
+labels and a map assigning each taxon one template label.
+Its reward for a four-set is zero if a label repeats or the
+four-set has empty reward. Otherwise it scores one exactly when
+the template quartet on those four labels agrees with the input.
+Every labelled template assignment can be extended to a binary
+tree on the original taxa by replacing each used label leaf by a
+binary subtree of its assigned taxa and deleting the unused leaves.
+All rewarded quartets persist in the extension, so the maximum
+template reward $A_K$ is at most $s$.
+
+\begin{lemma}[Template representation]\label{lem:compress}
+For every binary $n$-leaf tree and $0<\xi<1$, there is a template
+with at most $\lceil 400/\xi\rceil$ labels that preserves every
+quartet drawn from four distinct groups. At most a fraction
+$\xi$ of the four-sets uses a group twice. Consequently
+$s-\xi\le A_K\le s$ for $K=\lceil400/\xi\rceil$, also with
+empty rewards.
+\end{lemma}
+\begin{proof}
+Set $b=\max(1,\lfloor\xi(n-1)/12\rfloor)$.
+Root the tree at any vertex, and process from the leaves upward.
+Count the original leaf labels at each vertex plus the residual
+counts of its children. Whenever the result exceeds $b$, mark
+that vertex and reset its residual to zero. The marks charge
+disjoint sets of at least $b+1$ taxa each, so their number $r$
+is at most $n/(b+1)$. Since $b<n$, there is at least one mark.
+Each component after deleting all the marks has at most $b$ leaves:
+its highest vertex in the chosen rooting retained an unreset
+residual of at most $b$.
+
+Let $H$ be the minimal subtree spanning the marked vertices.
+Every off-$H$ component attaches by a single edge and has at most
+$b$ taxa. Distinguish the marks and the branch vertices of $H$.
+All endpoints of $H$ are marked. There are at most $2r$
+distinguished vertices and at most $2r$ chain segments between them;
+the one-mark case consists of a single vertex. At each distinguished
+vertex put each off-$H$ component in its own group. Keep every
+original taxon on $H$ in a singleton group. There are at most $6r$
+groups of the first type and at most $r$ of the second. Along each
+open chain segment, list the off-$H$ components in their order.
+Accumulate consecutive components into a group until it has
+at least $b$ taxa, then start the next, keeping the final nonempty
+group. Each group has at most $2b-1$ taxa and its attachment
+positions form an interval disjoint from those of the other groups
+on this segment. There are at most $n/b+2r$ such groups.
+
+Choose one representative per group and restrict the original
+tree to these representatives. For a quartet with distinct groups,
+changing the chosen taxon inside an off-$H$ component only changes
+its pendant path. Changing the chosen taxon inside a chain group
+can also move its attachment point along its group's interval.
+These moves preserve the order of all selected attachment points
+on every chain and preserve their incidences at the distinguished
+vertices. Therefore the quartet topology agrees with its
+representative quartet. The group bound is $n/b+9r\le10n/b$,
+and $b\ge\xi(n-1)/24$ makes it at most $320/\xi$ for $n\ge4$.
+If necessary add unused labels by binary insertions.
+
+For a uniform ordered pair of different taxa, the probability of
+a repeated group is $\sum_j n_j(n_j-1)/(n(n-1))\le(2b-2)/(n-1)$.
+A union bound on its six pairs gives at most
+$12(b-1)/(n-1)\le\xi$ for a uniform quartet. Use a tree attaining $s$
+to get the bound on $A_K$. Empty rewards do not affect the inequality.
+\end{proof}
+
+\section{Subsampling and distance estimation}
+For a fixed template $G$ on $K$ labels, let $A_G(Q)$ be its
+maximum reward over all maps $X\to[K]$. This is a dense 4-CSP
+with one $\{0,1\}$ payoff for each ordered tuple of four distinct
+variables. Permuting the tuple permutes the representation of the
+same quartet. Maximizing the mean over ordered tuples is therefore
+the same as maximizing the mean over four-sets.
+Write $\alpha_N=(N)_4/N^4$, where $(N)_4=N(N-1)(N-2)(N-3)$.
+The normalization in Bernasconi et al.~\cite{bernasconi},
+Definition~2.1 and Theorem~3.3, divides by $N^4$ rather than $(N)_4$.
+
+\begin{lemma}[Independent taxon sampling]\label{lem:subsample}
+Fix $G$ and draw a sequence $S$ of $m$ independent uniform taxa from
+$X$. Treat its positions as different sample labels and assign empty
+reward to a four-set of positions whenever an original taxon repeats.
+Otherwise use the original quartet, relabelled by the sample positions.
+Assume $m=\lceil c\eta^{-6}\log^2(16K/\eta)\rceil$ for the
+constant in the cited subsampling theorem at arity four, absorbing
+the constant factor $4^{12}$. Then
+\[
+ \bigl|\mathbb E[\alpha_m A_G(S)]-\alpha_n A_G(Q)\bigr|
+ \le O(\eta).
+\]
+This holds for every original $n\ge4$.
+\end{lemma}
+\begin{proof}
+Use the virtual population $X\times[R]$ of $R$ copies of each taxon.
+An ordered tuple of four distinct copies receives the ordinary
+template predicate when its four original taxa are different,
+and the constant zero predicate otherwise. This satisfies the
+bounded-payoff, ordered-scope conditions of Definition~2.1.
+With the CSP's $|X\times[R]|^4$ denominator the global optimum is
+exactly $\alpha_n A_G(Q)$. To see the upper bound, given an
+assignment to copies choose one independent uniform copy per original
+taxon and apply its label to that taxon. The four selected labels in a
+tuple of distinct taxa have the same distribution as under sampling
+copies independently, and the expected original score is bounded
+by $A_G(Q)$. An optimum original assignment lifted to all its copies
+gives equality.
+
+For sufficiently large $R$ the virtual population size meets the
+hypothesis of Theorem~3.3. Uniform sampling of $m$ distinct copies
+gives a subsample optimum with the theorem's denominator $m^4$.
+Its law on original taxon labels tends to the law of $S$ as
+$R\to\infty$. Indeed independent virtual draws conditioned on
+their copies being distinct are exactly the uniform distinct draws,
+and the conditioning fails with probability at most
+$\binom m2/(nR)$. The optima are bounded in $[0,1]$. The limiting
+expected subsample optimum is $\mathbb E[\alpha_m A_G(S)]$,
+giving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:compress} to $Q$ and to every realized sample $S$.
+Set $\xi=\eta$, so all template sizes are bounded by $K=\lceil400/\eta\rceil$.
+We may enumerate all binary trees on exactly $K$ labels, with
+unused-label padding allowed. Their count $M=(2K-5)!!$ has
+$\log M=O(K\log K)$.
+For each template, changing one sample draw affects the payoffs on
+at most $\binom{m-1}3$ out of $\binom m4$ quadruples, so even
+$A_G(S)$ changes by at most $4/m$. The bounded-differences inequality
+gives
+\[
+ \Pr\{|\alpha_m A_G(S)-\mathbb E[\alpha_m A_G(S)]|>\eta\}
+ \le 2\exp(-m\eta^2/8).
+\]
+By a union bound over the $M$ templates, this deviation holds
+simultaneously with probability at least $2/3$ for the stated $m$,
+taking its constant sufficiently large. Lemma~\ref{lem:subsample}
+then compares the two template optima uniformly. Taking maxima,
+and using $0\le 1-\alpha_m\le6/m$, gives
+\[
+ |A_K(S)-\alpha_n A_K(Q)|\le O(\eta).
+\]
+Extending templates to trees and applying Lemma~\ref{lem:compress}
+in both instances gives
+$|s(S)-\alpha_n s(Q)|\le O(\eta)$. Since $\alpha_n\ge3/32$ for
+$n\ge4$, the estimate $1-s(S)/\alpha_n$ differs from $d(Q)$ by
+$O(\eta)$. Here $s(S)$ uses empty rewards and denominator $\binom m4$.
+For a gap $g$ choose $\eta$ a sufficiently small fixed multiple
+of $g$, giving error at most $g/4$ with probability at least $2/3$.
+The estimator may be clipped to $[0,1]$. If $n\le m$ query and
+solve the complete instance directly. Otherwise use the sample
+estimator and amplify by an independent median with
+$O(\log(1/\delta))$ draws. Comparing it to $(e_1+e_2)/2$
+gives the required decisions. No query is needed for repeated
+original taxa, and the others can be listed before observing
+any answers. The query bound follows from $\binom m4$ per sample.
+
+Alternatively Barak et al., Theorem~8.2 and Definition~8.1, give
+a polynomial $m$ at fixed arity. Apply their theorem to the actual population and choose the exact
+computation below its required polynomial sample size. For each
+fixed ordered triple of distinct taxa and each position of the
+fourth, the completion degree is $n-3$. Every constraint has norm
+one, since four distinct template labels can be matched to any
+specified quartet by assigning their positions suitably. For dense scopes,
+the ratio between their scaled denominator and ours is
+$\alpha_m/\alpha_n$. This alternative uses the same template
+approximation and confidence argument, with its own polynomial
+sample size.
+\end{proof}
+
+\section{Exact sample optimization}
+Root the binary tree at a subdivided edge. For a set of leaves
+$C$ with children $A$ and $B$, define a reward $w(A,B)$ by
+scoring a requested split if its two pairs fall in the following
+positions:
+\begin{enumerate}
+\item one pair is in $A$ and the other pair is in $B$;
+\item one pair is in a single child, and the other has one leaf
+in the other child and one in $X\setminus C$.
+\end{enumerate}
+Empty rewards give no term. Every displayed quartet is charged
+exactly once. If its LCA separates the quartet $2+2$, it is
+charged there. Otherwise the $3+1$ separation determines a
+descendant LCA of the three leaves, which separates them $2+1$.
+It is charged there by the second rule and at no other node.
+Every local charge in either rule displays the requested split.
+
+Thus the best agreement on the original label set, or on a
+sample's positions, follows by the subset recurrence
+\[
+ F(C)=\max_{A\sqcup B=C\,;\ A,B\ne\varnothing}
+             \{ F(A)+F(B)+w(A,B)\},\qquad F(\{x\})=0 .
+\]
+The exterior $X\setminus C$ in $w$ always uses the entire label
+set of that instance. Rooting is immaterial for the unrooted
+optimum. For size $m$ one can compute this in $O(3^m m^4)$ time
+and $O(2^m+m^4)$ memory, using a direct quartet scan for each split.
+It returns the exact value when the sample bounds are too large
+for heuristic optimization. Approximate sample optimization
+would contribute its own additive error.
+
+\section{A lower bound for positive thresholds}
+\begin{theorem}[Adaptive query lower bound]\label{thm:lower}
+Let $0<e_1<e_2<2/3$, $g=e_2-e_1$ and $0<\delta\le1/8$.
+For all sufficiently large $n$ relative to these parameters,
+every randomized tolerant tester with error at most $\delta$
+requires $\Omega(e_2 g^{-2}\log(1/\delta))$ queries in the worst
+case, even adaptively.
+\end{theorem}
+\begin{proof}
+Fix a binary tree $T_0$. For every four-set independently retain
+its quartet with probability $1-p$ and otherwise choose each
+alternative with probability $p/2$. For a comparison tree $T$,
+its expected disagreement is
+$p+(1-3p/2)d(Q_{T_0},Q_T)$. For $p<2/3$ this is minimized by $T_0$.
+For fixed $u>0$, Hoeffding's inequality and a union bound over
+$(2n-5)!!$ comparison trees imply that with probability tending
+to one, $|d(Q)-p|\le u$. Indeed the failure probability is at most
+$2(2n-5)!!\exp(-2u^2\binom n4)$.
+
+Take $t=\min(g/4,e_1/2,(2/3-e_2)/2)>0$ and noise probabilities
+$p_-=e_1-t$, $p_+=e_2+t$. With $u=t$ and sufficiently large $n$,
+the two ensembles lie on their promised sides except with
+probability at most $\delta$. A tester gives a binary decision
+with each unconditional error at most $2\delta$. Its output
+therefore has KL divergence at least
+$(1-4\delta)\log((1-2\delta)/(2\delta))$
+between the two ensembles, by the binary KL formula.
+An unseen queried four-set has independent noise, whatever the
+transcript. The per-query KL divergence is exactly the
+Bernoulli divergence for $p_-,p_+$, because the two alternative
+quartets are uniform conditional on corruption. Repeated queries
+contribute zero. The chain rule and data processing bound the
+output divergence after at most $q$ queries by
+\[
+ q\,D_{\rm KL}(\mathrm{Bern}(p_-)\Vert \mathrm{Bern}(p_+))
+ \le q\,\frac{(p_+-p_-)^2}{p_+(1-p_+)}.
+\]
+Now $p_+-p_-\le3g/2$ and $p_+(1-p_+)\ge e_2/3$.
+The result follows.
+\end{proof}
+
+\section{Prior work and scope}
+Lin's ordinary tester has better bounds for accepting only
+distance-zero inputs. Jiang, Kearney and Li~\cite{jiang} use
+bounded tree decompositions in an approximation scheme for full
+quartet optimization. Snir and Yuster~\cite{snir} study random
+quartet input samples and dense instances. Those optimization
+results use the number of taxa in their input guarantee. The
+template-to-CSP transfer here gives a tolerant test whose query
+bound is independent of that count. The lower bound extends the
+fixed-tree corruption distribution to two positive noise levels.
+The-Anh Vu-Le directed the work. OpenAI Codex assisted with proofs,
+synthetic validation, implementation and deferred Lean interfaces.
+
+\begin{thebibliography}{9}
+\bibitem{lin} C.-C. Lin. Strong testability of full quartet consistency
+with polynomial query bounds.
+\href{https://arxiv.org/abs/2608.00987v2}{arXiv:2608.00987v2}, 2026.
+\bibitem{bernasconi} M. Bernasconi, M. Castiglioni, A. Celli, G. Farina
+and G. Malavolta. A subsampling theorem for constraint satisfaction
+problems with large arity.
+\href{https://arxiv.org/abs/2608.00203v1}{arXiv:2608.00203v1}, 2026.
+\bibitem{barak} B. Barak, M. Hardt, T. Holenstein and D. Steurer.
+Subsampling mathematical relaxations and average-case complexity.
+\emph{SODA}, 2011.
+\href{https://arxiv.org/abs/0911.5526v2}{arXiv:0911.5526v2}.
+\bibitem{jiang} T. Jiang, P. Kearney and M. Li.
+A polynomial time approximation scheme for inferring evolutionary trees
+from quartet topologies and its application.
+\emph{SIAM J. Comput.} 30 (2001), 1942--1961.
+\href{https://doi.org/10.1137/S0097539799361683}{Published article}.
+\bibitem{snir} S. Snir and R. Yuster.
+A linear time approximation scheme for maximum quartet consistency on
+sparse sampled inputs.
+\href{https://doi.org/10.1137/110820555}{Published article}.
+\end{thebibliography}
+\end{document}

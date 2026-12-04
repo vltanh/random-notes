@@ -1,0 +1,13 @@
+{
+  "challenge_module": "TolerantQuartets.Challenge",
+  "solution_module": "TolerantQuartets.Solution",
+  "theorem_names": [
+    "TolerantQuartetsChallenge.collision_from_group_cap",
+    "TolerantQuartetsChallenge.template_agreement_loss",
+    "TolerantQuartetsChallenge.virtual_copy_expectation",
+    "TolerantQuartetsChallenge.two_noise_level_information"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

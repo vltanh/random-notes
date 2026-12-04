@@ -9,6 +9,7 @@
   "statement": "Design tolerant testers for full quartet consistency that distinguish between two positive distance thresholds.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a nonadaptive tolerant tester for every positive threshold gap, with a taxon-independent polynomial query bound and an adaptive lower bound at interior thresholds. The sample is optimized by an exact exponential-time subset recurrence.",
   "credits": [
     {
       "contributor": "vltanh",

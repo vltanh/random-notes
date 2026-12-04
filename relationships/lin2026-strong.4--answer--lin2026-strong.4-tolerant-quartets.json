@@ -1,0 +1,13 @@
+{
+  "id": "lin2026-strong.4--answer--lin2026-strong.4-tolerant-quartets",
+  "question_id": "lin2026-strong.4",
+  "answer_id": "answer--lin2026-strong.4-tolerant-quartets",
+  "type": "resolution",
+  "scope": "Constructs an explicit tolerant estimator for any pair of positive thresholds in the full quartet oracle model. It proves a polynomial query bound and an interior adaptive lower bound. The exact sample optimization is exponential in the sample size.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}
