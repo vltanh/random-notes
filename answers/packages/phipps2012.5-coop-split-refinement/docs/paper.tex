@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{A geodesic obstruction to split refinement of Algorithm A2}
+\author{The-Anh Vu-Le with OpenAI Codex}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A seven-taxon example realizes its circular split metric under
+Algorithm A2, yet no label-preserving subdivision is a split network
+under the usual all-vertex geodesic axiom. The endpoints of the
+obstruction consist of one original taxon and one partition
+vertex. The same graph admits a planar parallel-edge
+representation satisfying the weaker printed cut condition.
+For a fixed set of oriented vectors, we give an exact finite
+test for the weak geometric refinement and a polynomial
+crossing test when each edge carries at most two split labels.
+\end{abstract}
+
+\section{Source formulation}
+
+Phipps and Bereg~\cite[\S6, p.~546]{phipps} ask whether the
+COOP network produced by A2 can always be transformed into a
+split network. Their \S5 (p.~545) describes the transformation:
+record each edge's contributing splits and subdivide that edge
+into one edge of the corresponding length per contributing
+split. They use slopes from Equal Angle and report planar
+parallel-edge drawings on their tested inputs. Their printed
+definition in \S1 requires that removing all edges of any one
+split leaves precisely two components with the prescribed taxon
+sides. Huson and Bryant~\cite[(N2)]{huson}, their reference~[16],
+require all edges along a shortest path to have different split
+labels. Bryant and Huson~\cite[\S5.1, (N3)]{neighbor} state
+this all-vertex property explicitly and give the equivalent
+convexity condition.
+
+We use \emph{label-preserving subdivision} for the operation in
+\S5, with arbitrary order of the contributing labels on each edge.
+This keeps the topology up to degree-two vertices and preserves
+original graph distances. The witness realizes the original taxon metric and meets the cut
+and drawing conditions while failing the all-vertex property. Standard existence of a fresh planar
+split network for a circular system~\cite{dress,neighbor}
+concerns a graph of possibly different topology.
+
+\section{Metric obstruction}
+
+Let \(L(e)\) be the set of split labels retained on a core edge
+\(e\), and let \(w_s>0\) for every split \(s\). Suppose each core
+vertex \(v\) has a side vector \(b(v)\) such that
+\[
+  L(uv)= b(u)\mathbin{\triangle}b(v).
+\]
+Here \(b(v)\) is interpreted as the set of the indices with
+side bit 1. Let \(d_H(u,v)\) be the sum of the weights of the
+labels in this symmetric difference. In a labeled subdivision,
+continue the side vector across each replacement edge by toggling
+that edge's label. Each core path lifts to a path of the same
+weight. A shortest subdivided path between core vertices can be taken simple.
+It then traverses each replacement path completely and projects to
+a core path of the same weight. Thus core distances stay
+fixed for every order of the labels.
+
+A path pays \(d_H(u,v)\) plus twice the total weight of its extra
+pairs of label occurrences, by parity. Thus an all-vertex
+geodesic split network has \(d(u,v)=d_H(u,v)\) for any pair of
+core vertices. Conversely for a label-consistent subdivided
+graph, equality of these two distances on all subdivided
+vertices is exactly the condition that shortest paths have
+pairwise distinct labels. This uses positivity of the weights.
+For a unit-weight split system the test is also a purely
+unweighted shortest-path test on the subdivision.
+
+\begin{theorem}\label{thm:witness}
+There is a permitted greedy A2 run on seven taxa and six circular
+splits, with arbitrary positive weights, that realizes every
+original taxon distance but has no label-preserving subdivision
+satisfying the all-vertex geodesic axiom.
+\end{theorem}
+\begin{proof}
+Give the taxa circular order \(x_0,\ldots,x_6\) and write \(g_i\)
+for the gap after \(x_i\). The split endpoint gap pairs are
+\[
+  a=(0,2),\quad b=(0,3),\quad c=(0,4),\quad
+  d=(1,3),\quad e=(1,6),\quad f=(3,5).
+\]
+The incompatibility edges \(ad,ae,be,ce,cf\) form a spanning tree.
+The incident graph is not complete, for example \(c,d\) are
+nested with distinct gaps. Use the perturbed endpoint order
+prescribed by A2 \S4.3 and Figure~20(b).
+The full circular order with partition points \(p,q,x_6\) is
+\[
+  x_0,c,b,p,a,x_1,e,d,x_2,a,x_3,d,b,q,f,x_4,c,x_5,f,x_6,e.
+\]
+Numbering just the endpoints \(0\) through \(11\), the cuts
+are after endpoints \(1,7,10\). The three blocks have split
+sets \(\{a,b,d,e\}\), \(\{c,f\}\), and \(\{b,c,e\}\), respectively.
+Each is an incident clique. The disjoint open arcs of endpoint
+pairs \((0,4),(4,9),(10,11)\) each need a cut because the
+endpoint labels \(cd,dc,fe\) are nonincident. Three cuts is therefore
+minimum. A clockwise greedy scan beginning at \(p\) first
+cannot add endpoint 8, then cannot add endpoint 11, and finishes
+back at \(p\). It cuts at \(q,x_6\) as displayed.
+
+In the \(p,q,x_6\) recursion, \(b,e\) restrict to the split
+isolating \(p\) and \(c\) restricts to the split isolating \(x_6\).
+All others are constant. The compatible case therefore produces
+the path \(p-q-x_6\) with respective edge labels \(be,c\).
+Together with the polygon from Step 3, the output before pruning
+has the following eleven edges.
+\[
+\begin{array}{c|l}
+\text{boundary endpoints in clockwise order}
+ &\text{split labels of successive edges}\\\hline
+x_0,p,x_1,x_2,x_3,q,x_4,x_5,x_6
+ & cb,\ a,\ ed,\ a,\ db,\ f,\ c,\ f,\ e\\
+\multicolumn{2}{l}{\text{Inner edges }p q : be,\quad q x_6 : c.}
+\end{array}
+\]
+Starting from \(b(x_0)=\varnothing\), the side vectors in that
+vertex order are
+\[
+  \varnothing,\ bc,\ abc,\ abcde,\ bcde,\ ce,\ cef,\ ef,\ e.
+\]
+Both the outer and inner edge labels are precisely the relevant
+symmetric differences. For unit weights, the split distance table
+and the weighted graph distance table agree on the seven taxa.
+For completeness their common matrix is
+\[
+\begin{pmatrix}
+0&3&5&4&3&2&1\\
+3&0&2&3&4&5&4\\
+5&2&0&1&4&5&4\\
+4&3&1&0&3&4&3\\
+3&4&4&3&0&1&2\\
+2&5&5&4&1&0&1\\
+1&4&4&3&2&1&0
+\end{pmatrix}.
+\]
+It can be reproduced by summing bit differences, and independently
+by taking shortest paths with the displayed edge lengths. Unit
+equality and parity show that each terminal pair has a path using
+only the necessary labels once. That same path realizes its
+split distance for arbitrary positive weights. Each outer edge
+is essential for at least one original distance in the unit
+case, as the supplied exact replay checks. Any path avoiding
+that edge which were exact for other positive weights would use
+only the parity-required labels, contradicting the unit result.
+The inner edges are branches, so Step 5 leaves the graph unchanged.
+
+Now \(b(p)=bc\) and \(b(x_3)=bcde\), so
+\(d_H(p,x_3)=w_d+w_e\).
+A simple path to \(x_3\) can use the segment from \(p\) through
+\(x_1,x_2\), or enter \(x_3\) through \(q\). The former costs
+\(w_d+w_e+2w_a\). In the latter case the shortest \(p\)-to-\(q\)
+path has weight \(w_b+w_e\), attained by the inner edge, so
+the minimum with that final approach is \(w_d+w_e+2w_b\).
+Consequently
+\[
+       d(p,x_3)=d_H(p,x_3)+2\min(w_a,w_b)>d_H(p,x_3).
+\]
+Label-preserving subdivisions cannot change either side of this
+inequality. Every shortest path between this pair repeats a
+split label after subdivision.
+\end{proof}
+
+\section{Cut and drawing requirements}
+
+\begin{proposition}\label{prop:cut}
+For any split \(s\), the components of the graph obtained by
+deleting the edges of label \(s\) in a label-preserving subdivision
+are in bijection with the components of the original graph
+after deleting the core edges whose label set contains \(s\).
+\end{proposition}
+\begin{proof}
+An \(s\)-carrying core edge contains precisely one such edge in
+its subdivision. Its deletion leaves a prefix connected to
+one original endpoint and a suffix connected to the other.
+Edges whose labels omit \(s\) retain their entire connected
+subdivision. Every surviving new vertex connects to an original
+endpoint. Contraction of these prefixes, suffixes and surviving
+paths proves the assertion.
+\end{proof}
+
+In particular the cut property holds independently of subdivision
+order on the witness. All six color deletions give two
+components with their prescribed taxon sides. The same witness
+has a planar parallel-edge drawing with a convenient set of
+unit vectors. To reproduce it, for
+\[
+    (t_a,t_b,t_c,t_d,t_e,t_f)=(4/5,5/4,25/12,25/12,-35/8,-25/12)
+\]
+use the unit vector
+\(u_s=((1-t_s^2)/(1+t_s^2),2t_s/(1+t_s^2))\).
+Set \(P(v)=\sum_{s\in b(v)}u_s\). On each directed edge of the
+displayed boundary order, subdivide using the label order
+\(cb,a,ed,a,bd,f,c,f,e\), and use \(eb\) on the
+inner edge \(p\)-to-\(q\), with \(c\) on \(q\)-to-\(x_6\).
+Each toggle adds or subtracts the assigned unit vector. Exact
+orientation and segment tests in the replay verify that edges meet
+only at their common endpoints and that the inner edges are in
+the polygon. The drawing is an example for the cut-and-drawing
+criterion. The geodesic obstruction is independent of the
+choice of vectors.
+
+\begin{proposition}\label{prop:test}
+For a connected split-labeled core with specified binary side
+vectors and nonzero oriented edge vectors \(u_s\), existence
+of a planar side-oriented label-preserving subdivision is a
+finite constraint problem. When each core edge carries at most
+two labels, crossing-free drawings with shared incidences
+specified can be decided by a 2-SAT instance, without an
+additional exterior-order requirement.
+\end{proposition}
+\begin{proof}
+In a side-oriented drawing a step across a color adds \(u_s\)
+when the bit turns on and subtracts it when the bit turns off.
+Integration along each edge therefore forces every original
+vertex to be at a translate of
+\(\sum_{s\in b(v)}u_s\). For each edge enumerate all permutations
+of its source labels and calculate the resulting polygonal
+paths. Discard paths with self-intersections, repeated vertices,
+or intersections with unrelated original vertices.
+Two path choices are incompatible when they intersect anywhere
+except at allowed common endpoints. Testing equality and
+intersections can be done with exact determinants for rational
+or real algebraic vectors. A selection avoiding all pairwise
+conflicts gives a planar drawing of the subdivided graph.
+If a specific exterior order is required, it can be checked on
+each full selection by computing its exterior face walk.
+When each edge has at most two choices, units exclude invalid
+choices and clauses forbid pairs of incompatible choices.
+The resulting 2-SAT formula characterizes crossing-free drawings
+with the required incidences. Its size is quadratic in the
+number of core edges once the paths are formed.
+\end{proof}
+
+The universal all-vertex refinement assertion fails under
+Theorem~\ref{thm:witness}. The remaining question is whether the
+published A2 procedure always admits the weaker parallel-edge
+drawing from \S1 and \S5. Proposition~\ref{prop:test} decides
+the prescribed-vector version per instance. Universal existence remains open for prescribed vectors and for
+free choices of slopes. The mathematical result uses the
+printed rule. The archived software page identifies an original
+Java release whose executable was unavailable for a native
+tie-breaking check.
+
+\begin{thebibliography}{9}
+\bibitem{phipps} P. Phipps and S. Bereg.
+Optimizing phylogenetic networks for circular split systems.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.} 9(2), 535--547, 2012.
+\href{https://doi.org/10.1109/TCBB.2011.109}{doi:10.1109/TCBB.2011.109}.
+\bibitem{huson} D. H. Huson and D. Bryant.
+Application of phylogenetic networks in evolutionary studies.
+\emph{Mol.\ Biol.\ Evol.} 23(2), 254--267, 2006.
+\href{https://doi.org/10.1093/molbev/msj030}{doi:10.1093/molbev/msj030}.
+\bibitem{neighbor} D. Bryant and D. H. Huson.
+NeighborNet: improved algorithms and implementation.
+\emph{Front.\ Bioinform.} 3, 1178600, 2023.
+\href{https://doi.org/10.3389/fbinf.2023.1178600}{doi:10.3389/fbinf.2023.1178600}.
+\bibitem{dress} A. W. M. Dress and D. H. Huson.
+Constructing splits graphs.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.} 1(3), 109--115, 2004.
+\href{https://doi.org/10.1109/TCBB.2004.27}{doi:10.1109/TCBB.2004.27}.
+\end{thebibliography}
+\end{document}

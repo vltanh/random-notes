@@ -9,6 +9,7 @@
   "statement": "Is it always possible to transform the COOP network produced by Algorithm A2 into a split network?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a seven-taxon, metric-realizing A2 output whose every label-preserving subdivision fails the standard all-vertex geodesic axiom. The same example meets the weaker printed cut condition and has a planar parallel-edge drawing. A finite test decides refinement for prescribed vectors on a fixed graph. Universal weak geometric refinement remains open.",
   "credits": [
     {
       "contributor": "vltanh",

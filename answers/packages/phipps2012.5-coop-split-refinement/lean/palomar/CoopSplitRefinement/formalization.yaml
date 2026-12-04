@@ -1,0 +1,124 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A geodesic obstruction to split refinement of Algorithm A2",
+    "description": "All-vertex geodesic obstruction and weak parallel-edge refinement.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C10",
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A geodesic obstruction to split refinement of Algorithm A2",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Optimizing Phylogenetic Networks for Circular Split Systems",
+      "authors": [
+        "Paul Phipps",
+        "Sergey Bereg"
+      ],
+      "type": "paper",
+      "id": "doi:10.1109/TCBB.2011.109",
+      "location": "Algorithm A2, Sections 4–6",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Subdivision distance and cut invariants, greedy witness, and a planar parallel-edge drawing.",
+    "sorry_count": 7,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source audit, exact graph and rational segment checks, and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean represents the colored core and its subdivisions, the Hamming obstruction, two-side cut connectivity and a parallel unit-edge plane drawing. The exact exterior walk and finite geometric constraint algorithm are in the paper and the witness replay checks the exterior. Seven theorem proof bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "CoopSplitRefinement",
+    "statements": [
+      {
+        "source": "Section 2, Hamming lower bound",
+        "lean": "CoopSplitRefinement.path_lower_bound",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, core metric invariance under subdivision",
+        "lean": "CoopSplitRefinement.subdivision_distance",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 1, cut reachability under subdivision",
+        "lean": "CoopSplitRefinement.subdivision_cut",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, admissible minimum greedy partition",
+        "lean": "CoopSplitRefinement.witness_partition",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, exact taxon distances and strict Hamming gap",
+        "lean": "CoopSplitRefinement.witness_distances",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, all-vertex obstruction for every subdivision",
+        "lean": "CoopSplitRefinement.witness_no_geodesic_subdivision",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, cut condition and rational parallel-edge drawing",
+        "lean": "CoopSplitRefinement.witness_cut_and_drawing",
+        "module": "CoopSplitRefinement.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

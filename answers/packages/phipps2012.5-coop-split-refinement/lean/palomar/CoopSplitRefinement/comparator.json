@@ -1,0 +1,20 @@
+{
+  "challenge_module": "CoopSplitRefinement.Challenge",
+  "solution_module": "CoopSplitRefinement.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CoopSplitRefinement.path_lower_bound",
+    "CoopSplitRefinement.subdivision_distance",
+    "CoopSplitRefinement.subdivision_cut",
+    "CoopSplitRefinement.witness_partition",
+    "CoopSplitRefinement.witness_distances",
+    "CoopSplitRefinement.witness_no_geodesic_subdivision",
+    "CoopSplitRefinement.witness_cut_and_drawing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

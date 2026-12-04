@@ -1,0 +1,72 @@
+{
+  "id": "answer--phipps2012.5-coop-split-refinement",
+  "title": "A geodesic obstruction to split refinement of Algorithm A2",
+  "statement": "A permitted greedy Algorithm A2 run on seven taxa realizes their weighted circular split metric, but every label-preserving subdivision violates the all-vertex distinct-label geodesic axiom. The distance from a partition vertex to taxon 3 exceeds its weighted split-side distance by twice the smaller of two positive split weights. This graph satisfies the weaker cut condition and has an explicit planar parallel-edge drawing. For fixed vectors the geometric subdivision question is finite, with a 2-SAT crossing decision when each edge has at most two labels.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/phipps2012.5-coop-split-refinement",
+  "sources": [
+    {
+      "paper": "phipps2012",
+      "location": "Sections 1, 4.3–4.5, 5 and 6, in particular p. 545",
+      "shows": "Defines the cut condition, the published A2 partition and pruning, and label-preserving subdivision with parallel edges."
+    },
+    {
+      "citation": {
+        "title": "Application of Phylogenetic Networks in Evolutionary Studies",
+        "authors": "Daniel H. Huson, David Bryant",
+        "year": 2006,
+        "venue": "Molecular Biology and Evolution 23(2), 254–267",
+        "url": "https://doi.org/10.1093/molbev/msj030"
+      },
+      "location": "Split Networks, (N2)",
+      "shows": "States the distinct split labels condition on shortest paths."
+    },
+    {
+      "citation": {
+        "title": "NeighborNet: improved algorithms and implementation",
+        "authors": "David Bryant, Daniel H. Huson",
+        "year": 2023,
+        "venue": "Frontiers in Bioinformatics 3:1178600",
+        "url": "https://doi.org/10.3389/fbinf.2023.1178600"
+      },
+      "location": "Section 5.1, (N1)–(N3′)",
+      "shows": "Gives cut and geodesic axioms and the equivalent all-vertex convexity property."
+    },
+    {
+      "citation": {
+        "title": "Constructing Splits Graphs",
+        "authors": "Andreas W. M. Dress, Daniel H. Huson",
+        "year": 2004,
+        "venue": "IEEE/ACM TCBB 1(3), 109–115",
+        "url": "https://doi.org/10.1109/TCBB.2004.27"
+      },
+      "location": "Planar circular split graph construction",
+      "shows": "Constructs a new representation of the split system."
+    },
+    {
+      "citation": {
+        "title": "PhippsNetwork",
+        "authors": "Paul Phipps, Sergey Bereg",
+        "year": 2019,
+        "venue": "University of Texas at Dallas, archived project page",
+        "url": "https://web.archive.org/web/20190724091910/http://www.utdallas.edu/~sxb027100/PhippsNetwork/"
+      },
+      "location": "Instructions, July 2019 capture",
+      "shows": "Identifies the Java release whose executable remains unavailable."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Paul Phipps and Sergey Bereg posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}

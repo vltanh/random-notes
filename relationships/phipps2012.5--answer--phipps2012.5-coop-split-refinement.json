@@ -1,0 +1,17 @@
+{
+  "id": "phipps2012.5--answer--phipps2012.5-coop-split-refinement",
+  "question_id": "phipps2012.5",
+  "answer_id": "answer--phipps2012.5-coop-split-refinement",
+  "type": "partial_answer",
+  "scope": "Refutes universal label-preserving refinement if the conventional all-vertex geodesic axiom is required. For the weaker printed cut and geometric conditions the answer gives a connectivity invariance, an exact prescribed-vector decision test, and a positive drawing of the witness. Universal existence in the weaker sense remains open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}
