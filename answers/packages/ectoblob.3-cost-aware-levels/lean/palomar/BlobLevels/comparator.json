@@ -1,0 +1,17 @@
+{
+  "challenge_module": "BlobLevels.Challenge",
+  "solution_module": "BlobLevels.Solution",
+  "theorem_names": [
+    "BlobLevelsChallenge.round_beta_down",
+    "BlobLevelsChallenge.round_alpha_up",
+    "BlobLevelsChallenge.suffix_cost_recurrence",
+    "BlobLevelsChallenge.weighted_obstruction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

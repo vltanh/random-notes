@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Cost-optimal finite threshold schedules for ECToBlob
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft threshold-breakpoint and dynamic-programming statements.
+classification:
+  arxiv: ["math.ST", "q-bio.PE"]
+sources:
+  - title: Cost-optimal finite threshold schedules for ECToBlob
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Lemma 1, Theorem 2 and Proposition 3
+    type: original-proof
+    relationship: other
+  - title: Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors
+    authors: ["John A. Rhodes", "Elizabeth S. Allman", "Cécile Ané", "Hector Baños"]
+    id: "10.64898/2026.05.28.728501"
+    location: https://doi.org/10.64898/2026.05.28.728501
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Primary and code audit, finite optimization proof, exact synthetic checks and draft Lean statements.
+status:
+  scope: Breakpoint preservation, finite suffix recurrence and weighted testing lower bound.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The scenario paths, global risk optimization, statistical model and installed release behavior remain in the manuscript and checker.

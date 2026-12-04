@@ -1,0 +1,27 @@
+{
+  "id": "lean--ectoblob.3-cost-aware-levels",
+  "target_type": "answer",
+  "target_id": "answer--ectoblob.3-cost-aware-levels",
+  "package": "answers/packages/ectoblob.3-cost-aware-levels/lean",
+  "declarations": [
+    "BlobLevelsChallenge.round_beta_down",
+    "BlobLevelsChallenge.round_alpha_up",
+    "BlobLevelsChallenge.suffix_cost_recurrence",
+    "BlobLevelsChallenge.weighted_obstruction"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four draft statements encode threshold comparison preservation, the suffix cost recurrence and the weighted testing lower bound. Four proofs are unfinished. The statistical calibration and release behavior remain at manuscript level. Lean and Comparator were not compiled."
+}

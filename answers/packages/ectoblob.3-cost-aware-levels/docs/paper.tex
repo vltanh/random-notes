@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title{Cost-optimal finite threshold schedules for ECToBlob}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\maketitle
+
+\begin{abstract}
+We optimize the two ECToBlob test levels for a specified finite calibration law and asymmetric edge losses. Star contractions change the subsequent T1 path, so the optimizer enumerates their exact breakpoints and sweeps tree-level breakpoints within each path. A suffix-minimum dynamic program finds the least-risk nonincreasing schedule over sample sizes. We also give a sharp minimax obstruction without a positive separation between star and resolved quartet laws. A source audit identifies a pre-star selection discrepancy in MSCquartets 3.3 that can defeat threshold calibration and gives the post-star replay convention matching Algorithm 7.1.
+\end{abstract}
+
+\section{Selection path and loss}
+
+Rhodes et al. \cite[\S8, p.\ 21]{blob} ask how to choose the decreasing ECToBlob levels $\alpha_n,\beta_n$, accounting for the number of tests and different costs of false discoveries and missed edges. Their Theorem 8.2 supplies consistent levels for fixed networks under Assumption 1. We optimize a finite expected edge loss, with the scenario law and costs stated explicitly. The star and T1 tests and their combinations can be supplied by Algorithm 7.1. The T1 likelihood ratio test targets the specified quartet-tree cone introduced in \cite{test}. Overlapping quartets in a scenario may be arbitrarily dependent.
+
+A scenario is an observed table, a starting tree $T_0$, and its reference true tree of blobs. We work within the source assumption that $T_0$ resolves the true tree, and denote its candidate internal edges by $E$ and the true subset by $F\subseteq E$. Each candidate $e$ has a combined star score $s_e$ computed on the original quartet panel. At level $\beta$, the initial surviving set is
+\[
+                      S(\beta)=\{e\in E:s_e\le\beta\}.
+\]
+Thus a star score equal to $\beta$ leaves the edge in play. Starting at $S(\beta)$, the T1 sequence is a nested path
+\[
+               S_0=S(\beta)\supsetneq S_1\supsetneq\cdots\supsetneq S_K=\varnothing
+\]
+with tree-level scores $p_0,\ldots,p_K=1$. The contraction of all tied weakest edges is allowed. The path may recompute multipartition T1 scores at every step. With fixed test inputs and a fixed combination rule it depends on $\beta$ only through $S(\beta)$, and it is independent of $\alpha$.
+
+The paper's early selector returns the first index with $p_i\ge\alpha$. Its late selector returns one plus the largest index with $p_i<\alpha$, taking index zero if no score is below $\alpha$. The auxiliary pre-star tree is outside both selections. Tree scores need not be monotone. For example, scores $(1/2,1/4,1)$ at $\alpha=1/2$ give indices zero and two under early and late respectively.
+
+We assign loss
+\[
+             \ell(S)=c_+|S\setminus F|+c_-|F\setminus S|
+\]
+to retaining $S$, in the error convention of \cite{blob}. A false discovery retains a non-cut edge, and a missed edge contracts a true one. The costs may vary across scenarios. At each sample size $n_h$, the finite calibration law specifies weighted scenarios whose masses are nonnegative and sum to one. Let $R_h(\alpha,\beta)$ be the expected loss for the selected tree there. For sample sizes $n_1<\cdots<n_H$ with weights $w_h\ge0$, we minimize $\sum_h w_h R_h(\alpha_h,\beta_h)$ subject to two nonincreasing sequences and optional closed allowable bands $[L_{\alpha,h},U_{\alpha,h}]$ and $[L_{\beta,h},U_{\beta,h}]$ inside $(0,1)$. An omitted band allows the whole open interval. These are deterministic schedules designed before selecting a tree for a new observation.
+
+\section{Exact optimization}
+
+\begin{lemma}[Finite breakpoints]\label{lem:grid}
+Let $\mathcal B$ contain all interior combined star scores and the endpoints of any $\beta$ bands. For an unrestricted $\beta$, also include a single positive representative below every such breakpoint. For each sample size and each $\beta\in\mathcal B$ within its band, construct the post-star path for each scenario. Let $\mathcal A$ contain all interior tree scores on these paths and the endpoints of any $\alpha$ bands. For an unrestricted $\alpha$, also include a representative below one and above every such breakpoint. Any feasible real threshold schedule has a schedule in $\mathcal A\times\mathcal B$ with exactly the same selected outcomes and feasibility.
+\end{lemma}
+\begin{proof}
+Round each $\beta$ down to the largest grid point no larger than it. If there is no such point, use the lowest representative from the same initial cell. This preserves all comparisons $s_e\le\beta$, including scores zero and one. This preserves each path. Round each $\alpha$ up to the smallest grid point no smaller than it. If there is no such point, use the highest representative from the same final cell. The comparisons $p_i\ge\alpha$ and $p_i<\alpha$ remain unchanged. The band endpoints ensure that neither rounding leaves the relevant closed band. Both rounding maps are monotone, so they preserve nonincreasing schedules.
+\end{proof}
+
+Paths can be stored once per scenario and surviving edge set. A scenario with $E$ candidate edges has at most $|E|+1$ distinct post-star survivor sets as $\beta$ varies. A trace recording each retained split set and its combined T1 score works for the bi, quad and dynamic mul procedures.
+
+For fixed $\beta$, the risk of an early selector is constant up to each strict prefix maximum of the path's scores. In order from left to right, a new record $p_i$ supplies the loss of $S_i$ on the interval ending at $p_i$, including equality there. This follows because every earlier score is no larger than the preceding record. To sweep the late selector, scan from right to left. A new strict suffix minimum $p_i$ supplies the loss of $S_{i+1}$ on the interval above $p_i$ up to and including the preceding suffix minimum. The initial loss applies up to the overall minimum. Only scores strictly below the cutoff cause rejection. This is why actual breakpoints and their open or closed ends matter with discrete tests.
+
+To form a column on the sorted $\alpha$ grid, add each weighted loss to its interval by a difference array and take cumulative sums. If a batch has $J$ scenarios and at most $E+1$ path entries each, this takes $O(J(E+1)\log|\mathcal A|+|\mathcal A|)$ operations, once traces are available. The binning uses binary search for the first grid point strictly greater than an interval's inclusive endpoint. This calculates the exact finite expectation without any quartet-independence approximation.
+
+\begin{theorem}[Optimal nonincreasing schedule]
+Given the finite laws, costs and bands, the breakpoint algorithm followed by a two-dimensional suffix-minimum dynamic program returns the minimum expected loss over all feasible real nonincreasing schedules. After forming the risk grids, the dynamic program takes $O(H|\mathcal A||\mathcal B|)$ operations.
+\end{theorem}
+\begin{proof}
+Order both grids increasingly. Let $D_h(i,j)$ be the best accumulated risk up to $h$ among schedules ending at $(\mathcal A_i,\mathcal B_j)$. Assign infeasible entries $+\infty$. For the first batch use its weighted risk. The recurrence on later batches is
+\[
+D_h(i,j)
+   =w_h R_h(\mathcal A_i,\mathcal B_j)
+      +\min_{\substack{i'\ge i\\j'\ge j}}D_{h-1}(i',j').
+\]
+This recurrence uses the complete set of admissible previous states because of monotonicity. Its suffix minima satisfy
+\[
+   M(i,j)=\min\{D_{h-1}(i,j), M(i+1,j), M(i,j+1)\}
+\]
+with $+\infty$ outside the grids. Each table entry takes constant work and can store an attaining previous pair. Backtracking after minimizing the last table returns a minimizing sequence. Lemma~\ref{lem:grid} translates grid optimality to the real bands.
+\end{proof}
+
+The bands can enforce a consistency-compatible envelope. For example, $e^{-n^{2/3}}\le\alpha_n,\beta_n\le n^{-1/4}$ for $n\ge2$ ensures both levels vanish while their negative logarithms are $o(n)$. Under the elementary-test consistency conditions used by \cite[Theorem 8.2]{blob}, with null scores bounded away from both endpoints in probability and false-null scores exponentially small, the proof there gives correct combined tests for any such envelope. Its Lemma 6.1 bounds a combined true-null score below by its minimum and bounds a combined false-null score above by a constant multiple of its minimum when the maximum is bounded away from one. The source witness assumptions then give the correct post-star path selection. This observation is conditional on those elementary-test rates and the source topological assumptions. The finite optimizer itself only needs deterministic traces conditional on each scenario. The chosen calibration law determines which sample sizes, taxon counts and correlations it optimizes.
+
+\section{Why separation or a finite law is needed}
+
+\begin{proposition}[Weighted one-quartet obstruction]
+Fix $n$, and compare a quartet star with unrooted topology probabilities $(1/3,1/3,1/3)$ to the resolved tree with probabilities $(1/3+\delta,1/3-\delta/2,1/3-\delta/2)$ for all sufficiently small $\delta>0$. For positive loss costs, the minimax risk over this family, allowing randomized decisions, is
+\[
+                    \frac{c_+c_-}{c_++c_-}.
+\]
+In particular, pointwise consistent levels cannot give uniform consistency over unresolved and arbitrarily short positive branches.
+\end{proposition}
+\begin{proof}
+The resolved probabilities are realized under the tree multispecies coalescent by internal length $-\log(1-3\delta/2)>0$. For any rule and any $\delta$, let $A$ denote keeping the candidate edge and let $P_0^n,P_\delta^n$ denote the two input laws. If $R$ is the larger of its two losses, then
+\[
+  R(1/c_++1/c_-)\ \ge\
+   P_0^n(A)+P_\delta^n(A^{\mathsf c})\ \ge\
+   1-\operatorname{TV}(P_0^n,P_\delta^n).
+\]
+This inequality also holds for a randomized decision by adjoining its independent randomization. At fixed $n$ the total variation tends to zero as $\delta\downarrow0$. The constant randomized rule keeping an edge with probability $c_-/(c_++c_-)$ achieves the bound throughout this one-candidate family. For a quantitative version, the one-draw chi-square divergence is $9\delta^2/2$. Product factorization and Cauchy--Schwarz give
+\[
+       \operatorname{TV}(P_0^n,P_\delta^n)
+          \le \tfrac12\sqrt{(1+9\delta^2/2)^n-1}.
+\]
+Thus the obstruction also describes the effect of sequences of short branches as sample size grows.
+\end{proof}
+
+\section{Released selector and exact checks}
+
+The pinned MSCquartets 3.3 code \cite{release} stores the original tree as the first row of \texttt{pTreeList} before applying star contraction. Its returned early and late indices both scan that original row. Moreover, the early selector uses $p_i>\alpha$ in place of the paper's $p_i\ge\alpha$. This differs from Algorithm 7.1, whose first selectable state is after the star step.
+
+For four taxa and a single candidate edge, suppose the star stage contracts it and the initial T1 value is above $\alpha$. The release list contains the original score and the terminal score one. Both returned indices then give the original binary tree. More generally, on the four-taxon star, whenever the original T1 score exceeds $\alpha$, every path score equals that score or one and both returned indices retain the candidate edge regardless of $\beta$. With calibrated T1 null scores and $\alpha_n\to0$, this event has probability tending to one. The replay helper discards the diagnostic pre-star row and applies the paper's endpoint rule to the remaining trace. The optimizer uses that post-star convention. R execution was unavailable, so the release finding is based on a pinned source check and an exact selector replay.
+
+The synthetic checks compare 1,568 exact risk cells and 48 length-two schedules with explicit enumeration, including dynamic paths, ties and nonmonotone tree scores. A finite quartet example enumerates the complete multinomial count law at $n=12$, with equal prior mass on a star and a resolved quartet of probabilities $(1/2,1/4,1/4)$. For this replay the elementary star score is the exact Pearson tail under uniform probabilities. The T1-null score combines the exact conditional balancing test for the two discordant counts and the binomial lower-tail test for the predicted dominant count, with a factor-two Bonferroni correction. These are calibrated on the same null sets. They provide a finite synthetic input in place of the asymptotic default likelihood ratio calibrations.
+
+Within the bands $[0.01,0.99]$ and using early selection, costs $(1,5)$ give a minimizing pair $(1/64,55199/59049)$ and expected loss about $0.54682$. Costs $(5,1)$ give $(1/4,4159/59049)$ and expected loss about $0.44997$. Both improve on the default pair $(0.05,0.8)$ in their respective calibration law. The result concerns exact finite-law risk and the one-quartet minimax benchmark. Empirical risk estimation and unknown-network finite-sample tuning require a calibration law or separation information beyond the catalogue question's assumptions.
+
+\paragraph{Attribution.}
+John A. Rhodes, Elizabeth S. Allman, C\'ecile An\'e, and Hector Ba\~nos formulated ECToBlob and its level-choice question. Jonathan D. Mitchell, Elizabeth S. Allman, and John A. Rhodes developed the T1 test background. The-Anh Vu-Le directed this draft, and OpenAI Codex assisted with the mathematical proofs, code audit, implementation, checks and Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{blob} J. A. Rhodes, E. S. Allman, C. An\'e, and H. Ba\~nos. Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors. bioRxiv (2026). \url{https://doi.org/10.64898/2026.05.28.728501}.
+\bibitem{test} J. D. Mitchell, E. S. Allman and J. A. Rhodes. Hypothesis testing near singularities and boundaries. \emph{Electron. J. Stat.} 13 (2019), 2150--2193. \url{https://doi.org/10.1214/19-EJS1576}.
+\bibitem{release} MSCquartets release 3.3, pinned commit \texttt{0b3cfb335de3}, \texttt{R/ECToBlob.R}, including the initial and post-star list creation and early/late index selection. \url{https://github.com/cran/MSCquartets/blob/0b3cfb335de347e9268491c56d0a14631cacffa0/R/ECToBlob.R}.
+\end{thebibliography}
+\end{document}

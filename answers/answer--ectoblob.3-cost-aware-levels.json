@@ -1,0 +1,27 @@
+{
+  "id": "answer--ectoblob.3-cost-aware-levels",
+  "title": "Cost-optimal finite threshold schedules for ECToBlob",
+  "statement": "A finite breakpoint sweep and suffix-minimum dynamic program choose exact cost-optimal nonincreasing T1 and star levels for specified finite calibration laws under either post-star ECToBlob selection rule. A local quartet example gives a sharp weighted minimax lower bound without branch separation. The MSCquartets 3.3 selector is audited against Algorithm 7.1, with a one-edge counterexample and post-star replay convention.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/ectoblob.3-cost-aware-levels",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "John A. Rhodes, Elizabeth S. Allman, Cécile Ané and Hector Baños formulated ECToBlob and asked about level choice. Jonathan D. Mitchell, Elizabeth S. Allman and John A. Rhodes developed the T1 test background. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, code audit, implementation, checks and Lean statements.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.05.28.728501",
+    "https://doi.org/10.1214/19-EJS1576",
+    "https://doi.org/10.1093/bioinformatics/btag775",
+    "https://github.com/cran/MSCquartets/blob/0b3cfb335de347e9268491c56d0a14631cacffa0/R/ECToBlob.R"
+  ]
+}

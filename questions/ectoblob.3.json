@@ -9,6 +9,7 @@
   "statement": "Find an optimal choice of the decreasing test levels $(\\alpha_n, \\beta_n)$ for the T1 and star tests, possibly depending on the number of taxa or of tests combined per edge, and incorporating different costs for false discoveries and missed edges.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub optimizes both decreasing test levels exactly under finite calibration laws and stated asymmetric costs. It gives a minimax obstruction without separation and identifies a pre-star selection discrepancy in MSCquartets 3.3.",
   "credits": [
     {
       "contributor": "vltanh",
