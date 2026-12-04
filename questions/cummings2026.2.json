@@ -9,6 +9,7 @@
   "statement": "Determine what quintet concordance factors on networks with more than five taxa imply for identifiability.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves generic rooted-topology recovery from quintets on binary networks with one cycle of length at least five and arbitrary tree attachments. It gives an adaptive method to locate the root edge. More general network classes remain open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Rooting a unicyclic species network with transversal quintets
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft combinatorial statements for the transversal root-edge reconstruction.
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+sources:
+  - title: Rooting a unicyclic species network with transversal quintets
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorem 1 and the adaptive and fixed root-localization proofs
+    type: original-proof
+    relationship: other
+  - title: Identifiability of phylogenetic networks and quintet concordance factors
+    authors: ["Joseph Cummings", "Maize Curiel", "Bryan Currie", "Bryson Kagy", "Udani Ranasinghe", "John A. Rhodes"]
+    id: "2608.03544"
+    location: https://arxiv.org/abs/2608.03544
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Source audit, proof of cycle localization, exact synthetic checks and draft Lean statements.
+status:
+  scope: Fixed separating panels, adaptive gap bounds and the attachment-depth maximizer set.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The induced NMSC projection law, root-depth derivation, topology decision-tree lower bounds and genericity proof remain in the manuscript.

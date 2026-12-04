@@ -1,0 +1,13 @@
+{
+  "id": "cummings2026.2--answer--cummings2026.2-grafted-cycle-root",
+  "question_id": "cummings2026.2",
+  "answer_id": "answer--cummings2026.2-grafted-cycle-root",
+  "type": "partial_answer",
+  "scope": "Establishes full rooted topology identifiability from quintets on the generic single-cycle binary class for every cycle length at least five and arbitrary attached trees, and a conditional root-query bound. General networks with multiple or shorter cycles remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

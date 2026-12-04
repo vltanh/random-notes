@@ -1,0 +1,17 @@
+{
+  "challenge_module": "TransversalRooting.Challenge",
+  "solution_module": "TransversalRooting.Solution",
+  "theorem_names": [
+    "TransversalRootingChallenge.covering_panels_identify_arc",
+    "TransversalRootingChallenge.balanced_panel_gap",
+    "TransversalRootingChallenge.adaptive_interval_bound",
+    "TransversalRootingChallenge.attachment_minimizers_identify_split"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1358,
+      "sha256": "a2f13b95181df6aaa4e325e1dca753b05b5b52670067b1485346f1f0ab0240d7"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 537,
+      "sha256": "37de95a35342ef0c7ebfbdaa607adc06624ca0fc579bb775d095a5566c33b449"
+    },
+    {
+      "path": "TransversalRooting-source.tar.gz",
+      "bytes": 7406,
+      "sha256": "edcbb5115fb33a7e9c7c805da3aeb5a004776cb5d0089d6268093e1a9719bc94"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 3984,
+      "sha256": "0149e12514b36612d8428e699a9f3812f6144568012a7949918ee1063ef25215"
+    },
+    {
+      "path": "checks/replay_quintets.py",
+      "bytes": 4777,
+      "sha256": "18b2da9ee185b4d7f743a25ab958a20d2283b0341c8172e4c68d8370590bf1ed"
+    },
+    {
+      "path": "checks/requirements.txt",
+      "bytes": 28,
+      "sha256": "96464f405b58137236b9c10c698be08a780ff7d062dd918ac40c0460f1b0831f"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 4966,
+      "sha256": "4946ea1e65631305d61fdc90d789a7c7cd9563428af462acc7d5afc24626df0e"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 2378,
+      "sha256": "20794df0355ab57626644ee049cac6bb164781aeb1a172ae5baaa6c6d3dff76b"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 66349,
+      "sha256": "f0edfe13310068520811ff1f51ed4cc2665f6001d5768201da729f256f3f8fda"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 14281,
+      "sha256": "3ea02cad88b430741463aa826abebbf1b0815f4df75739d41676d84245ae28c3"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 614,
+      "sha256": "37899df79e3cfbeb52dc34bb040b708040e96d5f6909066d7756fd11d3a91ab6"
+    },
+    {
+      "path": "lean/TransversalRooting/Defs.lean",
+      "bytes": 595,
+      "sha256": "3f729d0f8908a6d9ebe511fb6172ffa1fd1ef00327ba84cb622c84e3cbb0e39a"
+    },
+    {
+      "path": "lean/TransversalRooting.lean",
+      "bytes": 31,
+      "sha256": "27754c359ec3cd1fd041e4b3b5a22e2e21f8dcb7c1d9f036cb9d01c19c6e3ffe"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 652,
+      "sha256": "83b568d0ad217fb5809e0b2921c6304e301d4b42e061273ee52edb2f4afd635f"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/TransversalRooting/Challenge.lean",
+      "bytes": 1533,
+      "sha256": "28baec9b0580ea0fc64dd0e305588d994a97e5ee9ed7a03aac13eea076ff988d"
+    },
+    {
+      "path": "lean/palomar/TransversalRooting/Solution.lean",
+      "bytes": 1531,
+      "sha256": "9de8a120307d356703413d0930f81de1078624272c2eef5699cce9cbc59f4365"
+    },
+    {
+      "path": "lean/palomar/TransversalRooting/comparator.json",
+      "bytes": 519,
+      "sha256": "54049a87330f8175643a649c69ea7f907d8be43461701e33a5b2cc1e7b8cb51c"
+    },
+    {
+      "path": "lean/palomar/TransversalRooting/formalization.yaml",
+      "bytes": 1542,
+      "sha256": "a3eba8f30badce4c8067cd2b80d948118b332230048dfec84b70a11256acfdf9"
+    },
+    {
+      "path": "src/root_edge.py",
+      "bytes": 4390,
+      "sha256": "dace69cadeb282eda93c829d2bb947fe2d5cfa083b1a90be774400c0265e5a88"
+    }
+  ]
+}

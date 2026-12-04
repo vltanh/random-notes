@@ -1,0 +1,27 @@
+{
+  "id": "answer--cummings2026.2-grafted-cycle-root",
+  "title": "Rooting a unicyclic species network with transversal quintets",
+  "statement": "Quintet concordance factors generically determine the rooted topology of a binary species network with a single cycle of length $m\\geq5$ and arbitrary attached trees. Given the semidirected topology, at most $\\lceil\\log_5 m\\rceil$ adaptive transversal quintets identify the cycle root edge or the root-side attachment. Within that attachment, at most $|B|-1$ further quintets locate the exact root edge by the minimum projected pendant-branch attenuation.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/cummings2026.2-grafted-cycle-root",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Joseph Cummings, Maize Curiel, Bryan Currie, Bryson Kagy, Udani Ranasinghe and John A. Rhodes posed the larger-network question and developed the five-cycle quintet models. Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez and John A. Rhodes established the quartet identifiability theorem. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, implementation, checks and Lean statements.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.03544",
+    "https://doi.org/10.1007/s11538-024-01339-4",
+    "https://github.com/jcu237/SymbolicCoalescentModel/tree/a502e3a447e6a05d59a39bd81c20f484ee40cde3",
+    "https://github.com/vltanh/phylogenetics-open-questions/tree/aab182797c110e99ec09815d862e86a06aecd506/answers/packages/cummings2026.4-five-cycle-images"
+  ]
+}
