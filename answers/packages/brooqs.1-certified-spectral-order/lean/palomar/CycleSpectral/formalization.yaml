@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: Certified cases and stability of BROOQS spectral ordering
+  description: Exact small-cycle ordering, instance-dependent recovery and rational boundary cases.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.SP
+  - q-bio.PE
+  msc2020:
+  - '05C50'
+  - 92D15
+sources:
+- title: Certified cases and stability of BROOQS spectral ordering
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The mathematical derivation and exact rational verification are bundled.
+- title: "BROOQS: Quartet-based Resolution of Level-1 Hybridization Cycles without Tests of Symmetry"
+  authors:
+  - Shayesteh Arasti
+  - Siavash Mirarab
+  type: preprint
+  location: October 26 2026 revision, Definition 3 and Conjecture 1
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Eight draft statement targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 8
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, matrix derivations, rational inertia checks and Lean drafting.
+fidelity:
+  divergences: The hypotheses start from the conditional parental quartet matrices. The empirical result treats their independent bounded matrix measurements. The native binary64 observation is replayed externally.
+review:
+  status: unreviewed
+theorems:
+- id: constant_rows
+  lean: CycleSpectralChallenge.constant_rows
+- id: four_recovery
+  lean: CycleSpectralChallenge.four_recovery
+- id: reflected_five_recovery
+  lean: CycleSpectralChallenge.reflected_five_recovery
+- id: stable_order
+  lean: CycleSpectralChallenge.stable_order
+- id: sample_order_bound
+  lean: CycleSpectralChallenge.sample_order_bound
+- id: boundary_nineteen
+  lean: CycleSpectralChallenge.boundary_nineteen
+- id: boundary_twenty
+  lean: CycleSpectralChallenge.boundary_twenty
+- id: binary_replay_population
+  lean: CycleSpectralChallenge.binary_replay_population

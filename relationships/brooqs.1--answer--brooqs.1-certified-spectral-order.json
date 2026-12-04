@@ -1,0 +1,17 @@
+{
+  "id": "brooqs.1--answer--brooqs.1-certified-spectral-order",
+  "question_id": "brooqs.1",
+  "answer_id": "answer--brooqs.1-certified-spectral-order",
+  "type": "partial_answer",
+  "scope": "Proves exact angular order for all positive four-cycles and for reflection-symmetric positive five-cycles with local asymmetric neighborhoods. Gives an instance-dependent complete-data recovery bound and a population counterexample at size twenty, outside Conjecture 1. General nonsymmetric cycles of sizes five through nineteen remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

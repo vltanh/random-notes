@@ -9,6 +9,7 @@
   "statement": "Is BROOQS-Spectral statistically consistent under the network multi-species coalescent, which would follow from Conjecture 1: for a $d$-cycle with $4 \\le d \\le 19$, the two-dimensional spectral embedding of the F-matrix (eigenvectors of the second- and third-smallest Laplacian eigenvalues) embeds its rows along a closed curve following the true cyclic ordering?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves spectral recovery for positive four-component cycles and reflection-symmetric positive five-component cycles, with finite-sample bounds from a positive spectral gap and angular margin. The general conjecture through nineteen components remains open.",
   "credits": [
     {
       "contributor": "vltanh",

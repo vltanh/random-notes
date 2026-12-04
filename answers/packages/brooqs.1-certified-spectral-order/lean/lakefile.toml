@@ -1,0 +1,25 @@
+name = "CycleSpectral"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["CycleSpectral", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "CycleSpectral"
+globs = ["CycleSpectral.+"]
+
+# Last: Lake gives a module to the last library whose patterns match it, and CycleSpectral.+
+# also matches the Challenge and the Solution.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["CycleSpectral.Challenge", "CycleSpectral.Solution"]

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "CycleSpectral.Challenge",
+  "solution_module": "CycleSpectral.Solution",
+  "theorem_names": [
+    "CycleSpectralChallenge.constant_rows",
+    "CycleSpectralChallenge.four_recovery",
+    "CycleSpectralChallenge.reflected_five_recovery",
+    "CycleSpectralChallenge.stable_order",
+    "CycleSpectralChallenge.sample_order_bound",
+    "CycleSpectralChallenge.boundary_nineteen",
+    "CycleSpectralChallenge.boundary_twenty",
+    "CycleSpectralChallenge.binary_replay_population"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

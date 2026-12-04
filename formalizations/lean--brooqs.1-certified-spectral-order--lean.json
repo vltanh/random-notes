@@ -1,0 +1,29 @@
+{
+  "id": "lean--brooqs.1-certified-spectral-order--lean",
+  "target_type": "answer",
+  "target_id": "answer--brooqs.1-certified-spectral-order",
+  "package": "answers/packages/brooqs.1-certified-spectral-order/lean",
+  "declarations": [
+    "CycleSpectralChallenge.constant_rows",
+    "CycleSpectralChallenge.four_recovery",
+    "CycleSpectralChallenge.reflected_five_recovery",
+    "CycleSpectralChallenge.stable_order",
+    "CycleSpectralChallenge.sample_order_bound",
+    "CycleSpectralChallenge.boundary_nineteen",
+    "CycleSpectralChallenge.boundary_twenty",
+    "CycleSpectralChallenge.binary_replay_population"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Eight unfinished statement targets. The draft starts from the conditional parental quartet law and models the empirical bound using bounded independent matrix observations. Lean and Comparator are deferred."
+}
