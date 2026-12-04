@@ -1,0 +1,17 @@
+{
+  "id": "kjer2009.10--answer--kjer2009.10-confidence-gated-guide",
+  "question_id": "kjer2009.10",
+  "answer_id": "answer--kjer2009.10-confidence-gated-guide",
+  "type": "partial_answer",
+  "scope": "Addresses the staged proposal for a finite list of candidate guides, an aligned core and supplied guide-specific alignment ensembles. It combines decreasing homology confidence thresholds with exact worst-case comparisons over retained-column masks. Evaluating empirical gains on structured RNA datasets and automating alignment generation and candidate-tree search remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "answer--kjer2009.10-confidence-gated-guide",
+  "title": "Guide-tree refinement from a trusted alignment core",
+  "statement": "A finite guide refinement procedure starts from trusted alignment columns and admits blocks using guide-dependent exact-column recurrence. For each frozen block, masks retain precisely the base columns confirmed by an alternative, with the full base also permitted. The worst-case parsimony gain of replacing a guide is exactly a sum of blockwise minima of paired score differences. Strict improvement is therefore certified without enumerating joint scenarios, and finitely many guides and blocks give a move bound.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/kjer2009.10-confidence-gated-guide",
+  "sources": [
+    {
+      "paper": "kjer2009",
+      "location": "Conclusion, p. 138",
+      "shows": "Proposes beginning guide estimation on unambiguously aligned regions and admitting harder regions using a homology confidence threshold."
+    },
+    {
+      "paper": "sate",
+      "location": "Main text, iterative coestimation procedure, pp. 1561–1562",
+      "shows": "Alternates alignment estimation and guide-tree updates."
+    },
+    {
+      "citation": {
+        "title": "Iteratively Refined Guide Trees Help Improving Alignment and Phylogenetic Inference in the Mushroom Family Bolbitiaceae",
+        "authors": "Annamária Tóth, Anton Hausknecht, Irmgard Krisai-Greilhuber, Tamás Papp, Csaba Vágvölgyi, and László G. Nagy",
+        "year": 2013,
+        "venue": "PLoS ONE 8, e56143",
+        "url": "https://doi.org/10.1371/journal.pone.0056143"
+      },
+      "location": "Methods, iterative alignment and tree estimation; Discussion, Alignment Undermatching?",
+      "shows": "Studies iterative guide updates with PRANK and SATé and describes the use of all available loci in one guide-estimation strategy."
+    },
+    {
+      "paper": "penn2010",
+      "location": "Methods, GUIDANCE algorithm, pp. 1760–1761 and Figure 1",
+      "shows": "Uses exact-column recurrence after guide perturbation as a measure of alignment confidence."
+    },
+    {
+      "paper": "guidance2",
+      "location": "Methods, pp. W8–W9 and Web-server, p. W11",
+      "shows": "Generates alternative multiple alignments under perturbations of guide tree, gap opening and co-optimal choices."
+    },
+    {
+      "paper": "fitch1971",
+      "location": "Parsimony recurrence, pp. 406–416",
+      "shows": "Computes a minimum number of changes for a character on a given tree."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Karl M. Kjer, Usman Roshan and Joseph J. Gillespie posed the question. The-Anh Vu-Le directed the research with OpenAI Codex assistance. The draft credits established guide iteration, alignment-column recurrence and the Fitch recurrence.",
+  "dependencies": [],
+  "references": []
+}

@@ -1,0 +1,131 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Guide-tree refinement from a trusted alignment core",
+    "description": "A finite guide refinement procedure starts from trusted alignment columns and admits blocks using guide-dependent exact-column recurrence. For each frozen block, masks retain precisely the base columns confirmed by an alternative, with the full base also permitted. The worst-case parsimony gain of replacing a guide is exactly a sum of blockwise minima of paired score differences. Strict improvement is therefore certified without enumerating joint scenarios, and finitely many guides and blocks give a move bound.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "cs.DS"
+    ],
+    "msc2020": [
+      "92D15",
+      "68W99"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Guide-tree refinement from a trusted alignment core",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Structural and evolutionary considerations for multiple sequence alignment of RNA, and the challenges for algorithms that ignore them",
+      "authors": [
+        "Karl M. Kjer",
+        "Usman Roshan",
+        "Joseph J. Gillespie"
+      ],
+      "type": "paper",
+      "id": "doi:10.1525/california/9780520256972.003.0007",
+      "location": "Conclusion, p. 138",
+      "relationship": "background"
+    },
+    {
+      "title": "An alignment confidence score capturing robustness to guide tree uncertainty",
+      "authors": [
+        "Osnat Penn",
+        "Eyal Privman",
+        "Giddy Landan",
+        "Dan Graur",
+        "Tal Pupko"
+      ],
+      "type": "paper",
+      "id": "doi:10.1093/molbev/msq066",
+      "location": "Methods, pp. 1760–1761",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Addresses the staged proposal for a finite list of candidate guides, an aligned core and supplied guide-specific alignment ensembles. It combines decreasing homology confidence thresholds with exact worst-case comparisons over retained-column masks. Evaluating empirical gains on structured RNA datasets and automating alignment generation and candidate-tree search remain open.",
+    "sorry_count": 4,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Source audit, exhaustive finite comparisons and a staged CLI replay, deferred Lean."
+      }
+    ],
+    "notes": "Karl M. Kjer, Usman Roshan and Joseph J. Gillespie posed the question. The-Anh Vu-Le directed the research with OpenAI Codex assistance. The draft credits established guide iteration, alignment-column recurrence and the Fitch recurrence."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Four proof bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean represents admitted masks as a finite nonempty family of integer block costs. The column operations, Fitch implementation and complete outer-loop scheduling are provided by the manuscript and executable checks."
+  },
+  "alignment": {
+    "namespace": "GuideRefinement",
+    "statements": [
+      {
+        "source": "Section 2, relaxation of the admission threshold",
+        "lean": "GuideRefinement.passes_lower_threshold",
+        "module": "GuideRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, attained worst-case improvement",
+        "lean": "GuideRefinement.exact_margin",
+        "module": "GuideRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, strict improvement characterization",
+        "lean": "GuideRefinement.positive_margin_iff",
+        "module": "GuideRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 2, composition",
+        "lean": "GuideRefinement.margins_compose",
+        "module": "GuideRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 2, strict descent in one epoch",
+        "lean": "GuideRefinement.frozen_epoch_bound",
+        "module": "GuideRefinement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 2, bound over all frozen sets",
+        "lean": "GuideRefinement.all_epochs_bound",
+        "module": "GuideRefinement.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

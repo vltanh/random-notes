@@ -1,0 +1,19 @@
+{
+  "challenge_module": "GuideRefinement.Challenge",
+  "solution_module": "GuideRefinement.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "GuideRefinement.passes_lower_threshold",
+    "GuideRefinement.exact_margin",
+    "GuideRefinement.positive_margin_iff",
+    "GuideRefinement.margins_compose",
+    "GuideRefinement.frozen_epoch_bound",
+    "GuideRefinement.all_epochs_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

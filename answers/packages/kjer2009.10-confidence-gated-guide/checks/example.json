@@ -1,0 +1,170 @@
+{
+  "taxa": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "trees": {
+    "AB": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "AC": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "AD": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ]
+  },
+  "core": {
+    "a": "A",
+    "b": "A",
+    "c": "C",
+    "d": "C"
+  },
+  "blocks": {
+    "medium": {
+      "AB": {
+        "base": {
+          "a": "AAA",
+          "b": "CCC",
+          "c": "AAA",
+          "d": "CCC"
+        },
+        "alternatives": [
+          {
+            "a": "AAA",
+            "b": "CCC",
+            "c": "AAA",
+            "d": "CCC"
+          },
+          {
+            "a": "AAA-",
+            "b": "CCC-",
+            "c": "AAA-",
+            "d": "CC-C"
+          }
+        ]
+      },
+      "AC": {
+        "base": {
+          "a": "AAA",
+          "b": "CCC",
+          "c": "AAA",
+          "d": "CCC"
+        },
+        "alternatives": [
+          {
+            "a": "AAA",
+            "b": "CCC",
+            "c": "AAA",
+            "d": "CCC"
+          },
+          {
+            "a": "AAA-",
+            "b": "CCC-",
+            "c": "AAA-",
+            "d": "CC-C"
+          }
+        ]
+      },
+      "AD": {
+        "base": {
+          "a": "AAA",
+          "b": "CCC",
+          "c": "AAA",
+          "d": "CCC"
+        },
+        "alternatives": [
+          {
+            "a": "AAA",
+            "b": "CCC",
+            "c": "AAA",
+            "d": "CCC"
+          },
+          {
+            "a": "AAA-",
+            "b": "CCC-",
+            "c": "AAA-",
+            "d": "CC-C"
+          }
+        ]
+      }
+    },
+    "hard": {
+      "AB": {
+        "base": {
+          "a": "GGG",
+          "b": "TTT",
+          "c": "GGG",
+          "d": "TTT"
+        },
+        "alternatives": [
+          {
+            "a": "GGG-",
+            "b": "TTT-",
+            "c": "GGG-",
+            "d": "-TTT"
+          }
+        ]
+      },
+      "AC": {
+        "base": {
+          "a": "GGG",
+          "b": "TTT",
+          "c": "GGG",
+          "d": "TTT"
+        },
+        "alternatives": [
+          {
+            "a": "GGG",
+            "b": "TTT",
+            "c": "GGG",
+            "d": "TTT"
+          }
+        ]
+      },
+      "AD": {
+        "base": {
+          "a": "GGG",
+          "b": "TTT",
+          "c": "GGG",
+          "d": "TTT"
+        },
+        "alternatives": [
+          {
+            "a": "GGG-",
+            "b": "TTT-",
+            "c": "GGG-",
+            "d": "-TTT"
+          }
+        ]
+      }
+    }
+  },
+  "thresholds": [
+    "1",
+    "1/2"
+  ]
+}

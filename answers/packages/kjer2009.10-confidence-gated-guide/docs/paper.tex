@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Guide-tree refinement from a trusted alignment core}
+\author{The-Anh Vu-Le (research direction) \\ OpenAI Codex (AI-assisted research and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kjer, Roshan and Gillespie proposed starting a guide tree from unambiguous alignment regions and introducing harder regions only when their homology passes a confidence threshold. We give a finite version for an aligned core, candidate guides and guide-specific alignment ensembles of the remaining blocks. A block enters when every base column recurs often enough in its ensemble. Once admitted, the block and its uncertainty masks are fixed. A guide changes only when the replacement improves parsimony for every permitted combination of masks. The minimum improvement is exactly a sum of blockwise minima of paired score differences. This test requires no joint mask enumeration and yields a finite bound on the number of guide changes. A four-taxon example exhibits the feedback loop and a separate example shows why a change favored by one alignment can fail the robust test.
+\end{abstract}
+
+\section{Scope and related work}
+The conclusion of Kjer, Roshan and Gillespie~\cite{kjer}, p.~138, proposes a guide initially inferred from unambiguously aligned regions. The guide would then be updated as less obvious regions pass a homology confidence threshold. We consider a finite candidate set of binary trees, a trusted aligned core, and prescribed disjoint sequence blocks to investigate. Every candidate guide can induce a different alignment ensemble for each block. The procedure evaluates the guide changes and decides which blocks qualify for training. The ensembles themselves are inputs, so existing guide-aware aligners can supply them. The certificate is uniform over the uncertainty encoded by those inputs.
+
+There are precedents for both parts of this workflow. SAT\'e alternates updated alignments and tree estimates~\cite{sate}. T\'oth et al.~\cite{toth} compare iterative guide refinement for PRANK using one or several loci and describe their use of all the data to estimate new guides. Penn et al.~\cite{penn}, pp.~1760--1761 and Fig.~1, use recurrence of exact alignment columns to measure guide-tree sensitivity. GUIDANCE2~\cite{guidance}, pp.~W8--W9, extends alternative alignment generation to guide perturbations, gap opening costs and co-optimal choices. Here recurrence is a gate for entry into the guide's training data. An exact test on the admitted masks then determines whether to replace the current guide.
+
+\section{Column recurrence and masks}
+Each base alignment of a block partitions its residues into ordered columns. Index each residue by its position in the ungapped sequence for that taxon. The label of a column lists the indices of its participating residues, with a distinguished blank symbol for each absent taxon. Two columns match only when their entire labels agree. This avoids mistaking two occurrences of the same letters for the same homology assertion. Each allowed alignment uses the same ungapped sequences. No all-gap column is allowed.
+
+For a base alignment $A_{b,t}$ of block $b$ under guide $t$, let its alternatives be a nonempty list $A'_{b,t,1},\ldots,A'_{b,t,k}$ of alignments. With $L(A)$ denoting the column labels of an alignment, set
+\[
+  q_{b,t}(c)=\frac{1}{k}\#\{j:c\in L(A'_{b,t,j})\},\qquad c\in L(A_{b,t}).
+\]
+This is an empirical recurrence frequency. Equal alternatives can recur in the list and are counted with multiplicity. At threshold $\tau\in(0,1]$, admit $b$ if $q_{b,t}(c)\ge\tau$ for every base column $c$. Lowering $\tau$ can only relax this predicate for a fixed base and ensemble. The blockwise gate keeps a coherent aligned version represented by one base alignment. It can reject a block because of a single weak column.
+
+At admission, freeze that version and its set of masks
+\[
+   \mathcal M_b = \{L(A_{b,t})\}\cup
+       \{L(A_{b,t})\cap L(A'_{b,t,j}):1\le j\le k\}.
+\]
+A mask retains only a subset of the frozen base columns. By construction there is at least one mask, even if every alternative shares no columns with the base. Including the full base makes the comparison certify a gain on the unmasked admitted alignment as well. Within a retained column Fitch parsimony treats a gap as missing data~\cite{fitch}. Core columns are always retained.
+
+\section{Exact comparison of two guides}
+Let $G$ be the finite nonempty set of candidate guides. For a guide $t\in G$ let $C(t)$ be its parsimony cost on the core. Write $P_b(t,m)$ for the sum of column costs when mask $m$ is applied to frozen block $b$. For a fixed set $F$ of frozen blocks and scenario $s\in\prod_{b\in F}\mathcal M_b$ define
+\[
+ P(t,s)=C(t)+\sum_{b\in F}P_b(t,s_b).
+\]
+Scores being compared always use the same scenario. The improvement when moving from $t$ to $u$ is $P(t,s)-P(u,s)$.
+
+\begin{theorem}[Exact worst-case improvement]\label{thm:exact}
+The minimum of $P(t,s)-P(u,s)$ over $s\in\prod_{b\in F}\mathcal M_b$ equals
+\[
+d(t,u)=C(t)-C(u)+\sum_{b\in F}\min_{m\in\mathcal M_b}
+             \big(P_b(t,m)-P_b(u,m)\big).
+\]
+Thus $d(t,u)>0$ if and only if $u$ strictly improves on $t$ in every scenario. A positive value also certifies improvement over any subset of the product.
+\end{theorem}
+\begin{proof}
+Every mask achieves at least the relevant block minimum, so summing gives a lower bound on improvement in any scenario. For equality, choose a minimizing mask in each finite nonempty block. The vector of these masks is an allowed scenario. An empty block set gives the core comparison. Because the minimum is attained, strict improvement in every scenario is equivalent to positivity of the minimum.
+\end{proof}
+Separate uncertainty intervals for $P(t,s)$ and $P(u,s)$ ignore that the same mask is applied to both guides. The paired difference in Theorem~\ref{thm:exact} preserves that fact. Cross-block dependence could exclude some product scenarios, so the product test can be conservative when such dependence is known.
+
+\begin{corollary}[Composition and termination]\label{cor:finite}
+For fixed frozen evidence, $d(t,w)\ge d(t,u)+d(u,w)$. In particular strict certified moves cannot cycle. If at most $B$ blocks are available, the staged procedure below makes at most $(B+1)(|G|-1)$ guide moves and admits at most $B$ blocks.
+\end{corollary}
+\begin{proof}
+For each scenario, the improvement from $t$ to $w$ is the sum of the two improvements. Each summand is bounded below by its minimum. Taking the minimum on the left gives the composition bound. Also, the vector selecting every full base mask is a fixed scenario within an epoch with a fixed frozen set. Every certified move strictly decreases its cost, so the sequence of guides within that epoch has no repetitions and makes at most $|G|-1$ moves. Every change in the frozen set admits a new block and there can be at most $B$ such changes. An epoch therefore starts at most $B+1$ times, including the initial one.
+\end{proof}
+
+\section{Algorithm and example}
+Pick a guide of minimum parsimony cost on the core. Visit a supplied nonincreasing finite list of positive thresholds. At a threshold, examine the versions of the remaining blocks produced under the current guide. Admit and freeze every version that passes. Compute $d(t,u)$ for each challenger $u$. If any margin is positive, choose the largest positive margin, switch to that guide and examine the remaining blocks under it. Break ties by a fixed guide order. Repeat until no admission or positive move occurs, then proceed to the next threshold. At the final threshold the returned guide has no positive-margin challenger among the specified candidate set, and no pending block qualifies under it. The final report records admissions and their generating guide, recurrence scores and signed margins.
+
+Once every guide's cost for each block mask is cached, a comparison scans only \(\sum_{b\in F}|\mathcal M_b|\) mask rows. A sweep over challengers multiplies that cost by at most $|G|-1$. The implementation also caches the confidence and mask scores for every supplied guide version. Enumerating guide trees and generating alignment ensembles are separate computational tasks.
+
+The executable example uses three quartet resolutions. One core site favors $ab\mid cd$ by one step over $ac\mid bd$. The medium block has three base sites favoring $ac\mid bd$. One alternative retains only the first two exact base columns. The block fails at threshold $1$ and passes at $1/2$. With the core included the minimum improvement is $-1+2=1$, so the guide changes. Under the new guide, the hard block's alternatives retain all its columns and the block is admitted. A second fixture shifts a row across the entire medium block. The block passes the same threshold because half the alternatives exactly reproduce the base. The empty intersection mask makes the minimum improvement $-1$, even though the full base favors a change.
+
+The supplied checks compare 765 Fitch scores with exhaustive ancestral assignments and 5,400 robust margins with enumeration of all joint scenarios in small matrices. The checks also exercise staged feedback, the unsafe-move veto, and the effect of a repeated alternative on recurrence frequency.
+
+\section{Limitations}
+The candidate families, block boundaries and core are supplied. The rule can freeze a block whose alternatives share the same alignment error. Uniform improvement therefore applies to the declared masks and score. Recovery of the true tree and empirical alignment accuracy require separate evidence. An empirical comparison with SAT\'e or guide-refined PRANK, including alternative block definitions and confidence thresholds, remains open.
+
+\paragraph{Credit.}
+Karl M. Kjer, Usman Roshan and Joseph J. Gillespie proposed the staged guide refinement. The-Anh Vu-Le directed this contribution, with OpenAI Codex assistance in deriving, implementing and drafting the finite robust test.
+
+\begin{thebibliography}{9}
+\bibitem{kjer} K. M. Kjer, U. Roshan and J. J. Gillespie. Structural and evolutionary considerations for multiple sequence alignment of RNA, and the challenges for algorithms that ignore them. \emph{Sequence Alignment: Methods, Models, Concepts, and Strategies}, 2009, pp. 105--149. \href{https://doi.org/10.1525/california/9780520256972.003.0007}{doi:10.1525/california/9780520256972.003.0007}.
+\bibitem{sate} K. Liu, S. Raghavan, S. Nelesen, C. R. Linder and T. Warnow. Rapid and accurate large-scale coestimation of sequence alignments and phylogenetic trees. \emph{Science} 324, 1561--1564, 2009. \href{https://doi.org/10.1126/science.1171243}{doi:10.1126/science.1171243}.
+\bibitem{toth} A. T\'oth, A. Hausknecht, I. Krisai-Greilhuber, T. Papp, C. V\'agv\"olgyi and L. G. Nagy. Iteratively refined guide trees help improving alignment and phylogenetic inference in the mushroom family Bolbitiaceae. \emph{PLoS ONE} 8, e56143, 2013. \href{https://doi.org/10.1371/journal.pone.0056143}{doi:10.1371/journal.pone.0056143}.
+\bibitem{penn} O. Penn, E. Privman, G. Landan, D. Graur and T. Pupko. An alignment confidence score capturing robustness to guide tree uncertainty. \emph{Mol. Biol. Evol.} 27, 1759--1767, 2010. \href{https://doi.org/10.1093/molbev/msq066}{doi:10.1093/molbev/msq066}.
+\bibitem{guidance} I. Sela, H. Ashkenazy, K. Katoh and T. Pupko. GUIDANCE2: accurate detection of unreliable alignment regions accounting for the uncertainty of multiple parameters. \emph{Nucleic Acids Res.} 43, W7--W14, 2015. \href{https://doi.org/10.1093/nar/gkv318}{doi:10.1093/nar/gkv318}.
+\bibitem{fitch} W. M. Fitch. Toward defining the course of evolution: minimum change for a specific tree topology. \emph{Syst. Zool.} 20, 406--416, 1971. \href{https://doi.org/10.1093/sysbio/20.4.406}{doi:10.1093/sysbio/20.4.406}.
+\end{thebibliography}
+\end{document}

@@ -9,6 +9,7 @@
   "statement": "The iteration between guide trees and multiple alignments should be improved, for example by building the initial guide tree from unambiguously aligned regions and moving through harder regions with guide trees built only from data whose homology passes a confidence threshold.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub fits a guide to a trusted aligned core, admits subsequent blocks by guide-specific column recurrence, and certifies strictly improving guide changes under every permitted combination of retained-column masks. Empirical tree and alignment accuracy for this workflow remains untested.",
   "credits": [
     {
       "contributor": "vltanh",
