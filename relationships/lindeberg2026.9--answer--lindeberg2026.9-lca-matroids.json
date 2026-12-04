@@ -1,0 +1,13 @@
+{
+  "id": "lindeberg2026.9--answer--lindeberg2026.9-lca-matroids",
+  "question_id": "lindeberg2026.9",
+  "answer_id": "answer--lindeberg2026.9-lca-matroids",
+  "type": "resolution",
+  "scope": "Classifies every fixed network and therefore every class in the exact source question. Uses classical closure on realizable subrelations with the source interpretation of raw equality and strictness.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\LC}{\operatorname{lca}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Exactly when LCA closure representatives form matroids}
+\author{The-Anh Vu-Le, research direction \\ OpenAI Codex, research assistance}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lindeberg et al. ask which network classes have a matroid
+formed by the subsets of inclusion-minimal LCA closure
+representatives for every relation realized by the class.
+For a fixed DAG, the property holds exactly when no two
+distinct two-leaf labels with defined LCAs have comparable
+LCAs, with equality counted as comparability. In that case
+the matroids are partition matroids with an explicit
+description of their bases. A comparable pair yields a
+certificate with at most six comparisons. The classification
+gives a class with all pair LCAs defined on any number of
+leaves, and rules out every rooted tree with at least three
+leaves.
+\end{abstract}
+
+\section{Question and interpretation}
+Write \(ab=\{a,b\}\) for an unordered label on the leaf set
+\(X\), with the diagonal \(aa=\{a\}\). The LCA is defined
+when the label has a unique lowest common ancestor. For a
+DAG \(G\), write \(p\preceq_G q\) for the full weak order
+on labels with defined LCAs, namely that \(\LC_G(p)\) is a
+descendant of or equal to \(\LC_G(q)\).
+
+A raw comparison \(pRq\) asserts strict ancestry of
+the LCA of \(p\) below the LCA of \(q\) if there is no
+raw path from \(q\) to \(p\). It asserts equality if that
+return path exists. This is Definition 4 of Lindeberg et
+al.~\cite{lindeberg}. All incident labels must have defined
+LCAs. Their classical closure \(\cl(R)\) intersects the
+full LCA orders of all DAGs realizing \(R\), for a
+realizable \(R\). It equals \(R^+\) by Theorem 44. The
+latter is the least transitive extension, reflexive on all
+incident labels and all singletons, closed under the
+following inference. If each endpoint of a supported
+label \(p\) occurs in a predecessor label of \(q\), then
+\(p\) is a predecessor of \(q\). This is cross-consistency
+(Definitions 12--13). Theorem 16 preserves supplemented
+support, and Proposition 21 shows that a full LCA order
+is \(+\)-closed \cite{lindeberg}.
+
+For a realizable \(R\), let \(\mathcal{B}_R\) be its
+inclusion-minimal realizable subrelations with classical
+closure \(\cl(R)\), and let \(\mathcal{F}_R\) contain
+all subsets of members of \(\mathcal{B}_R\). The source
+asks whether there are network classes for which
+\((R,\mathcal{F}_R)\) is a matroid whenever a network in
+the class realizes \(R\) \cite[Section 9, p.~23]{lindeberg}.
+Theorem 4.7 of Seemann and Hellmuth gives a matroid for
+consistent rooted triples under a closure defined using
+trees displaying the triples \cite{seemann}. Levy's
+Theorem 3.13 identifies the resulting graphic matroid
+\cite{levy}. Here the ground set is a relation of LCA
+comparisons and the realizations range over DAGs.
+
+\begin{lemma}[Testing a same-closure candidate in its original DAG]
+\label{lem:transfer}
+Suppose \(G\) realizes \(R\), \(A\subseteq R\), and
+\(A^+=R^+\). Then \(A\) is realizable if and only if
+\(G\) realizes \(A\).
+\end{lemma}
+\begin{proof}
+Supported labels remain defined in \(G\).
+A raw strict edge of \(R\) cannot acquire a reverse
+path when arcs are deleted, so strict edges of
+\(R\) still agree with \(G\). A remaining equality edge
+\(pAq\) agrees with \(G\) if its raw reverse path survives.
+If that path is lost, then \(pAq\) requires strictness in
+any realization of \(A\). But \(q R^+ p\) by the raw
+return path in \(R\), so \(q A^+ p\) holds. By Lemma 20
+of \cite{lindeberg}, every realization of \(A\) must
+satisfy that weak reverse comparison. Strictness and weak
+reversal cannot coexist. This exhausts all ways in which
+\(G\) could fail to realize \(A\).
+\end{proof}
+
+\section{Classification}
+
+\begin{theorem}
+\label{thm:characterization}
+Let \(G\) be any DAG with finite leaf set. The following
+conditions are equivalent.
+\begin{enumerate}
+\item Every relation \(R\) realized by \(G\) yields a
+matroid \((R,\mathcal{F}_R)\).
+\item There are no distinct two-leaf labels \(p,q\)
+with \(p\preceq_G q\).
+\end{enumerate}
+In the second condition any equality of LCAs of distinct
+two-leaf labels also violates the condition. On the
+positive class the matroids are direct sums of rank-one
+parallel classes, coloops, and loops.
+\end{theorem}
+
+\begin{proof}
+Assume condition 2. The only arcs of \(R\) are
+self-comparisons and arcs \(xx\to q\) from a
+singleton to a pair.
+Only a leaf itself can be below a singleton. Any
+subrelation of this \(R\) is realized by \(G\).
+
+For a supported pair \(q\), put
+\[
+    E_q(R)=\{(xx,q)\in R : x\notin q\}.
+\]
+The singleton predecessors of \(q\) in \(R^+\) are its
+endpoints together with the leaves attached by these
+external incoming arcs. To prove this, consider the
+relation with just these singleton predecessors, the
+reflexive supported pairs, and all singleton
+self-comparisons. It contains \(R\) and is transitive.
+If a different supported pair \(p\) had both endpoints
+among the listed predecessors of \(q\), then
+\(\LC_G(q)\) would be a common ancestor of \(p\).
+The unique LCA of \(p\) is below every common ancestor
+in a finite DAG. This would imply \(p\preceq_G q\),
+contrary to condition 2. Hence the relation is
+cross-consistent. The reverse containment follows from
+the inference rule applied to the endpoints of every
+pair reflexivity.
+
+Consequently, a same-closure subrelation must keep every
+arc in \(E_q(R)\), and one incident arc suffices to keep
+\(q\) supported if \(E_q(R)=\varnothing\). In an
+inclusion-minimal representative, a column with
+nonempty \(E_q(R)\) keeps precisely its external arcs.
+A nonempty column with \(E_q(R)=\varnothing\) keeps
+exactly one arc from that column. Singleton
+self-comparisons are always redundant. This is the basis
+description of a direct sum of singleton coloops,
+rank-one matroids on the remaining nonempty columns,
+and loops. Independent sets are the subsets of those
+bases, as required.
+
+Now suppose condition 2 fails, and choose distinct
+two-leaf labels \(p,q\) with \(p\preceq_G q\).
+Only these two nonsingletons are supported in the
+constructions below. For any label \(r\), the
+expression \(xx\to r\) denotes the singleton arc from
+\(\{x\}\). Use the union of the two proposed
+representatives as the ground relation in each case.
+
+If \(\LC_G(p)\) is strictly below \(\LC_G(q)\), choose
+any \(a\in p\) and take
+\[
+    A=\{p\to q\},\qquad
+    B=\{aa\to p\}\cup\{xx\to q : x\in p\setminus q\}.
+\]
+The ground and both subsets are realized by \(G\).
+Both have the same support and the same closure:
+the \(p\)-column sees precisely \(p\), and the
+\(q\)-column sees precisely \(p\cup q\). In particular
+\(B^+\) recovers \(p\to q\) by cross-consistency.
+The singleton columns contain only their own
+reflexivities. These descriptions are closed under
+transitivity and cross-consistency. Removing the sole
+arc of \(A\) loses both pair supports. Removing
+\(aa\to p\) from \(B\) loses \(p\), and removing an
+external singleton arc into \(q\) prevents that column
+from seeing the corresponding leaf. The other pair
+\(p\) cannot become a predecessor of \(q\) without
+that leaf already being seen. Thus \(A\) and \(B\)
+are inclusion-minimal, but \(|A|=1\) and
+\(|B|=1+|p\setminus q|\ge 2\). Matroid bases have
+equal cardinality.
+
+If \(\LC_G(p)=\LC_G(q)\), use
+\[
+   A=\{p\to q,\ q\to p\},\qquad
+   B=\{xx\to p : x\in q\setminus p\}
+       \cup\{xx\to q : x\in p\setminus q\}.
+\]
+The raw cycle in \(A\) asserts equality, the singleton
+arcs in \(B\) are strict, and \(G\) realizes their
+union. Both closures have exactly the same two pair
+columns. Each sees all of \(p\cup q\), so they contain
+both pair labels and the same singleton predecessors.
+All other columns are diagonal. After removing a
+cycle edge from \(A\), the target column of that
+edge loses all leaves outside its own label.
+Removing a singleton edge from \(B\) leaves its
+target unsupported or leaves a leaf missing from its
+column. In the latter event the other supported pair
+cannot be inferred into that column without the missing
+leaf. Hence both sets are inclusion-minimal.
+
+If \(p,q\) are disjoint then \(|A|=2\) and \(|B|=4\),
+again precluding a matroid. If they overlap then both
+sizes are two. Remove either equality arc from \(A\)
+and try exchanging it for one arc from \(B\). The
+remaining raw pair arc has no raw return path, since
+the added arc goes from a singleton to a pair. Were
+this exchange a realizable same-closure generator,
+the reverse weak comparison in the closure would
+contradict the strict reading of the remaining arc.
+Equivalently, apply Lemma~\ref{lem:transfer} since
+\(G\) gives those pair labels equal LCAs. Thus no
+exchange supplies a basis.
+\end{proof}
+
+\section{Network classes and recognition}
+The theorem classifies any class by applying the second
+condition to each member. A positive class of arbitrarily
+large rooted networks is obtained by making one child of the
+root for every pair, and directing that child's outgoing
+arcs to the two leaves of its pair. The pairs have unique
+distinct LCAs, all of which are incomparable. The original
+network definition permits leaf indegree greater than one.
+One can give every leaf indegree one by redirecting its
+incoming arcs to a single new parent above it. The pair
+LCAs keep the same order. Neither construction needs
+missing pair LCAs.
+
+In every rooted tree on at least three leaves, pick any
+three and compare the LCA of two of the pairs that share a
+leaf. Both LCAs lie on the same ancestor path and hence are
+comparable. Every such tree therefore has a realizable
+relation whose minimal representative family is not a
+matroid. On trees with at most two leaves there is at most
+one two-leaf label, so the positive criterion holds.
+
+Given the full LCA order, deciding the criterion and
+extracting a comparable-label witness takes one scan.
+Given a DAG, one can compute its descendant relation,
+identify the least common ancestors of all two-leaf labels
+when defined, and compare them in polynomial time.
+In the positive case, the basis description also gives
+minimum-weight representatives by including all forced
+arcs and selecting a cheapest arc from each remaining
+parallel class. The construction concerns classical closure
+on realizable subsets. The equal-overlap argument uses
+raw realizability as well as equality of the resulting
+closure.
+
+\paragraph{Attribution.}
+Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E.
+Scholz, and Marc Hellmuth posed the source question. The-Anh
+Vu-Le directed the research. OpenAI Codex assisted with the
+proof, implementation, tests, and formal draft.
+
+\begin{thebibliography}{9}
+\bibitem{lindeberg}
+A. Lindeberg, A. Alfonsson, V. Moulton, G. E. Scholz, and M. Hellmuth.
+Inferring DAGs and phylogenetic networks from least common ancestors.
+\textit{Theoretical Computer Science} 1082 (2026), 116114.
+\href{https://doi.org/10.1016/j.tcs.2026.116114}{doi:10.1016/j.tcs.2026.116114}.
+\bibitem{seemann}
+C. R. Seemann and M. Hellmuth.
+The matroid structure of representative triple sets and triple-closure computation.
+\textit{European Journal of Combinatorics} 70 (2018), 384--407.
+\href{https://doi.org/10.1016/j.ejc.2018.02.013}{doi:10.1016/j.ejc.2018.02.013}.
+\bibitem{levy}
+M. Levy.
+\textit{Triplet Matroids and Closure in Phylogenetics}.
+Master's thesis, University of Canterbury, 2024.
+\href{https://doi.org/10.26021/15536}{doi:10.26021/15536}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+{
+  "vertices": ["root", "ab", "ac", "bc", "a", "b", "c"],
+  "arcs": [["root", "ab"], ["root", "ac"], ["root", "bc"],
+           ["ab", "a"], ["ab", "b"], ["ac", "a"], ["ac", "c"], ["bc", "b"], ["bc", "c"]]
+}

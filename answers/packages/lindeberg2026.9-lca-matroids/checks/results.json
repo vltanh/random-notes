@@ -1,0 +1,7 @@
+{
+  "dag_orders_checked": 1108,
+  "equal_disjoint_obstructions_checked": 12,
+  "equal_overlap_obstructions_checked": 334,
+  "positive_ground_relations_checked": 5261,
+  "strict_obstructions_checked": 38
+}

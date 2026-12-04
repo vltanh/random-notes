@@ -1,0 +1,26 @@
+{
+  "id": "answer--lindeberg2026.9-lca-matroids",
+  "title": "Exactly when LCA closure representatives form matroids",
+  "statement": "For a fixed finite DAG, the inclusion-minimal representatives of every realized relation are the bases of a matroid if and only if the LCAs of distinct two-leaf labels with defined LCAs are pairwise incomparable. The positive case consists of explicit partition matroids. A strict or equal comparable pair gives a counterexample, and arbitrarily large positive networks can have every pair LCA defined.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lindeberg2026.9-lca-matroids",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E. Scholz and Marc Hellmuth posed the question. The manuscript credits research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2026.116114",
+    "https://doi.org/10.1016/j.ejc.2018.02.013",
+    "https://doi.org/10.26021/15536"
+  ]
+}

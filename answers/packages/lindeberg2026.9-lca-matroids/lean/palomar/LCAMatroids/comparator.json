@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LCAMatroids.Challenge",
+  "solution_module": "LCAMatroids.Solution",
+  "theorem_names": [
+    "LCAMatroidsDraft.same_closure_realizes_in_ground_view",
+    "LCAMatroidsDraft.incomparable_partition_bases",
+    "LCAMatroidsDraft.strict_pair_obstruction",
+    "LCAMatroidsDraft.equal_pair_obstruction",
+    "LCAMatroidsDraft.lca_matroid_characterization",
+    "LCAMatroidsDraft.arbitrary_size_positive_networks"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

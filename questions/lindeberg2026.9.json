@@ -9,6 +9,7 @@
   "statement": "Do there exist network classes N for which the tuple formed by R and the subsets of inclusion-minimal closure representatives forms a matroid, for relations R realized by a network in N?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft characterizes exactly the network classes with the universal matroid property. Distinct two-leaf labels with defined LCAs must have incomparable LCAs in every member of the class.",
   "credits": [
     {
       "contributor": "vltanh",
