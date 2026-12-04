@@ -1,0 +1,59 @@
+version: v0.4
+project:
+  name: Lineage-marginal lower bounds for parental parsimony
+  description: Exact objective projection and junction-tree certificates for a lifted PPS bound.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  - q-bio.PE
+  msc2020:
+  - '90C10'
+  - 92D15
+sources:
+- title: Lineage-marginal lower bounds for parental parsimony
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Manuscript, cached solver, and native LP and integer checks accompany the statements.
+- title: The parental parsimony problem on binary, tree-child phylogenetic networks
+  authors:
+  - Martin Frohn
+  type: preprint
+  location: SSRN 7070483, Formulation 1, Algorithm 4, and section 6
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Five unfinished theorem statements. Lean compilation and Comparator are deferred.
+  sorry_count: 5
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, exact lifted-bound derivation, solver comparisons, and Lean drafting.
+fidelity:
+  divergences: The model uses all finite vertex-state configurations and omits optional path-count pruning. Running-time claims and the cached implementation are documented in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: factor_projection
+  lean: LineageMarginalsChallenge.factor_projection
+- id: deterministic_lift
+  lean: LineageMarginalsChallenge.deterministic_lift
+- id: exact_junction_bound
+  lean: LineageMarginalsChallenge.exact_junction_bound
+- id: home_pin_propagates
+  lean: LineageMarginalsChallenge.home_pin_propagates
+- id: separator_potential_certificate
+  lean: LineageMarginalsChallenge.separator_potential_certificate

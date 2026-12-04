@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LineageMarginals.Challenge",
+  "solution_module": "LineageMarginals.Solution",
+  "theorem_names": [
+    "LineageMarginalsChallenge.factor_projection",
+    "LineageMarginalsChallenge.deterministic_lift",
+    "LineageMarginalsChallenge.exact_junction_bound",
+    "LineageMarginalsChallenge.home_pin_propagates",
+    "LineageMarginalsChallenge.separator_potential_certificate"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -9,6 +9,7 @@
   "statement": "Can the integer programming model of Schmidt and Raphael for the SPS be extended to give more efficiently tractable lower bounds for the PPS, to improve Algorithm 4?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a lineage-marginal relaxation that dominates Frohn’s native bound after branch pins, with an exact bag LP and reusable separator messages on low moral-width networks. General branch-and-bound timing remains open.",
   "credits": [
     {
       "contributor": "vltanh",

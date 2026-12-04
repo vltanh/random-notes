@@ -1,0 +1,28 @@
+{
+  "id": "answer--frohn2026-parental.6-lineage-marginal-bounds",
+  "title": "Lineage-marginal lower bounds for parental parsimony",
+  "statement": "A local configuration LP for parental parsimony projects into Frohn’s native LP at the same objective value, including on branches fixing state-presence indicators. Junction-tree consistency gives exact bag LPs and separator lower-bound certificates. A cached branch computation updates only the home-bag-to-root path. The local lift closes the native gaps on triangle families but still has an unbounded gap on a normal family.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/frohn2026-parental.6-lineage-marginal-bounds",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Martin Frohn posed the question, referring to the Schmidt and Raphael labeling formulation. OpenAI Codex derived and checked the projection and caching construction and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.2139/ssrn.7070483",
+    "https://doi.org/10.1016/j.cels.2026.101615",
+    "https://doi.org/10.1186/s13015-022-00216-w",
+    "https://doi.org/10.1098/rstb.2023.0310",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1955"
+  ]
+}

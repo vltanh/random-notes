@@ -1,0 +1,17 @@
+{
+  "id": "frohn2026-parental.6--answer--frohn2026-parental.6-lineage-marginal-bounds",
+  "question_id": "frohn2026-parental.6",
+  "answer_id": "answer--frohn2026-parental.6-lineage-marginal-bounds",
+  "type": "partial_answer",
+  "scope": "Extends tree-label marginals to PPS with a provably stronger native lower bound, exact moral-graph bag certificates, and reusable branch computations. The method has finite-width guarantees and executable checks; its overall timing advantage in a general branch-and-bound implementation remains open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}
