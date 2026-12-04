@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\trip}[3]{#1#2\mid #3}
+\newcommand{\rows}{\mathcal R}
+\title{When pendant extensions preserve the Figure 8 rooted-triple collision}
+\author{The-Anh Vu-Le}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Francis and Semple exhibit a rooted-triple collision between two binary
+normal networks whose reticulations are both comparable near-siblings
+and a near-stack. They ask what happens upon elongating an arc of the
+near-stack path. We characterize equality of the complete rooted-triple
+sets for arbitrary independent rooted tree grafts along the arcs of
+these two cores. Exactly seven attachment slots can match across the
+cores. Both arcs of the near-stack path have unmatched signatures, so
+stretching either with a pendant tree separates the two networks even
+if the mirror can place its grafts anywhere. Exact enumeration also
+shows uniqueness of both five-leaf stretched networks among binary
+normal networks with at most two reticulations.
+\end{abstract}
+
+\section{Question and scope}
+A rooted binary phylogenetic network is tree-child if every internal
+vertex has a child of in-degree one, and normal if it is tree-child and
+shortcut-free. A shortcut is an arc with an alternative directed path
+between its endpoints. In the convention of Francis and Semple
+\cite[Section 2]{FS}, two reticulations $v,u$ are near-siblings when a
+tree vertex has children $v$ and a tree vertex parent of $u$. They are
+comparable when one is an ancestor of the other. They form a near-stack
+when some tree vertex is simultaneously the child of one and a parent
+of the other.
+
+For a network $N$ let $\rows(N)$ be the set of rooted triples it
+displays. Theorem 1.3 of \cite{FS} proves injectivity of $\rows$ within
+the binary normal class without near-reticulations. Lemma 3.1 gives a
+collision whenever near-siblings are noncomparable. Section 7, p.~19,
+poses the comparable case, including what changes when the vertical
+arc of Figure 8 is replaced by a longer path. Linz and Semple
+\cite[Figure 1 and Theorem 2]{LS} show a separate collision for
+triples and a reconstruction theorem with the addition of four-leaf
+caterpillars. Here the input is the complete set of rooted triples and
+the question under study is \texttt{francis2026.2}. The hypothesis
+on extensions below allows arbitrary pendant tree shapes and excludes
+additional paths entering or leaving the attachment chains.
+
+\section{The cores and their extensions}
+Use old labels $A,B,C,D$ and internal names $\rho,p,q,v,t,s,u$. Let $G$
+be the left core of Figure 8, closing its two upper arms at a common
+root and using one representative each for $w_1,w_2,w_3,w_4$. The child
+sets are
+\[
+\begin{array}{c|ccccccc}
+\text{vertex}&\rho&p&q&v&t&s&u\\
+\hline
+\text{children}&p,q&A,v&v,t&s&D,u&B,u&C.
+\end{array}
+\]
+The right core $H$ is $G$ relabelled by $\sigma=(A\ D)(B\ C)$.
+Here $q$ witnesses the near-sibling relation and $v\to s\to u$
+witnesses the near-stack. Both are binary normal, and their
+labelled topologies differ since $C$ is the child of the lower
+reticulation in $G$ and $B$ in $H$.
+
+A \emph{slot} is an arc of the core, or the optional stem above
+$\rho$. An extension assigns a finite ordered list of disjoint,
+nonempty, rooted binary leaf-labelled trees to each slot, with all the
+new labels disjoint from the old labels and from one another. A
+singleton label is a one-vertex tree. Subdivide that arc by a chain of
+new tree vertices and make the root of each assigned tree the other
+child of its chain vertex, ordered from the root towards the leaves.
+For the stem, add such a chain above $\rho$, making its top vertex the
+new root. An empty list adds no vertices. Subdivision and grafting
+preserve tree-childness. Only an incoming reticulation arc can be a
+shortcut. A shortcut involving a subdivided incoming arc would have
+to leave its chain along the attached tree and return, or project to
+a shortcut between core vertices. Neither is possible. Thus these
+extensions are binary normal.
+
+Define the following matching between seven slots of the two cores.
+Match the stem to the stem, the root arm that always reaches $A$ to
+the arm that always reaches $A$, and the root arm that always reaches
+$D$ to its counterpart. This exchanges $\rho p$ and $\rho q$ between
+$G$ and $H$. Match the four pendant arcs by the label of their leaf.
+In particular the four pendant matches use potentially different core
+parent vertices. A pair of matching lists means that the rooted
+labelled tree at each list position is the same up to isomorphism.
+
+\begin{theorem}\label{thm:matching}
+Let $\widehat G,\widehat H$ be extensions on the same additional
+label set. Then $\rows(\widehat G)=\rows(\widehat H)$ if and only if
+all occupied slots are among the seven matches, with matching
+ordered lists. When this equality holds, the two networks are
+nonisomorphic.
+\end{theorem}
+
+\begin{corollary}\label{cor:stretch}
+If the arc $v\to s$ or $s\to u$ in $G$ is subdivided and given a
+pendant tree, the resulting extension has a different triple set
+from every extension of $H$ on the same labels. In particular, the
+elongated example that retains the near-sibling pattern at $q$
+and breaks the near-stack receives a triple signature absent from
+the mirror family.
+\end{corollary}
+
+\section{Proof of the classification}
+\paragraph{Switchings and deletion.}
+Select one of the two incoming arcs of each reticulation. With
+unlabelled dead ends pruned and unary vertices suppressed, the result
+is a rooted binary tree. Every embedded rooted triple extends to
+at least one such switching: its embedding uses at most one incoming
+arc at each reticulation, and the unused choices can be assigned
+arbitrarily. The reverse implication follows because the switched tree
+is formed from a subgraph of the network.
+
+For a fixed set of retained labels, pruning attached trees and
+suppressing empty attachment vertices commutes with taking the union
+of switched triple sets. In particular, if the extra labels are all
+dropped, each switching gives the corresponding core tree. If one
+extra label $e$ is retained, the result on the core and $e$ is the
+same as if $e$ alone were attached to its slot. For an incoming
+reticulation slot, the chosen incoming arc now comes from the last
+new subdivision vertex on that slot. When the other parent is chosen,
+the pendant grafts on the unused arm remain and their path terminates
+at the last such graft. These observations follow by tracing the
+unique ancestral path from each retained leaf in each switching.
+
+\paragraph{One extra label.}
+For $G$ the four core switching trees, with unordered children, are
+\[
+((A,(B,C)),D),\quad ((A,B),(D,C)),\quad
+(A,((B,C),D)),\quad (A,(B,(D,C))).
+\]
+The union of their rooted triples is
+\[
+\{AB\mid C,AB\mid D,AC\mid D,BC\mid A,BC\mid D,
+  BD\mid A,CD\mid A,CD\mid B\}.
+\]
+The relabelling $\sigma$ preserves this union. For a new leaf $e$
+let $m(X,Y)$ be the sum of bits $1,2,4$ for the displayed triples
+$\trip XYe$, $\trip XeY$, $\trip YeX$, respectively. The profile
+lists these digits in the pair order $AB,AC,AD,BC,BD,CD$.
+Table~\ref{tab:profiles} uses the same four switchings with $e$ at the
+listed arc. The entry for $H$ can also be obtained by transporting
+each of the six rows along $\sigma$, exchanging bits $2$ and $4$ if
+the pair order reverses.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Slot $i$ of $G$ & profile in $G$ at $i$ & profile in $H$ at $\sigma(i)$\\
+\midrule
+stem & 111111 & 111111\\
+$\rho\to p$ & 332333 & 554555\\
+$\rho\to q$ & 554555 & 332333\\
+$p\to A$ & 222333 & 554544\\
+$p\to v$ & 662333 & 554566\\
+$q\to v$ & 554767 & 762733\\
+$q\to t$ & 554545 & 322333\\
+$v\to s$ & 466323 & 546562\\
+$t\to D$ & 554544 & 222333\\
+$t\to u$ & 554546 & 622333\\
+$s\to B$ & 466223 & 546462\\
+$s\to u$ & 466623 & 546662\\
+$u\to C$ & 546462 & 466223\\
+\bottomrule
+\end{tabular}
+\caption{One-new-leaf profiles. The relabelling fixes the internal
+vertices and sends a pendant slot to the corresponding relabelled arc.}
+\label{tab:profiles}
+\end{table}
+
+For example, with $e$ along $v\to s$ in $G$, the restriction to
+$\{B,C,e\}$ displays $Be\mid C$ if $u$ chooses $t$, and $BC\mid e$
+if $u$ chooses $s$. With $e$ in the corresponding slot of $H$, this
+becomes $Ce\mid B$ or $BC\mid e$. The full profile has the stronger
+property that no slot of $H$ matches $v\to s$ of $G$, regardless of
+where any other leaves are attached. Comparing columns yields exactly
+the seven asserted matches.
+
+\paragraph{Necessity.}
+Restrict both triple sets to an added leaf and the old labels. The
+profile forces its slot and the corresponding slot on the mirror.
+It does so for every new leaf. For any matched slot choose its fixed
+anchor: $A$ or $D$ on that root arm, its named leaf on a pendant
+arc, or any old leaf for the stem. In each switching the anchor
+is below every attachment on that slot. After pruning all other
+leaves, the union of switched triples on the common slot labels and
+the anchor is the triple set of a single rooted binary tree. This
+tree consists of the path from its root to the anchor with the
+grafted trees as side branches in order. A rooted binary tree is
+determined by its complete rooted triple set (equivalently one can
+reconstruct by recursively finding a cherry). This also holds when
+there are at most two retained labels, since the labelled rooted
+binary tree is then unique. The anchor's path therefore recovers
+the full ordered list of rooted side trees, including their labels.
+
+\paragraph{Sufficiency.}
+First consider single-label grafts. Group each old pendant leaf with
+the side labels on its terminal arc. Each such group induces the same
+pendant subtree in both extensions in all switchings. A triple with
+at least two labels from one group is determined by that subtree and
+its pendant status. A triple with representatives from three
+different groups is determined by the old triple set, which agrees.
+With one stem or root-arm label and two representatives of distinct
+pendant groups, the triple set is given by the one-leaf profile.
+With at least two upper labels, a stem label above all other retained
+labels is the outgroup, and two or more stem labels are ordered by
+their depth. For two root-arm labels and one pendant group, the
+triple depends only on the arm containing the group and the two
+upper labels' slots and order. For instance, if both upper labels
+are on the same arm, the deeper one pairs with the pendant
+representative if it lies on that arm. Otherwise the upper labels
+pair. For opposite arms, the representative pairs with the upper
+label on its arm. The pendant groups $A$ and $D$ stay on their fixed
+arms and each of $B,C$ reaches both arms over the four switchings,
+in both cores. Thus the set of outcomes is the same. With three
+root-arm labels, their common root fork and common order determine
+the triple.
+
+Now replace each graft by a representative label and apply this
+argument to the resulting singleton extensions. Restoring a
+representative to a rooted tree puts that tree in a pendant
+position in each switching. Triples using three different
+representative groups are inherited from the representative
+extension. With two from the same graft they pair against any
+outside label, and with all three in one graft their resolution is
+internal to that rooted tree. Matching lists therefore give
+identical triple sets. Finally an isomorphism of extensions would
+induce an isomorphism of the cores by deleting the grafts and
+suppressing their chains, contrary to the labelled child of the
+lower reticulation. This proves Theorem~\ref{thm:matching}.
+Corollary~\ref{cor:stretch} follows because neither elongation slot
+belongs to the matches. Safe matches allow arbitrarily many new
+labels while preserving both near patterns and the collision.
+
+\section{Exact small-network census}
+The accompanying checker recomputes all 26 profiles by selecting
+the parents of both reticulations and evaluating least common
+ancestors. It also implements exhaustive generation on $n=3$ through
+$6$ labels with at most two reticulations. The generation starts with
+the unique two-leaf normal tree. Every binary normal network has an
+ordinary or reticulated cherry \cite[Lemma 2.2]{FS}. Deleting an
+ordinary cherry leaf reduces $n$ by one. For a reticulated cherry,
+delete its reticulation leaf and its parent, and suppress the two
+former tree parents. This reduces both $n$ and the reticulation count
+by one and preserves normality by the isolation case of
+\cite[Lemma 3.2]{BHMS}, as used in the proof of \cite[Lemma 5.1]{FS}.
+A parent of a reticulation cannot be the root in a normal network,
+since the second parent would make the root arc a shortcut. Thus
+both former parents can be suppressed. The reversed lifts enumerate
+the deleted label, its companion leaf, and every possible second
+subdivision arc for the reticulated lift, followed by a normality
+check. One never filters on near-pattern status during generation.
+
+To deduplicate, give the leaves indices in label order. Proceed
+bottom-up and give eligible vertices indices in the lexicographic
+order of their ordered child-index sets. Equal child sets would
+force two parents to share a tree child of in-degree one, so there
+are no ties. The resulting lists of child indices are invariant
+under labelled isomorphism and recover all edges. The census
+then computes each full displayed-triple set by switching.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Leaves & All normal & No near-stack or noncomparable near-siblings
+  & Comparable pairs present\\
+\midrule
+3 & 6 & 6 & 0\\
+4 & 117 & 69 & 0\\
+5 & 3270 & 1170 & 120\\
+6 & 93105 & 30285 & 4680\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The third column has no repeated triple set for any fixed $n$.
+The last column counts a subset of the third. Separately, each of
+the two five-leaf networks obtained from $G$ by adding one leaf on
+$v\to s$ or on $s\to u$ has a unique triple set among all 3270
+normal networks in the five-leaf row. These are finite claims,
+with the reticulation cap part of their domain. In particular,
+the census allows competitors beyond the extended mirror for
+the two five-leaf examples.
+
+\paragraph{Remaining question.}
+The classification concerns grafts that are pendant, with no paths
+from other parts of the network into a slot or a graft. Reticulations
+outside the core can change the one-label boundary profiles or
+depend on the choice of core incoming arcs. The extent of triple
+identifiability with such interactions, and general injectivity when
+near-stacks and noncomparable near-siblings are absent, remain open
+here.
+
+\paragraph{Credits.}
+Andrew Francis and Charles Semple posed the question, gave the
+Figure 8 collision, and proved the near-reticulation-free theorem.
+The-Anh Vu-Le directed the work. OpenAI Codex assisted with the
+classification, implementation, checks, writing, and draft Lean.
+The standalone Lean draft covers the switching model, the
+singleton-graft classification, and the elongation obstruction.
+Its four proofs and compilation are deferred.
+
+\begin{thebibliography}{9}
+\bibitem{FS} A. Francis and C. Semple.
+Binary normal networks without near reticulations can be
+reconstructed from their rooted triples.
+\emph{Journal of Mathematical Biology} 93, article 69, 2026.
+\href{https://doi.org/10.1007/s00285-026-02483-2}{doi:10.1007/s00285-026-02483-2}.
+\bibitem{LS} S. Linz and C. Semple.
+Caterpillars on three and four leaves are sufficient to reconstruct
+binary normal networks.
+\emph{Journal of Mathematical Biology} 81:961--980, 2020.
+\href{https://doi.org/10.1007/s00285-020-01533-7}{doi:10.1007/s00285-020-01533-7}.
+\bibitem{BHMS} M. Bordewich, K. T. Huber, V. Moulton and C. Semple.
+Recovering normal networks from shortest inter-taxa distance information.
+\emph{Journal of Mathematical Biology} 77:571--594, 2018.
+\href{https://doi.org/10.1007/s00285-018-1218-x}{doi:10.1007/s00285-018-1218-x}.
+\end{thebibliography}
+\end{document}

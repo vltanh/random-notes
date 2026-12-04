@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparableLadder.Challenge",
+  "solution_module": "ComparableLadder.Solution",
+  "theorem_names": [
+    "ComparableLadderChallenge.core_collision",
+    "ComparableLadderChallenge.single_leaf_matching",
+    "ComparableLadderChallenge.extension_classification",
+    "ComparableLadderChallenge.elongation_separates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

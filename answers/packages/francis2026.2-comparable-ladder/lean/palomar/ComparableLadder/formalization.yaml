@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Pendant extensions of the Figure 8 rooted-triple collision
+  description: Draft switching statements accompanying francis2026.2
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [The-Anh Vu-Le]
+classification:
+  arxiv: [math.CO, q-bio.PE]
+  msc2020: ['05C05', '92D15']
+sources:
+- title: When pendant extensions preserve the Figure 8 rooted-triple collision
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Table 1, Theorem 1 and Corollary 2
+- title: Binary normal networks without near reticulations can be reconstructed from their rooted triples
+  authors: [Andrew Francis, Charles Semple]
+  id: doi:10.1007/s00285-026-02483-2
+  type: article
+  location: https://doi.org/10.1007/s00285-026-02483-2
+  relationship: background
+  note: Section 7 p. 19 and Figure 8
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Exact switching enumeration and published-source audit
+status:
+  scope: Draft of the core collision, one-leaf matching, general pendant-tree graft classification and elongation obstruction in the explicit switching model.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Normality, nonisomorphism, switching-embedding equivalence and the finite network census remain at manuscript level.

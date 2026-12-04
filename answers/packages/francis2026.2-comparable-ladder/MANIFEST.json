@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "ComparableLadder-source.tar.gz",
+      "bytes": 75122,
+      "sha256": "505833bf2c702c3fc069f18db80596b129fe85e5bed8bccdcfceaa3516696a50"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 960,
+      "sha256": "6ebf483e07eda1c450274612f834bacaa80fb56e67cb84c14ff2a14a0761eaef"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 539,
+      "sha256": "21bda97e8a48a486e88761f96377050677b1f1585f8f5f17c9b611c19f40d87d"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 4152,
+      "sha256": "2970711ff449f1378738c1308da0e3749ccf5bd144238dc4fcc70f6557313ac1"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 11966,
+      "sha256": "dad558f88f2a2bdc1a0e276bd17ba286a727a5bac1a6deee5959405f48ee3358"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 2638,
+      "sha256": "f4efa389021f11273c2533308d6ba1a0b61f49c99981ed5065609ea34958956a"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 60699,
+      "sha256": "ee6247efd90658f67eb895256fa80834b4fd5fa130858a0ae00fb32d105dc9dc"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 16107,
+      "sha256": "499eafb78bfe3b341088a03a29c7574ebaa555ce631eeab7ed9b44338d2267ff"
+    },
+    {
+      "path": "lean/ComparableLadder/Defs.lean",
+      "bytes": 3479,
+      "sha256": "1058bf5d141f7831be5216aba3ea6e1527166593ec00bb9f671ba2617c9d6853"
+    },
+    {
+      "path": "lean/ComparableLadder.lean",
+      "bytes": 29,
+      "sha256": "aa92863189af169e42370b61c5ed7ea7c1e812cee4f1b0b58f8b95fc8e5d322a"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 553,
+      "sha256": "66b4da42c7b9ea84c3f635f5c71d2e87ce6dec2a7ec940ef0fe83ab290105b1e"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 638,
+      "sha256": "d45023f923ac896ff04fc189040fe1ecd6c92df667d0a7e0d24f42e4ae676c49"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/ComparableLadder/Challenge.lean",
+      "bytes": 1115,
+      "sha256": "c43d4538c8678c002b24b837fef88c064404d1601459260e26ec03004d49b28a"
+    },
+    {
+      "path": "lean/palomar/ComparableLadder/Solution.lean",
+      "bytes": 1115,
+      "sha256": "c43d4538c8678c002b24b837fef88c064404d1601459260e26ec03004d49b28a"
+    },
+    {
+      "path": "lean/palomar/ComparableLadder/comparator.json",
+      "bytes": 464,
+      "sha256": "97b717dfbc0801467833f8bb8f6fd58d1584618fd0fcb3930f3c82cbc1136e57"
+    },
+    {
+      "path": "lean/palomar/ComparableLadder/formalization.yaml",
+      "bytes": 1498,
+      "sha256": "9e1816e8b41cec0295b8f28bef5ab055ae11d9a8575e2d1b5250129bebafd14b"
+    }
+  ]
+}

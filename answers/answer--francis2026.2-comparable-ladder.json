@@ -1,0 +1,26 @@
+{
+  "id": "answer--francis2026.2-comparable-ladder",
+  "title": "Exact pendant-extension criterion for the comparable near-sibling collision",
+  "statement": "For the two four-representative cores of Francis and Semple Figure 8, independent rooted tree grafts placed in ordered lists preserve equality of the complete displayed rooted-triple sets exactly when all attachments occur in seven matching slots and the graft lists agree. Neither near-stack arc can carry an attachment without breaking the collision against every extension of the mirror. A finite census finds the two single-leaf elongations unique among binary normal networks on five leaves with at most two reticulations.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/francis2026.2-comparable-ladder",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Andrew Francis and Charles Semple posed the question, gave the Figure 8 collision, and proved the near-reticulation-free theorem. The-Anh Vu-Le directed this extension. OpenAI Codex assisted with the proof, exact checker and draft Lean.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1007/s00285-026-02483-2",
+    "https://doi.org/10.1007/s00285-020-01533-7",
+    "https://doi.org/10.1007/s00285-018-1218-x"
+  ]
+}

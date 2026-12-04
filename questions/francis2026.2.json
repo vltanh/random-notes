@@ -9,6 +9,7 @@
   "statement": "To what extent is excluding comparable near-sibling reticulations necessary for reconstructing binary normal networks from their rooted triples?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Francis and Semple show a rooted-triple collision with comparable near-siblings and a near-stack in Figure 8. A draft on GitHub characterizes all independent pendant extensions of that pair. Exactly seven attachment slots match and the two arcs of the near-stack path have unmatched profiles. A finite census treats at most six leaves and two reticulations. More general interactions remain open.",
   "credits": [
     {
       "contributor": "vltanh",
