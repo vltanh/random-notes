@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lca}{\operatorname{lca}}
+\title{Exact hybrid minima for anchored LCA clusters}
+\author{The-Anh Vu-Le, research direction \\ OpenAI Codex, research assistance}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lindeberg et al. ask how to minimize the number of hybrid
+vertices in a DAG realizing an LCA relation, both globally
+and within biconnected components. We give exact optima for
+relations prescribing leaf clusters via private anchors
+and excluding unlisted memberships by strict comparisons.
+When the prescribed cluster order is an ancestor forest,
+the minimum total is the number of distinct nonprincipal
+leaf-membership sets. For an antichain of prescribed
+clusters the minimum maximum number of hybrids in a
+biconnected component is the largest number of these
+membership sets within a component of the cluster overlap
+graph. One explicitly constructed network attains both
+optima in the antichain case.
+\end{abstract}
+
+\section{Source model and prescribed relations}
+Lindeberg et al., Section 9, p.~22, ask to determine the
+complexity of constructing a realizing DAG or network with
+as few hybrid vertices as possible \cite{lindeberg}.
+They count vertices of indegree greater than one, globally
+or by the maximum count in a biconnected component.
+Their networks are single-rooted DAGs. The leaf labels
+in a comparison must have a unique LCA whenever the
+label occurs in the relation. Definition 4 reads a raw
+edge as strict ancestry when it has no raw reverse
+path. Equality is required for edges with a return path.
+Our input relations are raw acyclic, so all their
+comparisons are strict.
+
+Constructions of networks representing hardwired leaf
+clusters include the cluster-popping algorithm of Huson
+and Rupp \cite{huson}. Hardwired clusters are the actual
+descendant leaves of a vertex. Optimization for softwired
+clusters counts clusters displayed by choices of parent
+edges, as in the reticulation and level problems of van
+Iersel et al.~\cite{vaniersel}. Here each cluster is
+prescribed by an LCA relation with positive and negative
+membership, and the cost counts each hybrid vertex once
+regardless of indegree.
+
+Let \(I\) be a finite set of prescribed cluster indices
+with partial order \(i\le j\) meaning that index \(j\)
+is above index \(i\). Write \(\uparrow i\) for the
+principal upper set of \(i\). We assume the order is an
+ancestor forest, meaning each \(\uparrow i\) is a chain.
+It includes the antichain case. Let \(X\) be a finite
+set of data leaves. Each data leaf \(x\) is assigned
+an upper set \(M(x)\subseteq I\), the rows whose clusters
+must contain it. Add two distinct anchor leaves \(a_i,b_i\)
+for every row \(i\), with membership \(\uparrow i\).
+The full leaf set is \(Y=X\cup\{a_i,b_i:i\in I\}\), and
+we require \(Y\ne\varnothing\). The prescribed cluster
+of row \(i\) consists of the \(x\in Y\) with \(i\in M(x)\).
+Let \(p_i=a_ib_i\).
+
+Use the following source relation on singleton and pair
+labels.
+\begin{enumerate}
+\item For every leaf \(x\) with \(i\in M(x)\), include
+\(xx\to p_i\).
+\item For every leaf \(x\) with \(i\notin M(x)\), include
+\(p_i\to a_ix\).
+\item For each immediate parent \(j\) of \(i\) in the
+prescribed forest, include \(p_i\to p_j\).
+\end{enumerate}
+Comparisons in the second rule have target labels distinct
+from all \(p_j\), since the first endpoint is \(a_i\) and
+\(x\ne b_i\). Their targets have no raw outgoing edge.
+The raw graph is therefore acyclic.
+
+\begin{lemma}[Forcing memberships and the cluster order]
+\label{lem:forcing}
+In every realizing DAG, the vertices \(v_i=\lca(p_i)\)
+have exactly the prescribed descendant leaf clusters
+and their ancestor order is exactly the prescribed forest.
+\end{lemma}
+\begin{proof}
+The first rule forces the listed memberships. If an
+outsider \(x\) descended from \(v_i\), then
+\(\lca(a_i,x)\) would be at or below \(v_i\) because
+\(v_i\) would be a common ancestor. The strict comparison
+of the second rule contradicts this. This forces every
+membership. The third rule implies the required proper
+order by transitivity. Conversely, if \(v_j\) is an
+ancestor of \(v_i\), then \(a_i\) descends from \(v_j\).
+Its prescribed membership is \(\uparrow i\), so
+\(i\le j\). In particular, distinct rows cannot denote
+the same vertex.
+\end{proof}
+
+\section{Global optimum for an ancestor forest}
+Call a membership set mixed if it is nonempty and not
+principal. A finite upper set is mixed precisely when
+it has at least two minimal elements. Define
+\[
+   \mathcal H=\{M(x): x\in X,\ M(x)\ne\varnothing,                        M(x)\ne\uparrow i\text{ for all }i\}.
+\]
+Anchor leaves have principal memberships and contribute
+no mixed set.
+
+\begin{theorem}[Exact global minimum]
+\label{thm:global}
+Every DAG realizing the anchored relation has at least
+\(|\mathcal H|\) hybrid vertices. A rooted realizing
+network with exactly \(|\mathcal H|\) hybrids can be
+constructed in polynomial time for every ancestor forest.
+\end{theorem}
+\begin{proof}
+In a realizing DAG let \(S(w)\) be the row indices whose
+vertices are ancestors of or equal to \(w\). For every
+mixed \(T\in\mathcal H\), choose a data leaf \(x\) with
+\(M(x)=T\). Among ancestors of \(x\) with signature
+\(T\), choose a highest one \(h\) in the DAG order.
+It exists since \(x\) qualifies. This \(h\) cannot be
+a row vertex because its signature is nonprincipal,
+whereas Lemma~\ref{lem:forcing} gives
+\(S(v_i)=\uparrow i\). Thus every row ancestry path
+to \(h\) ends through a parent. The union of the
+parents' signatures is \(T\), and each is a proper
+subset because no parent can have signature \(T\).
+An empty parent set gives an empty union and one
+parent gives a proper union. Therefore \(h\) is hybrid.
+Different \(T\) force distinct \(h\).
+
+For the upper bound, make a root above the forest of row
+vertices. For each \(T\in\mathcal H\), make one vertex
+\(h_T\) with arcs from the minimal rows of \(T\), and
+attach all leaves of membership \(T\) below \(h_T\).
+Attach a leaf of principal membership \(\uparrow i\)
+directly below \(v_i\), including each of its two private
+anchors. Attach leaves with empty membership below the
+overall root. Every leaf has the intended membership
+and only the \(h_T\) are hybrid.
+
+All row and anchor vertices have a single chain of
+ancestors. Thus every label \(a_ix\) in the second
+rule has a unique LCA, since its common ancestors lie
+on the ancestor chain of \(a_i\) and include the root.
+That LCA is strictly above \(v_i\) because \(x\) is
+an outsider. Each \(v_i\) is the LCA of the two anchors
+as they attach directly to it. All three rules now
+hold as strict comparisons. Grouping equal input upper
+sets, finding their minimal rows and emitting the arcs
+and relation take polynomial time.
+\end{proof}
+
+\section{Exact block optimum for an antichain}
+Suppose now that all prescribed rows are incomparable.
+Form an undirected graph on \(I\) with an edge between
+two rows that occur together in some leaf membership.
+Let \(\mathcal K\) be its connected components. Each
+mixed signature belongs entirely to one such component.
+Define
+\[
+    b=\max_{K\in\mathcal K}|\{T\in\mathcal H:T\subseteq K\}|,
+\]
+using zero for an empty maximum.
+
+\begin{theorem}[Exact rooted block minimum]
+\label{thm:block}
+Every single-rooted realization of the anchored antichain
+relation has a biconnected component with at least
+\(b\) hybrid vertices when \(b>0\). There is a rooted
+realization with \(|\mathcal H|\) hybrids in total and
+maximum block count exactly \(b\).
+\end{theorem}
+\begin{proof}
+In an arbitrary rooted realization choose once and for
+all a root-to-\(v_i\) directed path for each row. If
+rows \(i,j\) share a leaf, take any two directed paths
+from \(v_i,v_j\) to a common descendant. Trim them
+at their first common vertex. Trim the two fixed
+root paths to begin at their last common vertex.
+The two upward path segments are internally disjoint
+from one another, and so are the downward segments.
+A downward segment cannot meet the other row's root
+segment, because the corresponding rows would then
+be comparable. A downward segment cannot reenter its
+own root segment in a DAG. The two resulting routes
+form an undirected simple cycle that includes the
+last edge of each fixed root path. Neither row can
+be the root in a component with an overlap edge,
+since the root is above all rows.
+
+For every overlap edge \(ij\), this cycle places the
+last edges of the paths for rows \(i,j\) in the same
+undirected block. Overlap edges incident to a common
+row yield cycles sharing the last edge of that row's
+fixed path. Two cycles sharing an edge lie in a common
+biconnected component. It follows along paths of overlap
+edges that all these row-path edges within an overlap
+component lie in one block.
+
+For a mixed \(T\), use a highest exact-signature hybrid
+\(h\) from Theorem~\ref{thm:global}. Among its parents,
+some pair has incomparable signatures: if all parent
+signatures were nested, their union would be one of them
+and would contradict the choice of \(h\).
+Choose rows \(i,j\) exclusive to opposite parents
+of this pair. Both rows belong to \(T\). Take paths
+from them through their respective parents to \(h\).
+The paths cannot meet before \(h\), as a preceding
+intersection would let one row reach the other
+parent. Combining these paths with the two fixed root
+paths now gives a cycle that contains \(h\) and the fixed
+last edges for \(i,j\). Hence \(h\) belongs to the block
+assigned to the overlap component containing \(T\).
+Distinct signatures contribute distinct hybrids.
+This proves the lower bound.
+
+For the upper bound, use the construction of
+Theorem~\ref{thm:global} with an extra common parent
+for the rows of each overlap component. Attach these
+parents to the overall root. Each hybrid is inside the
+part corresponding to its unique component, and every
+connection between parts uses a bridge from the overall
+root. No block can collect hybrids from two parts.
+The maximum count is at most \(b\), and the lower bound
+gives equality. The total count has not changed.
+\end{proof}
+
+The witnesses use only hardwired ancestry. Their lower
+bounds apply even when an alternative network introduces
+other vertices and hybridizes anchors or data leaves.
+If hybrid vertices are required to have a single outgoing
+arc, each constructed hybrid with several children can
+send its outgoing arc to a new branching vertex. The
+total and block counts are preserved. Arbitrary
+relations, prescribed forests with respect to the block
+objective, and the source's paired comparison formulation
+are beyond these theorems.
+
+\paragraph{Attribution.}
+Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E.
+Scholz, and Marc Hellmuth posed the question. The-Anh Vu-Le
+directed the research. OpenAI Codex assisted with the
+proof, implementation, tests, and formal draft.
+
+\begin{thebibliography}{9}
+\bibitem{lindeberg}
+A. Lindeberg, A. Alfonsson, V. Moulton, G. E. Scholz, and M. Hellmuth.
+Inferring DAGs and phylogenetic networks from least common ancestors.
+\textit{Theoretical Computer Science} 1082 (2026), 116114.
+\href{https://doi.org/10.1016/j.tcs.2026.116114}{doi:10.1016/j.tcs.2026.116114}.
+\bibitem{huson}
+D. H. Huson and R. Rupp.
+Summarizing multiple gene trees using cluster networks.
+\textit{Algorithms in Bioinformatics}, LNCS 5251 (2008), 296--305.
+\href{https://doi.org/10.1007/978-3-540-87361-7_25}{doi:10.1007/978-3-540-87361-7\_25}.
+\bibitem{vaniersel}
+L. van Iersel, S. Kelk, R. Rupp, and D. H. Huson.
+Phylogenetic networks do not need to be complex: using fewer
+reticulations to represent conflicting clusters.
+\textit{Bioinformatics} 26 (2010), i124--i131.
+\href{https://doi.org/10.1093/bioinformatics/btq202}{doi:10.1093/bioinformatics/btq202}.
+\end{thebibliography}
+\end{document}

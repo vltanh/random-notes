@@ -1,0 +1,10 @@
+{
+  "parents": {"A": null, "B": null, "C": null, "D": null, "E": null},
+  "leaf_rows": {
+    "x": ["A", "B"],
+    "x_repeat": ["A", "B"],
+    "y": ["B", "C"],
+    "z": ["D", "E"],
+    "exclusive": ["A"]
+  }
+}

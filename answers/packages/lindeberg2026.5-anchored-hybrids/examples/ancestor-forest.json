@@ -1,0 +1,10 @@
+{
+  "parents": {"A": null, "B": "A", "C": "A", "D": null},
+  "leaf_rows": {
+    "x": ["A", "B", "C"],
+    "x_repeat": ["A", "B", "C"],
+    "y": ["A", "B", "D"],
+    "z": ["A", "B"],
+    "unassigned": []
+  }
+}

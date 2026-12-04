@@ -1,0 +1,19 @@
+{
+  "challenge_module": "AnchoredHybrids.Challenge",
+  "solution_module": "AnchoredHybrids.Solution",
+  "theorem_names": [
+    "AnchoredHybridsDraft.anchored_constraints_force_signatures",
+    "AnchoredHybridsDraft.mixed_signature_has_hybrid",
+    "AnchoredHybridsDraft.anchored_global_lower",
+    "AnchoredHybridsDraft.ancestor_forest_optimum",
+    "AnchoredHybridsDraft.antichain_block_lower",
+    "AnchoredHybridsDraft.antichain_simultaneous_optimum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

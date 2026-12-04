@@ -9,6 +9,7 @@
   "statement": "Determine the computational complexity of finding a DAG or network that realizes R with as few hybrid vertices as possible, globally or per biconnected component (and likewise for tuples (R, S)).",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives exact global hybrid minima for anchored ancestor-forest cluster constraints and exact rooted block minima for the antichain subclass. The general complexity remains open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,8 @@
+{
+  "antichain_block_instances": 102,
+  "arbitrary_dag_global_bounds": 32968,
+  "arbitrary_network_block_bounds": 465,
+  "constructed_instances": 162,
+  "highest_hybrid_witnesses": 15804,
+  "raw_strict_comparisons_checked": 6791
+}
