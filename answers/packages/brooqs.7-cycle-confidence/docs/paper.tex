@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Anytime confidence for BROOQS cycle resolutions}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a finite-locus, time-uniform confidence set for cyclic order and hybrid placement from the quartet restrictions of complete gene trees. Tests of directed quartet comparisons have exact rational evidence values and allow dependence among quartets within a gene. An independently proposed cycle can be confirmed on held-out loci using only a linear number of quartets, with a single intersection--union significance level. The procedure retains ambiguity at weak signal and for the hybrid label in a four-component cycle.
+\end{abstract}
+
+\section{Scope and quartet signs}
+Arasti and Mirarab ask how to assess confidence in inferred BROOQS cycles \cite[\S4, p.~20]{brooqs}. Their avian analysis compared fits across 11 partitions, and for four-cycle hybrid placement also used agreement across 50 triplets of representatives \cite[\S2.3.3, pp.~11--12]{brooqs}. The procedures below quantify evidence for a given component partition. The first procedure can filter the same data used to propose a circular order or hybrid label on that partition. The second confirms one cycle proposed from an independent pilot or pre-existing information.
+
+Fix \(d\ge4\) components and one representative leaf from each. Observe independent complete resolved gene trees. For each four-set \(Q\), the observed restriction gives one of its three splits, with marginal probabilities \(p_Q(k)\). Quartets from one gene can be dependent in any way. The local model alternatives are a positive binary level-one cycle of the given components under the NMSC, or an ordinary species tree on the representatives, also allowing a star quartet. As in BROOQS Definitions~2 and~3, component quartets are induced by one leaf from each of four different components.
+
+Write a proposed cycle as \(h,v_1,\ldots,v_{d-1}\), where \(h\) is the proposed hybrid. We identify orders up to rotation and reversal. For a quartet \(h,v_i,v_j,v_k\), \(i<j<k\), call \(hv_j\mid v_iv_k\) the crossing split. Under the positive NMSC cycle, it is uniquely least probable. Indeed the two positive parent choices display the two noncrossing splits, and each gives its displayed split a strictly positive advantage over the crossing because the internal time in coalescent units is positive. Their quartet laws are mixtures conditional on the ancestry of the single hybrid lineage. For a quartet without \(h\), written \(v_i,v_j,v_k,v_l\) in path order, the split \(v_iv_j\mid v_kv_l\) is uniquely most probable and its two alternatives have equal probabilities. Its induced network is an ordinary path quartet. These signs also underlie four-taxon cycle detection and full-quartet identifiability \cite{banos,nanuq,nanuqplus}.
+
+\section{Exact directed-comparison evidence}
+For a quartet \(Q\) and different splits \(a,b\), test the one-sided null \(p_Q(a)\le p_Q(b)\). On locus \(t\), set \(Y_t=1,-1,0\) according as that quartet displays \(a,b,\) or its third split. With a fixed stake \(0\le\lambda\le1\), the product of factors \(1+\lambda Y_t\) is a nonnegative supermartingale under the null in the filtration of all observed genes. The conditional mean of each new factor is at most one, by independence across loci. No factor conditions on another quartet from the same new gene. Average these products uniformly over \(\lambda\); the mixture has initial value one and is again a nonnegative supermartingale.
+
+If \(A,B\) count outcomes \(a,b\), this evidence value is
+\[
+ E(A,B)=\int_0^1(1+\lambda)^A(1-\lambda)^B\,d\lambda
+ = \frac{\displaystyle\sum_{j=0}^A\binom{A+B+1}{j}}
+          {(A+B+1)\binom{A+B}{A}}.
+\]
+The equality follows by substituting \(\theta=(1+\lambda)/2\) and integrating the beta density with integer parameters. Thus the program can compare evidence to a rational threshold by integer arithmetic. Under the null, Ville's inequality gives probability at most \(\beta\) for any checkpoint reaching \(E(A,B)\ge1/\beta\). This remains valid if the analysis is stopped, resumed, or inspected at selected checkpoints. Confidence sequences and betting inference supply the general martingale tools \cite{howard,waudby}.
+
+\begin{lemma}[Detection with a margin]\label{lem:detection}
+Suppose \(p_Q(a)-p_Q(b)\ge\Delta>0\). At a fixed checkpoint \(n\), if
+\[
+ n\ \ge\ \frac{16}{\Delta^2}\log\frac{4}{\beta\Delta},
+\]
+then the comparison has crossed at level \(\beta\) with probability at least \(1-\exp(-n\Delta^2/32)\).
+\end{lemma}
+\begin{proof}
+Hoeffding's inequality bounds the probability that \(n^{-1}\sum_tY_t<3\Delta/4\) by \(\exp(-n\Delta^2/32)\). Use \(\lambda\in[\Delta/4,\Delta/2]\) in the evidence integral. For \(|x|\le1/2\), \(\log(1+x)\ge x-x^2\). Hence the logarithm of the integrand is at least \(n(\lambda\, 3\Delta/4-\lambda^2)\ge n\Delta^2/16\). The interval has length \(\Delta/4\), giving the claimed crossing threshold.
+\end{proof}
+
+\section{Joint confidence from all comparisons}
+Use all \(M=6\binom d4\) directed comparisons with individual level \(\alpha/M\). Permanently record a directed sign as certified once it crosses. For each proposed \((h,\text{order})\) keep it if the following weak constraints are compatible with the certified signs.
+\begin{itemize}
+\item For every quartet containing \(h\), its crossing split can be least. Reject the candidate if some certified sign makes that crossing larger than another split.
+\item On any other quartet, the proposed path split can be largest and the two proposed minor splits can tie. Reject if a certified sign contradicts either condition.
+\end{itemize}
+Also include an ordinary species-tree alternative unless some quartet has a certified unique minimum. Two certified comparisons against the same split identify such a minimum. We use only that one-sided exclusion rule for the tree class.
+
+\begin{theorem}[Time-uniform confidence]\label{thm:global}
+With probability at least \(1-\alpha\), the true cycle and hybrid remain in the joint set at every checkpoint, or the tree alternative remains if the true model is a tree. This covers candidates selected after reading the same stream, with the representatives and component partition fixed. Under a fixed positive cycle, if \(d\ge5\) the set is eventually a singleton on this event. For \(d=4\) its projected cyclic order becomes a singleton. At any checkpoint satisfying Lemma~\ref{lem:detection} with \(\beta=\alpha/M\), the probability of the stated unique recovery is at least
+\[
+ 1-\alpha-2\binom{d-1}{3}e^{-n\Delta^2/32},
+\]
+where \(\Delta\) is the smallest gap of a noncrossing split above the crossing among the true hybrid quartets.
+\end{theorem}
+\begin{proof}
+The probability of ever recording any false strict sign is at most \(\alpha\), by Ville's inequality and a union bound. On the complementary event the true configuration is retained. A species tree has two equal minima on every quartet, so no certified unique minimum can occur under a tree on that event.
+
+Under the cycle each quartet containing its actual hybrid has a strictly least crossing. Its two correct directed signs are eventually detected almost surely, by the strong law and the integral bound in Lemma~\ref{lem:detection}. A candidate must then place its hybrid in every such quartet, because a nonhybrid quartet cannot have a uniquely least split. For \(d\ge5\), the intersection is the single true hybrid. On the ordinary labels, each crossing \(hv_j\mid v_iv_k\) says which label lies between the other two. This complete betweenness determines the path up to reversal. Its endpoints are the two labels never in the middle. Starting at either fixes the comparison of any remaining pair by using that endpoint as the third label. For \(d=4\), the single crossing determines the cyclic order up to reversal, independently of which vertex is called hybrid. Finally a union bound over \(2\binom{d-1}{3}\) required positive comparisons gives the displayed finite statement.
+\end{proof}
+
+At size four, all four choices of the hybrid can in fact reproduce a given positive-cycle quartet law with the same crossing. Let \(a,b>0\) be the two noncrossing probability differences above the crossing, so \(a+b<1\). For any proposed hybrid, assign \(a,b\) to its left and right parental splits. Choose \(g\in(a,1-b)\) and internal survivals \(1-a/g\) and \(1-b/(1-g)\). These are in \((0,1)\) and recover the same probabilities. This reinforces the known quartet CF ambiguity in Allman et al., Lemma~3 \cite{allman}.
+
+The feasible set can be kept as a list of sign constraints. Certified unique minima restrict the candidate hybrids by intersection. A path search can reject an incomplete candidate as soon as its last appended label completes a violating quartet. When certified betweenness forces all ordinary labels into a unique order, there is no need to enumerate paths. The implementation propagates the comparisons implied by forced middle labels, and validates a uniquely sorted path against the remaining constraints. In unresolved cases, stopping a search after two witnesses reports ambiguity without enumerating the entire set. Its worst-case candidate search remains factorial. This cost is absent for the held-out certificate below.
+
+\section{A linear-quartet held-out certificate}
+Let \(h,v_1,\ldots,v_{d-1}\) be a single proposed positive cycle, fixed independently of the new analysis loci. Use the \(d-3\) quartets given by \(h\) and three consecutive ordinary labels. If \(d\ge5\), supplement these by up to two more quartets containing \(h\) so that their intersection is \(\{h\}\). For instance, whenever an ordinary vertex remains in the intersection, choose three ordinary labels omitting that vertex and add that quartet. The existing intersection contains at most two ordinary labels for \(d\ge5\). Require both noncrossing splits to beat the proposed crossing on each chosen quartet, and test each such assertion at individual level \(\alpha\).
+
+\begin{theorem}[Sparse confirmation]\label{thm:sparse}
+The probability of ever confirming an incorrect proposal is at most \(\alpha\), conditional on the independently fixed proposal. A correct proposal includes both order and hybrid for \(d\ge5\), and only order for \(d=4\). An ordinary species tree makes every cycle proposal incorrect. If the proposal is correct in the positive cycle model, the certificate eventually confirms it almost surely. With \(K\) required comparisons, checkpoint \(n\) as in Lemma~\ref{lem:detection} using \(\beta=\alpha\) has confirmation probability at least \(1-Ke^{-n\Delta^2/32}\), where \(\Delta\) is the minimum required positive gap.
+\end{theorem}
+\begin{proof}
+Suppose every required assertion holds at the population. A tree is excluded by any one unique minimum. For \(d\ge5\), any true cycle would have to put its hybrid in every selected quartet, so it must be \(h\). The consecutive triples then force the middle label of \(v_i,v_{i+1},v_{i+2}\) to be \(v_{i+1}\). Once the relative order of \(v_1,v_2\) is chosen, this forces the direction of every subsequent adjacent pair, hence the complete order up to reversal. The size-four case uses only the identity of the crossing. So an incorrect proposal forces at least one required null to be true. Confirmation requires that particular test to cross, giving probability at most \(\alpha\) by Ville's inequality. This is an intersection--union test, without a multiplicity penalty across the parts of the one proposed conjunction. Under the correct positive model, all required signs have a positive gap, so Lemma~\ref{lem:detection} and the strong law give the two power claims.
+\end{proof}
+
+For a numerical confidence summary, each sign has anytime \(p\)-value equal to the inverse of its peak evidence (including the starting value one). The maximum of those \(p\)-values is an anytime \(p\)-value for this single conjunction, by the same argument. Different proposed cycles chosen using the analysis stream must use the simultaneous method or an appropriate division of error across independently held-out confirmations. A tree of blobs or representative partition selected from pilot loci may be checked on fresh loci. Biological interpretation of a certificate still assumes that the checked partition has the stated single-cycle-or-tree interpretation. Neither method certifies correctness of a tree of blobs chosen from the same analysis stream, unmodeled dependence across loci, or gene-tree estimation bias.
+
+\begin{thebibliography}{9}
+\bibitem{brooqs} S. Arasti and S. Mirarab. BROOQS: Quartet-based resolution of level-1 hybridization cycles without tests of symmetry. bioRxiv, October 26, 2026 revision. \href{https://doi.org/10.64898/2026.08.31.748319}{DOI 10.64898/2026.08.31.748319}.
+\bibitem{banos} H. Baños. Identifying species network features from gene tree quartets under the coalescent model. Bull. Math. Biol. 81, 229--253 (2019). \href{https://doi.org/10.1007/s11538-018-0485-4}{DOI 10.1007/s11538-018-0485-4}.
+\bibitem{nanuq} E. S. Allman, H. Baños and J. A. Rhodes. NANUQ: a method for inferring species networks from gene trees under the coalescent model. Algorithms Mol. Biol. 14, 24 (2019). \href{https://doi.org/10.1186/s13015-019-0159-2}{DOI 10.1186/s13015-019-0159-2}.
+\bibitem{nanuqplus} E. S. Allman, H. Baños and J. A. Rhodes and K. Wicke. NANUQ+: a divide-and-conquer approach to network estimation. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12297685/}{Primary article}, Theorems 3.10 and 3.14.
+\bibitem{allman} E. S. Allman, H. Baños, M. Garrote-Lopez and J. A. Rhodes. Identifiability of level-1 species networks from gene tree quartets. Bull. Math. Biol. 86, 110 (2024). \href{https://doi.org/10.1007/s11538-024-01339-4}{DOI 10.1007/s11538-024-01339-4}.
+\bibitem{howard} S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon. Time-uniform, nonparametric, nonasymptotic confidence sequences. Ann. Statist. 49, 1055--1080 (2021). \href{https://doi.org/10.1214/20-AOS1991}{DOI 10.1214/20-AOS1991}.
+\bibitem{waudby} I. Waudby-Smith and A. Ramdas. Estimating means of bounded random variables by betting. J. R. Statist. Soc. B 86, 1--27 (2024). \href{https://doi.org/10.1093/jrsssb/qkad009}{DOI 10.1093/jrsssb/qkad009}.
+\end{thebibliography}
+\end{document}

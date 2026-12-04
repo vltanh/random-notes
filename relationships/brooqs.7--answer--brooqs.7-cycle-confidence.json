@@ -1,0 +1,17 @@
+{
+  "id": "brooqs.7--answer--brooqs.7-cycle-confidence",
+  "question_id": "brooqs.7",
+  "answer_id": "answer--brooqs.7-cycle-confidence",
+  "type": "resolution",
+  "scope": "Supplies a statistically calibrated confidence set for candidate cycles on a fixed component partition, and a sparse held-out procedure to confirm a proposed order and hybrid. The local model is an ordinary species tree or a positive single-cycle NMSC model with independent complete gene trees. Four-component hybrid orientation remains unidentifiable from these quartet topologies, and inferred partitions require separate control.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Anytime confidence for BROOQS cycle resolutions
+  description: Exact directed quartet evidence, joint confidence, and sparse held-out confirmation.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.ST
+  - q-bio.PE
+  msc2020:
+  - 62L05
+  - 92D15
+sources:
+- title: Anytime confidence for BROOQS cycle resolutions
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Complete paper proofs and independent executable checks are bundled.
+- title: "BROOQS: Quartet-based Resolution of Level-1 Hybridization Cycles without Tests of Symmetry"
+  authors:
+  - Shayesteh Arasti
+  - Siavash Mirarab
+  type: preprint
+  location: October 26 2026 revision, section 4
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Nine draft targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 9
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, mathematical derivation, exact checking, and Lean drafting.
+fidelity:
+  divergences: The statements assume the single-cycle and tree quartet-sign laws. The paper derives these laws from the NMSC. The candidate search and gene tree quartet extraction are separate from the Lean targets.
+review:
+  status: unreviewed
+theorems:
+- id: integral_evidence
+  lean: CycleConfidenceChallenge.integral_evidence
+- id: retained_cycle
+  lean: CycleConfidenceChallenge.retained_cycle
+- id: retained_tree
+  lean: CycleConfidenceChallenge.retained_tree
+- id: sparse_panel_exists
+  lean: CycleConfidenceChallenge.sparse_panel_exists
+- id: sparse_identifies
+  lean: CycleConfidenceChallenge.sparse_identifies
+- id: false_sign_anytime
+  lean: CycleConfidenceChallenge.false_sign_anytime
+- id: joint_coverage
+  lean: CycleConfidenceChallenge.joint_coverage
+- id: sparse_confirmation
+  lean: CycleConfidenceChallenge.sparse_confirmation
+- id: detect_gap
+  lean: CycleConfidenceChallenge.detect_gap

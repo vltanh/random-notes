@@ -9,6 +9,7 @@
   "statement": "Develop statistical approaches, such as more direct bootstrapping, to assess the confidence in inferred cycles.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a time-uniform confidence set for cycles and a sparse held-out confirmation test on known components using complete gene trees. Four-component hybrid ambiguity remains when using quartet topology alone.",
   "credits": [
     {
       "contributor": "vltanh",

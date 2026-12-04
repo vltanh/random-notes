@@ -1,0 +1,31 @@
+{
+  "id": "answer--brooqs.7-cycle-confidence",
+  "title": "Anytime confidence for BROOQS cycle resolutions",
+  "statement": "Exact rational evidence values for directed quartet comparisons give a simultaneous time-uniform confidence set for circular order and hybrid label. A linear number of selected quartets suffices for a held-out intersection–union confirmation test of one proposed resolution. Both methods allow arbitrary dependence across quartets within a locus.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/brooqs.7-cycle-confidence",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Shayesteh Arasti and Siavash Mirarab posed the question. OpenAI Codex derived the finite confidence and sparse confirmation results, checked the implementation, and drafted the Lean statements under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.08.31.748319",
+    "https://doi.org/10.1093/molbev/msx235",
+    "https://doi.org/10.1186/s13015-019-0159-2",
+    "https://doi.org/10.1186/s13015-025-00274-w",
+    "https://doi.org/10.1007/s11538-018-0485-4",
+    "https://doi.org/10.1007/s11538-024-01339-4",
+    "https://doi.org/10.1214/20-AOS1991",
+    "https://doi.org/10.1093/jrsssb/qkad009"
+  ]
+}

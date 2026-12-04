@@ -1,0 +1,22 @@
+{
+  "challenge_module": "CycleConfidence.Challenge",
+  "solution_module": "CycleConfidence.Solution",
+  "theorem_names": [
+    "CycleConfidenceChallenge.integral_evidence",
+    "CycleConfidenceChallenge.retained_cycle",
+    "CycleConfidenceChallenge.retained_tree",
+    "CycleConfidenceChallenge.sparse_panel_exists",
+    "CycleConfidenceChallenge.sparse_identifies",
+    "CycleConfidenceChallenge.false_sign_anytime",
+    "CycleConfidenceChallenge.joint_coverage",
+    "CycleConfidenceChallenge.sparse_confirmation",
+    "CycleConfidenceChallenge.detect_gap"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
