@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Cubic nonadaptive testing of full quartet consistency
+  description: Draft finite counting statements for lin2026-strong.2
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [The-Anh Vu-Le]
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: ['05C05', '68Q25']
+sources:
+- title: Cubic nonadaptive testing of full quartet consistency
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Accompanying original manuscript
+- title: Strong Testability of Full Quartet Consistency with Polynomial Query Bounds
+  authors: [Chuang-Chieh Lin]
+  id: arxiv:2608.00987v2
+  type: preprint
+  location: https://arxiv.org/abs/2608.00987v2
+  relationship: background
+  note: Section 3 collision and sampling lemmas, Section 4.3 anchored decoding, Section 7 open question
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit and synthetic finite enumeration
+status:
+  scope: Four draft finite statements for symmetry, pair collision probability, one-round error and query counting. Anchor decoding, tree geometry and the joint probability proof remain at manuscript level.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator builds were deferred.
+fidelity:
+  divergences: The conditional pair bijection is supplied in the finite transport statement. The manuscript proves it by the fixed-anchor permutations of the sampler.

@@ -1,0 +1,13 @@
+{
+  "id": "lin2026-strong.2--answer--lin2026-strong.2-fixed-anchor-cache",
+  "question_id": "lin2026-strong.2",
+  "answer_id": "answer--lin2026-strong.2-fixed-anchor-cache",
+  "type": "resolution",
+  "scope": "Improves the requested nonadaptive dependence from quartic to cubic in inverse distance for ordinary complete-input testing. The precise optimum and a matching ordinary lower bound remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

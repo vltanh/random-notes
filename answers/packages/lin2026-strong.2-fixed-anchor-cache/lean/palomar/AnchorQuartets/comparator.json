@@ -1,0 +1,13 @@
+{
+  "challenge_module": "AnchorQuartets.Challenge",
+  "solution_module": "AnchorQuartets.Solution",
+  "theorem_names": [
+    "AnchorQuartetsChallenge.symmetric_fiber_mass",
+    "AnchorQuartetsChallenge.collision_after_excluding_anchor",
+    "AnchorQuartetsChallenge.one_round_soundness",
+    "AnchorQuartetsChallenge.anchored_cache_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

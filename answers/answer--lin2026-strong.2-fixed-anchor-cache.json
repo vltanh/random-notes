@@ -1,0 +1,26 @@
+{
+  "id": "answer--lin2026-strong.2-fixed-anchor-cache",
+  "title": "Cubic nonadaptive testing of full quartet consistency",
+  "statement": "A fixed-anchor cache on Lin’s sampled union yields a polynomial-time nonadaptive one-sided tester for complete quartet systems using O(ε^-3 log(1/δ)) queries, independently of the taxon count. Conditional symmetry over nonanchor taxa controls attachment collisions while the comparison tree stays fixed before verification.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lin2026-strong.2-fixed-anchor-cache",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Chuang-Chieh Lin proposed the question and gave the underlying sampled tester and whole-input anchored decoder. The-Anh Vu-Le directed the draft. OpenAI Codex assisted with the proof extension, code, synthetic checks and draft Lean.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.00987v2",
+    "https://doi.org/10.1007/s00224-010-9276-5",
+    "https://doi.org/10.1137/0210030"
+  ]
+}

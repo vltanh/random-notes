@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Cubic nonadaptive testing of full quartet consistency}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a one-sided, nonadaptive tester for whether a full quartet
+system is induced by a binary phylogenetic tree. It uses
+$O(\varepsilon^{-3}\log(1/\delta))$ queries, independently of the
+taxon count, to reject every $\varepsilon$-far input with probability
+at least $1-\delta$. It queries just the quartets containing a fixed
+anchor on Lin's sampled union, together with the verification quartets.
+A conditional collision estimate on the nonanchor taxa gives soundness.
+\end{abstract}
+
+\section{Model and result}
+A full quartet system $Q$ on $X$, $|X|=n\ge4$, chooses one of the
+three resolved pair splits on every four-set. Write $Q_T$ for the
+system induced by a labelled unrooted binary phylogenetic tree $T$.
+Distance is the fraction of all $\binom n4$ quartets that differ,
+minimized over trees. The completeness requirement is acceptance
+with probability one for every $Q_T$. Soundness means acceptance
+probability at most $\delta$ for every input at distance at least
+$\varepsilon$.
+
+Lin~\cite{lin}, v2, Corollary 3, caches every quartet on a union
+of $O(\varepsilon^{-1})$ sampled taxa, giving
+$O(\varepsilon^{-4}\log(1/\delta))$ nonadaptive queries.
+Corollary 4 of the same paper caches all anchored quartets on the
+whole input, with a cubic dependence on $n$. Section 7, p.~23, asks
+for a better nonadaptive bound or a stronger lower bound in ordinary
+testing. We combine the sampled union from Section 3 with the global
+anchor decoder of Section 4.3, and account for the fixed taxon in the
+conditional sampling argument.
+
+\begin{theorem}[One-sided fixed-anchor tester]\label{thm:main}
+For $n\ge4$, $0<\varepsilon<1$ and $0<\delta\le1/3$, there is a
+polynomial-time nonadaptive one-sided tester with at most
+\[
+ \left\lceil\frac{\log(1/\delta)}{\log3}\right\rceil
+ \left[\binom{\min(n,148m)-1}{3}+m\right]
+ \quad\text{queries},\qquad
+ m=\left\lceil\frac{\log6}{\varepsilon}\right\rceil .
+\]
+In particular the query bound is $O(\varepsilon^{-3}\log(1/\delta))$.
+\end{theorem}
+
+\section{Anchored decoding and the query set}
+Fix any single anchor $r\in X$ for the entire run.
+For a set $A$ containing $r$, turn the quartet on $\{r,a,b,c\}$
+into the rooted triplet with paired leaves $a,b$ when the
+quartet is $ab|cr$, and use the analogous rules for the other
+two splits. If these complete rooted triplets are consistent,
+they determine a unique rooted binary tree on $A-\{r\}$.
+Attaching $r$ beside its root yields a unique unrooted tree
+consistent with the anchored quartet data. Denote it by $L_r(A)$,
+or declare failure if the data are inconsistent.
+For at most three leaves the unique tree is returned directly.
+
+We use the compatibility procedure of Lin, Section 4.3, based on
+Aho et al.~\cite{aho}. At a set of leaves, join two leaves by a graph
+edge if a rooted triplet in that set pairs them. Recurse on exactly
+two connected components, and verify the resulting rooted tree
+against the complete input triplets. For compatible complete
+rooted triplets the actual root split gives these two components:
+pairs within one root side are joined by choosing a third leaf
+on the other side, and pairs crossing the two sides are never
+joined. This proves completeness and uniqueness by induction.
+The final verification proves soundness of the decoder. If
+$L_r(A)$ succeeds then for each $A'\subseteq A$ containing $r$,
+$L_r(A')=L_r(A)|_{A'}$ because the restricted tree displays the
+restricted anchored data.
+
+Set $s=\min(n,144m)$. Choose $S$ uniformly among the $s$-subsets
+containing $r$, and independently draw $Y_1,\ldots,Y_m$ uniformly
+from $\binom X4$ with replacement. Set $U=S\cup\bigcup_iY_i$.
+Choose all the following query locations before reading any answer:
+\[
+ \{\{r,a,b,c\}:\{a,b,c\}\subseteq U-\{r\}\}
+ \;\cup\;
+ \{Y_1,\ldots,Y_m\}.
+\]
+Decode $T=L_r(U)$ from the first part of this cache. Reject if the
+decode fails, or if any verification answer on $Y_i$ differs from
+$Q_T(Y_i)$. Otherwise accept. Each repetition uses one anchored
+decode on $U$. In particular there is no separate learning or
+insertion-query phase on the verification taxa.
+
+\section{Soundness with a fixed anchor}
+For a base tree $B$ on $S$ and an extension on $S\cup\{x\}$,
+the extension amounts to attaching $x$ to an edge of $B$.
+For any full tree $R$, two taxa outside $S$ collide if their
+individual attachments in $R|_{S\cup\{x\}}$ and
+$R|_{S\cup\{y\}}$ use the same edge of $R|_S$.
+
+\begin{lemma}[A fixed comparison tree]\label{lem:comparison}
+For fixed $Q,S$ there is a binary tree $H_S$ on all of $X$ with
+the following property. If $T=L_r(U)$ succeeds, it agrees with
+$H_S$ on $S$ and on every $S\cup\{x\}$ for $x\in U-S$.
+If the outside taxa of $Y_i$ attach to distinct edges of $T|_S$,
+then $Q_T(Y_i)=Q_{H_S}(Y_i)$.
+\end{lemma}
+\begin{proof}
+Take $B=L_r(S)$ when it exists and use a fixed binary tree
+otherwise. For every $x\notin S$, decode $L_r(S\cup\{x\})$
+using the whole input for this definition. If it exists and
+restricts to $B$, record its attachment edge; otherwise record
+a deterministic default edge of $B$. Attach all outside taxa to
+their edges, using a fixed linear ordering along each edge to
+resolve multiple attachments. This gives $H_S$ determined by
+$Q,S,r$ and independent of the verification draws given $Q,S$.
+
+If $T$ succeeds then its restrictions agree with the decodes
+on $S$ and $S\cup\{x\}$, by anchored uniqueness. This gives
+the stated one-leaf agreement. With distinct attachment edges
+the joint restriction to $S$ and these outside taxa is uniquely
+determined, as follows. In the minimal subtree connecting $S$,
+the new taxa attach along the disjoint paths that reduce to the
+specified edges of $B$. After keeping just these outside taxa,
+at most one is attached along each path. Suppression of degree
+two gives precisely the corresponding single pendant insertion
+on each used edge. This is Lin, Lemma 4, and applies in both
+$T$ and $H_S$. Restriction to $Y_i$ gives the conclusion.
+\end{proof}
+
+\begin{lemma}[Collision bound with one retained taxon]\label{lem:collision}
+If $s<n$, the probability that $T=L_r(U)$ succeeds and some
+$Y_i$ contains two outside taxa colliding relative to $S$ in $T$
+is at most $24m/s$. If $s=n$ it is zero.
+\end{lemma}
+\begin{proof}
+Generate each $Y_i$ by a uniform ordered distinct four-tuple and
+forget its order. Fix two of its positions and call their taxa
+$x,y$. Condition on $x,y\notin S$, and put $W=S\cup\{x,y\}$.
+Condition further on particular values of $U,W$. A permutation
+of $W$ fixing $r$, extended by the identity outside $W$,
+preserves the law of the sampled sets and tuples, and preserves
+these conditioning events. It is transitive on unordered pairs
+of $W-\{r\}$. Thus $\{x,y\}$ is a uniform pair there.
+The input $Q$ stays fixed. The decoder depends only on
+$Q,U,r$ and is therefore fixed under the conditioning.
+
+If the decoder fails there is no successful-output collision to
+count. Otherwise put $R=T|_W$. A leaf pair of $R$ collides after
+deleting the pair precisely when the two internal neighbours
+of the leaves coincide or are adjacent. This is the
+combinatorial observation in Lin, Lemma 3. Indeed, one
+intermediate internal vertex on a longer path has a third
+branch with a retained leaf, which separates the two
+attachment edges. Coincident or adjacent neighbours
+are suppressed along the same edge after the pair is removed.
+Each leaf has at most four partners. If its neighbour has $\ell$
+leaf neighbours, there are at most $\ell-1$ partners there and
+at most $2(3-\ell)$ at adjacent internal vertices.
+Here $|W|=s+2\ge6$, so $1\le\ell\le2$.
+
+After excluding $r$, the collision graph on the $s+1$ eligible
+leaves still has maximum degree four. It has at most $2(s+1)$
+edges, so the conditional probability is at most
+$2(s+1)/\binom{s+1}2=4/s$. Summing this bound over the six
+position pairs for each $Y_i$ gives $24m/s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A tree-induced $Q$ decodes to the correct restriction on $U$,
+so every verification succeeds.
+
+For an $\varepsilon$-far input and fixed $S$, the probability
+that every $Y_i$ agrees with $H_S$ is at most
+$(1-\varepsilon)^m\le e^{-\varepsilon m}\le1/6$, because
+$H_S$ is fixed independently of the verification samples.
+By Lemma~\ref{lem:comparison}, acceptance without a collision
+implies this event. If $s<n$, Lemma~\ref{lem:collision} adds at
+most $24m/s=1/6$ to the acceptance probability. If $s=n$ there
+is no collision. The probability of accepting a far input is
+therefore at most $1/3$ for one repetition.
+
+There are at most $s+4m\le148m$ taxa in $U$ and at most
+$\binom{|U|-1}{3}$ anchored queries, plus the $m$ verification
+queries. The decoder and tree restrictions use polynomial time
+in $|U|$ and $m$. Independent repeats, accepting only if all
+repetitions accept, give error at most $\delta$ and the stated
+bound. All sets of query locations can be sampled in advance.
+\end{proof}
+
+\section{Prior scope and verification}
+Chang, Lin and Rossmanith~\cite{clr} give a one-sided
+nonadaptive tester through a fixed-outgroup quintet
+characterization with an $n$-dependent bound. Lin's Section 4.3
+already uses the anchored decoder described above on the whole
+taxon set. The new result uses it only on the sampled union
+from the strong tester, where its unanchored verification data
+remain dependent on the particular decoded tree. Lemmas
+\ref{lem:comparison} and \ref{lem:collision} account for that
+dependence. The all-parameter asymptotic optimum of ordinary
+nonadaptive testing and the logarithmic factor in the adaptive
+upper bound remain open here. Exact reconstruction of the whole
+tree is a different requirement.
+
+The checker exhausts small tree restrictions, tests every cache
+using query scheduling before reading the oracle, and enumerates
+conditional pair distributions for the fixed-anchor collision
+lemma. The-Anh Vu-Le directed the work. OpenAI Codex assisted
+with the extension, synthetic checks and draft Lean statements.
+Chuang-Chieh Lin is credited for the original sampled tester,
+the anchored decoder and the open question.
+
+\begin{thebibliography}{9}
+\bibitem{lin} C.-C. Lin. Strong testability of full quartet
+consistency with polynomial query bounds.
+\href{https://arxiv.org/abs/2608.00987v2}{arXiv:2608.00987v2}, 2026.
+\bibitem{aho} A. V. Aho, Y. Sagiv, T. G. Szymanski and J. D. Ullman.
+Inferring a tree from lowest common ancestors with an application
+to the optimization of relational expressions.
+\emph{SIAM J. Comput.} 10 (1981), 405--421.
+\href{https://doi.org/10.1137/0210030}{Published article}.
+\bibitem{clr} M.-S. Chang, C.-C. Lin and P. Rossmanith.
+A property tester for tree-likeness of quartet topologies.
+\emph{Theory Comput. Syst.} 49 (2011), 576--587.
+\href{https://doi.org/10.1007/s00224-010-9276-5}{Published article}.
+\end{thebibliography}
+\end{document}

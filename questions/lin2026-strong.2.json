@@ -9,6 +9,7 @@
   "statement": "Improve the non-adaptive $O(\\varepsilon^{-4})$ query bound or prove a stronger non-adaptive lower bound, to clarify the value of adaptivity for ordinary testing.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft improves the nonadaptive one-sided tester from quartic to cubic in inverse distance by caching fixed-anchor quartets only on the sampled union. The optimal query exponent remains open.",
   "credits": [
     {
       "contributor": "vltanh",

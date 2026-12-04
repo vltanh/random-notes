@@ -1,0 +1,11 @@
+# Research record for lin2026-strong.2
+
+Lin version 2 section 7, p. 23, asks for an improvement over the quartic inverse-error nonadaptive bound or a stronger lower bound. Corollary 3 obtains the quartic bound by caching the full sampled union from section 3. Corollary 4 caches only anchored quartets, but across the full population, so its query bound is cubic in taxon count rather than in inverse error. This draft combines the sampled union with anchored decoding, and proves a conditional collision bound accounting for the fixed anchor. [Lin version 2](https://arxiv.org/abs/2608.00987v2)
+
+The separate Lin Lemmas 3–5 concern attachment edges and use exchangeability of the removed pair when no fixed taxon is imposed in the initial sample. Here only permutations fixing the anchor preserve the law. The induced collision graph on nonanchor pairs retains maximum degree four, which gives probability at most four divided by the base sample size. The compatibility decoder is the rooted-triplet BUILD procedure as specialized to complete inputs in Lin section 4.3. [Aho et al.](https://doi.org/10.1137/0210030)
+
+All-state PR and repository searches checked the exact stable ID, nonadaptive quartet consistency, and anchored testing. Chang, Lin and Rossmanith give an earlier fixed-outgroup ordinary tester whose query bound depends on the taxon count. The neighboring lin2026-strong.3 package bounds the sampling density of inconsistent quintets and gives a quartic inverse-distance bound for checking independent quintets. The tolerant and incomplete-input questions are separate. [Chang, Lin and Rossmanith](https://doi.org/10.1007/s00224-010-9276-5)
+
+The synthetic checker verified 7,332 clean anchored caches, 1,575 exact collision geometries by direct attachment reconstruction, and 21,000 conditioned sample outcomes across twelve cells. The conditional enumeration fixes a retained anchor and confirms uniform pair mass despite conditioning on the sampled union and reduced set. The tester's queried positions are fixed before reading any oracle answers.
+
+The upper bound improves the stated quartic nonadaptive ordinary test and is polynomial-time. An optimal exponent and a matching ordinary lower bound remain open here. Whole-population exact reconstruction is a different task.
