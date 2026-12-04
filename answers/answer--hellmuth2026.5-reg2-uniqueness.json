@@ -1,0 +1,26 @@
+{
+  "id": "answer--hellmuth2026.5-reg2-uniqueness",
+  "title": "When sparse LCA comparisons determine the 2-regularization",
+  "statement": "The exact triple-like LCA relation uniquely determines 2-regularization among DAGs on the same leaves if and only if neither an absent pair can be newly defined nor a forced pair cluster can feasibly gain one leaf followed by Horn closure. The criterion reconstructs the unique regularization or gives two explicit exact-sparse realizations with different cluster families, in polynomial time.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/hellmuth2026.5-reg2-uniqueness",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Marc Hellmuth, Anna Lindeberg and Vincent Moulton posed the question. The manuscript documents research direction and AI assistance and credits the prior exact-realization construction.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2606.16963v1",
+    "https://doi.org/10.1016/j.tcs.2026.116114",
+    "https://arxiv.org/abs/2605.21725"
+  ]
+}

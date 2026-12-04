@@ -1,0 +1,13 @@
+{
+  "id": "hellmuth2026.5--answer--hellmuth2026.5-reg2-uniqueness",
+  "question_id": "hellmuth2026.5",
+  "answer_id": "answer--hellmuth2026.5-reg2-uniqueness",
+  "type": "resolution",
+  "scope": "Characterizes determination of 2-regularization over all finite DAGs sharing the same labeled leaves and the exact sparse comparison relation. Reconstructs the unique regularization or certifies ambiguity with two explicit DAGs, including cases outside the total 2-LCA regime.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

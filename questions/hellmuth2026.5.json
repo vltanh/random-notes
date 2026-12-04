@@ -9,6 +9,7 @@
   "statement": "Characterize the DAGs $G$ for which $\\trianglelefteq_G^3$, together with the leaf set, already determines the 2-regularization $\\mathrm{Reg}_2(G)$.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a polynomial-time criterion. A sparse relation fixes the 2-regularization exactly when its least cluster table admits neither optional pair support nor a feasible one-leaf cluster expansion. The criterion handles undefined LCAs.",
   "credits": [
     {
       "contributor": "vltanh",

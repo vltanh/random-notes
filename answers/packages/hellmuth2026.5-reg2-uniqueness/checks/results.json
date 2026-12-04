@@ -1,0 +1,13 @@
+{
+  "ambiguous_fibres": 481,
+  "closed_cluster_tables": 3742,
+  "exhaustive_fibre_witnesses": 3015,
+  "exhaustive_fibres": 2147,
+  "hasse_reconstructions": 2147,
+  "random_dags": 700,
+  "rooted_witnesses": 1349,
+  "three_leaf_sparse_inputs": 64,
+  "unique_fibres": 1666,
+  "unique_fibres_with_undefined_pairs": 1348,
+  "unique_random_fibres": 51
+}

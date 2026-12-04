@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Regularization.Challenge",
+  "solution_module": "Regularization.Solution",
+  "theorem_names": [
+    "RegularizationDraft.anchored_comparison_equivalence",
+    "RegularizationDraft.sparse_observation_forces_mask_containment",
+    "RegularizationDraft.horn_closed_under_intersection",
+    "RegularizationDraft.least_horn_mask",
+    "RegularizationDraft.one_extra_rule_closure",
+    "RegularizationDraft.changed_mask_contains_new_leaf",
+    "RegularizationDraft.unsupported_pair_mask_is_new",
+    "RegularizationDraft.new_leaf_removes_old_cluster",
+    "RegularizationDraft.missing_support_invisible_iff",
+    "RegularizationDraft.same_support_and_masks_fix_cluster_family",
+    "RegularizationDraft.exact_sparse_uniqueness_criterion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{When sparse LCA comparisons determine the 2-regularization}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hellmuth, Lindeberg and Moulton ask which DAGs have their
+2-regularization determined by exact ancestor comparisons of
+pairwise least common ancestors sharing one leaf. We give a
+polynomial-time necessary and sufficient criterion. Start from the
+least consistent clusters of pairs that occur in the observations.
+There are precisely two obstructions to uniqueness: an absent
+pair can be given a unique LCA, or an existing pair's cluster can
+be enlarged by a single new leaf followed by closure. Each feasible
+test gives two explicit DAGs with the same sparse relation and
+different regularizations. The criterion covers missing pairwise
+LCAs and tests all DAGs on the given leaf set.
+\end{abstract}
+
+\section{Exact sparse observations}
+
+Let \(G\) be a finite DAG with given leaf set \(X\), and write \(u\preceq v\)
+when \(u\) is a descendant of \(v\), allowing equality. A pair of
+distinct leaves \(p=\{a,b\}\) is \emph{defined} when its common
+ancestors have a unique minimal element \(\operatorname{lca}_G(p)\).
+Let \(S_G\) be the set of defined distinct pairs; singleton LCAs
+are the leaves themselves. Write \(C_G(p)\) for the leaf cluster of
+\(\operatorname{lca}_G(p)\) when defined.
+The exact sparse relation is
+\[
+ R=\unlhd^3_G
+ =\{(p,q):p,q\in S_G,\ |p\cap q|=1,               \operatorname{lca}_G(p)\preceq\operatorname{lca}_G(q)\}.
+\]
+An unlisted overlapping comparison is absent. It may be absent
+because one pair is undefined, or because a comparison of two
+defined LCAs fails.
+
+Hellmuth, Lindeberg and Moulton~\cite[Definition 7.1 and Section 8,
+p.~15]{hellmuth} ask when \(X,R\) determine \(\mathrm{Reg}_2(G)\).
+We take this to mean that every DAG on \(X\) with exactly this \(R\)
+has the same regularization up to leaf-fixing isomorphism. Their
+Theorem 4.5 states that the regularization is the Hasse DAG of the
+family
+\begin{equation}
+ \mathcal C_G=\{\{x\}:x\in X\}\cup\{C_G(p):p\in S_G\},
+ \label{eq:family}
+\end{equation}
+with the singleton leaves identified by their labels. Thus it suffices
+to decide whether this cluster family is invariant over all DAGs
+with the observed relation, or to find two different families.
+
+\section{Tables of defined pairs and clusters}
+
+Represent a candidate by a support \(S\) of distinct pairs and a
+table of subsets \(C(p)\subseteq X\) for \(p\in S\).
+The relevant conditions are
+\begin{align}
+ p&\subseteq C(p) &&(p\in S),\label{eq:anchor}\\
+ p\subseteq C(q)&\Longrightarrow C(p)\subseteq C(q)
+     &&(p,q\in S).\label{eq:closure}
+\end{align}
+If \(p,q\in S\), equations~\eqref{eq:anchor}--\eqref{eq:closure}
+make \(p\subseteq C(q)\) equivalent to \(C(p)\subseteq C(q)\).
+
+\begin{lemma}[Exact realization of a table]\label{lem:realize}
+A support and cluster table satisfy
+\eqref{eq:anchor}--\eqref{eq:closure} if and only if some DAG on \(X\)
+has precisely these defined pairs and LCA clusters.
+The sparse relation of such a table is
+\begin{equation}
+ \{(p,q):p,q\in S,\ |p\cap q|=1,\ p\subseteq C(q)\}.
+ \label{eq:sparse}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A unique minimal common ancestor in a finite DAG is below every common
+ancestor. Thus if \(p\subseteq C_G(q)\) and \(p\) is defined, its LCA
+lies below the LCA of \(q\). This yields the equations and the sparse
+relation for every DAG.
+
+Conversely construct the inclusion Hasse DAG of all distinct
+table masks and singletons. Each \(C(p)\), \(p\in S\), is the unique
+least cluster containing \(p\) by the two conditions. For every
+missing pair \(p=\{a,b\}\notin S\), add two incomparable
+vertices with edges to \(a,b\), each below every original
+cluster that contains \(p\). This adapts the two-witness
+construction of Lindeberg et al.~\cite[Lemma 43]{lindeberg}.
+The new vertices add no original-vertex comparabilities and
+have leaf set exactly \(p\). They do not become common ancestors
+of any supported distinct pair. For the missing pair they are
+two incomparable minimal common ancestors. Thus the support
+is exactly \(S\), and each supported LCA has the desired cluster.
+A common root can be added above all maximal vertices if one
+is desired. The unique LCAs already verified are unaffected,
+and the added root cannot remove the ambiguity at a missing pair.
+\end{proof}
+
+This realization uses arbitrary DAGs, which is the class in the
+question. Incomparability of two already defined LCAs in
+Lindeberg et al.~\cite[Theorem 53]{lindeberg} has different
+semantics from an absent comparison in \(R\). Their
+Theorem 44 describes closure of a set of required LCA constraints.
+Here one observes the entire sparse projection, including lack
+of comparisons, and asks about invariance across its exact
+realizations.
+
+\section{The least table and all possible deviations}
+
+Let \(S_0\) consist of the pairs appearing anywhere in \(R\).
+These pairs are defined in every realization. On this support
+start with seeds
+\[
+ A_q=q\cup\bigcup_{(p,q)\in R}p\quad(q\in S_0).
+\]
+Compute the ordinary Horn closure \(D_q\) of \(A_q\) under every
+implication \(p\to A_p\), \(p\in S_0\), where the two
+leaves of \(p\) are premises. The resulting table is the least
+table satisfying \eqref{eq:anchor}--\eqref{eq:closure} and the
+positive comparisons on this support. Indeed if \(p\subseteq D_q\)
+then \(D_q\) contains the seed \(A_p\) and its entire closure \(D_p\).
+Every table of a realization contains all the seeds and, by
+\eqref{eq:closure}, their closures. Hence it contains the
+table \(D\) on \(S_0\).
+
+If \eqref{eq:sparse} for \(D\) contains an unlisted comparison,
+every realization would contain it. If there is no such
+comparison, Lemma~\ref{lem:realize} realizes the least table
+with exactly \(R\). This also handles deciding whether an
+arbitrary proposed \(R\) is consistent.
+
+\paragraph{Optional support.}
+For \(p\notin S_0\), try supporting \(p\) with the cluster \(p\)
+itself, leaving every old mask unchanged. This is closed:
+a cluster containing \(p\) already contains its new mask,
+and no old distinct pair is contained inside \(p\).
+It agrees with exact sparse data if and only if there is no
+\(q\in S_0\) sharing one leaf with \(p\) and satisfying
+\(p\subseteq D_q\). The latter condition would force the
+unlisted \((p,q)\) in every realization with \(p\) defined.
+So a feasible test exactly characterizes the possibility of
+defining \(p\) in an exact realization. It contributes the
+new cluster \(p\), since no supported pair on the old support
+can have that two-element cluster.
+
+\paragraph{Optional membership.}
+For \(q\in S_0\) and \(x\in X\setminus D_q\),
+force \(x\) into that mask and close the resulting table
+on the same support. Test whether its sparse relation is
+still \(R\). This is exactly the test of whether any
+realization can add that membership: all must contain the
+closed enlargement, and a feasible enlargement is realized
+by Lemma~\ref{lem:realize}.
+
+To compute this test, keep the old implications \(p\to D_p\)
+and let \(\mathrm{cl}_D\) denote their closure. Only the implication
+\(q\to x\) is new. For every target \(p\), the new mask is
+\begin{equation}
+ D'_p=
+ \begin{cases}
+ \mathrm{cl}_D(D_p\cup\{x\}),&q\subseteq D_p,\\
+ D_p,&q\nsubseteq D_p.
+ \end{cases}\label{eq:expansion}
+\end{equation}
+An old mask is already closed under the old implications.
+If the new premises are absent they can never become enabled.
+If they are present, the new rule contributes \(x\) and never
+anything else. Closing under the old implications then suffices.
+This proves \eqref{eq:expansion} and implies that every
+changed mask contains \(x\). All rows originally equal to
+\(D_q\) change, since all of them contain \(q\).
+No changed mask can equal the old \(D_q\), which omits \(x\).
+So the old cluster \(D_q\) disappears from the entire family.
+This is why a single feasible membership test certifies a
+different regularization, even though the label of one LCA
+by itself need not identify a distinct cluster in an arbitrary
+alternative realization.
+
+\begin{theorem}[Uniqueness criterion and reconstruction]\label{thm:criterion}
+For consistent data \((X,R)\), its realizations all have the same
+2-regularization if and only if every optional support and optional
+membership test fails. In the unique case, return the Hasse DAG of
+the singleton clusters and masks \(D_q\).
+In the ambiguous case, the least table and the first feasible test
+give explicit realizations with different 2-regularizations.
+\end{theorem}
+\begin{proof}
+Each feasible test has been shown to give a distinct cluster family
+with the same observed relation. Conversely any exact realization
+has support containing \(S_0\) and contains each mask \(D_q\).
+If the support is larger, one optional support test succeeds.
+If the support is unchanged but any mask is larger, the
+corresponding optional membership test succeeds. Hence failure
+of all tests forces the exact least table in every DAG realizing
+the data. Apply Equation~\eqref{eq:family}.
+\end{proof}
+
+The proof also shows that uniqueness of the full non-strict
+pairwise LCA relation and uniqueness of the 2-regularization are
+equivalent \emph{over the entire set of exact sparse realizations}.
+This follows from equality of the full table in the unique case.
+In the other case there are witnesses that disagree in their
+regularizations, hence also in their full relation. A stated
+promise that the input belongs to a narrower class, such as
+DAGs where every pair is defined, may reduce the alternatives.
+
+\paragraph{Complexity.}
+Use bitsets for masks and \(s=|S_0|\le\binom{|X|}{2}\). A closure
+can keep a queue of newly reached leaves and, for each rule, the
+count of its two missing premises. Each leaf enters the queue
+once and each rule triggers at most once. Over all targets and
+all pairs \((p,x)\), cache
+\(\mathrm{cl}_D(D_p\cup\{x\})\) and whether that row would
+add an unlisted overlapping comparison. There are \(O(s|X|)\)
+such closures. Each needs \(O(s+|X|)\) bitset operations,
+plus an overlap test against at most \(2|X|-4\) pairs. For
+each proposed \((q,x)\), check the \(s\) rows indicated by
+\eqref{eq:expansion}. This bounds decision and construction
+by \(O(|X|^5)\) bitset operations. A plain bit-cost bound
+adds the cost of an \(|X|\)-bit mask operation. To construct
+the Hasse arcs, test each comparable cluster pair for an
+intermediate cluster by intersecting their precomputed upper
+and lower vertex masks. The witness DAG uses at most
+quadratically many vertices.
+
+\section{Examples and checks}
+
+On \(\{a,b,c\}\), let the only observation be \(ab\unlhd^3 ac\).
+The supported masks are \(\{a,b\}\) and \(\{a,b,c\}\).
+Defining \(bc\) would force \(bc\unlhd^3 ac\), and enlarging
+\(C(ab)\) would force the reverse comparison \(ac\unlhd^3 ab\).
+Thus the regularization is unique although \(bc\) is undefined.
+
+On \(\{a,b,c,d\}\), use \(bc\unlhd^3 cd\), \(ad\unlhd^3 bd\),
+\(ad\unlhd^3 cd\) and \(bd\unlhd^3 cd\) as the entire input.
+The least four masks, in order \(bc,ad,bd,cd\), are
+\(bc,ad,abd,abcd\). Both unsupported pairs are blocked, yet
+\(C(bc)\) can expand to \(abc\). The cluster \(bc\) disappears
+without a new sparse comparison. The membership test is
+therefore needed even when the support is determined.
+
+The verifier exhausts all consistent cluster tables through four
+leaves. It compares 2,147 distinct sparse observations and their
+families, including 1,348 unique cases with an undefined pair.
+It also verifies 3,015 explicit witnesses using direct DAG
+reachability and checks 700 independently generated DAGs.
+All 64 possible three-leaf sparse inputs are tested for consistency.
+The code reconstructs the Hasse arcs of the unique regularization
+or supplies two distinct regularizations and their realizations.
+
+\paragraph{Credits.}
+Marc Hellmuth, Anna Lindeberg and Vincent Moulton posed the question.
+The-Anh Vu-Le directed the research with OpenAI Codex assistance
+in source audit, proofs, implementation, verification and Lean drafting.
+
+\begin{thebibliography}{9}
+\bibitem{hellmuth}
+M. Hellmuth, A. Lindeberg, and V. Moulton.
+Encoding Phylogenetic Networks with Least Common Ancestor Constraints.
+arXiv:2606.16963v1, June 15, 2026.
+\href{https://arxiv.org/abs/2606.16963v1}{Primary preprint}.
+\bibitem{lindeberg}
+A. Lindeberg, A. Alfonsson, V. Moulton, G. E. Scholz, and M. Hellmuth.
+Inferring DAGs and phylogenetic networks from least common ancestors.
+\emph{Theoretical Computer Science}, 1082:116114, 2026.
+\href{https://doi.org/10.1016/j.tcs.2026.116114}{Primary article}.
+\end{thebibliography}
+\end{document}
