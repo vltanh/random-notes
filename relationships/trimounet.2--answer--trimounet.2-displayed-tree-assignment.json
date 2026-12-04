@@ -1,0 +1,13 @@
+{
+  "id": "trimounet.2--answer--trimounet.2-displayed-tree-assignment",
+  "question_id": "trimounet.2",
+  "answer_id": "answer--trimounet.2-displayed-tree-assignment",
+  "type": "partial_answer",
+  "scope": "Solves displayed-tree assignment exactly for additive rooted-triplet and unrooted-quartet objectives on supplied rooted binary level-1 networks. The loss may use separately reoptimized local alignment likelihoods. Positive support for both states of a specified detectable switch has a calibrated held-out test under a shared-guide MSC model with true rooted gene trees. Topology-invisible choices, full-alignment likelihood comparisons, and interpreting the biological type of a reticulation remain outside the result.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

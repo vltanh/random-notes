@@ -1,0 +1,27 @@
+{
+  "id": "answer--trimounet.2-displayed-tree-assignment",
+  "title": "Assigning loci to displayed trees of a level-1 network",
+  "statement": "Every rooted triplet or unrooted quartet of a supplied rooted binary level-1 network depends on at most one reticulation choice. Any sum of scores of those local topologies is optimized over displayed trees independently by blob. The algorithm recovers all ties and exact forced-choice costs, including for partial taxon coverage and local alignment scoring. A held-out intersection-union binomial test detects both guiding switch contributions under a displayed-tree multispecies coalescent model with a diagnostic rooted triplet.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/trimounet.2-displayed-tree-assignment",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Mao and Grünewald posed the question. Wawerka et al. describe related optimal displayed-tree objectives, and Allman, Baños, Mitchell and Rhodes develop the tree-of-blobs framework. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the optimizer, held-out test, prototype and draft statements.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.02.14.705539",
+    "https://doi.org/10.1186/s13015-022-00218-8",
+    "https://doi.org/10.1007/s00285-022-01838-9",
+    "https://doi.org/10.1007/s11538-024-01339-4"
+  ]
+}

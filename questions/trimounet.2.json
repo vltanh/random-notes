@@ -9,6 +9,7 @@
   "statement": "Add a post-processing step that assigns trees embedded in the inferred TriMouNet network to the genes, to distinguish correct reticulations from false positives and possibly identify the kind of reticulation.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives exact per-locus assignment under triplet and quartet losses, including local alignment scores, and a held-out support test under a displayed-tree coalescent model. Whole-alignment likelihood and broader reticulation interpretation remain open.",
   "credits": [
     {
       "contributor": "vltanh",

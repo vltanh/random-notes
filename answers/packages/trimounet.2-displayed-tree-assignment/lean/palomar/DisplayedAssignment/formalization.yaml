@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Assigning loci to displayed trees of a level-1 network
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft Lean statements for independent switch minimization and the held-out intersection test.
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+sources:
+  - title: Assigning loci to displayed trees of a level-1 network
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorems 2 and 3
+    type: original-proof
+    relationship: other
+  - title: "TriMouNet: An Algorithm for Inferring Level-1 Phylogenetic Networks from Multi-Locus Gene Tree Distributions"
+    authors: ["Qiyun Mao", "Stefan Grünewald"]
+    id: "10.64898/2026.02.14.705539"
+    location: https://doi.org/10.64898/2026.02.14.705539
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Literature audit, proof development, prototype and exact synthetic verification.
+status:
+  scope: The finite optimization and event-inclusion targets take factorization and valid component tests as hypotheses.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The bridge skeleton proof, marker probability law, exact component binomial tests and complexity claims remain at manuscript level.

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "DisplayedAssignment.Challenge",
+  "solution_module": "DisplayedAssignment.Solution",
+  "theorem_names": [
+    "DisplayedAssignmentChallenge.optimum_exists",
+    "DisplayedAssignmentChallenge.all_optima_are_products",
+    "DisplayedAssignmentChallenge.forcing_one_choice",
+    "DisplayedAssignmentChallenge.intersection_union_size"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

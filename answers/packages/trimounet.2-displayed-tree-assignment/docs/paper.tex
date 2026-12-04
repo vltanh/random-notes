@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Assigning loci to displayed trees of a level-1 network}
+\author{Formal Phylogenetics project}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A rooted level-1 network can display exponentially many trees. We show
+how to minimize an arbitrary sum of rooted-triplet or unrooted-quartet
+losses over those displayed trees by solving independent two-state
+problems. This gives every optimum and the score penalty for requiring
+either incoming edge at each reticulation. The losses may compare an
+estimated locus tree or use projected alignment scores with local
+branch lengths independently optimized. For a fixed candidate
+reticulation with two guiding triplet resolutions, a held-out test
+controls false positives under a displayed-tree multispecies coalescent
+model. The proof identifies switches invisible to topology scoring and
+explains the residual uncertainty in assigning a single locus.
+\end{abstract}
+
+\section{Question and setting}
+
+Mao and Gr\"unewald \cite[Conclusion, p.~13]{tri} propose assigning
+each locus to a tree displayed by the inferred TriMouNet network. They
+motivate the assignment by asking whether a displayed tree fits a
+gene alignment nearly as well as its input gene tree, and whether
+locus assignments help distinguish reticulations from false positives.
+Their input estimates use an outgroup to anchor the three ingroup
+taxa. Their simulations include loci generated using separate
+guiding trees. The proposed post-processing has both an optimization
+component and an interpretation component.
+
+We use a supplied rooted binary level-1 network $N$, with one label
+per species and distinct labels at its leaves. For a partially
+directed TriMouNet output, we assume the user supplies a valid rooted
+binary representation of the candidate network. Our procedure compares
+switchings of this representation. Each nontrivial blob is a cycle
+with one reticulation. Choosing one of its incoming arcs in each blob,
+then deleting the others and suppressing unused or unary vertices,
+gives a displayed tree $T_z$, where $z\in\{0,1\}^r$ lists the choices.
+Different choices can yield the same displayed tree.
+
+At each locus, a marker $q$ is a three-set or four-set of covered
+species. It has an arbitrary loss function $\ell_q$ of the topology
+of the rooted triplet or unrooted quartet on that set. The observed
+marker set can vary across loci. The loss may be a weighted
+mismatch against an input gene tree, with or without resolving
+polytomies in that input, or a loss based on local fit to the alignment.
+We maximize fit by minimizing the sum of these losses.
+
+This is an optimal displayed-tree problem. Prior algorithms have
+treated Robinson--Foulds, deep-coalescence, and duplication
+objectives \cite[Problem 1 and discussion of prior ODT scores]{odt}.
+Our objective is a sum of local arbitrary triplet and quartet
+scores. We use the tree of blobs and its resolved-versus-star
+restrictions \cite[Definitions 12--13]{blobs}. Earlier inference
+from gene quartet probabilities addresses a different observation
+law, including known nonidentifiabilities for small cycles
+\cite{levelone}.
+
+\section{A separate choice for each blob}
+
+\begin{theorem}[Support of one marker]
+For a rooted triple or an unrooted quartet $q$, the topology of
+$T_z|q$ is either independent of $z$ or determined by one reticulation
+choice. The determining blob can be found on the contracted tree
+of blobs using only $q$.
+\end{theorem}
+
+\begin{proof}
+Contract the nonbridge edges of $N$ to vertices to obtain a
+tree $B$ with the original labeled tips. No switching deletes a bridge.
+The undirected edges remaining inside every blob form a local tree
+that connects the ports of that blob. In a displayed tree, subtrees
+at those ports are attached by the original bridges, so its
+topology refines $B$. In the rooted setting this refinement has the
+same incoming direction from the unique parent bridge toward the
+child bridges. Indeed, in a rooted binary level-1 network each cycle
+has a unique top split and a unique reticulation sink. Each incoming
+reticulation arc lies in its own cycle and can be deleted
+independently of the bridges.
+
+Restrict $B$ to the selected leaves, suppressing vertices with
+no branching in that restriction. If the restriction is resolved,
+every refinement has the same resolved topology on those leaves,
+since the bridge split or clade that witnesses that resolution
+survives all choices. An unresolved rooted triple has exactly one
+branching vertex and three different downward ports at that vertex.
+Its resolution comes entirely from how those ports are connected in
+the local tree of that vertex. An unresolved unrooted quartet
+has exactly one branching vertex of degree four and four different
+ports there. Their local connection similarly determines the
+quartet, including the case of a port toward the parent. All other
+vertices meet paths in at most two relevant ports and can change
+only the lengths of the paths between the relevant ports.
+A singleton contraction class has no switching choice. A nontrivial
+class has only its own switch. This proves the claim in both cases.
+\end{proof}
+
+If $B|q$ is unresolved, the center for an unrooted quartet is the
+median of any three of its leaves in $B$. For a rooted triple it is
+the common ancestor of the three tips. The median of three vertices
+of a rooted tree is the deepest of their three pairwise lowest
+common ancestors, which gives the same center for an unresolved
+rooted triple. Evaluating the topology under all-zero choices and
+under a flip of this one choice suffices. If the answers agree,
+the marker is constant. This rule also works after omitting any
+taxa from a locus, since it uses the restricted marker itself.
+
+\begin{theorem}[Optimal assignment and exact forcing costs]
+Let $F_b(0),F_b(1)$ be the two total losses of markers controlled
+by blob $b$. Let $K$ be the total loss of constant markers. Then
+\begin{equation}
+\min_z\sum_q \ell_q(T_z|q)=K+\sum_b\min\{F_b(0),F_b(1)\},
+\label{eq:opt}
+\end{equation}
+and the complete set of minimizing switchings is the product of the
+local sets of minimizers. The additional cost when forcing choice
+$c$ at blob $b$ is $F_b(c)-\min\{F_b(0),F_b(1)\}$.
+\end{theorem}
+
+\begin{proof}
+The previous theorem partitions the score into the constant and
+per-blob terms. Subtract the right side of \eqref{eq:opt} from the
+loss of any $z$. The resulting sum of nonnegative differences
+vanishes exactly when each component vanishes. In the forced
+problem only the indicated component is unavailable for minimization.
+\end{proof}
+
+A single stored profile for each distinct marker serves all loci.
+If $v$ is the number of network vertices, $r$ the number of
+reticulations and $Q$ the number of distinct markers, one implementation
+builds binary-lifting tables for the contracted tree, baseline,
+and at most $r$ single-flip trees. Its preprocessing takes
+$O((r+1)v\log v+Q\log v)$ time and
+$O((r+1)v\log v+Q)$ memory. The cost of calculating supplied
+marker scores is additional. Per locus, summing the available
+marker scores and recovering all its allowed edge choices takes
+$O(r+Q_{\rm locus})$ operations. The output stores one representative
+switching or the choice sets of every optimum without enumerating
+exponentially many duplicates. The accompanying implementation
+verifies the formula and forcing costs against exhaustive switching
+on synthetic networks with nested galls.
+
+\section{Comparing the displayed tree and input tree}
+
+For a locus alignment $A$, let $\widehat L_q(t)$ be the profile log
+likelihood of its restriction to four taxa $q$, evaluated under
+quartet topology $t$ with branch lengths and other local
+parameters optimized separately for that quartet. For example, use
+four-sets with the same designated outgroup, and a fixed
+substitution model with a bounded positive range for transition
+parameters. Put
+\begin{equation}
+\ell_q(t)=w_q\left(\max_{t'}\widehat L_q(t')-\widehat L_q(t)\right),
+\qquad w_q\ge 0.
+\end{equation}
+This gives literal alignment-based contributions and fits
+the same optimization theorem. The same sum can score the
+estimated input topology, coding its unresolved markers by a
+separately specified penalty or omitting them in both comparisons.
+The constrained score is at most the score of any known displayed
+tree and equals zero if a displayed tree attains every local
+maximum. This is a composite likelihood criterion. Because local
+lengths are reoptimized separately and overlapping marker likelihoods
+reuse alignment columns, it supplies neither the full-alignment
+likelihood gap nor a likelihood-ratio calibration for that gap.
+If each estimated loss is within $\epsilon_q$ of its target
+uniformly over marker topologies, the chosen switching's true score
+is at most $2\sum_q\epsilon_q$ above the best possible on the
+network. This follows by comparing its estimated objective to the
+estimated objective of a true optimum and applying the error bound
+to both.
+
+A topology-based fit can be perfect while a reticulation is
+unidentifiable by that fit. For example, a rooted triangle with a
+side subtree $A$ on one of its routes and reticulation descendant
+subtree $B$ below it has the same rooted split $A|B$ whichever
+parent arc is kept. Attaching any outside tree leaves all displayed
+topologies unchanged. An assignment tie on such a switch is
+uninformative and should carry its forcing costs of zero, distinct
+from support for both choices.
+
+\section{A held-out test for a specified reticulation}
+
+Fix a candidate network and choose a witness rooted triple $q$
+for one blob, with different resolutions $s_0,s_1$ for the two
+choices and unrepresented resolution $s_*$. This choice may
+use separate training loci. Use independent held-out loci,
+conditional on coverage of the triple. The model chooses one
+displayed guiding tree per locus and then samples a gene-tree
+topology on that guide under the ordinary MSC, with one sampled
+lineage per species. The other parental choices and branch lengths
+may be dependent on which choice is used at the focal blob,
+provided held-out loci are i.i.d.\ under the conditional law
+and each conditional three-taxon genealogy has the usual MSC
+probabilities. We observe the true rooted gene-tree restrictions
+here. Let $\gamma_b$ be the conditional probability of choosing
+state $b$ and $\tau$ the coalescent length of the guiding
+triplet's internal edge. Put
+\[
+g_b=\gamma_b\,\EE[1-e^{-\tau}\mid Z=b,\ \text{covered}]
+\]
+with $g_b=0$ for a zero-probability choice. In this expression,
+$Z=b$ means choosing the incoming edge in state $b$ at the fixed
+blob.
+
+\begin{theorem}[Both guiding choices leave a signal]
+Under the stated model, letting $p_i$ be the observed rooted
+gene-triplet probability for $s_i$ conditional on coverage,
+\begin{equation}
+p_*=(1-g_0-g_1)/3,\qquad p_0=p_*+g_0,\qquad p_1=p_*+g_1 .
+\label{eq:gains}
+\end{equation}
+For held-out counts $C_0,C_1,C_*$, let $P_b$ be the upper tail
+$\PP(\operatorname{Bin}(C_b+C_*,1/2)\ge C_b)$. The rule
+$\max(P_0,P_1)\le\alpha$ has false-positive probability at most
+$\alpha$ for the null $g_0=0$ or $g_1=0$. It is consistent as
+the number of covered held-out loci grows when $g_0,g_1>0$.
+\end{theorem}
+
+\begin{proof}
+For a fixed guiding triplet $s_b$, the MSC probabilities are
+$1-2e^{-\tau}/3$ for $s_b$ and $e^{-\tau}/3$ for each of the other
+two topologies. The difference between these values is
+$1-e^{-\tau}$. Averaging first over the choices and lengths
+gives $p_b-p_*=g_b$ and gives \eqref{eq:gains} by summing to one.
+
+If $g_b=0$, the two compared categories have equal mass.
+Conditional on their combined count, $C_b$ has exactly the
+stated binomial distribution. If both probabilities are zero,
+the corresponding tail is one. Rejecting both component nulls
+has probability at most the probability of rejecting the true
+component null, which is at most $\alpha$. The same test is
+valid for the larger observable null $p_b\le p_*$ for at least
+one $b$, by binomial upper-tail monotonicity. Under positive gains,
+the difference in counts divided by the number of covered loci
+converges to $g_b>0$ for each state. The binomial upper tails
+therefore converge to zero, for example by Hoeffding's inequality.
+\end{proof}
+
+Prespecifying one witness per blob using training data lets
+the conditional argument apply on held-out loci. Bonferroni
+correction across tested blobs controls familywise error and
+does not require the triplet counts to be independent across
+blobs. The statistic detects positive branch-length-weighted
+contributions under the model, not physical direction,
+event type or inheritance probability in general. Indeed two
+different choices of $(\gamma_0,\gamma_1)$ can give the same
+positive $g_0,g_1$ by changing the branch lengths. A graph
+with no diagnostic triplet, including the two-exit triangle
+example, supplies no such test. Also, even when the guiding
+triplet probabilities and both prior weights are known,
+a single observed gene triplet cannot determine its true choice
+with certainty if both conditional distributions have full
+support. Its minimum classification error is
+$\sum_t\min\{\gamma_0\PP(t\mid 0),\gamma_1\PP(t\mid 1)\}>0$.
+Extra loci refine the distribution estimates under this model.
+They do not eliminate overlap for a single draw.
+
+\section{Scope and credit}
+The assignment works for local scores on a supplied representation
+of a level-1 network. The support test uses a specific shared-choice
+MSC model and held-out true gene-tree topologies. An NMSC with
+independent inheritance by each lineage, gene-tree estimation
+error, incorrect rooting, and topology-invisible reticulations can
+require other tests. The current result leaves the whole-alignment
+likelihood comparison and general reticulation classification
+open. Lean and Comparator checks are deferred.
+
+Mao and Gr\"unewald posed the problem. The cited work supplies the
+tree-of-blobs construction, prior optimal displayed-tree objectives,
+and coalescent context. The-Anh Vu-Le directed the project.
+OpenAI Codex assisted with the mathematical development, source
+audit, synthetic checks, manuscript and Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{tri} Q. Mao and S. Gr\"unewald. TriMouNet: An algorithm for
+inferring level-1 phylogenetic networks from multi-locus gene tree
+distributions. bioRxiv v1, 2026.
+\href{https://doi.org/10.64898/2026.02.14.705539}{doi:10.64898/2026.02.14.705539}.
+\bibitem{odt} M. Wawerka, D. D\k{a}bkowski, N. Rutecka,
+A. Mykowiecka and P. G\'orecki. Embedding gene trees into phylogenetic
+networks by conflict resolution algorithms. Algorithms for
+Molecular Biology 17:11, 2022.
+\href{https://doi.org/10.1186/s13015-022-00218-8}{doi:10.1186/s13015-022-00218-8}.
+\bibitem{blobs} E. S. Allman, H. Ba\~nos, J. D. Mitchell and J. A. Rhodes.
+The tree of blobs of a species network: identifiability under the
+coalescent. Journal of Mathematical Biology 86:10, 2023.
+\href{https://doi.org/10.1007/s00285-022-01838-9}{doi:10.1007/s00285-022-01838-9}.
+\bibitem{levelone} E. S. Allman, H. Ba\~nos, M. Garrote-L\'opez and
+J. A. Rhodes. Identifiability of level-1 species networks from gene tree
+quartets. Bulletin of Mathematical Biology 86:110, 2024.
+\href{https://doi.org/10.1007/s11538-024-01339-4}{doi:10.1007/s11538-024-01339-4}.
+\end{thebibliography}
+\end{document}
