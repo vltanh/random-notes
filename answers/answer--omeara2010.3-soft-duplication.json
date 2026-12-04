@@ -1,0 +1,28 @@
+{
+  "id": "answer--omeara2010.3-soft-duplication",
+  "title": "Exact strong-duplication scores for unresolved gene trees",
+  "statement": "Brownie’s strong-duplication score on a rooted unresolved locus has an exact binary-refinement minimum computed by maximum retained marker counts along species-tree paths. Repeated terminal-species markers count once while ancestral multiplicities are retained. A sparse virtual-tree algorithm returns an optimal binary refinement. A second formula gives the maximum, and all intermediate integer locus scores are attainable.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/omeara2010.3-soft-duplication",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Brian O’Meara posed the question and implemented the Brownie score using Sanderson’s modification of the Zmasek–Eddy algorithm. The draft credits published polytomy reconciliation algorithms and gives a direct formula for the pinned Brownie objective. OpenAI Codex derived and checked the result under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1093/sysbio/syp077",
+    "https://doi.org/10.1186/1471-2148-7-S1-S3",
+    "https://doi.org/10.1093/bioinformatics/17.9.821",
+    "https://doi.org/10.4230/LIPIcs.CPM.2016.14",
+    "https://github.com/bomeara/brownie/blob/3b1f060492da05b7d5d78086268b744b5bc56287/brownie.cpp#L12510"
+  ]
+}

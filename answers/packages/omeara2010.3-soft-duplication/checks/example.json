@@ -1,0 +1,8 @@
+{
+  "species_tree": [["A", "B"], "C"],
+  "sample_to_species": {"a": "A", "x": "A", "b": "B", "c": "C"},
+  "loci": [
+    {"gene_tree": ["a", "x", "b", "c"], "weight": "3/2"},
+    {"gene_tree": [["a", "c"], "b", "x"], "weight": "1/2"}
+  ]
+}

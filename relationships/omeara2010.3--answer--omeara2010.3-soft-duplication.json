@@ -1,0 +1,17 @@
+{
+  "id": "omeara2010.3--answer--omeara2010.3-soft-duplication",
+  "question_id": "omeara2010.3",
+  "answer_id": "answer--omeara2010.3-soft-duplication",
+  "type": "resolution",
+  "scope": "Computes the nonparametric gene tree parsimony conflict component on arbitrary rooted soft-polytomy gene trees, fixed sample assignments and rooted binary candidate species trees. Its minimum over binary refinements recovers the original strong-duplication score on bifurcating input, with executable score and witness. The separate within-species triplet calibration and native search integration are outside the scorer.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

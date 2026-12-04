@@ -1,0 +1,16 @@
+{
+  "challenge_module": "StrongDuplications.Challenge",
+  "solution_module": "StrongDuplications.Solution",
+  "theorem_names": [
+    "StrongDuplicationsChallenge.brownie_equivalence",
+    "StrongDuplicationsChallenge.local_spectrum",
+    "StrongDuplicationsChallenge.locus_spectrum"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

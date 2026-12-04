@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: Exact strong-duplication scores for unresolved gene trees
+  description: A path formula and exact score intervals for the Brownie conflict objective.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - 92D15
+sources:
+- title: Exact strong-duplication scores for unresolved gene trees
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Mathematical proofs, score implementation and independent refinement checks.
+- title: New heuristic methods for joint species delimitation and species tree inference
+  authors:
+  - Brian C. O'Meara
+  type: peer-reviewed
+  location: Systematic Biology 59, 59–73, Discussion p. 68
+  relationship: background
+  author_endorsement: not-contacted
+- title: Efficient Non-Binary Gene Tree Resolution with Weighted Reconciliation Cost
+  authors:
+  - Manuel Lafond
+  - Emmanuel Noutahi
+  - Nadia El-Mabrouk
+  type: peer-reviewed
+  location: CPM 2016 14:1–14:12, Definition 1 and Theorem 8
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Three unfinished theorem statements. Lean compilation and Comparator are deferred.
+  sorry_count: 3
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, mathematical proofs, literal refinement checks, and draft Lean.
+fidelity:
+  divergences: Species nodes are binary addresses and gene leaves store their assigned species. The formal draft states the marking and score-spectrum theorems. The virtual-tree implementation and runtime are documented in the paper.
+review:
+  status: unreviewed
+theorems:
+- id: brownie_equivalence
+  lean: StrongDuplicationsChallenge.brownie_equivalence
+- id: local_spectrum
+  lean: StrongDuplicationsChallenge.local_spectrum
+- id: locus_spectrum
+  lean: StrongDuplicationsChallenge.locus_spectrum

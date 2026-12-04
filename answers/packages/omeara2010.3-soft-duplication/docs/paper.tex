@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact strong-duplication scores for unresolved gene trees}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact evaluator of Brownie's gene-tree-parsimony conflict score when the rooted locus trees may have polytomies. For each unresolved node, replace its child clades by markers at their species-tree LCA images. Keep internal-species multiplicities and count each represented terminal species once. The minimum number of newly charged duplications is the maximum retained marker count along one species-tree root-to-tip path minus one. This yields a fast scorer and a minimizing binary refinement. A second formula gives the maximum, and every intermediate integer score is attainable at a locus. For binary input the score agrees with Brownie's ancestral duplication marking rule.
+\end{abstract}
+
+\section{The Brownie score and soft polytomies}
+O'Meara's nonparametric method combines a gene-tree-parsimony conflict score with a within-species structure score. The Discussion asks for a conflict calculation that accepts unresolved gene trees \cite[p.~68]{omeara}. The implemented conflict score, \texttt{GetGTPScoreNew}, applies the LCA duplication rule and counts only the strongly marked events \cite{brownie,sanderson,zmasek}. We treat a rooted polytomy as uncertainty about a binary refinement. A candidate rooted binary species tree $S$ and the assignment from gene samples to its species leaves are fixed during one score evaluation. Different samples may have the same species. A locus may omit species or samples that are observed at other loci.
+
+For a binary gene tree let $M(u)$ be the species-tree LCA of species in the descendant leaves of gene vertex $u$. At an internal gene vertex $u$ with children $u_1,u_2$, there is an LCA duplication if $M(u)$ equals $M(u_1)$ or $M(u_2)$. Brownie's marking rule initializes a sample as unmarked, then marks a gene vertex when either child is marked or the vertex is a speciation, namely an LCA join with two strict children. It charges one for a duplication with at least one marked child.
+
+\begin{lemma}[The mark and the terminal species]\label{lem:mark}
+On a binary gene tree a vertex is marked exactly when its descendant leaves represent at least two species. In particular Brownie charges exactly the LCA duplications whose image is an internal species node.
+\end{lemma}
+\begin{proof}
+A sample is unmarked and represents one species. If one of the two children represents two or more species, the parent inherits the mark and represents two or more species. Otherwise each child represents one species, and the join is a speciation exactly when those two species differ. This proves the mark invariant by induction. At a duplication with internal image, one child maps to the same internal image and is marked. At a terminal image both children are unmarked.
+\end{proof}
+
+Earlier work resolves polytomies with the ordinary count of duplications and with duplication--loss costs, including weights that depend on the species \cite{gorecki,lafond}. In the linked-species framework of Lafond, Noutahi and El-Mabrouk, taking zero losses and zero terminal duplication prices isolates the relevant scoring idea. Their DP optimizes over reconciled forests. We derive the closed formula directly for the strong, fixed-LCA score in Brownie. The ordinary duplication optimum can give the wrong strong score. For a four-way gene star with two samples in each of two species, the ordinary optimum is one, using two cross-species pairings followed by one ancestral duplication. A refinement first grouping samples of the same species has two terminal duplications and strong score zero.
+
+\section{Minimum and maximum for one polytomy}
+At an internal gene node $u$ with $d_u\ge2$ children, give each child a distinct marker placed at its image under $M$. These include images at internal species nodes for clades that already contain multiple species. A local resolution consists of a binary tree on those markers. In every such tree an intermediate root maps to the LCA of its own marked vertices, and its score follows Lemma~\ref{lem:mark}. Denote by $t_u$ the LCA of all the markers and by $m_u(s)$ their number at $s$. Set
+\[
+ \widehat m_u(s)=
+ \begin{cases}
+   m_u(s), &s\text{ internal in }S,\\
+   \mathbf 1\{m_u(s)>0\}, &s\text{ terminal in }S .
+ \end{cases}
+\]
+
+\begin{theorem}[Minimum from a species path]\label{thm:minimum}
+The minimum local strong-duplication score is
+\[
+  \max_{P}\ \sum_{s\in P}\widehat m_u(s)\ -1 ,
+\]
+where $P$ ranges over root-to-tip paths in $S$. A minimizing resolution can be constructed by pairing subtrees from different child branches, then resolving the remaining forest at the top.
+\end{theorem}
+\begin{proof}
+First replace multiple markers at any one terminal species by a single marker. Restricting a resolution to the retained marker leaves and suppressing unary vertices cannot increase its score. Each retained join was present in the original resolution. An original speciation of which both sides remain still uses different branches of its original species node, so stays a speciation. An originally terminal join stays terminal. Conversely, insert the deleted markers together with the retained marker of that terminal species in a local binary clade. This operation costs zero and preserves all older images and charges. Thus the reduction preserves the optimum and can be inverted on a witness.
+
+For a lower bound, choose a path $P$ with $k$ retained markers. Restrict the candidate resolution to those markers. Their child images at each join are ancestors of path markers and therefore lie on $P$. They are comparable, so the join is a duplication. There is at most one marker at the tip on $P$, so none of these $k-1$ joins maps to a terminal species. By the restriction argument they lower-bound the strong score of the original candidate.
+
+For the upper bound, use a bottom-up forest. At each species node $s$, greedily pair disjoint roots from its two child branches. Each pair yields a speciation at $s$ with no charge. Unmatched roots and markers directly at $s$ also continue upward. If the child forest sizes are $L,R$, the resulting size is $widehat m_u(s)+\max(L,R)$. At a leaf the size is $widehat m_u(s)$. Thus the final forest size is the maximum path sum, and joining it costs at most one per new binary join. The upper and lower bounds coincide.
+\end{proof}
+
+\begin{theorem}[Maximum and attainable scores]\label{thm:maximum}
+If $t_u$ is terminal, the maximum is zero. If $t_u$ is internal and $m_u(t_u)>0$, the maximum is $d_u-1$. If $t_u$ is internal and $m_u(t_u)=0$, the maximum is $d_u-2$. In every case all integers from the minimum to the maximum are attained.
+\end{theorem}
+\begin{proof}
+If $t_u$ is terminal all joins are uncharged. Otherwise start with a marker mapped to $t_u$, when present, and successively join each other marker to its current clade. Every new join charges one. When no such marker is present, any resolution must first create the image $t_u$ by a speciation using the two different branches of $t_u$. Start with such a pair, then join each remaining marker to its clade. This attains $d_u-2$, and the required first speciation gives the upper bound.
+
+To prove no gaps, the rooted binary resolutions on the fixed marker labels are connected by rotations and swaps of the children. For instance, rotations lift any chosen leaf to be a child of the root. Repeating on the remaining subtree constructs a prescribed labelled caterpillar. One rotation changes just two charges in the local score. If both charges on one side are zero and the common top image is terminal, both sides have zero total. If the common top image is internal, the zero-cost top join is a speciation. The two subtrees joined by its lower join come from one strict species branch of the top image and the third subtree from the other. In the alternative pairing the new lower join crosses these branches and is also a speciation. The two charges therefore cannot change between total zero and total two in one step. Integer scores along a rotation path from a minimizer to a maximizer visit every intermediate integer.
+\end{proof}
+
+\section{Locus score, complexity and interface}
+Resolving any internal vertex of the original gene tree preserves the species images of the original child clades. Each binary refinement decomposes into one local resolution at every original internal vertex and its score is their sum. Conversely any collection of local resolutions glues to a global refinement. It follows that the minimum and maximum locus scores are the sums of the local minima and maxima, and every intermediate integer locus score is attained. For a collection of independent input loci, nonnegative locus weights multiply each endpoint before summation. On a fully binary locus there is a single resolution and the score is the one of Lemma~\ref{lem:mark}.
+
+After species-tree LCA preprocessing each gene postorder step obtains the image of its clade by folding over the child images. For a polytomy, sort the distinct child images by species preorder and add the LCAs of successive images. These vertices contain every branching point joining two or more marked child branches. To see this, take consecutive occupied child branches at a branching point and choose the last marked vertex in the first followed by the first marked vertex in the second. Their LCA is the branching point. Together with the marked vertices they give a virtual species tree on at most $2d_u-1$ vertices. Skipped unmarked vertices have at most one marked descendant branch and change neither the path bound nor the forest operations. An ancestor stack builds this virtual tree. Pairing and reusing the unmatched child forest takes linear time in the number of markers and actual joins.
+
+For a species tree with $s$ nodes and one locus with $g$ nodes, binary lifting costs $O(s\log(2s))$ preprocessing. The total refinement and endpoint computation for the locus takes $O(g\log(2s)+\sum_{u} d_u\log(2d_u))$ operations. The implementation uses only LCA and ancestry queries, integer counts, exact rational locus weights, and a binary witness refinement with the original sample labels and clades. It computes the conflict component for any fixed delimitation and candidate species tree, covering the score calculation requested by the catalogue question. The within-species triplet calibration and native Brownie search integration are separate from this scorer.
+
+\section{Verification}
+The standalone checker constructs literal binary refinements of every small tested multifurcating tree. An independent score simulates the original Sanderson marking rule with species descendant sets. It checks the complete set of attainable integer scores, and replays the supplied minimizing witnesses and the weighted command-line interface.
+
+\begin{thebibliography}{9}
+\bibitem{omeara} B. C. O'Meara. New heuristic methods for joint species delimitation and species tree inference. \emph{Systematic Biology} 59 (2010), 59--73. \href{https://doi.org/10.1093/sysbio/syp077}{doi:10.1093/sysbio/SYP077}.
+\bibitem{brownie} B. C. O'Meara. Brownie source, \texttt{GetGTPScoreNew}. \href{https://github.com/bomeara/brownie/blob/3b1f060492da05b7d5d78086268b744b5bc56287/brownie.cpp#L12510}{Revision 3b1f060492da05b7}.
+\bibitem{sanderson} M. J. Sanderson and M. M. McMahon. Inferring angiosperm phylogeny from EST data with widespread gene duplication. \emph{BMC Evolutionary Biology} 7 (2007), S3. \href{https://doi.org/10.1186/1471-2148-7-S1-S3}{doi:10.1186/1471-2148-7-S1-S3}.
+\bibitem{zmasek} C. M. Zmasek and S. R. Eddy. A simple algorithm to infer gene duplication and speciation events on a gene tree. \emph{Bioinformatics} 17 (2001), 821--828. \href{https://doi.org/10.1093/bioinformatics/17.9.821}{doi:10.1093/bioinformatics/17.9.821}.
+\bibitem{gorecki} P. G\'orecki and O. Eulenstein. Refining discordant gene trees. \emph{BMC Bioinformatics} 15 (2014), S3. \href{https://doi.org/10.1186/1471-2105-15-S13-S3}{doi:10.1186/1471-2105-15-S13-S3}.
+\bibitem{lafond} M. Lafond, E. Noutahi and N. El-Mabrouk. Efficient non-binary gene tree resolution with weighted reconciliation cost. \emph{CPM 2016}, 14:1--14:12. \href{https://doi.org/10.4230/LIPIcs.CPM.2016.14}{doi:10.4230/LIPIcs.CPM.2016.14}, Definition 1 and Theorem 8.
+\end{thebibliography}
+\end{document}
