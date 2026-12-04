@@ -9,6 +9,7 @@
   "statement": "Extend the analysis to many alleles sampled from each population.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft derives exact exponents for GLASS, profiled Maximum Tree, matched known-time likelihood, collapsed-topology voting, SC and STEAC for any fixed equal positive number of samples per species. Known-time likelihood strictly improves on GLASS when at least two alleles are sampled. Direct full-multi-allele STAR and MDC are still open here.",
   "credits": [
     {
       "contributor": "vltanh",

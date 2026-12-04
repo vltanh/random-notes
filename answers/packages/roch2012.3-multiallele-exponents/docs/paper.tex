@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Multiple-allele error exponents for three species}
+\author{The-Anh Vu-Le (research direction) and OpenAI Codex (analysis and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Roch's three-taxon calculation to multilocus genealogies with
+several alleles per species. An internal-branch survival probability gives
+the exact GLASS exponent. When both species divergence times are known,
+the lineages surviving along that branch also carry topology information:
+the optimal likelihood test has a strictly larger exponent as soon as
+at least two alleles are sampled from every species. Three finite
+coalescent calculations give the exponents for collapsed-topology voting,
+mean shallowest coalescence, and mean pairwise coalescence.
+\end{abstract}
+
+\section{Model and prior results}
+
+Roch~\cite[\S\S2--4]{roch} assumes a species clock, exactly observed
+rooted gene genealogies in coalescent time, constant equal population
+sizes and independent loci. His analysis uses one allele per species
+and his discussion on p.~303 asks to allow multiple alleles. We keep
+these assumptions and sample a fixed \(k\ge1\) concurrent tips from each
+of \(A,B,C\) at every locus. Every pair of lineages in the same species
+population has merger rate one. The true sister pair is \(AB\), the
+sister divergence is at \(a\ge0\), and the root is at \(b=a+t\),
+where \(t>0\). Absolute times play no role in the summaries. We
+explicitly supply \(a,b\) when comparing likelihoods among three
+topologies at those same times. Write
+\[
+  \alpha = -\lim_{L\to\infty}L^{-1}\log\Prb(\mathrm{error})
+\]
+whenever the limit exists. Random tie breaking is uniform.
+
+Takahata~\cite[Eq.~(14), pp.~960--961]{takahata} calculates the
+chance of a first interspecific merger before \(b\). In his notation
+the probability called consistency is the early-merger probability.
+Jewett and Rosenberg~\cite[\S2.2, Eqs.~(6), (10)]{iglass}
+give a waiting-time law for two focal species with multiple lineages.
+Mossel and Roch~\cite[Propositions 2--4]{glass} prove a general
+GLASS bound and establish saturation with the number of alleles.
+Rosenberg~\cite[\S\S2.1, 3.1--3.2]{rosenberg} computes one-locus
+collapsed-topology probabilities, which include first interspecific
+mergers above the species root. We derive the exact many-locus
+exponents from these types of quantities and compute the likelihood
+information in internal-branch survival. Helmkamp et
+al.~\cite[\S\S2--3]{helmkamp} distinguish the multilocus mean of
+locus minima (SD, corresponding to SC) and the multilocus mean of
+locus averages (STEAC). Liu, Yu, and Pearl~\cite[\S2]{mt} treat
+the likelihood that profiles over the divergence times, yielding
+Maximum Tree under equal population sizes.
+
+\section{Lineage counts and GLASS}
+
+Let \(Q\) be the law where the three colors coalesce independently
+until \(b\) and then use one common root population. A color denotes
+a sampled species. Under \(Q\), let \(N_i(u)\) be its lineage count
+at time \(u<b\). Initialize these independent pure-death chains at
+\(k\); a count \(i\) drops to \(i-1\) at rate \(\binom i2\).
+For a possible sister pair \(ij\), define
+\[
+ I_{ij}=\int_a^b N_i(u)N_j(u)\,du,\qquad
+ W_{ij}=e^{-I_{ij}},\qquad p=\E_Q W_{AB}.
+\]
+On the event of no cross-color merger before \(b\), every observed
+block is still pure up to \(b\). Relative to the same trajectory
+under \(Q\), joining the sister populations at \(a\) adds the competing
+rate \(N_i(u)N_j(u)\) at every time in \([a,b)\). Each permitted
+within-color merger retains its original rate. The post-root
+conditional law also agrees. The true likelihood restricted to this
+event therefore has density \(W_{ij}\) with respect to \(Q\), by
+multiplying exponential no-merger probabilities over the observed
+waiting intervals. Every remaining observation contains a cross-color
+merger younger than \(b\). Its first such merger identifies the sister
+pair and has positive density only under that topology among the
+matched hypotheses. In particular, \(p\) equals one minus the early
+probability in Takahata's Eq.~(14).
+
+\begin{theorem}[GLASS and profiled Maximum Tree]
+On three species, for every \(L\ge1\),
+\[
+   \frac{2}{\binom{3k}{2}}p^L
+       \ \,\le\,\, \Prb(\mathrm{GLASS\ error})\,\,\le\,\,p^L .
+\]
+The GLASS exponent is \(-\log p\). The equal-population likelihood
+that profiles both divergence times selects the same topology and
+has the same exponent.
+\end{theorem}
+\begin{proof}
+GLASS selects the pair with the youngest interspecific merger
+among all loci. Any early merger is sufficient for success. The
+no-early event across all loci has probability \(p^L\). Conditional
+on that event and the lineage counts at \(b\), the first root event
+across the loci merges a discordant pair with probability at least
+\(2L/(L\binom{3k}{2})\). Each locus offers at least one \(AC\)
+and one \(BC\) event. On that subevent the GLASS decision is wrong.
+This also proves the GLASS formula for unequal fixed positive sample
+sizes, with \(3k\) replaced by their sum and \(p\) evaluated for the
+particular sister pair.
+
+For profiling, let \(d_1<d_2\) be the two smallest of the three
+pooled pairwise minimum times, counting a tie for the second value.
+The minimum pair is almost surely unique since the first interspecific
+merger combines two pure blocks. Its topology allows sister
+divergence \(d_1\) and root \(d_2\), with boundary likelihood understood
+as a limit. Any other topology requires root time at most \(d_1\).
+All samples have identical within-population rates, so the density
+of a feasible labelled genealogy is proportional to the exponential
+of minus the integrated number of eligible lineage pairs. Event
+rate factors are common. The GLASS solution keeps all populations
+separate until \(d_1\), so incurs weakly less hazard before \(d_1\)
+than any competing feasible choice. On \((d_1,d_2)\) it keeps
+two populations while any competing choice has one. Each locus
+contains ancestral material from both populations, giving strict
+hazard savings. Feasibility at an endpoint follows by approaching
+the displayed times from below. This is the three-species form of
+the Maximum Tree equivalence.
+\end{proof}
+
+For computation set \(\lambda_i=\binom i2\). For a potential
+\(V(n)\) on the count triples let
+\[
+  (D_V f)(n)=\sum_i\lambda_{n_i}\bigl(f(n-e_i)-f(n)\bigr)-V(n)f(n)
+\]
+with the zero-rate terms omitted. Then
+\[
+ p=\bigl[e^{aD_0}e^{tD_{n_A n_B}}\mathbf 1\bigr](k,k,k).
+\]
+Since \(C\) does not occur in the potential, this calculation needs
+only \(k^2\) states. The transition matrix can be applied by finite
+matrix exponentiation with certified series truncation. A sparse
+matrix-vector multiplication takes \(O(k^2)\) arithmetic operations.
+
+\section{Optimal use of multiple alleles at fixed times}
+
+\begin{theorem}[Matched known times]
+Set \(\rho=\E_Q\sqrt{W_{AB}W_{AC}}\).
+For the three alternative topologies with common known \(a,b,k\),
+equal-prior maximum likelihood is minimax and its error exponent is
+\[
+ \alpha_{\mathrm{known}}=-\log \rho,\qquad
+ \rho=\left[e^{aD_0}e^{tD_{n_A(n_B+n_C)/2}}\mathbf 1\right](k,k,k).
+\]
+If \(k=1\), both the GLASS and optimal exponents are \(t\).
+If \(k\ge2\), then \(-\log\rho> -\log p\).
+\end{theorem}
+\begin{proof}
+If any locus has an early merger its color pair determines the
+answer. Otherwise choose the topology with the smallest sum of
+observed exposures \(I_{ij}\). The three-topology likelihood rule is
+symmetric under relabeling with uniform ties, so its three risks
+are equal. Its Bayes optimality for the uniform prior implies
+minimax optimality.
+
+On one locus, use a dominating measure formed from \(Q\) and the
+three disjoint early sectors. Let \(f_i\) be the likelihood density
+under topology \(i\), and \(f_i^{(L)}\) its product. If \(i,j\) are
+different topologies, the overlap of their product densities is
+supported on the sector with no early mergers at every locus. On
+that sector,
+\[
+ \int\min(f_i^{(L)}, f_j^{(L)})
+   = \rho^L\E_{R^{\otimes L}}
+      \exp\left(-\frac12\left|\sum_{\ell=1}^L
+       \log(W_i/W_j)_\ell\right|\right),
+ \qquad
+ \frac{dR}{dQ}=\frac{\sqrt{W_iW_j}}{\rho}.
+\]
+The symmetry swapping the two hypotheses makes each logarithm
+mean zero under \(R\). It is bounded in absolute value by
+\((k^2-1)t\). Chebyshev's inequality puts the sum in
+\([-L^{2/3},L^{2/3}]\) with probability tending to one. Thus the
+factor multiplying \(\rho^L\) has exponential rate zero, yielding
+the symmetric Chernoff exponent~\cite{chernoff}. Pointwise,
+\(\sum_i f_i^{(L)}-\max_i f_i^{(L)}\) is at least any pairwise
+minimum and at most the sum of all three pairwise minima. Integration
+and division by three give the asserted Bayes exponent.
+
+The semigroup formula follows from the same waiting-rate
+calculation with a half-sum of the two killing rates. With one
+sample each, \(W_i=e^{-t}\) surely. With at least two, take an event
+where \(A,C\) retain all their lineages until \(b\), and \(B\)
+has a merger during the first half of \((a,b)\). All such choices
+have positive probability for finite \(a,b\), even when \(a=0\).
+Hence \(W_{AB}\ne W_{AC}\) on a set of positive probability.
+Symmetry and strict Cauchy--Schwarz give \(\rho<p\).
+\end{proof}
+
+The known-time exponent has a count calculation on \(k^3\) states
+and an observation-time algorithm that scans the merge times once
+per locus, maintaining the three pure lineage counts when the
+locus has no early merger. This uses \(O(Lk)\) operations given
+chronologically ordered merges. It also gives a small-\(t\) formula.
+Let \(K\) have the law of a single count at time \(a\). The identity
+\[
+  p-\rho=\tfrac12 \E_Q(\sqrt{W_{AB}}-\sqrt{W_{AC}})^2
+\]
+and bounded convergence imply
+\[
+  \lim_{t\downarrow0}
+  \frac{\alpha_{\mathrm{known}}-\alpha_{\mathrm{GLASS}}}{t^2}
+   = \frac14\E[K^2]\operatorname{Var}(K).
+\]
+Indeed, divide the difference of square roots by \(t\); it tends
+almost surely to \(-N_A(a)(N_B(a)-N_C(a))/2\) and remains bounded.
+Independence gives the coefficient shown. At \(a=0\) this coefficient
+vanishes, while the strict gap holds at each \(t>0\).
+
+\section{Collapsed-topology voting}
+
+Collapse each locus to the topology whose sister pair is the first
+interspecific merger. This is Rosenberg's three-species collapsed
+topology~\cite[\S\S2.1, 3.2]{rosenberg} and recovers the one-allele
+input to \(R^*\), STAR and MDC. These methods can all be applied
+after this collapse. Direct multi-allele STAR and MDC may use
+information beyond it.
+
+Let \(h(n)\) be the probability of first cross-color pair \(AB\)
+from pure root counts \(n\). The first holding event gives
+\[
+ h(n)=\frac{n_A n_B+\sum_i\lambda_{n_i}h(n-e_i)}
+                 {\binom{n_A+n_B+n_C}{2}}.
+\]
+Every recurrence step reduces the total count. Write
+\(r=1-p+\E_Q[W_{AB}h(N(b))]\) for the true sister vote probability.
+This is another calculation of the probability in
+Rosenberg~\cite[\S3.2]{rosenberg}. The unperturbed law \(Q\)
+gives each vote probability \(1/3\). Couple it to the species
+model by adding the pre-root cross clock. That clock changes
+the vote only to \(AB\), and does so with positive probability
+on trajectories that vote differently under \(Q\) since all
+three root counts are positive. Thus \(r>1/3\). Each discordant
+pair has probability \(q=(1-r)/2>0\).
+For a comparison with \(AC\), one locus contributes \(-1,0,1\)
+to the count of \(AC\) minus \(AB\) with probabilities \(r,q,q\).
+The Chernoff moment is minimized by \(s=\tfrac12\log(r/q)\).
+Strict and non-strict count inequalities have the same large
+deviation rate at zero, and the union of the two comparisons
+preserves it. Thus the collapsed-topology vote exponent is
+\[
+   \alpha_{\mathrm{vote}}=-\log\bigl(q+2\sqrt{rq}\bigr).
+\]
+Its one-allele reduction is Roch's Claim 3.2.
+
+\section{Mean pairwise and mean shallowest distances}
+
+Let \(U_{ij}\) be one locus's minimum cross-species coalescence
+time for SC, or the mean of all \(k^2\) cross-species coalescence
+times for STEAC. A finite continuous-time partition process
+computes the moment generating function of \(U_{AB}-U_{AC}\).
+Each state \(\pi\) is a partition of all sampled copies into
+current lineages. In each time phase, allow a pair of blocks to
+merge when both belong to the same population, at rate one.
+Let \(Q_0,Q_1,Q_2\) be the generators for the three phases of the
+true \(AB\mid C\) tree. Define
+\[
+  c_{ij}(\pi)=
+  \begin{cases}
+    \mathbf 1\{\text{no block contains copies of both }i,j\}, &\mathrm{SC},\\
+    1-k^{-2}\sum_{B\in\pi}|B\cap i|\,|B\cap j|, &\mathrm{STEAC}.
+  \end{cases}
+\]
+The coalescence time statistic is the integral of \(c_{ij}\).
+Set \(g=c_{AB}-c_{AC}\). It is zero in the first phase and
+in the final one-block state. For \(|s|<1\) let \(F_s\) be the
+vector given by \(F_s(\{\mathrm{all}\})=1\) and
+\[
+ F_s(\pi)=
+ \frac{\sum_{B<B'\in\pi}F_s(\pi/(B\sim B'))}
+      {\binom{|\pi|}{2}-sg(\pi)}.
+\]
+The unordered sum uses each distinct pair of blocks once.
+With \(\pi_0\) the singleton partition,
+\[
+  M(s)=\E e^{s(U_{AB}-U_{AC})}
+      =\left[e^{aQ_0}e^{t(Q_1+s\operatorname{diag}g)}F_s\right](\pi_0).
+\]
+This follows by integrating the exponential root holding time
+and then summing over the next pair, with a finite Feynman--Kac
+operator on the bounded internal interval. States can be aggregated
+as multisets of color-count vectors. This preserves merge rates
+and rewards. The computation is finite for every sample size.
+The number of states can grow rapidly with \(k\).
+
+For STEAC, projecting to any two fixed sampled copies gives
+expected coalescence time equal to their species divergence plus
+one, hence mean difference \(-t\). For SC consider just the two
+colors at their divergence time \(d\). Until \(d\) the projected
+lineages coalesce in separate populations, and thereafter share
+a population. Couple their two pure-death processes at \(d=a,b\).
+The root waiting time for the smaller surviving counts at \(b\)
+can be coupled to be weakly longer by restricting a common
+Kingman root genealogy on the larger sample at \(a\). Thus the
+distribution of the nonsister minimum dominates that of the sister
+minimum plus \(t\), and the difference has mean at most \(-t\).
+For either statistic the contrast can have either sign. For example,
+require one block of each color at the root with no prior cross
+merger, and then either \(AB\) or \(AC\) first. In the latter case
+the final holding time has coefficient \(+1\) in the contrast
+and an exponential law of rate one. The same reasoning with \(AB\)
+first gives coefficient \(-1\). Thus the moment domain is
+\((-1,1)\). Cram\'er's theorem gives the same rate for strict or
+nonstrict comparisons at zero, and symmetry handles the second
+incorrect pair. The exponent for either method is therefore
+\[
+   \alpha=-\log\min_{0\le s<1}M(s).
+\]
+At \(k=1\), both moments reduce to
+\((3e^{-st}-s^2e^{-t})/[3(1-s^2)]\), the quantity minimized in
+Roch's Claim 3.3.
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+\(k\), \(a=t=0.5\) & GLASS & known-time likelihood & vote & SC & STEAC \\
+\hline
+1 & .500000 & .500000 & .109563 & .077062 & .077062 \\
+2 & .987689 & 1.012347 & .298068 & .160472 & .118879 \\
+3 & 1.357107 & 1.406766 & .463182 & .224854 & .141416
+\end{tabular}
+\end{center}
+The table is numerical. The replay additionally checks one-allele
+reductions, the two-lineage survival formula, two entries of
+Takahata's Table 2 and multiple-allele moment derivatives.
+
+\section{Scope}
+
+The results extend the three-species exact-genealogy comparison to
+any fixed equal positive number of alleles per species. The strict
+likelihood gain uses matched known divergence times. It does not
+imply the same gain for the likelihood that profiles unknown times.
+Direct full-multi-allele STAR and MDC, sequence-estimation noise
+and unequal-population extensions are outside this calculation.
+S\'ebastien Roch posed the question. The accompanying Lean source
+states the results and identifies its unfinished proofs.
+
+\begin{thebibliography}{9}
+\bibitem{roch}
+S. Roch. An analytical comparison of multilocus methods under the
+multispecies coalescent: the three-taxon case.
+\emph{Pacific Symposium on Biocomputing}, pp.~297--306, 2013.
+\url{https://arxiv.org/abs/1207.4074}.
+\bibitem{takahata}
+N. Takahata. Gene genealogy in three related populations:
+consistency probability between gene and population trees.
+\emph{Genetics}, 122(4):957--966, 1989.
+\url{https://doi.org/10.1093/genetics/122.4.957}.
+\bibitem{iglass}
+E. M. Jewett and N. A. Rosenberg. iGLASS: an improvement to the
+GLASS method for estimating species trees from gene trees.
+\emph{Journal of Computational Biology}, 19(3):293--315, 2012.
+\url{https://doi.org/10.1089/cmb.2011.0231}.
+\bibitem{glass}
+E. Mossel and S. Roch. Incomplete lineage sorting: consistent
+phylogeny estimation from multiple loci.
+\emph{IEEE/ACM Transactions on Computational Biology and Bioinformatics},
+7(1):166--171, 2010. \url{https://doi.org/10.1109/TCBB.2008.66}.
+\bibitem{rosenberg}
+N. A. Rosenberg. The probability of topological concordance of gene
+trees and species trees. \emph{Theoretical Population Biology},
+61(2):225--247, 2002. \url{https://doi.org/10.1006/tpbi.2001.1568}.
+\bibitem{helmkamp}
+L. J. Helmkamp, E. M. Jewett, and N. A. Rosenberg. Improvements to
+a class of distance matrix methods for inferring species trees
+from gene trees. \emph{Journal of Computational Biology},
+19(6):632--649, 2012. \url{https://doi.org/10.1089/cmb.2012.0042}.
+\bibitem{mt}
+L. Liu, L. Yu, and D. K. Pearl. Maximum tree: a consistent
+estimator of the species tree. \emph{Journal of Mathematical Biology},
+60:95--106, 2010. \url{https://doi.org/10.1007/s00285-009-0260-0}.
+\bibitem{chernoff}
+H. Chernoff. A measure of asymptotic efficiency for tests of a
+hypothesis based on the sum of observations.
+\emph{Annals of Mathematical Statistics}, 23(4):493--507, 1952.
+\url{https://doi.org/10.1214/aoms/1177729330}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "MultialleleTriples.Challenge",
+  "solution_module": "MultialleleTriples.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "MultialleleTriples.common_density",
+    "MultialleleTriples.count_formulae",
+    "MultialleleTriples.glass_bounds",
+    "MultialleleTriples.glass_profile_exponents",
+    "MultialleleTriples.known_time_minimax",
+    "MultialleleTriples.known_time_exponent",
+    "MultialleleTriples.small_internal_gain",
+    "MultialleleTriples.collapsed_exponent",
+    "MultialleleTriples.moment_semigroup",
+    "MultialleleTriples.mean_exponents"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

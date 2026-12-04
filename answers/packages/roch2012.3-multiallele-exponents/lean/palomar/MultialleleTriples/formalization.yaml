@@ -1,0 +1,141 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Multiple-allele error exponents for three species",
+    "description": "For any fixed equal positive allele count, the GLASS and profiled Maximum Tree exponents equal the negative log of no early sister-species coalescence at one locus. At matched known divergence times, the exact minimax exponent is the negative log of a Hellinger affinity and is strictly greater when at least two alleles are sampled per species. Finite coalescent recursions give the exponents for collapsed voting, shallowest coalescence, and mean pairwise coalescence.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "q-bio.PE",
+      "math.ST"
+    ],
+    "msc2020": [
+      "60F10",
+      "62P10",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Multiple-allele error exponents for three species",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "An analytical comparison of multilocus methods under the multispecies coalescent: the three-taxon case",
+      "authors": [
+        "Sébastien Roch"
+      ],
+      "type": "paper",
+      "id": "arxiv:1207.4074",
+      "location": "Sections 2–4",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Extends the exact-clocklike three-species comparison to GLASS, profiled Maximum Tree, matched known-time likelihood, collapsed-topology voting, SC and STEAC. Direct full-multi-allele STAR and MDC are still open here.",
+    "sorry_count": 10,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source audit, count and partition semigroup replay."
+      }
+    ],
+    "notes": "Sébastien Roch posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance in research, checking, and drafting."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Ten proof bodies, Lean compilation, and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "The Lean draft covers the ranked timed genealogy likelihood, count semigroups, error bounds, matched minimax theorem, and summary exponents. The paper also gives the unequal-count extension of the GLASS bound and a root count recurrence for the vote success probability. All ten declaration proof bodies are unfinished."
+  },
+  "alignment": {
+    "namespace": "MultialleleTriples",
+    "statements": [
+      {
+        "source": "Section 2, restricted genealogy density",
+        "lean": "MultialleleTriples.common_density",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Sections 2–3, finite count semigroups",
+        "lean": "MultialleleTriples.count_formulae",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, finite GLASS sandwich",
+        "lean": "MultialleleTriples.glass_bounds",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, GLASS and profiled Maximum Tree exponents",
+        "lean": "MultialleleTriples.glass_profile_exponents",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, exact matched-family minimax risk",
+        "lean": "MultialleleTriples.known_time_minimax",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, known-time exponent and strict improvement",
+        "lean": "MultialleleTriples.known_time_exponent",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, quadratic expansion of the exponent gain",
+        "lean": "MultialleleTriples.small_internal_gain",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 4, collapsed-topology vote exponent",
+        "lean": "MultialleleTriples.collapsed_exponent",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 5, partition generator and root recurrence",
+        "lean": "MultialleleTriples.moment_semigroup",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 5, shallowest and mean coalescence exponents",
+        "lean": "MultialleleTriples.mean_exponents",
+        "module": "MultialleleTriples.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

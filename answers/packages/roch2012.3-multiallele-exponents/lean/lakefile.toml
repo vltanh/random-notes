@@ -1,0 +1,25 @@
+name = "MultialleleTriples"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["MultialleleTriples", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "MultialleleTriples"
+globs = ["MultialleleTriples.+"]
+
+# Last: Lake gives a module to the last library whose patterns match it, and MultialleleTriples.+
+# also matches the Challenge and the Solution.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["MultialleleTriples.Challenge", "MultialleleTriples.Solution"]

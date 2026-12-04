@@ -1,0 +1,17 @@
+{
+  "id": "roch2012.3--answer--roch2012.3-multiallele-exponents",
+  "question_id": "roch2012.3",
+  "answer_id": "answer--roch2012.3-multiallele-exponents",
+  "type": "partial_answer",
+  "scope": "Extends the exact-clocklike three-species comparison to GLASS, profiled Maximum Tree, matched known-time likelihood, collapsed-topology voting, SC and STEAC. Direct full-multi-allele STAR and MDC are still open here.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

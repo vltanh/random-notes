@@ -1,0 +1,64 @@
+{
+  "id": "answer--roch2012.3-multiallele-exponents",
+  "title": "Multiple-allele error exponents for three species",
+  "statement": "For any fixed equal positive allele count, the GLASS and profiled Maximum Tree exponents equal the negative log of no early sister-species coalescence at one locus. At matched known divergence times, the exact minimax exponent is the negative log of a Hellinger affinity and is strictly greater when at least two alleles are sampled per species. Finite coalescent recursions give the exponents for collapsed voting, shallowest coalescence, and mean pairwise coalescence.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/roch2012.3-multiallele-exponents",
+  "sources": [
+    {
+      "paper": "roch2012",
+      "location": "Sections 2–4, Claims 3.1–3.3 and p. 303",
+      "shows": "Defines the exact single-allele comparison and asks for sampling many alleles."
+    },
+    {
+      "paper": "takahata1989",
+      "location": "Equation (14), pp. 960–961 and Table 2",
+      "shows": "Computes the early-merger probability whose complement yields the GLASS exponent."
+    },
+    {
+      "paper": "glass",
+      "location": "Propositions 2–4",
+      "shows": "Proves consistency, a general exponential upper bound, and saturation in allele count."
+    },
+    {
+      "paper": "iglass",
+      "location": "Section 2.2, Equations (6) and (10)",
+      "shows": "Derives the first interspecific coalescence waiting-time law."
+    },
+    {
+      "paper": "rosenberg2002",
+      "location": "Sections 2.1 and 3.1–3.2",
+      "shows": "Computes the three-species collapsed-gene-tree probabilities for more than one copy."
+    },
+    {
+      "paper": "helmkamp2012",
+      "location": "Sections 2–3",
+      "shows": "Distinguishes per-locus minima and per-locus average statistics and derives bias corrections."
+    },
+    {
+      "citation": {
+        "title": "Maximum tree: a consistent estimator of the species tree",
+        "authors": "Liang Liu, Lili Yu, Dennis K. Pearl",
+        "year": 2010,
+        "venue": "Journal of Mathematical Biology 60, 95–106",
+        "url": "https://doi.org/10.1007/s00285-009-0260-0"
+      },
+      "location": "Section 2, construction and likelihood interpretation",
+      "shows": "Derives the Maximum Tree likelihood equivalence under equal population sizes."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Sébastien Roch posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance in research, checking, and drafting.",
+  "dependencies": [],
+  "references": []
+}
