@@ -1,0 +1,153 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A finite-sequence threshold for GLASS and its comparison with likelihood",
+    "description": "For clocklike three-species Jukes–Cantor alignments, the GLASS threshold is at (log L − log log L)/I_b + O(1) sites per locus, with explicit Poisson window topology risk. Matched-family integrated species likelihood has a positive exact computable exponent at any fixed locus length that tends to the exact-gene exponent. Profiled likelihood also has a fixed-length exponential error bound when divergence ages and mutation rates are unknown.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "q-bio.PE",
+      "math.ST"
+    ],
+    "msc2020": [
+      "60F10",
+      "62P10",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A finite-sequence threshold for GLASS and its comparison with likelihood",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "An analytical comparison of multilocus methods under the multispecies coalescent: the three-taxon case",
+      "authors": [
+        "Sébastien Roch"
+      ],
+      "type": "paper",
+      "id": "arxiv:1207.4074",
+      "location": "Sections 2–4",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Compares pairwise-distance GLASS and clock UPGMA followed by GLASS with genuine integrated sequence likelihood in the three-species JC model. The exact profiled exponent and other gene tree estimators remain open here.",
+    "sorry_count": 12,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source comparison, independent JC probabilities, exact finite histogram and critical-window replay."
+      }
+    ],
+    "notes": "Sébastien Roch posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance in research, checking, and drafting."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Twelve proof bodies, Lean compilation, and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean uses site equality patterns rather than raw letters. The paper proves sufficiency and discusses monotone JC corrections beyond the stated Hamming UPGMA rule. The twelve declaration proofs are unfinished."
+  },
+  "alignment": {
+    "namespace": "FiniteSiteTriples",
+    "statements": [
+      {
+        "source": "Section 2, finite one-pair match probability",
+        "lean": "FiniteSiteTriples.pair_match_formula",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, Laplace endpoint asymptotic",
+        "lean": "FiniteSiteTriples.pair_match_asymptotic",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 1, lower-tail large deviation",
+        "lean": "FiniteSiteTriples.mismatch_rate",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1 proof, finite zero-tie risk approximation",
+        "lean": "FiniteSiteTriples.finite_zero_risk",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, finite-intensity GLASS window and consistency",
+        "lean": "FiniteSiteTriples.glass_finite_window",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, all-zero collapse at infinite intensity",
+        "lean": "FiniteSiteTriples.glass_above_intensity",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, bivariate Poisson wrong-pair counts",
+        "lean": "FiniteSiteTriples.zero_counts_poisson",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, finite-length information and exact-gene limit",
+        "lean": "FiniteSiteTriples.likelihood_information",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, minimax property for matched hypotheses",
+        "lean": "FiniteSiteTriples.likelihood_minimax",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, exact likelihood error exponent and finite bound",
+        "lean": "FiniteSiteTriples.likelihood_exponent",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 3, exponential profiled likelihood bound",
+        "lean": "FiniteSiteTriples.profiled_exponential_bound",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 4, analytic early and late genealogy integrals",
+        "lean": "FiniteSiteTriples.monomial_integrals",
+        "module": "FiniteSiteTriples.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

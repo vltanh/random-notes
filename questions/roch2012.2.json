@@ -9,7 +9,7 @@
   "statement": "Under appropriate modeling of sequence data, where ML is not equivalent to GLASS/MT, compare the sensitivity of these methods to gene tree estimation error.",
   "kind": "theoretical",
   "related_questions": [],
-  "known": "Downward errors in estimated gene divergence times can be especially damaging to GLASS/Maximum Tree. Multilocus distance averaging has finite-sequence guarantees under a sequence model. The direct sensitivity comparison with nonequivalent species-tree maximum likelihood remains open here.",
+  "known": "For a clocklike JC three-species model, a draft gives a sharp finite-site GLASS threshold with an explicit Poisson window, a positive exact matched-family sequence-likelihood exponent, and a positive exponential bound for profiled sequence likelihood. The exact profiled exponent and other gene tree estimators remain open.",
   "credits": [
     {
       "contributor": "vltanh",

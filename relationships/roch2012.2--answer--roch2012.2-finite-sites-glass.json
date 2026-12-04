@@ -1,0 +1,17 @@
+{
+  "id": "roch2012.2--answer--roch2012.2-finite-sites-glass",
+  "question_id": "roch2012.2",
+  "answer_id": "answer--roch2012.2-finite-sites-glass",
+  "type": "partial_answer",
+  "scope": "Compares pairwise-distance GLASS and clock UPGMA followed by GLASS with genuine integrated sequence likelihood in the three-species JC model. The exact profiled exponent and other gene tree estimators remain open here.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

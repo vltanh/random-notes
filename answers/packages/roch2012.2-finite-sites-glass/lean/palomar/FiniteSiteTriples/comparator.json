@@ -1,0 +1,25 @@
+{
+  "challenge_module": "FiniteSiteTriples.Challenge",
+  "solution_module": "FiniteSiteTriples.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "FiniteSiteTriples.pair_match_formula",
+    "FiniteSiteTriples.pair_match_asymptotic",
+    "FiniteSiteTriples.mismatch_rate",
+    "FiniteSiteTriples.finite_zero_risk",
+    "FiniteSiteTriples.glass_finite_window",
+    "FiniteSiteTriples.glass_above_intensity",
+    "FiniteSiteTriples.zero_counts_poisson",
+    "FiniteSiteTriples.likelihood_information",
+    "FiniteSiteTriples.likelihood_minimax",
+    "FiniteSiteTriples.likelihood_exponent",
+    "FiniteSiteTriples.profiled_exponential_bound",
+    "FiniteSiteTriples.monomial_integrals"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

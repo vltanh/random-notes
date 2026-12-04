@@ -1,0 +1,78 @@
+{
+  "id": "answer--roch2012.2-finite-sites-glass",
+  "title": "A finite-sequence threshold for GLASS and its comparison with likelihood",
+  "statement": "For clocklike three-species Jukes–Cantor alignments, the GLASS threshold is at (log L − log log L)/I_b + O(1) sites per locus, with explicit Poisson window topology risk. Matched-family integrated species likelihood has a positive exact computable exponent at any fixed locus length that tends to the exact-gene exponent. Profiled likelihood also has a fixed-length exponential error bound when divergence ages and mutation rates are unknown.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/roch2012.2-finite-sites-glass",
+  "sources": [
+    {
+      "paper": "roch2012",
+      "location": "Sections 2–4, especially p. 303",
+      "shows": "Poses the direct sequence-estimation sensitivity comparison."
+    },
+    {
+      "paper": "helmkamp2012",
+      "location": "Section 4",
+      "shows": "Describes zero estimates from alignments without differences."
+    },
+    {
+      "paper": "degiorgio2016",
+      "location": "Section 5.2 and Figure 4A",
+      "shows": "Observes the zero-branch collapse of GLASS on finite JC alignments via simulations."
+    },
+    {
+      "paper": "metal",
+      "location": "Theorems 3–4",
+      "shows": "Gives sequence-based species reconstruction and error bounds using distance averages."
+    },
+    {
+      "citation": {
+        "title": "Robustness to divergence time underestimation when inferring species trees from estimated gene trees",
+        "authors": "Michael DeGiorgio, James H. Degnan",
+        "year": 2014,
+        "venue": "Systematic Biology 63(1), 66–82",
+        "url": "https://doi.org/10.1093/sysbio/syt059"
+      },
+      "location": "Abstract and simulation results",
+      "shows": "Examines sensitivity of minimum-time inference to downward gene-time errors."
+    },
+    {
+      "citation": {
+        "title": "Distance-based species tree estimation under the coalescent: Information-theoretic trade-off between number of loci and sequence length",
+        "authors": "Elchanan Mossel, Sébastien Roch",
+        "year": 2017,
+        "venue": "Annals of Applied Probability 27(5)",
+        "url": "https://doi.org/10.1214/16-AAP1273"
+      },
+      "location": "Theorems 1–2",
+      "shows": "Studies statistical tradeoffs for sequence-based inference near short species branches."
+    },
+    {
+      "citation": {
+        "title": "Complexity of the simplest species tree problem",
+        "authors": "Tianqi Zhu, Ziheng Yang",
+        "year": 2021,
+        "venue": "Molecular Biology and Evolution 38(9), 3993–4009",
+        "url": "https://doi.org/10.1093/molbev/msab009"
+      },
+      "location": "Equations (3)–(5), (11)–(12)",
+      "shows": "Integrates site-pattern likelihood over the coalescent and compares the finite-sample properties of full likelihood and other estimators."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Sébastien Roch posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance in research, checking, and drafting.",
+  "dependencies": [],
+  "references": [
+    "answers/packages/helmkamp2012.3-mutation-collapse-design"
+  ]
+}

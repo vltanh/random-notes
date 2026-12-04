@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{A finite-sequence threshold for GLASS and its comparison with likelihood}
+\author{The-Anh Vu-Le (research direction) and OpenAI Codex (analysis and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three clocklike species, we compare a GLASS minimum of pairwise
+sequence distances with species likelihood that integrates over each
+locus's genealogy. GLASS has a sharp locus-length threshold. At
+\(L\) loci the critical length is
+\((\log L-\log\log L)/I_b+O(1)\), where \(I_b\) is the negative
+logarithm of the probability that a pair of sequences matches at a
+single site conditional on coalescence at the species root. The
+critical-window topology risk has an explicit Poisson limit.
+Matched-family likelihood already has a positive exact error exponent
+with one site per locus. A finite site-pattern calculation gives
+that exponent for every locus length and recovers Roch's exact-gene
+exponent as locus length increases.
+\end{abstract}
+
+\section{Question, data, and prior work}
+
+Roch~\cite[\S4, p.~303]{roch} asks to compare the sensitivity
+of GLASS/Maximum Tree (MT) and maximum likelihood once
+sequences are observed and genealogies must be estimated. We
+keep the original three species, one concurrent lineage per
+species, independent loci, and constant equal population sizes.
+The true sister pair is \(AB\), the two divergence ages are
+\(0<a<b\), and \(t=b-a\). In coalescent time units, each
+eligible pair merges at rate one. Given the realized genealogy
+at a locus, its \(m\ge1\) sites are independent under a stationary
+clocklike Jukes--Cantor model. In our parametrization, the
+transition eigenvalue on each of the three nonconstant
+characters is \(e^{-\theta v}\) for branch length \(v\), with
+\(\theta>0\) fixed. The one-site matching probability when the
+two sampled lineages coalesce at age \(d\) is
+\[
+   r(d)=\frac{1+3e^{-2\theta d}}4,\qquad
+   q(d)=1-r(d),\qquad I_d=-\log r(d).
+\]
+
+Let \(M_{ij}\) be the minimum normalized Hamming distance
+for pair \(ij\) among the \(L\) loci. The GLASS topology
+chooses the pair with the smallest \(M_{ij}\); we resolve
+ties uniformly unless stated otherwise. A strictly increasing
+distance correction leaves this rule invariant. We also
+discuss clock UPGMA gene tree reconstruction followed by
+GLASS, an explicit instance of the estimate-then-summarize
+pipeline. Here species likelihood instead integrates over
+gene genealogies under each of three hypotheses with matched
+known \(a,b,\theta\). Each gene law is constant within its
+hypothesis even though the realized genealogies are random.
+
+Helmkamp, Jewett and Rosenberg~\cite[\S4]{helmkamp} discuss
+why no observed changes can collapse a minimum-based estimate.
+DeGiorgio and Rosenberg~\cite[\S5.2 and Fig.~4A]{degiorgio}
+exhibit that mechanism with estimated gene trees from
+500-site JC alignments in the unstructured model. Their
+figure illustrates the fixed-length phenomenon. DeGiorgio and
+Degnan~\cite{degorobust} test how minimum-time underestimation
+affects STEM and compare alternative summaries on estimated
+gene trees. Dasarathy,
+Nowak and Roch~\cite[Theorems~3--4]{metal} prove sequence-based
+reconstruction bounds using averaged distances. Mossel and
+Roch~\cite[Theorems~1--2]{tradeoff} give sampling tradeoffs for
+sequence-based inference as the internal branch grows short.
+Yang~\cite[Eq.~(12)]{yang2002} and Zhu and Yang~\cite[Eqs.~(3)--(5), (11)--(12)]{zhu2021}
+compute sequence likelihood by integrating the same site-pattern counts
+over coalescent histories. Zhu and Yang establish consistency properties
+and compare finite errors and Gaussian approximations. The fixed-length
+Hellinger exponent and joint GLASS window here use the resulting law.
+The catalogue draft for \texttt{helmkamp2012.3} derives
+finite pairwise all-match laws, inverse-length bounds, and
+site-budget allocation~\cite{catalogue}. We derive a sharp joint
+length/locus threshold, the multiclass boundary risk, and the
+matched-family sequence likelihood comparison.
+
+\section{GLASS with finite sites}
+
+Projecting the multispecies coalescent to a fixed pair gives
+coalescence age \(d+E\), where \(E\) is exponential of rate one,
+and \(d=a\) for \(AB\) or \(d=b\) for either other pair.
+The per-locus probability of an exact sequence match is
+\[
+  u_m(d)=\int_0^\infty e^{-x}r(d+x)^m\,dx
+   =4^{-m}\sum_{j=0}^m\binom mj
+         \frac{3^j e^{-2\theta dj}}{1+2\theta j}.
+\]
+Let \(\kappa_d=r(d)/(-r'(d))\). Since \(r\) decreases strictly
+and is smooth, the Laplace endpoint asymptotic is
+\[
+        u_m(d)\sim \kappa_d\,r(d)^m/m .
+\]
+To justify this, split the integral at a small fixed
+\(\varepsilon>0\), and use \(z=mx\) below \(\varepsilon\).
+A positive lower bound for \(-r'/r\) on that interval
+dominates the rescaled integrand by a decaying exponential.
+The tail is at most \(e^{-\varepsilon}r(d+\varepsilon)^m\).
+
+\begin{lemma}[Lower-tail scale]
+Let \(X_m(d)\) be the fractional mismatch for a pair at
+species divergence \(d\). For \(0<x<q(d)\),
+\[
+  -m^{-1}\log\Pp(X_m(d)\le x)\longrightarrow
+      D(x\Vert q(d)),
+\]
+where \(D\) is binary relative entropy. For \(q(d)<x<1\)
+the probability is bounded away from zero as \(m\to\infty\).
+\end{lemma}
+\begin{proof}
+Conditional on \(E\), the mismatch count is binomial with
+mean parameter \(q(d+E)\). This parameter is at least
+\(q(d)\), giving the upper bound by binomial
+monotonicity and the Chernoff inequality. For a lower
+bound impose \(E\le\delta\) and use the binomial distribution
+with parameter \(q(d+\delta)\). The single term at
+\(\lfloor mx\rfloor\) gives rate \(D(x\Vert q(d+\delta))\)
+by Stirling's formula. Then send \(\delta\downarrow0\).
+If \(x>q(d)\), choose \(\delta\) so that
+\(q(d+\delta)<x\), and use the law of large numbers.
+\end{proof}
+
+\begin{theorem}[Collapse, critical window, and consistency]
+For any positive integer length sequence \(m=m(L)\), suppose
+\(L\to\infty\) and
+\[
+        \lambda_L=L r(b)^m/m\longrightarrow\lambda
+                   \quad\text{in }[0,\infty].
+\]
+With uniform topology ties the GLASS error tends to
+\[
+        z-z^2/3,\qquad z=1-\exp(-\kappa_b\lambda).
+\]
+If an unresolved output counts as wrong, replace this expression
+by \(2z-z^2\). For finite positive \(\lambda\), the two
+nonsister zero-match counts converge jointly to independent
+Poisson variables with mean \(\kappa_b\lambda\).
+\end{theorem}
+\begin{proof}
+Write \(u=u_m(b)\) and let \(v\) be the per-locus probability
+that both nonsister pairs match at all \(m\) sites. That event is
+a complete three-way match. Conditional on the genealogy and
+the nucleotides at both leaves of one nonsister pair and at
+the parent of the third leaf, the third leaf has a pendant
+edge of length at least \(a\). Its probability to equal
+the pair's base, given that they match, is at most
+\(s=(1+3e^{-\theta a})/4<1\). Conditional site independence
+gives \(v\le s^m u\).
+
+Suppose first that \(0<\lambda<\infty\). Then \(m\to\infty\),
+\(Lu\to\kappa_b\lambda\), \(Lv\to0\), and
+\(Lu_m(a)\to\infty\) since \(r(a)>r(b)\). The wrong zero-match
+counts have generating function
+\[
+  \bigl[1+u(x-1)+u(y-1)+v(x-1)(y-1)\bigr]^L,
+\]
+which converges to the product Poisson generating function.
+The true pair attains minimum zero with probability tending
+to one. Each wrong pair also attains zero independently in the
+limit with probability \(z\). If \(J\) counts these wrong ties,
+uniform tie resolution gives conditional loss \(J/(1+J)\),
+whose limiting mean is \(z-z^2/3\). For the unresolved convention
+the loss is \(\mathbf 1\{J>0\}\). The same calculation gives a
+useful finite bound: the uniform-tie risk differs from
+\[
+   \frac{2-(1-u)^L-(1-2u+v)^L}{3}
+\]
+by at most \((1-u_m(a))^L\). If \(\lambda=\infty\),
+each pair attains zero with probability tending to one,
+using the endpoint estimate for unbounded lengths and
+strict positivity for bounded lengths.
+
+For \(\lambda=0\), the probability of any wrong zero tends
+to zero. To prove success even when the true pair also has
+positive minimum, take a subsequence on which
+\(m/\log L\to c\in[0,\infty]\). Necessarily
+\(c\ge 1/I_b\). If \(c=1/I_b\), the endpoint estimate also
+gives \(Lu_m(a)\to\infty\). If \(1/I_b<c<\infty\), choose
+\(x\in(0,q(b))\) with
+\[
+ J_a(x)< 1/c < D(x\Vert q(b)),\qquad
+ J_a(x)=
+ \begin{cases}
+  D(x\Vert q(a)),&x<q(a),\\
+  0,&x\ge q(a).
+ \end{cases}
+\]
+Indeed, \(D(x\Vert q(b))\) decreases from \(I_b\) to zero,
+and at its level \(1/c\), the true-pair rate is strictly smaller.
+Choose \(x\) slightly lower and distinct from \(q(a)\).
+The lower-tail lemma and independence across loci give a
+true-pair score \(\le x\) at some locus with probability
+tending to one, and a union bound shows that no wrong score
+reaches \(x\). Finally, if \(c=\infty\), use fixed
+\(q(a)<x<q(b)\) and the same estimates. Every subsequence has
+a further subsequence with success tending to one, proving
+the assertion.
+\end{proof}
+
+In particular, if \(m/\log L\to c<1/I_b\), every minimum
+collapses to zero. If \(c>1/I_b\), GLASS is consistent.
+At the finer scale, the transition occurs at
+\[
+        m=(\log L-\log\log L)/I_b+O(1).
+\]
+In a bounded window, the formula is read along subsequences
+where the scaled intensity converges, to allow for integer
+rounding. If clock UPGMA first reconstructs each locus,
+the same limits hold for the Hamming or monotonically
+corrected sequence distance used in UPGMA. A unique zero
+pair stays zero and an all-zero locus yields three zeros.
+When the consistent-regime proof uses a positive
+threshold, every raw wrong score exceeds it. If a locus
+chooses the true sister, its other two scores are averaged
+and still exceed the threshold. If it chooses a wrong
+sister, its smallest score exceeds the threshold, so all
+three reconstructed scores do. A true raw score below
+the threshold at some locus forces that locus to choose
+the true pair. The proof uses thresholds below \(q(b)<3/4\)
+when an inverse JC transformation is clipped at saturation.
+
+\section{Likelihood with the genealogy integrated out}
+
+Let \(P_m^i\) be the one-locus alignment law under sister pair
+\(i\) with known common ages and mutation rate, and consider
+\[
+      \rho_m=\sum_{x}\sqrt{P_m^{AB}(x)P_m^{AC}(x)}.
+\]
+
+\begin{theorem}[Matched-family sequence likelihood]
+Uniform-prior integrated maximum likelihood is minimax
+among the three matched hypotheses. For every fixed \(m\ge1\)
+its error exponent in \(L\) equals \(C_m=-\log\rho_m\), with
+\[
+       0<C_1\le C_m<t, \qquad C_m\uparrow t .
+\]
+Its risk is at most \(2\rho_1^L\) even for varying \(m\ge1\).
+In contrast, the fixed-length GLASS risk tends to \(2/3\)
+under uniform topology ties.
+\end{theorem}
+\begin{proof}
+Write \(P_m^i=R_m+E_m^i\) as the sum of the shared
+late-genealogy sector and its early sector. The
+shared mass is \(e^{-t}\). Each \(E_m^i(x)>0\) on the
+finite alignment alphabet, by positive branch lengths
+and strict positivity of the JC transition kernel.
+Thus \(\rho_m>e^{-t}\). One site already distinguishes
+the hypotheses since its \(AB\)-match probability is
+larger by
+\[
+    \frac{3}{4(1+2\theta)}
+        (e^{-2\theta a}-e^{-2\theta b})>0
+\]
+under \(AB\) than under \(AC\).
+So \(\rho_1<1\), and Hellinger affinity decreases weakly on
+observing more sites by Cauchy--Schwarz over the extra site.
+
+To prove the limit, map an alignment with \(m\) sites to a
+label if its minimum fractional Hamming distance is
+less than \(q(b)\), and to a common symbol otherwise.
+With probability one gene pair ages differ from \(b\).
+Conditional on the genealogy, sample means converge to
+their JC mismatch probabilities. The label therefore
+converges almost surely to the early pair when there
+is one and to the common symbol otherwise. The affinity
+of these four-outcome distributions tends to \(e^{-t}\),
+and bounds \(\rho_m\) from above by data processing.
+
+Likelihood with uniform ties is symmetric under species
+permutations, equalizing its three risks. Its equal-prior
+Bayes optimality implies minimax optimality. For a fixed
+pair of competing hypotheses, the integral of the
+minimum of their product probabilities is
+\[
+  \rho_m^L \E\exp\left(-\tfrac12\left|\sum_{\ell=1}^L Y_\ell\right|\right).
+\]
+Here the \(Y_\ell\) are independent log likelihood
+ratios from the normalized geometric mean distribution
+of the two one-locus laws; symmetry makes the mean zero.
+They are bounded for each fixed \(m\). The expectation
+lies between \(e^{-L^{2/3}/2}(1-o(1))\) and one by
+Chebyshev's inequality. The three-class Bayes error is
+bounded below by one third of any pairwise overlap and
+above by one third of the sum of pairwise overlaps.
+This gives the symmetric Chernoff exponent. Alternatively,
+the error under a fixed hypothesis is bounded by the
+sum of the two Markov bounds for a competing likelihood
+at least as large, each \(\rho_m^L\). This proves the
+uniform upper bound for varying lengths. The fixed-length
+GLASS statement follows from the previous theorem.
+\end{proof}
+
+\begin{theorem}[Profiled sequence likelihood at fixed length]
+Keep \(m\ge1\) fixed and profile the likelihood over the positive
+clock rate and the two ordered species divergence times within each
+topology. Under any fixed true model in this family, the topology
+error has a positive exponential decay rate in the sense that
+\[
+  \Pp(\text{wrong})\le (L+1)^{\binom{m+4}{4}}
+     \exp(-L\Delta^2/16),\qquad
+  \Delta=\frac{3}{4(1+2\theta)}(e^{-2\theta a}-e^{-2\theta b}).
+\]
+The bound applies also to the supremum likelihood when a nuisance
+optimum is approached at the boundary.
+\end{theorem}
+\begin{proof}
+For a competing sister pair \(i\), let \(f\in[-1,1]\) be the
+fraction of sites matching \(AB\) minus the fraction matching \(i\).
+Its expectation is \(\Delta>0\) under the true law \(P\).
+A competing model \(Q\) has expectation at most zero, regardless
+of its nuisance values, by pairwise coalescent projection.
+Thus its histogram law is separated from \(P\) by total variation
+at least \(\Delta/2\). This also holds for all limits of such laws.
+The empirical law \(\widehat P\) of the site histograms maximizes
+unrestricted multinomial likelihood. If
+\(D(\widehat P\Vert P)<\Delta^2/16\), a competing law with likelihood
+at least the truth would have relative entropy
+\(D(\widehat P\Vert Q)\le D(\widehat P\Vert P)\). Pinsker's
+inequality and the triangle inequality would then give
+\(\|P-Q\|_{\rm TV}<\Delta/2\), a contradiction. The conclusion
+also applies to the supremum by continuity of multinomial
+likelihood on the closed probability simplex. For this fixed
+alphabet, the multinomial method of types gives the bound,
+since there are \(\binom{m+4}{4}\) possible histograms and a
+sample type's probability is at most
+\(\exp[-L D(\widehat P\Vert P)]\).
+\end{proof}
+
+\section{Computing both finite laws}
+
+Under a realized genealogy with first merge at \(y\), root
+at \(w\), and first pair \(h\), one site has five equality
+patterns. Write \(r_i=r(y)\) for \(i=h\), \(r_i=r(w)\)
+otherwise, and let \(u\) be the all-equal probability.
+Then
+\[
+ u=\frac{1+3(e^{-2\theta y}+2e^{-2\theta w})
+                   +6e^{-\theta(y+2w)}}{16},
+ \qquad
+ (u,\ r_{AB}-u,\ r_{AC}-u,\ r_{BC}-u,\ 1-\!\sum_i r_i+2u).
+\]
+For the first formula, express the all-equal indicator in
+characters of the four-state group \(\mathbb Z_2^2\), with
+one factor for each of two leaf differences. Of its 16
+terms, the constant gives one, three nonzero characters
+on each pair give that pair's path eigenvalue, and the
+six distinct nonzero character assignments require the
+eigenvalue on every edge of the suppressed-root three-leaf
+tree. Its total length is \(y+2w\).
+A reordering of sites or relabeling of bases independently
+at each site preserves the component likelihood. Thus a
+histogram of five patterns suffices for both methods.
+
+The multinomial conditional mass expands into a finite
+sum of monomials \(e^{-hy-jw}\). For early history the
+integration multiplier of such a monomial is
+\[
+    e^{-ha-jb}\frac{1-e^{-(1+h)t}}{(1+h)(1+j)}.
+\]
+For each deep topology the corresponding multiplier is
+\[
+    \frac{e^{-t-(h+j)b}}{(3+h+j)(1+j)}.
+\]
+These expressions integrate the early \(\mathrm{Exp}(1)\)
+first event truncated at \(t\) and the subsequent
+\(\mathrm{Exp}(1)\) root wait, or the deep
+\(\mathrm{Exp}(3)\) first event plus a final
+\(\mathrm{Exp}(1)\) wait, with a uniform deep topology.
+Summing over histograms computes \(\rho_m\). For GLASS,
+the joint survival function of the three locus minima
+is the one-locus joint survival function raised to power
+\(L\). Three discrete differences recover the joint
+point masses and hence the exact finite risk.
+The accompanying checker verifies the site formula by
+independent summation over JC ancestral states and evaluates
+the integrated laws exactly at rational exponential
+parameters.
+
+\section{Scope}
+
+The exact likelihood exponent uses matched known divergence times
+and mutation rate. The fixed-length profiled likelihood has a positive
+exponential guarantee, with its exact exponent open. The GLASS family
+uses clocklike Hamming-derived pairwise estimates, with or without
+the specified clock UPGMA step. Other gene tree reconstruction
+procedures and models with unequal mutation rates or population sizes
+are outside the comparison. The prior qualitative collapse
+mechanism is due to the published work above. S\'ebastien
+Roch posed the question.
+
+\begin{thebibliography}{9}
+\bibitem{roch}
+S. Roch. An analytical comparison of multilocus methods under the
+multispecies coalescent: the three-taxon case.
+\emph{Pacific Symposium on Biocomputing}, pp.~297--306, 2013.
+\url{https://arxiv.org/abs/1207.4074}.
+\bibitem{helmkamp}
+L. J. Helmkamp, E. M. Jewett, and N. A. Rosenberg. Improvements
+to a class of distance matrix methods for inferring species trees
+from gene trees. \emph{J. Comput. Biol.}, 19(6):632--649, 2012.
+\url{https://doi.org/10.1089/cmb.2012.0042}.
+\bibitem{degiorgio}
+M. DeGiorgio and N. A. Rosenberg. Consistency and inconsistency
+of consensus methods for inferring species trees from gene
+trees in the presence of ancestral population structure.
+\emph{Theor. Popul. Biol.}, 110:12--24, 2016.
+\url{https://doi.org/10.1016/j.tpb.2016.02.002}.
+\bibitem{degorobust}
+M. DeGiorgio and J. H. Degnan. Robustness to divergence time
+underestimation when inferring species trees from estimated gene
+trees. \emph{Systematic Biology}, 63(1):66--82, 2014.
+\url{https://doi.org/10.1093/sysbio/syt059}.
+\bibitem{metal}
+G. Dasarathy, R. Nowak, and S. Roch. Data requirement for
+phylogenetic inference from multiple loci: a new distance method.
+\emph{IEEE/ACM Trans. Comput. Biol. Bioinform.}, 12(2):422--432, 2015.
+\url{https://doi.org/10.1109/TCBB.2014.2361685}.
+\bibitem{tradeoff}
+E. Mossel and S. Roch. Distance-based species tree estimation:
+information-theoretic trade-off between number of loci and
+sequence length under the coalescent. \emph{Ann. Appl. Probab.},
+27(5):2926--2955, 2017. \url{https://arxiv.org/abs/1504.05289}.
+\bibitem{yang2002}
+Z. Yang. Likelihood and Bayes estimation of ancestral population
+sizes in hominoids using data from multiple loci.
+\emph{Genetics}, 162(4):1811--1823, 2002.
+\url{https://doi.org/10.1093/genetics/162.4.1811}.
+\bibitem{zhu2021}
+T. Zhu and Z. Yang. Complexity of the simplest species tree problem.
+\emph{Molecular Biology and Evolution}, 38(9):3993--4009, 2021.
+\url{https://doi.org/10.1093/molbev/msab009}.
+\bibitem{catalogue}
+Formal Phylogenetics catalogue. A finite-sequence
+mutation-collapse design for GLASS. Draft answer package
+\texttt{helmkamp2012.3-mutation-collapse-design}.
+\end{thebibliography}
+\end{document}
