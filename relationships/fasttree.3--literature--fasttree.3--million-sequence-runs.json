@@ -1,0 +1,17 @@
+{
+  "id": "fasttree.3--literature--fasttree.3--million-sequence-runs",
+  "question_id": "fasttree.3",
+  "answer_id": "literature--fasttree.3--million-sequence-runs",
+  "type": "resolution",
+  "scope": "Author documentation confirms tuning the top-hit and neighbor-joining phase, and published tree-inference runs are substantially below the original weeks-scale projection for a million-row empirical rRNA alignment. Timings are hardware- and input-specific. The run on one million nucleotide rows and 989,109 unique sequences is a separate benchmark. The 2024 speed gains also use parallelization of other stages, so the full-run gains cannot be attributed to top hits alone.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

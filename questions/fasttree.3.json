@@ -9,6 +9,7 @@
   "statement": "Tuning the top-hits heuristic might reduce the projected 2–4 weeks needed to infer a tree for a million rRNA sequences.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Author benchmarks show that FastTree's aggressive top-hit mode speeds the top-hit and neighbor-joining phases. Published single-precision runs on the 1,075,170-row Greengenes alignment take 17.2 hours with VeryFastTree 4.0.3 and 57.7 hours with FastTree 2.1.11, with 858,234 distinct input sequences retained for inference.",
   "credits": [
     {
       "contributor": "vltanh",

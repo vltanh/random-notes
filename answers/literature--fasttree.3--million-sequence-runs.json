@@ -1,0 +1,49 @@
+{
+  "id": "literature--fasttree.3--million-sequence-runs",
+  "title": "Tuned top hits and day-scale FastTree-family inference on million-sequence alignments",
+  "statement": "FastTree's documented -fastest mode uses more aggressive top hits and an abbreviated neighbor-joining search. On an alignment of roughly 237,000 16S rRNAs the authors report about fourfold faster top-hit and neighbor-joining phases. Later, Piñeiro and Pichel measured 17.2 hours with VeryFastTree 4.0.3 and 57.7 hours with FastTree 2.1.11 on the 1,075,170-row Greengenes 16S rRNA alignment after reducing to 858,234 distinct sequences. Their separate one-million-row nucleotide alignment had 989,109 distinct sequences and finished in 35.8 hours with VeryFastTree 4.0.3 and 4.8 days with FastTree 2.1.11.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "fasttree",
+      "location": "Discussion, Scaling to a Million Sequences, p. 1649",
+      "shows": "Forecasts 2–4 weeks for million-sequence rRNA inference and proposes tuning top hits."
+    },
+    {
+      "citation": {
+        "title": "FastTree 2.2: Approximately-Maximum-Likelihood Trees for Large Alignments",
+        "authors": "Morgan N. Price",
+        "year": 2026,
+        "venue": "Author-maintained FastTree software documentation, accessed December 4, 2026",
+        "url": "https://morgannprice.github.io/fasttree/#speed"
+      },
+      "location": "How do I get FastTree to run faster? and the staged table for 237,882 16S sequences",
+      "shows": "Documents -fastest, more aggressive top hits and skipped local neighbor-joining hill climbing, and reports about fourfold combined phase speedup on about 237,000 16S rRNAs."
+    },
+    {
+      "citation": {
+        "title": "Efficient phylogenetic tree inference for massive taxonomic datasets: harnessing the power of a server to analyze 1 million taxa",
+        "authors": "César Piñeiro, Juan C. Pichel",
+        "year": 2024,
+        "venue": "GigaScience 13, giae055",
+        "url": "https://doi.org/10.1093/gigascience/giae055"
+      },
+      "location": "Table 1, Performance Evaluation, Fig. 3, and Data Availability",
+      "shows": "Reports both row and unique-sequence counts, matched software versions and hardware, and measured tree-inference times 17.2 and 57.7 hours for Greengenes and 35.8 hours and 4.8 days for the one-million-row nucleotide benchmark."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Price, Dehal and Arkin posed the question. Timings and implementation evidence are credited to their published authors.",
+  "dependencies": [],
+  "references": []
+}
