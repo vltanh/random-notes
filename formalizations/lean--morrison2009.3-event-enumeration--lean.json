@@ -1,0 +1,28 @@
+{
+  "id": "lean--morrison2009.3-event-enumeration--lean",
+  "target_type": "answer",
+  "target_id": "answer--morrison2009.3-event-enumeration",
+  "package": "answers/packages/morrison2009.3-event-enumeration/lean",
+  "declarations": [
+    "EventFrontiers.equivalent_suffixes",
+    "EventFrontiers.suffix_optima_by_signature",
+    "EventFrontiers.rank_bijection",
+    "EventFrontiers.affine_compilation",
+    "EventFrontiers.independent_set_reduction"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "Mathlib commit 31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    }
+  ],
+  "attribution_note": "Five proof bodies, Lean compilation, and Comparator execution are deferred."
+}

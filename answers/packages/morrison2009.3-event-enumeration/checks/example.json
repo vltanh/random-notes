@@ -1,0 +1,16 @@
+{
+  "events": [
+    {"id": "left-copy correspondence", "cost": 1},
+    {"id": "right-copy correspondence", "cost": 1},
+    {"id": "orientation change", "cost": "3/2"},
+    {"id": "length change", "cost": "3/2"}
+  ],
+  "obligations": [
+    {"kind": "exactly_one", "events": ["left-copy correspondence", "right-copy correspondence"]},
+    {"kind": "exactly_one", "events": ["orientation change", "length change"]}
+  ],
+  "rules": [
+    {"kind": "requires", "events": ["orientation change", "right-copy correspondence"]}
+  ],
+  "precedence": [["right-copy correspondence", "orientation change"]]
+}

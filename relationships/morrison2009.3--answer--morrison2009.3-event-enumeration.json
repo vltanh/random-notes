@@ -1,0 +1,17 @@
+{
+  "id": "morrison2009.3--answer--morrison2009.3-event-enumeration",
+  "question_id": "morrison2009.3",
+  "answer_id": "answer--morrison2009.3-event-enumeration",
+  "type": "partial_answer",
+  "scope": "Solves exact enumeration after a finite candidate event library, weighted evidence rules and conditional precedence have been supplied, and gives an exact fixed-alignment signed affine application. Biological event discovery and more general history dependencies remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

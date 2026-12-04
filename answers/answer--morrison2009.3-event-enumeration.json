@@ -1,0 +1,61 @@
+{
+  "id": "answer--morrison2009.3-event-enumeration",
+  "title": "Counting and indexing optimal event scenarios along an anchored alignment",
+  "statement": "An ordered-frontier algorithm computes the minimum cost, exact count and rank index of optimal event subsets under explicit evidence obligations, pair rules and conditional precedence. The dependence on the order is exponential in the frontier width. Fixed-alignment signed affine indels reduce exactly to this model. General optimization is NP-hard and even known-optimum counting can be #P-complete.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/morrison2009.3-event-enumeration",
+  "sources": [
+    {
+      "paper": "morrison2009",
+      "location": "Developing a new algorithm, pp. 142–144",
+      "shows": "Separates event identification and scoring from enumerating all optimal histories."
+    },
+    {
+      "citation": {
+        "title": "Optimal phylogenetic reconstruction of insertion and deletion events",
+        "authors": "Sanjana Tule, Gabriel Foley, Chongting Zhao, Michael Forbes, Mikael Bodén",
+        "year": 2024,
+        "venue": "Bioinformatics 40(Supplement 1), i277–i286",
+        "url": "https://doi.org/10.1093/bioinformatics/btae254"
+      },
+      "location": "Sections 2.1 and 3.4, Equations (9) and (11)",
+      "shows": "Optimizes fixed-alignment indel events and finds an alternative optimum using a blocking constraint."
+    },
+    {
+      "citation": {
+        "title": "Bucket elimination: A unifying framework for reasoning",
+        "authors": "Rina Dechter",
+        "year": 1999,
+        "venue": "Artificial Intelligence 113, 41–85",
+        "url": "https://doi.org/10.1016/S0004-3702(99)00059-4"
+      },
+      "location": "Section 2",
+      "shows": "Gives the general width-based variable elimination framework."
+    },
+    {
+      "citation": {
+        "title": "The complexity of counting cuts and of computing the probability that a graph is connected",
+        "authors": "J. Scott Provan, Michael O. Ball",
+        "year": 1983,
+        "venue": "SIAM Journal on Computing 12(4), 777–788",
+        "url": "https://doi.org/10.1137/0212053"
+      },
+      "location": "Section 2, Problems 1–2",
+      "shows": "Establishes counting hardness for vertex covers and independent sets."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "David A. Morrison posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance in research, checking, and drafting.",
+  "dependencies": [],
+  "references": []
+}

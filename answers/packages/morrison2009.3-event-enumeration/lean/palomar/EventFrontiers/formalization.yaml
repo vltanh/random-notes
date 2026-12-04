@@ -1,0 +1,110 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Counting and indexing optimal event scenarios along an anchored alignment",
+    "description": "An ordered-frontier algorithm computes the minimum cost, exact count and rank index of optimal event subsets under explicit evidence obligations, pair rules and conditional precedence. The dependence on the order is exponential in the frontier width. Fixed-alignment signed affine indels reduce exactly to this model. General optimization is NP-hard and even known-optimum counting can be #P-complete.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C85",
+      "68Q17",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Counting and indexing optimal event scenarios along an anchored alignment",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "A framework for phylogenetic sequence alignment",
+      "authors": [
+        "David A. Morrison"
+      ],
+      "type": "paper",
+      "id": "doi:10.1007/s00606-008-0072-5",
+      "location": "pp. 142–144",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Solves exact enumeration after a finite candidate event library, weighted evidence rules and conditional precedence have been supplied, and gives an exact fixed-alignment signed affine application. Biological event discovery and more general history dependencies remain open.",
+    "sorry_count": 5,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source comparison and independent exhaustive subset and affine occupancy enumeration."
+      }
+    ],
+    "notes": "David A. Morrison posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance in research, checking, and drafting."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Five proof bodies, Lean compilation, and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "The Lean draft states the frontier continuation invariant, rank bijection, affine compilation and hardness reduction. The explicit running-time bound and external complexity classification are in the paper. Five proofs remain open."
+  },
+  "alignment": {
+    "namespace": "EventFrontiers",
+    "statements": [
+      {
+        "source": "Theorem 1, future feasibility determined by compressed event state",
+        "lean": "EventFrontiers.equivalent_suffixes",
+        "module": "EventFrontiers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, equal optimal continuations at a shared state",
+        "lean": "EventFrontiers.suffix_optima_by_signature",
+        "module": "EventFrontiers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, bijection between ranks and minimum-cost sets",
+        "lean": "EventFrontiers.rank_bijection",
+        "module": "EventFrontiers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 1, signed affine compiler and cost preservation",
+        "lean": "EventFrontiers.affine_compilation",
+        "module": "EventFrontiers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, independent-set reduction for cost and count hardness",
+        "lean": "EventFrontiers.independent_set_reduction",
+        "module": "EventFrontiers.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

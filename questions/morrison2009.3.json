@@ -9,6 +9,7 @@
   "statement": "How can all of the possible optimal event scenarios of an event-based alignment be enumerated in practical computer time and space?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft counts and indexes optimal scenarios over a supplied event library using a frontier algorithm. It compiles fixed-alignment signed affine indels exactly and proves hardness for unrestricted compatibility libraries. Biological event library generation and richer interactions remain open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Counting and indexing optimal event scenarios along an anchored alignment}
+\author{The-Anh Vu-Le (research direction) and OpenAI Codex (analysis and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Morrison asks how to enumerate equally optimal event explanations
+of a phylogenetic alignment. For an explicit list of weighted
+candidate events, obligations, local compatibility rules and
+conditional precedence arcs, we give an exact algorithm that
+counts and indexes minimum-cost feasible event sets. Its cost
+is exponential in a frontier width induced by the chosen event
+order. It stores one bit per unfinished evidence obligation
+independently of how many events can explain it. A fixed-alignment
+signed affine indel history is an exact specialization. Unrestricted
+optimization is NP-hard and counting can be \(\#\mathrm P\)-complete
+even when the optimal cost is known.
+\end{abstract}
+
+\section{Question and earlier work}
+
+Morrison~\cite[pp.~142--144]{morrison} proposes identifying regions
+and potential events, using conserved regions as anchors, and
+then constructing historical scenarios including substitutions,
+insertions, deletions, duplications and inversions. He separates
+the biological question about event inventories and costs from
+the algorithmic problem of enumerating optimal histories on
+pp.~143--144. We take the candidate list and scoring rules as
+inputs. The output explicitly preserves ties between competing
+events, such as alternative alignments of repeated blocks.
+An event set is a scenario with a permissible chronological
+order. Different linear orders of the same selected set are
+treated as equivalent, unless explicitly requested by the caller.
+
+A number of methods already optimize more specific biological
+models. For example, the mixed-integer method of
+\cite[\S2.1, Eq.~(9)]{mip} optimizes a fixed-alignment,
+fixed-tree indel criterion. Its Section~3.4 uses the blocking
+constraint in Eq.~(11) to recover an alternative optimum.
+The method below uses a different representation of solutions
+that supports counting, direct access to a rank, and timing
+constraints within the explicit candidate list. Dechter's
+bucket elimination~\cite[\S2]{dechter} is the general
+width-based constraint-optimization background. Our
+specialization summarizes high-arity coverage by flags
+and precedence by paths through eliminated events. We
+also give an exact translation of a signed affine indel
+subproblem into this model.
+
+\section{An explicit instance}
+
+The \(n\) candidate events have distinct identifiers, a fixed
+order \(1,\dots,n\), and rational nonnegative costs \(c_i\).
+Coordinates, attachment branches, copy choices and orientation
+are part of the identifiers when they matter. We use three
+constraint types.
+\begin{enumerate}
+\item A mandatory evidence obligation is associated with a
+set of events. It requires either at least one or exactly
+one of those events to be selected. For example, alternative
+copy correspondences can be competing explanations of a
+single event-sized block.
+\item A binary rule forbids a specified pair of selection bits.
+This can forbid using the same residue twice or require
+an explanatory precursor to a particular event. A hard
+anchor can fix a selection using a singleton obligation
+or a unary forbidden choice.
+\item A precedence arc \(i\to j\) imposes that \(i\) occurs
+before \(j\) if both are selected. The induced directed graph
+on selected vertices must be acyclic. Unselected events do
+not impose constraints on the chronology.
+\end{enumerate}
+Costs sum over the selected events. An event may resolve several
+obligations. A catalogue including a linked duplication and
+inversion as one action may also contain the corresponding
+two-event explanation. Evidence obligations and binary
+exclusions must tell the algorithm whether those alternatives
+can coexist. We infer feasibility relative to this input.
+
+At a cut in the order, let \(p\) be an upper bound on the
+number of processed events incident in a binary rule or
+precedence arc with an unprocessed endpoint. Let \(q\) be
+an upper bound on the number of evidence obligations with
+some processed and some unprocessed candidate events.
+These numbers can differ from the width of the graph
+formed by connecting every pair of events covering the same
+obligation. For example, one required position with arbitrarily
+many candidate explanations uses one flag. Conserved anchors
+suggest a sweep order but are not required by the result.
+
+\section{An exact index}
+
+\begin{theorem}[Counting and unranking]
+A minimum cost, an exact count of optimal event sets, and
+a table supporting rank queries can be computed in
+\(2^{p^2+p+q}\operatorname{poly}(n+S)\) time and space,
+where \(S\) is the bit size of the explicit instance.
+Without precedence, the exponential factor is \(2^{p+q}\).
+After preprocessing, a rank query takes polynomial time
+in \(n+S\), with no dependence on the number of preceding
+outputs. All optimal event sets can therefore be listed
+with polynomial delay following preprocessing.
+\end{theorem}
+\begin{proof}
+Sweep in the given order. A state after a prefix contains
+the selection bit of each live processed event and, for
+each unfinished obligation, a flag indicating that some
+candidate was already selected. For an exact obligation,
+once its flag is set a second selected candidate is invalid.
+For an at-least-one obligation a repeated hit is allowed.
+When an obligation ends, reject an unset flag and forget it.
+An empty obligation immediately makes the instance infeasible.
+Binary rules are tested when their last endpoint is processed.
+
+In the presence of precedence arcs, also store the
+reachability relation on the selected live events, including
+paths whose intermediate vertices are already forgotten.
+The prefix scene is required to be acyclic. Upon selecting a
+new event, add it and all newly completed selected arcs to
+the previous reachability relation and take transitive
+closure. A new cycle is present precisely when this closure
+has a diagonal loop. To see this, every new cycle must
+pass through the new vertex. Replace the path segments
+within the old prefix by stored reachability links. A
+path using a stored link can conversely be expanded through
+that prefix. Every old endpoint adjacent to the new event
+is live just before this step. When a vertex leaves the
+frontier, restrict the already closed relation, retaining
+information about paths that passed through it.
+
+The invariant establishes that allowed suffix decisions and
+their added costs depend only on the compressed state. At
+each event, consider the two selection choices. Compute all
+reachable states forward, then move backwards, recording,
+for each, the minimum cost of completing the scenario and the
+number of completions attaining that cost. Only the empty
+final state has zero remaining cost and count one. Infeasible
+branches contribute nothing. The optimum value is the minimum
+over the cost of the next decision plus the child value.
+Add child counts exactly on tied minimum branches. Distinct
+decision bits give distinct selected sets even when the
+transition states coincide.
+
+Retaining the tables for all layers gives direct unranking.
+Use exclusion before inclusion, and compare the desired
+zero-based rank with the child completion count when checking
+each optimal branch. If the rank passes a branch, subtract
+its count and continue at the next branch. Recursive block
+sizes give a bijection between the ranks and complete optimal
+sets. Sorting a selected acyclic graph gives a valid chronology.
+If individual chronologies are required, one can enumerate
+linear extensions by recursively trying each available
+source in its remaining graph. Every prefix extends, so
+this also gives polynomial delay for the chronologies of
+a chosen set. The stated count is the number of selected sets.
+
+There are at most \(p\) live decision bits, \(q\) obligation
+flags and \(p^2\) reachability bits at any cut. Transitions,
+closure and cost comparisons take polynomial time in the
+input size. Counts are at most \(2^n\), so their bit lengths
+are linear in \(n\). Cost sums of input rationals have
+polynomial bit length. When no precedence is supplied the
+relation is omitted altogether.
+\end{proof}
+
+For example, placing two mutually exclusive equal-cost
+candidates at each of 2,000 independent blocks gives
+\(2^{2000}\) optimal event sets and at most two states after
+any single decision. The replay builds 6,001 stored states
+including first and last layers and obtains the first and
+last optimal scenarios by rank. If events and constraints
+never cross certain anchors, solving those blocks separately
+also works: the total minimum cost is the sum, the count is
+the product, and the block ranks can be read by mixed-radix
+division.
+
+\section{Exact reduction for fixed-alignment affine indels}
+
+A rooted tree and a multiple alignment fix the terminal
+presence bit for each column. Internal occupancy may be
+unknown or fixed by an anchor. For an edge from \(u\) to
+\(v\), a signed difference at a column is
+\(x_v-x_u\in\{-1,0,1\}\). Each maximal consecutive run of
+a fixed nonzero sign is one deletion or insertion event.
+A length-\(k\) run costs \(\gamma+(k-1)\delta\) for given
+nonnegative opening and extension costs. For equal occupancy
+there is no event cost. Branch- or sign-specific costs are
+allowed. Counting maximal signed runs with unit opening and
+zero extension is the event contribution in Eq.~(9) of
+\cite{mip}; additional biological or ancestral assumptions
+of that method can impose extra constraints.
+
+\begin{proposition}[Affine history compilation]
+There is a polynomial-size candidate instance whose feasible
+sets correspond bijectively, and with equal cost, to the
+ancestral occupancy matrices of the fixed tree and alignment
+under this signed affine criterion.
+\end{proposition}
+\begin{proof}
+Create two zero-cost state candidates for each unknown
+vertex and column, with an exactly-one obligation. For
+a fixed state keep only its prescribed candidate.
+On every edge make one single-column candidate for each
+possible equal pair of occupancy states. For each interval
+of columns and each nonzero sign create an event template
+assigning that sign throughout the interval, with its
+affine cost. Templates inconsistent with fixed occupancy
+can be omitted. For every edge and column require exactly
+one covering template. Require a selected template to
+imply the prescribed state candidate at each of its
+endpoints and columns. Finally forbid two adjacent
+templates of the same nonzero sign on the same edge.
+This last rule makes maximality part of the definition
+even if opening and extension costs happen to tie.
+
+A chosen ancestral occupancy matrix determines all singleton
+equal-state templates and all maximal signed intervals.
+Their state requirements and coverage obligations hold and
+none of the adjacent-template conflicts apply. Conversely
+the state candidates determine the matrix, the exactly-one
+coverage prevents overlaps and gaps, and the adjacency rule
+forces each signed run to use its unique maximal template.
+Costs then agree. For alignment width \(m\), there are
+\(O(m^2)\) templates per edge. Expanded state requirements
+and exclusions have size \(O(m^3)\) per edge.
+\end{proof}
+
+An all-present anchor column fixed at every vertex cannot
+belong to a nonzero signed template, and lies between
+independent affine runs. Thus the anchored-block calculation
+is exact for such a model, including all sensitivity to
+unknown internal occupancy within each block. The replay
+checks the compilation against independent enumeration
+of all internal occupation matrices on two fixed trees,
+for 56 combinations of leaf rows, sequence widths, and
+rational gap parameters. It checks membership and
+uniqueness of every optimal matrix in those examples.
+
+\section{Limits of unrestricted enumeration}
+
+\begin{theorem}[Hardness]
+Even when every obligation has two alternatives and the
+only other constraints are pairwise exclusions,
+minimum-cost optimization is NP-hard. With all costs one,
+counting the optima is \(\#\mathrm P\)-complete under
+polynomial-time counting reductions despite the optimum
+cost being known.
+\end{theorem}
+\begin{proof}
+Given an undirected graph \(G\), make two alternatives
+\(x_v^+,x_v^-\) for each vertex and require exactly one.
+For each edge \(uv\), forbid jointly choosing
+\(x_u^+,x_v^+\). Feasible event sets are in bijection with
+independent vertex sets. With cost one for positive and
+two for negative choices, the cost is
+\(2|V(G)|-|I|\), so optimizing solves Maximum Independent
+Set. With all costs one the optimal cost is \(|V(G)|\),
+and counting feasible solutions counts independent sets
+or equivalently vertex covers by complementation. Counting
+bipartite vertex covers is \(\#\mathrm P\)-complete by
+Provan and Ball~\cite[\S2, Problems 1--2]{provan}. For these known-cost
+unit instances the witness can be checked in polynomial
+time, giving membership in \(\#\mathrm P\).
+\end{proof}
+
+The unrestricted reductions use an arbitrary compatibility
+library. They do not give a hardness result for a fixed
+molecular event grammar or tight family of anchor constraints.
+The algorithms cover finite libraries, explicitly enforceable
+evidence and compatibility, and acyclic conditional orders.
+Automatic generation of a biologically complete event list,
+cost calibration, and histories whose constraints cannot
+be expressed by these obligations remain open. David A.
+Morrison posed the question.
+
+\begin{thebibliography}{9}
+\bibitem{morrison}
+D. A. Morrison. A framework for phylogenetic sequence alignment.
+\emph{Plant Systematics and Evolution}, 282:127--149, 2009.
+\url{https://doi.org/10.1007/s00606-008-0072-5}.
+\bibitem{mip}
+S. Tule, G. Foley, C. Zhao, M. Forbes, and M. Bod\'en.
+Optimal phylogenetic reconstruction of insertion and deletion events.
+\emph{Bioinformatics}, 40(Supplement 1):i277--i286, 2024.
+\url{https://doi.org/10.1093/bioinformatics/btae254}.
+\bibitem{dechter}
+R. Dechter. Bucket elimination: a unifying framework for reasoning.
+\emph{Artificial Intelligence}, 113:41--85, 1999.
+\url{https://doi.org/10.1016/S0004-3702(99)00059-4}.
+\bibitem{provan}
+J. S. Provan and M. O. Ball. The complexity of counting cuts
+and of computing the probability that a graph is connected.
+\emph{SIAM Journal on Computing}, 12(4):777--788, 1983.
+\url{https://doi.org/10.1137/0212053}.
+\end{thebibliography}
+\end{document}

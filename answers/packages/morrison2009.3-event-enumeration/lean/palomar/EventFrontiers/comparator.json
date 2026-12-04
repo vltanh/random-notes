@@ -1,0 +1,18 @@
+{
+  "challenge_module": "EventFrontiers.Challenge",
+  "solution_module": "EventFrontiers.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "EventFrontiers.equivalent_suffixes",
+    "EventFrontiers.suffix_optima_by_signature",
+    "EventFrontiers.rank_bijection",
+    "EventFrontiers.affine_compilation",
+    "EventFrontiers.independent_set_reduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
