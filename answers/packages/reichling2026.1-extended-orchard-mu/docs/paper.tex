@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Indegree-weighted reticulation paths encode semi-binary orchard networks}
+\author{Formal Phylogenetics project}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Cardona et al.'s path-count representation to semi-binary
+orchard networks, including stacks of reticulations. Beside the leaf
+path counts and total reticulation path count, we store the
+reticulation path count weighted by endpoint indegree minus one.
+A root-child bit handles an arbitrary root outdegree. These features
+determine reducible pairs, the exact change of the representation
+under reduction, and the inverse operation. Consequently, an orchard
+network is recovered among all semi-binary competitors. We also show
+why the unaugmented Cardona representation cannot give this result.
+\end{abstract}
+
+\section{Problem and representation}
+Reichling, van Iersel and Murakami \cite[Section 5, p.~33]{reichling}
+ask whether Cardona et al.'s extended $\mu$-representation
+\cite[Section 4 and Theorem 13]{cardona} can be extended to
+semi-binary orchard networks. The latter representation records,
+for each tree vertex or leaf, path counts to the labeled leaves and
+the total number of paths to reticulation vertices. Reichling
+et al.'s \cite[Theorem 1]{reichling} modified representation instead
+records each vertex's indegree together with its leaf path counts,
+and covers the stack-free case.
+
+We use finite simple rooted directed acyclic graphs without
+unlabeled sinks. Leaves carry distinct labels and have indegree one.
+Every nonroot tree vertex has indegree one and outdegree two.
+A reticulation has indegree at least two and outdegree one.
+The root has outdegree at least two unless the network is a single
+labeled vertex. This is the root convention in the question's
+source. In the planted convention, suppress the unary root for
+encoding and restore the stem after decoding. Reticulations may
+have reticulation children. For any vertex $v$, let $P(v,w)$ count
+all directed paths to $w$, including the zero-edge path if $v=w$,
+and set
+\[
+\mu_i(v)=P(v,i),\quad
+R(v)=\sum_{r\text{ reticulation}} P(v,r),\quad
+W(v)=\sum_{r\text{ reticulation}} (\operatorname{indeg}(r)-1)P(v,r).
+\]
+Let $\iota(v)$ be one when the root is a parent of $v$ and zero
+otherwise. Define $\mathcal E(N)$ to be the multiset of the rows
+$(\mu(v),R(v),W(v),\iota(v))$ over all vertices. The stored leaf
+coordinate order is fixed by the taxon labels. The extra reticulation
+rows are available to the decoder. If a direct projection to the
+original set of tree and leaf rows is desired, store a vertex-type
+tag with each row and discard the added coordinates and reticulation
+rows. The result below establishes injectivity without those tags.
+The root bits can be omitted for networks with binary roots.
+
+A cherry $(b,a)$ has leaf pair $a,b$ with the same parent. Delete
+$b$ and suppress their parent if it becomes unary. In a reticulated
+cherry $(b,a)$, the parent $q$ of $b$ is a reticulation, the parent
+$p$ of $a$ is a tree vertex or the root, and $p\to q$ is an arc.
+Delete that arc and suppress $p$ and $q$ if they become unary with
+indegree at most one. These are the source's reductions. A network
+is orchard when a sequence of these reductions leaves one labeled
+vertex. We only compare networks on the same labeled taxon set.
+
+\section{Reading reducible pairs from the rows}
+
+\begin{lemma}
+The row multiset $\mathcal E(N)$ identifies all cherries and
+reticulated cherries, their type, the common parent or tree parent
+row, and the indegree and row of the reticulation involved in a
+reticulated cherry.
+\end{lemma}
+
+\begin{proof}
+Write $e_a$ for the unit vector at label $a$. A row $(\mu,R)$ equal
+to $(e_a,0)$ is the leaf $a$. To see this, any nonleaf with a unit
+leaf vector must have outdegree one, since every child has
+positive total leaf count. Such a nonleaf is a reticulation and
+counts its trivial path in $R$. Consequently the row with
+$(\mu,R)=(e_b,1)$, if present, is the immediate reticulation
+parent $q$ of $b$. The unique child of this reticulation is
+$b$ since otherwise another reticulation with the same leaf vector
+lies below it, yielding $R\ge2$. Conversely the immediate
+reticulation parent has $R=1$. Its row records
+$W(q)=\operatorname{indeg}(q)-1$.
+
+The root has strictly largest total leaf count for every nonsingleton
+network. Every other vertex is reachable via at least one of the root
+children, whose leaf counts dominate that vertex's counts. Another
+root child contributes a positive total. The sum of the root-child
+bits is the root's outdegree. The root supports an ordinary cherry
+exactly when both leaf bits are one. It supports a reticulated
+cherry exactly when the bit of $a$ and the bit of the uniquely
+identified $q$ are both one.
+
+Away from the root, a common parent of an ordinary cherry has
+$(\mu,R)=(e_a+e_b,0)$. Conversely a row with this signature is a
+binary branching vertex with the two leaf children. A
+nonroot reticulated cherry $(b,a)$ is signaled by the simultaneous
+rows $(e_b,1)$ and $(e_a+e_b,1)$. The latter row belongs to a
+vertex ancestral to $b$ and distinct from $b$ and $q$.
+It must count a path to $q$, so it cannot itself be a
+reticulation without having at least two such counted paths
+including its own trivial path. Its two children have unit leaf
+counts. The child toward $b$ is $q$ and the one toward $a$
+is $a$, since an additional reticulation would increase $R$.
+This proves the converse and identifies $p$. For a root
+row with either of these two-vector signatures, its two
+child subtrees have total counts one each, so it has the same
+binary interpretation. The incidence-bit rules additionally
+cover root parents of higher degree. The identified rows
+are unique because the relevant leaf has only one parent.
+\end{proof}
+
+\section{Updating the multiset}
+
+For a cherry at a nonroot parent, delete the row of $b$ and the
+row of the common parent, drop column $b$ from every retained
+row, and give $a$ its former parent's root-child bit. For a cherry
+at the root with outdegree greater than two, delete the row of
+$b$, drop its column, and retain the root and the remaining bits.
+If the root has outdegree two and supports the cherry, only
+the leaf $a$ survives, with bit zero. In every case $R$ and $W$
+of retained vertices are unchanged.
+
+\begin{lemma}
+For a reticulated cherry $(b,a)$, let $p$ be the parent of $a$,
+$q$ the reticulation parent of $b$, and $d=\operatorname{indeg}(q)$
+before deletion. For each retained vertex $v$, take
+\[
+A_v=\begin{cases}0&v=a,\\ \mu_a(v)&v\ne a,\end{cases}
+\qquad
+B_v=\begin{cases}0&v=b,\\ \mu_b(v)&v\ne b.\end{cases}
+\]
+Its new leaf vector is $\mu(v)-A_v e_b$. The new reticulation
+coordinates are
+\[
+\begin{array}{c|ll}
+  &R'(v)&W'(v)\\\hline
+ d=2 & R(v)-B_v & W(v)-B_v\\
+ d>2 & R(v)-A_v & W(v)-(d-2)A_v-B_v .
+\end{array}
+\]
+All removed rows and changed root-child bits are determined from
+the recognized move.
+\end{lemma}
+
+\begin{proof}
+The unique incoming arcs of $a,b$ imply $A_v=P(v,p)$ and
+$B_v=P(v,q)$ at each retained vertex. In particular $0\le A_v\le B_v$.
+Before any suppression exactly $A_v$ paths to $q$ use the arc
+$p\to q$. Since the only child of $q$ is leaf $b$, the deletion
+removes no paths to any other leaf or reticulation. Suppressions
+preserve path counts between retained vertices, and neither
+creates a parallel arc, since each suppressed vertex points to
+a leaf that has just that one parent. If $d=2$, all $B_v$
+paths ending at $q$ cease to count in $R$ or $W$, since the
+vertex with old weight one is suppressed. If $d>2$, $A_v$
+paths are removed and $B_v-A_v$ survive with their endpoint
+weight decreased by one. The loss from $W$ is therefore
+$(d-1)A_v+(B_v-A_v)$, as claimed.
+
+Remove the row of $p$ if it is a nonroot vertex. If it
+is the root, its old outdegree is at least three because the
+other parent of $q$ cannot lie below $a$ or $q$. The root
+therefore remains. Remove the row of $q$ just when $d=2$.
+If $p$ is suppressed, $a$ inherits its root-child bit.
+When $q$ is suppressed, $b$ has the previous root-child bit
+of $q$ unless $p$ was the root, in which case the bit becomes
+zero. If $q$ remains and $p$ was the root, clear the bit of
+$q$. In all other instances the bits are unchanged. These
+updates use known rows and the previous bits only.
+\end{proof}
+
+Every identification and update remains valid with a reticulation
+stack above $q$. A stack can affect $B_v$ and $W(v)$ for its
+ancestors, but $q$ still has the same terminal child and the only
+changed endpoint weight is $q$'s.
+
+\section{Recovery and separation from earlier representations}
+
+\begin{theorem}
+Let $N$ be a semi-binary orchard network and $N'$ any semi-binary
+network in the specified root convention and on the same labels.
+If $\mathcal E(N)=\mathcal E(N')$ then $N$ and $N'$ are isomorphic
+fixing the labels. For networks whose roots are binary or single
+vertices the same holds without root-child bits.
+\end{theorem}
+
+\begin{proof}
+Take a complete reduction sequence for $N$. Lemmas 1--2 and
+the cherry rule recognize and update the same move in each
+network, maintaining equality of their multisets. The final
+single row identifies the same singleton network. To reverse an
+ordinary cherry, attach the deleted leaf to the surviving root
+if the original parent was a root of outdegree greater than two.
+If its root of degree two was removed, reconstitute the two-leaf
+tree. In the nonroot case, subdivide the arc into $a$ and
+attach $b$ to that new parent. To reverse a reticulated cherry,
+subdivide the arc into $a$ if its parent was suppressed, or use
+the root otherwise. If $d=2$, subdivide the current arc into
+$b$ to restore $q$, and if $d>2$ use the remaining parent of $b$.
+Add the arc from the chosen parent of $a$ to $q$. These
+operations are uniquely determined up to the names of added
+vertices. Reversing the common recorded sequence proves the
+isomorphism.
+
+With binary roots, ordinary root cherries have the two-leaf
+signature and the root row is identified by its largest total.
+A reticulated cherry cannot delete an arc from a binary root
+by the argument in Lemma 2. Dropping the bits leaves the
+recognition, updates and reversal otherwise unchanged.
+\end{proof}
+
+Starting from a multiset known to come from an orchard, one can
+recognize and apply any available reduction. The order-independence
+of complete cherry-picking applies in this root convention by
+adding a unary stem, applying Janssen and Murakami's
+\cite[Theorem 1]{jm} statement for nonbinary cherry-picking
+networks, and removing that stem. In a reduction with a
+multifurcating tree parent, the parent still exists until the
+number of children falls to one. The recognized move and its
+parameters are stored for each reversal. This gives polynomial
+decoding by checking ordered leaf pairs at each step, building
+the incidence and vector-signature tables, and performing each
+multiset update in a scan. The number of steps is at most the
+initial number of arcs, since each deletes at least one arc.
+The stored counts have polynomial bit length for finite simple
+DAGs, which have at most exponentially many paths in their
+vertex count. The strong-encoding proof itself needs only a
+single complete sequence on the orchard input.
+
+The unaugmented Cardona encoding fails within the semi-binary
+orchard class. In the companion seven-leaf collision \cite{collision}
+the graphs differ only at a tree vertex $u$ with children
+$(X,C)$ or $(A,Y)$. Here $A,B,C$ are reticulation parents of
+the three leaves $a,b,c$, $X$ points to the tree vertex with
+children $(A,B)$, and $Y$ points to the one with children $(B,C)$.
+Both variants have the same reticulation vertices. Their
+unchanged leaf counts agree for all vertices, and their $R$
+values at $A,B,C$ are one and at $X,Y$ are three. Hence $R(u)=4$
+in both variants, and the recursion then gives equal $R$
+everywhere. Attaching a stem as in Cardona et al.'s convention
+and restricting to tree and leaf rows still leaves identical
+multisets. The companion construction proves both networks
+orchard and distinguishes them by the indegree at the reticulation
+parent of the fixed label $a$. Including $W$ distinguishes
+the networks as in the theorem.
+
+The statement in Reichling et al.\ \cite[p.~12]{reichling}
+that Fig.~1 shares extended $\mu$-representations must be read
+with the row convention in mind. The depicted networks have
+equal total vertex counts and different numbers of reticulations.
+Their tree-and-leaf-only multisets therefore differ in cardinality
+under Cardona et al.'s definition, even if both roots are supplied
+with the same stem. The companion pair gives the within-orchard
+obstruction under the exact tree-and-leaf convention.
+
+\section{Verification and credit}
+The checker constructs semi-binary orchards with and without
+stacks and multifurcating roots. It compares recognized moves
+and updated rows with direct arc edits and confirms decode
+by an independent labeled graph-isomorphism search. It also
+checks the unaugmented collision with Cardona's vertex selection.
+Lean and Comparator compilation are deferred.
+
+Reichling, van Iersel and Murakami posed the extension question.
+Cardona et al.\ supplied the unweighted reticulation coordinate
+and the earlier binary reduction approach. Janssen and Murakami
+proved reduction-order independence. The-Anh Vu-Le directed
+the research. OpenAI Codex assisted with the weighted extension,
+the implementation, checks, manuscript and draft formal statements.
+
+\begin{thebibliography}{9}
+\bibitem{reichling} C. Reichling, L. van Iersel and Y. Murakami.
+Metrics for classes of semi-binary phylogenetic networks using
+$\mu$-representations. Advances in Applied Mathematics 172:102953,
+2026. \href{https://doi.org/10.1016/j.aam.2025.102953}{doi:10.1016/j.aam.2025.102953}.
+\bibitem{cardona} G. Cardona, J. C. Pons, G. Ribas and T. Mart\'inez Coronado.
+Comparison of orchard networks using their extended $\mu$-representation.
+IEEE/ACM Transactions on Computational Biology and Bioinformatics\
+21(3):501--507, 2024.
+\href{https://doi.org/10.1109/TCBB.2024.3361390}{doi:10.1109/TCBB.2024.3361390}.
+\href{https://arxiv.org/abs/2302.10015}{arXiv:2302.10015}.
+\bibitem{jm} R. Janssen and Y. Murakami.
+On cherry-picking and network containment. Theoretical Computer Science
+856:121--150, 2021.
+\href{https://doi.org/10.1016/j.tcs.2020.12.031}{doi:10.1016/j.tcs.2020.12.031}.
+\bibitem{collision} Formal Phylogenetics project.
+Equal path-count representations of distinct semi-binary orchard networks.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1894}{Draft PR 1894}, 2026.
+\end{thebibliography}
+\end{document}

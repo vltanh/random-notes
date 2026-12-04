@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Indegree-weighted reticulation paths encode semi-binary orchard networks
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft Lean statements for weighted reticulation path counts, reduction invariance, and strong encoding.
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+sources:
+  - title: Indegree-weighted reticulation paths encode semi-binary orchard networks
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Lemmas 1–2 and Theorem 3
+    type: original-proof
+    relationship: other
+  - title: Metrics for classes of semi-binary phylogenetic networks using mu-representations
+    authors: ["Christopher Reichling", "Leo van Iersel", "Yukihiro Murakami"]
+    id: "10.1016/j.aam.2025.102953"
+    location: https://doi.org/10.1016/j.aam.2025.102953
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Source audit, proof development, synthetic reconstruction tests, and Lean draft.
+status:
+  scope: Recognition and reduction for the graph and path-count definitions, and strong encoding within that semi-binary domain.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Binary-root removal of root-child bits, the unaugmented collision and polynomial decoding complexity are at manuscript level.

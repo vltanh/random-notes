@@ -1,0 +1,13 @@
+{
+  "id": "reichling2026.1--answer--reichling2026.1-extended-orchard-mu",
+  "question_id": "reichling2026.1",
+  "answer_id": "answer--reichling2026.1-extended-orchard-mu",
+  "type": "resolution",
+  "scope": "Constructively extends Cardona et al.'s reticulation path-count idea. The new representation strongly encodes the semi-binary orchard class among all semi-binary competitors on the same labels, allowing reticulation stacks and arbitrary root outdegree. Also establishes that the unchanged tree-and-leaf extended multiset fails within the class.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

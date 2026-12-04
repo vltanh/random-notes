@@ -9,6 +9,7 @@
   "statement": "Can the extended μ-representation of Cardona et al., which encodes binary orchard networks, be extended to encode semi-binary orchard networks?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub extends Cardona's representation by an indegree-weighted reticulation path count and a root-child bit, giving strong encoding and a decoder for semi-binary orchards including stacks. It also exhibits a collision for the unchanged tree-and-leaf representation.",
   "credits": [
     {
       "contributor": "vltanh",

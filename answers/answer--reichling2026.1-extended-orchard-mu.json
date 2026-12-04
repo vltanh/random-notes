@@ -1,0 +1,28 @@
+{
+  "id": "answer--reichling2026.1-extended-orchard-mu",
+  "title": "Indegree-weighted reticulation paths encode semi-binary orchard networks",
+  "statement": "The ordinary leaf vector, total count of paths to reticulations, count of such paths weighted by endpoint indegree minus one, and root-child bit strongly encode semi-binary orchard networks, allowing both stacks and multifurcating roots. Recognition, multiset reduction and reversal give a polynomial decoder. The root-child bit can be omitted in the binary-root case. The unchanged tree-and-leaf Cardona representation has a within-orchard collision.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/reichling2026.1-extended-orchard-mu",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Reichling, van Iersel and Murakami posed the question. Cardona, Pons, Ribas and Martínez Coronado supplied the earlier unweighted reticulation count and binary reconstruction. Janssen and Murakami prove reduction-order independence. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the weighted extension, prototype and draft formalization.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.aam.2025.102953",
+    "https://doi.org/10.1109/TCBB.2024.3361390",
+    "https://arxiv.org/abs/2302.10015",
+    "https://doi.org/10.1016/j.tcs.2020.12.031",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1894"
+  ]
+}

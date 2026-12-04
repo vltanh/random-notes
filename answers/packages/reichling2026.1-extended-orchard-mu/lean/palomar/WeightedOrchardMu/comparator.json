@@ -1,0 +1,13 @@
+{
+  "challenge_module": "WeightedOrchardMu.Challenge",
+  "solution_module": "WeightedOrchardMu.Solution",
+  "theorem_names": [
+    "WeightedOrchardMuChallenge.terminal_reticulation_weight",
+    "WeightedOrchardMuChallenge.retained_endpoint_weight_loss",
+    "WeightedOrchardMuChallenge.same_reduction_same_encoding",
+    "WeightedOrchardMuChallenge.strong_orchard_encoding"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
