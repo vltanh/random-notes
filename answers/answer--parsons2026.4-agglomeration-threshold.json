@@ -1,0 +1,29 @@
+{
+  "id": "answer--parsons2026.4-agglomeration-threshold",
+  "title": "How quartet agglomeration shifts the consistency threshold under DLCoal",
+  "statement": "In the balanced DLCoal quartet with fixed loss and interior coalescent lengths of order the duplication rate squared, the leading contrast is the species signal plus an explicit width-dependent pairing term. The anchor-class bias is four-fifteenths of the unagglomerated bias. A positive-rate ultrametric example has consistent PL scoring and inconsistent exclusion-only scoring.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/parsons2026.4-agglomeration-threshold",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and Erin K. Molloy posed the question. OpenAI Codex derived the threshold expansion, finite separation certificate and Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://www.biorxiv.org/content/10.64898/2026.01.20.700722v2",
+    "https://doi.org/10.1093/molbev/msaa139",
+    "https://doi.org/10.1101/gr.123901.111",
+    "https://doi.org/10.1007/s00285-010-0355-7",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1903",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1906"
+  ]
+}

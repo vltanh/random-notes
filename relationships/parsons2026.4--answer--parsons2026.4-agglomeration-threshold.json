@@ -1,0 +1,17 @@
+{
+  "id": "parsons2026.4--answer--parsons2026.4-agglomeration-threshold",
+  "question_id": "parsons2026.4",
+  "answer_id": "answer--parsons2026.4-agglomeration-threshold",
+  "type": "resolution",
+  "scope": "Extends the analysis to the actual anchor-LCA score, comparing both strict local phases at fixed loss and characterizing the shift in the threshold. The critical leading equality and other scaling regimes are outside this statement.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

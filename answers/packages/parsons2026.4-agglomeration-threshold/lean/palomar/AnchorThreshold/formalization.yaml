@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: How quartet agglomeration shifts the consistency threshold under DLCoal
+  description: A local asymptotic and finite certified phase comparison of two quartet scoring rules.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.ST
+  - q-bio.PE
+  msc2020:
+  - 60J28
+  - 92D15
+sources:
+- title: How quartet agglomeration shifts the consistency threshold under DLCoal
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript and certified finite check are bundled.
+- title: On the correctness of gene tree tagging under a unified model of gene duplication, loss, and coalescence
+  authors:
+  - Rachel A. Parsons
+  - Yunzhuo Liu
+  - Parth Dua
+  - Alexey Markin
+  - Erin K. Molloy
+  type: preprint
+  location: Version 2, pp. 7 and 13
+  relationship: background
+  author_endorsement: not-contacted
+- title: "ASTRAL-Pro: Quartet-Based Species-Tree Inference despite Paralogy"
+  authors:
+  - Chao Zhang
+  - Celine Scornavacca
+  - Erin K. Molloy
+  - Siavash Mirarab
+  type: article
+  location: Definitions 2–6, Fig. 7 and Lemma 2
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Five statement targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 5
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, asymptotic proof, rational interval check and Lean drafting.
+fidelity:
+  divergences: The limit theorem takes the explicit finite contrast coupling as a hypothesis. Its derivation and sample convergence under independent loci are in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: paired_order
+  lean: AnchorThresholdChallenge.paired_order
+- id: relative_threshold
+  lean: AnchorThresholdChallenge.relative_threshold
+- id: coupled_quadratic_limit
+  lean: AnchorThresholdChallenge.coupled_quadratic_limit
+- id: strict_phase
+  lean: AnchorThresholdChallenge.strict_phase
+- id: fixed_positive_loss_example
+  lean: AnchorThresholdChallenge.fixed_positive_loss_example

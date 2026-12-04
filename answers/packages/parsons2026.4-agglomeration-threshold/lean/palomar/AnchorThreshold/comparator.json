@@ -1,0 +1,18 @@
+{
+  "challenge_module": "AnchorThreshold.Challenge",
+  "solution_module": "AnchorThreshold.Solution",
+  "theorem_names": [
+    "AnchorThresholdChallenge.paired_order",
+    "AnchorThresholdChallenge.relative_threshold",
+    "AnchorThresholdChallenge.coupled_quadratic_limit",
+    "AnchorThresholdChallenge.strict_phase",
+    "AnchorThresholdChallenge.fixed_positive_loss_example"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

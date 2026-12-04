@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+ \newcommand{\one}{\mathbf 1}
+\title{How quartet agglomeration shifts the consistency threshold under DLCoal}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare ASTRAL-Pro's anchor-LCA equivalence classes with
+exclusion-only quartet scoring on balanced DLCoal species trees.
+When the two internal coalescent lengths are of order the square
+of the duplication rate, the leading expected contrast is a sum
+of species signal and a pairing-dependent duplication bias.
+Agglomeration divides the bias coefficient by $15/4$.
+This changes the consistency boundary even at fixed positive
+loss rates. A rational enclosure certifies a resolved model
+where the agglomerating score recovers the true split and the
+exclusion-only optimum is discordant.
+\end{abstract}
+
+\section{Scores and regime}
+
+Parsons et al.\ \cite[pp.~7,13]{parsons} set aside the grouping
+of homeomorphic speciation quartets. They count every choice
+of four distinct species whose every three-copy MRCA has
+a speciation tag. Following their precise Definition~1, a
+whole gene node receives a duplication tag when two copies
+on opposite sides have a duplication MRCA in the locus tree.
+Zhang et al.'s ASTRAL-Pro per-locus (PL) objective additionally
+identifies all accepted copy choices for the same four species
+and anchor LCA \cite[Defs.~2--6]{astral}. We compare these two
+scores with correct rootings and tags throughout.
+
+Take one locus at the root of the balanced four-species tree
+$((A,B),(C,D))$. Let $S_0=AB\mid CD$ be its unrooted split.
+Each birth has common rate $\lambda$ and each loss common
+rate $\mu$, held fixed as $\lambda\to0$.
+The terminal branch lengths $T_i>0$ and pair coalescence rates
+$c_i>0$ are fixed. More generally allow
+$T_i(\lambda)=T_i+O(\lambda^2)$, which accommodates equal
+root-to-tip durations by matching the terminal changes to the
+interior changes. The two interior branches, with fixed pair
+coalescence rates $c_L,c_R>0$, have lengths
+$u_L\lambda^2+O(\lambda^3)$ and $u_R\lambda^2+O(\lambda^3)$,
+respectively, and are positive in each actual model. The
+birth--death and bounded-coalescence laws are as in
+Rasmussen and Kellis and Parsons et al.\ \cite{dlcoal,parsons}.
+
+Define the limiting species signal, terminal factors, and pairing weights
+by
+\[
+ h=c_Lu_L+c_Ru_R,\qquad
+ R_i=e^{-\mu T_i}\int_0^{T_i}e^{(\mu-c_i)t}\,dt,\qquad
+ M_{ij\mid kl}=R_iR_j+R_kR_l.
+\]
+The terminal factor includes survival of both copies following
+a birth and their chance of entering the common locus population
+as distinct gene lineages. Let $\rho=e^{-\mu\sum_i T_i}$.
+
+\begin{theorem}\label{thm:main}
+For $S\ne S_0$ and for either score $W_\gamma$, the
+expected true-minus-candidate contrast is
+\[
+ \E[W_\gamma(S_0)-W_\gamma(S)]
+ =\rho\lambda^2\,[h+\gamma(M_{S_0}-M_S)]+O(\lambda^3),
+ \qquad
+ \gamma_{\rm PL}=\frac8{675},\quad
+ \gamma_{\rm exc}=\frac2{45}.
+ \tag{1}
+\]
+Let $D=\max_{S\ne S_0} M_S-M_{S_0}$.
+If $h>\gamma D$, the population optimum is the true split
+for all sufficiently small positive $\lambda$.
+If $h<\gamma D$, some discordant split is strictly preferred
+for all sufficiently small positive $\lambda$.
+For each fixed model in either strict regime the sample optimum
+has the corresponding behavior as the number of independent
+families grows. The leading coefficient leaves the equality
+boundary undecided.
+\end{theorem}
+
+\section{The local contrast calculation}
+
+In the situation with no retained mergers on the internal branches
+below the root and exactly two separate ancestral lineages
+from each of two species, the other two species contribute
+singletons. The exact six-lineage coalescent counts with the
+terminal-only tags are
+\[
+\begin{array}{c|rr|c}
+ &\text{doubled-species pairing} &\text{either alternative}
+ &\text{expected excess}\\\hline
+\text{exclusion, all marked choices}&944&824&2/45\\
+\text{PL anchor classes}&452&420&8/675 .
+\end{array}
+\]
+The sums run over 2700 equiprobable ranked histories. In this
+profile the exclusion count has four marked choices. For the
+PL count the same species set and anchor LCA contribute once.
+The definition-level enumerators and independent checks for these
+tables are in \cite{raw,pl}, including a pinned native check
+of the PL score. We use the difference coefficients, with no
+assumption about the contribution of other copy counts.
+If at most one species has multiple lineages at the root in a
+terminal-duplication history, permuting the three singleton
+species acts transitively on the splits and preserves tags,
+classes and their distribution. A singleton root lineage may
+hide several already coalesced copies of the same species.
+Those additional marked choices give a topology-independent
+multiplicity factor for exclusion and give the same anchor
+class for PL. Hence the expected contrasts of such histories
+vanish when internal mergers are suppressed.
+
+\paragraph{Zero births.}
+With zero births any loss removes at least one species,
+and those families have zero contrast. The probability of
+no births or losses is
+$\exp[-(\lambda+\mu)(\sum_i T_i(\lambda)+\ell_L+\ell_R)]$.
+With one copy per species the two scores agree, and the
+ordinary coalescent contrast is
+$1-e^{-L}$ for $L=c_L\ell_L+c_R\ell_R$.
+A pair merger on an interior branch forces the true
+unrooted split. When neither occurs all four root lineages are
+exchangeable. This is the balanced four-taxon formula
+\cite[Prop.~3]{adr}. Thus the zero-birth contribution
+has leading coefficient $\rho h$ in units of $\lambda^2$.
+
+\paragraph{One or two terminal births.}
+Condition on no internal births or losses. If a terminal of
+length $T$ has one duplication and its two descendants both
+survive to the present, the duplication at elapsed forward
+time $t$ has density
+$\lambda e^{-(\lambda+\mu)t}e^{-2(\lambda+\mu)(T-t)}$.
+Its daughter edge contains one sampled lineage, so its
+bounded coalescence constraint is automatic. Backwards,
+the two lineages are in the mother for $t$ time units; the
+probability they are still separate is $e^{-ct}$.
+Relative to the terminal no-event mass $e^{-(\lambda+\mu)T}$,
+this event therefore has mass
+\[
+  r_i(\lambda)=\lambda\int_0^{T_i(\lambda)}
+     e^{-(\lambda+\mu)(T_i(\lambda)-t)-c_it}\,dt
+   =\lambda R_i+O(\lambda^2).
+ \tag{2}
+\]
+With at most two births, the only asymmetric case after
+suppressing interior mergers has one birth on each of two
+different terminals with both pairs retained separately.
+The other two terminals must have no birth or loss.
+If one loss leaves a singleton root lineage, at most one
+species is double and the symmetry applies. If any species
+is absent the contrast is zero. Thus the signed contribution
+of the two-birth case is exactly the shared no-event factor
+times
+$\gamma(M_{S_0}(r(\lambda))-M_S(r(\lambda)))$, since the
+doubled pair can support the true split, the candidate split,
+or neither difference. Its leading coefficient is the other
+term of (1).
+
+\paragraph{Error control.}
+For any tagged gene family the absolute contrast, and each
+candidate's score, are bounded by $C=\prod_i Z_i$, the
+count of distinct-species copy choices. A pure-birth coupling
+dominates terminal counts and actual births at nonzero loss.
+
+First discard interior births. In the pure-birth coupling
+the two internal tip counts $U_L,U_R$ are independent
+geometric variables with success probabilities $e^{-\lambda\ell_L},
+e^{-\lambda\ell_R}$. Conditional terminal expected quartet
+count is $e^{\lambda\sum_i T_i(\lambda)}U_L^2U_R^2$. Thus the
+weighted mass with any interior birth is
+\[
+ e^{\lambda\sum_i T_i(\lambda)}\left[
+       \E U_L^2\,\E U_R^2-e^{-\lambda(\ell_L+\ell_R)}
+ \right]=O(\lambda(\ell_L+\ell_R))=O(\lambda^3).
+ \tag{3}
+\]
+When there are no interior births, an interior loss removes
+at least one species and can be omitted with score zero.
+
+With all interior edges event-free, terminal birth counts
+and terminal populations are dominated by four independent
+pure-birth populations from one lineage. Put
+$q=\lambda\max_i T_i(\lambda)$ and suppose $11q/4<1$.
+Weighting each geometric law by its terminal count and
+bounding its tail parameter by $q$ gives
+\[
+ \E[C\,\one_{\text{at least three terminal births}}]
+ \le \sum_{s\ge3}\binom{s+7}{7}q^s
+ \le 120q^3/(1-11q/4)=O(\lambda^3).
+ \tag{4}
+\]
+Here and below $\one_E$ denotes the indicator of an event.
+The coefficient comes from four copies of the series
+$\sum_{j\ge0}(j+1)z^j$.
+
+Finally consider just one or two terminal births.
+There are at most six lineage inputs to the interior edges,
+and $C\le4$. The probability of any merger on those edges
+given terminal histories is at most $15L$. Couple the
+reference root coalescence on the event that no such merger
+occurs. Changing the contrast costs at most $2C$. The
+unconditional correction is bounded by
+\[
+ 120 L (1-e^{-\lambda\sum_i T_i(\lambda)})=O(\lambda^3).
+ \tag{5}
+\]
+The final factor bounds the occurrence of at least one
+terminal birth. This error estimate leaves the exact
+zero-birth MSC signal untouched. Adding (3)--(5) proves
+(1). The signs of the strict leading terms determine the
+population maxima. Finite first moments follow by the
+birth-count bound, giving convergence of the three
+empirical means by the strong law. Each sample limit is at
+parameters fixed before the number of loci tends to infinity.
+Conditioning on all four species being present does not
+change score ordering because the contrast vanishes otherwise.
+
+\section{Phase comparison and a certified separator}
+
+If the four terminal factors sorted in increasing order are
+$x,y,z,w$, the maximal pairing weight is $xy+zw$.
+Indeed its gaps over $xz+yw$ and $xw+yz$ are
+$(z-y)(w-x)$ and $(w-y)(z-x)$, respectively.
+Thus the leading critical species signal is
+$\gamma\max\{0,D\}$, and the PL threshold, when positive,
+is $4/15$ of the exclusion threshold. The exact coefficient
+therefore describes both the phase with discordance and a
+phase where grouping restores consistency.
+
+\begin{corollary}
+With $T_i=1$, $\mu=1$, $c_A=c_C=1$, $c_B=c_D=2$,
+$c_L=c_R=1$, and $\ell_L=\ell_R=\lambda^2/5000$,
+there are positive $\lambda$ for which the PL objective
+is statistically consistent while the exclusion-only
+objective is inconsistent. This includes $\lambda=10^{-10}$.
+\end{corollary}
+\begin{proof}
+The two terminal factors are $e^{-1}$ and
+$e^{-1}(1-e^{-1})$, and the pairing gap favoring $AC\mid BD$
+over $AB\mid CD$ is $e^{-4}$.
+The other alternative's pairing weight equals that of $S_0$.
+Since $5/2<e<3$, the scaled signal $h=1/2500$ satisfies
+$(8/675)e^{-4}<h<(2/45)e^{-4}$. This proves the two
+asymptotic signs through Theorem~\ref{thm:main}.
+
+For the displayed finite $\lambda$ the bundled checker
+encloses the sum of the exact zero-birth and two-terminal-birth
+terms in (2) using rational intervals, then adds the absolute
+error bounds in (3)--(5). The true-minus-$AC\mid BD$ contrast
+divided by $e^{-4}\lambda^2$ is positive for PL, lying
+between $0.00018226$ and $0.00018359$, and negative for
+exclusion, lying between $-0.00041469$ and $-0.00041336$.
+Both scores have positive contrast against the other
+alternative. The checker uses outwards rounding and
+Taylor tails; the inequalities for the signs are checked
+before decimal display.
+\end{proof}
+
+\section*{Credits}
+Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and
+Erin K. Molloy posed the question. Chao Zhang and coauthors
+developed ASTRAL-Pro, and Matthew Rasmussen and Manolis Kellis
+developed DLCoal. The-Anh Vu-Le directed the research. OpenAI
+Codex (GPT-6.2) assisted with the phase calculation, finite
+certificate, tests and Lean draft.
+
+\begin{thebibliography}{8}
+\bibitem{parsons}
+R. A. Parsons, Y. Liu, P. Dua, A. Markin and E. K. Molloy.
+On the correctness of gene tree tagging under a unified
+model of gene duplication, loss, and coalescence.
+bioRxiv, version 2 (12 April 2026).
+\href{https://doi.org/10.64898/2026.01.20.700722}{doi:10.64898/2026.01.20.700722}.
+\bibitem{astral}
+C. Zhang, C. Scornavacca, E. K. Molloy and S. Mirarab.
+ASTRAL-Pro: Quartet-Based Species-Tree Inference despite
+Paralogy. Molecular Biology and Evolution 37(11), 3292--3307 (2020).
+\href{https://doi.org/10.1093/molbev/msaa139}{doi:10.1093/molbev/msaa139}.
+\bibitem{dlcoal}
+M. D. Rasmussen and M. Kellis. Unified modeling of gene
+duplication, loss, and coalescence using a locus tree.
+Genome Research 22(4), 755--765 (2012).
+\href{https://doi.org/10.1101/gr.123901.111}{doi:10.1101/gr.123901.111}.
+\bibitem{adr}
+E. S. Allman, J. H. Degnan and J. A. Rhodes. Identifying the rooted
+species tree from the distribution of unrooted gene trees under the
+coalescent. Journal of Mathematical Biology 62, 833--862 (2011).
+\href{https://doi.org/10.1007/s00285-010-0355-7}{doi:10.1007/s00285-010-0355-7}.
+\bibitem{raw}
+Formal Phylogenetics research draft. Inconsistency of exclusion-only
+quartet scoring under DLCoal.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1903}{Draft PR 1903}.
+\bibitem{pl}
+Formal Phylogenetics research draft. Inconsistency of the ASTRAL-Pro
+per-locus objective under DLCoal.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1906}{Draft PR 1906}.
+\end{thebibliography}
+\end{document}

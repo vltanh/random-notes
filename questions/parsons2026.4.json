@@ -9,6 +9,7 @@
   "statement": "Extend the analysis of ASTRAL-pro's objective function to its agglomeration of homeomorphic speciation quartets into a single unit, which the paper sets aside by studying a version that counts speciation quartets only.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft derives the local consistency threshold for anchor-LCA agglomeration under DLCoal with fixed loss and interior lengths scaled quadratically in the duplication rate. It certifies a positive-rate model in which agglomeration restores the true objective optimum and exclusion-only scoring prefers a discordant split.",
   "credits": [
     {
       "contributor": "vltanh",
