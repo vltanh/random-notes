@@ -9,6 +9,7 @@
   "statement": "Broaden the candidate search space of ASTRAL-X while keeping its computational efficiency, particularly for difficult datasets with substantial gene tree error or missing taxa.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub expands clusters by joining projected splits on overlapping incomplete panels, reuses existing DP work and gives a coverage-conditioned MSC recovery bound. Native integration and robustness at scale remain open.",
   "credits": [
     {
       "contributor": "vltanh",

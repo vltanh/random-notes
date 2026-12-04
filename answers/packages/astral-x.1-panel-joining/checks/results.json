@@ -1,0 +1,11 @@
+{
+  "all_incomplete_loci": 212,
+  "compatible_proposals": 5355,
+  "incomplete_score_after": 260,
+  "incomplete_score_before": 216,
+  "incremental_batches": 1459,
+  "indexed_pair_cases": 1200,
+  "nonimplication_witness": "('a', ((('b', 'd'), ('c', 'f')), 'e'))",
+  "quadratic_output_families": 4,
+  "unique_weight_evaluations": 10516
+}

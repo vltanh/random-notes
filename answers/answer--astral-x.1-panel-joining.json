@@ -1,0 +1,28 @@
+{
+  "id": "answer--astral-x.1-panel-joining",
+  "title": "Expanding ASTRAL-X using overlapping incomplete gene panels",
+  "statement": "An overlap index generates all jointly supported full split candidates from two incomplete gene panels that span the taxon set, with an optional exact frequency-product budget and a quadratic output lower bound. An incremental dynamic program optimizes the unchanged quartet score, and a coverage-conditioned MSC bound ensures recovery for the untruncated expansion.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/astral-x.1-panel-joining",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anik Saha and Md. Shamsuzzoha Bayzid posed the question. The manuscript describes research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.07.31.742122",
+    "https://doi.org/10.1093/bioinformatics/btab875",
+    "https://doi.org/10.1016/j.mbs.2006.11.005",
+    "https://doi.org/10.1186/s12864-018-4619-8",
+    "https://github.com/aaniksahaa/ASTRAL-X/releases/tag/v1.1.0"
+  ]
+}

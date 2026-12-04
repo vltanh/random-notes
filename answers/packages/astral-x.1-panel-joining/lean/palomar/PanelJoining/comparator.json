@@ -1,0 +1,22 @@
+{
+  "challenge_module": "PanelJoining.Challenge",
+  "solution_module": "PanelJoining.Solution",
+  "theorem_names": [
+    "PanelJoiningDraft.joined_projections",
+    "PanelJoiningDraft.unique_extension_on_union",
+    "PanelJoiningDraft.join_injective",
+    "PanelJoiningDraft.exact_overlap_key",
+    "PanelJoiningDraft.product_grid_order",
+    "PanelJoiningDraft.new_transition_touches_new_cluster",
+    "PanelJoiningDraft.missing_child_recovered_by_difference",
+    "PanelJoiningDraft.old_score_cannot_drop",
+    "PanelJoiningDraft.combined_failure_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

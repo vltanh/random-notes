@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Expanding ASTRAL-X using overlapping incomplete gene panels"
+  description: >-
+    Output-sensitive full split generation from incomplete projections
+    and exact incremental maximization of quartet scores.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "92D15"]
+
+sources:
+  - title: "Expanding ASTRAL-X using overlapping incomplete gene panels"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "ASTRAL-X: Scaling Coalescent-Based Species Tree Inference to 300,000 Taxa"
+    authors: ["Anik Saha", "Md. Shamsuzzoha Bayzid"]
+    id: "doi:10.64898/2026.07.31.742122"
+    type: preprint
+    location: "Discussion and Methods Sections 2.6, 2.8–2.10"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 9
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "PanelJoiningDraft.joined_projections"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.unique_extension_on_union"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.join_injective"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.exact_overlap_key"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.product_grid_order"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.new_transition_touches_new_cluster"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.missing_child_recovered_by_difference"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.old_score_cannot_drop"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+    - declaration: "PanelJoiningDraft.combined_failure_bound"
+      file: "palomar/PanelJoining/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PanelJoining/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, set and graph proofs, exact enumeration, pinned release replay and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. Anik Saha and Md. Shamsuzzoha Bayzid posed the question."
+
+fidelity:
+  divergences: >-
+    The draft isolates the set-joining identities, product and
+    transition structure and probability bound. The manuscript supplies
+    the incremental queue correctness and the coalescent argument.
+
+review:
+  status: "source audit and executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and external peer review are pending."
+
+alignment:
+  namespace: "PanelJoiningDraft"
+  target_count: 9
+  status: "source text matched; elaboration pending"

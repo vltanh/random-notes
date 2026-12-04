@@ -1,0 +1,9 @@
+{
+  "release": "ASTRAL-X v1.1.0",
+  "archive_sha256": "0b42bd27ee37a183ac950e87dd21c43ba60d9b370d7f256e8bffa692c20e7169",
+  "expanded_native_seed_exact": 245,
+  "native_inference_printed": 132,
+  "native_saved_tree_exact": 168,
+  "native_score_only_methods": 4,
+  "unanchored_traceback_failures": 1
+}

@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Expanding ASTRAL-X using overlapping incomplete gene panels}
+\author{The-Anh Vu-Le}
+\date{December 2026 \\ Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose exact split candidates by joining agreeing projections
+from two incomplete gene panels that cover the full taxon set.
+An index on the overlap enumerates compatible pairs without testing
+every pair. A best-first traversal can stop after a prescribed
+number of proposals. We give a quadratic output example, a
+counterexample to interpreting a proposal as an inferred edge,
+and an incremental exact dynamic program for the expanded
+candidate graph. With complete quartet coverage and split-specific
+panel witnesses, an MSC error bound holds even when every input
+gene tree is incomplete.
+\end{abstract}
+
+\section{Problem}
+ASTRAL-X~\cite[Discussion, p.~40]{astx} asks to broaden its
+species cluster search space while retaining efficiency, particularly
+with gene-tree error or missing taxa. Its Methods use a tree-local
+mode, a cross-tree augmented mode with gene completion and guide
+clusters, and an expanded consensus-guided mode. Earlier ASTRAL
+also enlarged the allowed bipartitions~\cite{astralii}.
+Mai and Mirarab~\cite[Section 2]{mai} complete entire gene trees
+by repeated taxon placement. We instead propose individual complete
+splits by combining projections, leaving all input gene trees and
+the original quartet score unchanged. This also differs from
+refining a single inferred tree by NNI~\cite{nni}.
+Split-closure methods use rules to infer partial constraints
+displayed by every tree compatible with the inputs~\cite[Section 4]{closure}.
+Our join determines a candidate split that can explain both
+projections as restrictions of one edge.
+
+Let $X$ be the common species universe, and let a panel be a
+gene taxon set $P\subseteq X$. Store one dictionary of observed
+unoriented split sides and frequency counts for each distinct
+panel. Fix two panels $P,Q$ with $P\cup Q=X$, and let
+$I=P\cap Q$. Consider only pairs whose restrictions to $I$
+are the same split with both sides nonempty. Fix one anchor
+taxon $z$ in $I$ and orient each input split to put $z$ on
+its named side. A pair of oriented sides $A\subseteq P$,
+$B\subseteq Q$ is admitted exactly when
+\[
+  A\cap I=B\cap I=K,\qquad \varnothing\ne K\subsetneq I .
+\]
+Its joined side is $A\cup B$, and we add both orientations of
+the resulting full split as candidate clusters.
+
+\begin{theorem}[Output-sensitive proposals]\label{thm:join}
+Each admitted pair on a fixed pair of panels gives a distinct
+full split whose restrictions are the two inputs.
+An overlap index enumerates all $J$ joins in expected
+$O(m_P+m_Q+J)$ set operations for dictionaries of sizes
+$m_P,m_Q$. After sorting frequency lists, the highest $B$ products
+of the two input frequencies can be enumerated in
+$O(B\log(2+m_P+m_Q))$ further time.
+Quadratically many joined splits may occur even when each
+panel dictionary is drawn from a single binary tree.
+\end{theorem}
+\begin{proof}
+Since the oriented sides agree on their overlap,
+$(A\cup B)\cap P=A$ and $(A\cup B)\cap Q=B$.
+Also $P\cup Q=X$, so these equations force the same full
+side for any common extension. Orientation by $z$ shows that
+different input split pairs give different full unoriented splits.
+
+Index the two dictionaries by $A\cap I$ and $B\cap I$.
+Each matching key generates the Cartesian product of its
+two bins. This gives the expected bound with hash dictionaries
+that verify exact set equality. The bound is in set operations;
+a bit-vector operation can cost $\lceil |X|/w\rceil$ words
+on a machine with word size $w$.
+
+For the ranked enumeration, sort each bin by decreasing
+frequency. For a matching key the matrix of products is sorted
+within each row, and its first column is decreasing. Put the
+first cell of each matching bin in a heap. When popping a
+cell, enqueue the next cell in its row and, if it was the first
+cell in the row, enqueue the first cell of the next row.
+An unseen row's first cell is bounded above by the first
+cell of its preceding row. Inductively the heap maximum is
+a largest unseen product. Each pop makes at most two inserts;
+there is at most one active entry per row. The bound excludes
+the one-time index and frequency sorting.
+
+For the lower example choose overlap $\{z,w\}$ and $p$
+private taxa per panel. Each panel has a caterpillar whose
+central path from $z$ to $w$ adds its private taxa one at a
+time. Its $p-1$ internal edges separating $z$ from $w$ all
+have key $\{z\}$. Every pair gives a different joined split,
+for $(p-1)^2$ outputs.
+\end{proof}
+
+Agreement on the overlap gives a well-defined candidate;
+the two input edges could come from different places on a
+complete tree. For example, the complete tree represented
+by $(a,(((b,d),(c,f)),e))$ contains the partial splits
+$ac\mid bd$ and $ae\mid bf$. Their overlap is $a\mid b$,
+but it lacks the joined split $ace\mid bdf$.
+The optimizer evaluates proposed splits against all the observed
+quartet evidence. Frequency-product ranking is a search budget
+heuristic. The recovery guarantee below uses the untruncated joins.
+
+\section{Exact incremental search}
+Let $\mathcal C$ be a collection of candidate clusters containing
+$X$ and all singletons. The complete induced transition graph has
+$C\to A\mid B$ for all $A,B\in\mathcal C$ with
+$A,B\ne\varnothing$, $A\cap B=\varnothing$ and $A\cup B=C$.
+Weights are fixed from the original gene trees, with the ordinary
+ASTRAL-X quartet calculation~\cite[Section 2.10.1]{astx}.
+Process a batch of $b$ new clusters, and suppose the new
+collection has size $c$. A new transition has a new parent
+or child. For each new cluster, consider each partner in the
+expanded collection, once as a possible parent and once as a
+possible child. The other child is the set difference, with its
+membership tested in the cluster index. This takes $O(bc)$ set
+operations and discovers every new transition. Memoize the exact
+score by its unordered species tripartition, so old weights and
+any duplicated new requests are reused.
+
+For each parent remember all allowed pairs of children, and
+store the reverse lists of all parents of a child. Initialize a
+queue with parents of new transitions, ordered by cluster
+cardinality. When a queued state is processed, recompute its
+optimal value over its valid child pairs. If its value increases,
+enqueue its reverse parents. A state with no valid derivation
+has value $-\infty$ and can improve to a finite one.
+
+\begin{theorem}[Exact search after a batch]\label{thm:dp}
+The update algorithm returns the same score as full recomputation
+on the enlarged transition graph. Every recomputed state is
+processed at most once. Previously evaluated tripartition weights
+remain valid, and each distinct newly required tripartition is
+evaluated once.
+\end{theorem}
+\begin{proof}
+The value of a state depends on smaller clusters only. If its
+transition list does not change and neither does any child
+value, its value stays valid. Seeded states and propagation after
+an increase therefore find every state that can change.
+The queue processes states in increasing size. A smaller affected
+state cannot appear later, since it must be seeded or enqueued
+from an already processed strictly smaller state. When a state
+is updated, all of its child values are final. Induction in
+cluster size now gives the full recomputation result. The
+weight depends only on the unchanged input gene trees and the
+three sides of the transition.
+\end{proof}
+
+Work after transition discovery depends on the total number
+of child pairs at visited states and reverse-parent entries
+of improved states, plus priority queue operations and the
+new score calculations. Old feasible trees remain feasible.
+A strict enlargement can still affect a large part of the graph.
+The admission rule uses the complete induced graph of the enlarged
+cluster family, and a narrower graph can instead supply its explicit
+new transition list.
+
+\section{Guarantees and an incomplete fixture}
+Condition on locus-specific presence masks independent of the
+realized gene genealogies. Suppose the input consists of independent
+true single-lineage MSC gene trees on a binary rooted species tree
+with positive internal lengths. The target is its unrooted topology. For each true internal
+split $e$, suppose two available masks $P_e,Q_e$ cover $X$
+and their overlap meets each side of $e$. Each mask occurs in
+at least $r$ observations. Write $p_*>0$ for a lower bound on
+the probability of observing the correct projected split on each
+of these masks. This is positive for a fixed finite species
+tree under the MSC. Also suppose every four-set is observed in
+at least $m$ loci, and let $g>0$ be the smallest modal probability
+gap between the species quartet and a competitor. Under the MSC,
+a quartet with internal length $t>0$ has gap $1-e^{-t}$.
+
+\begin{theorem}[Finite-sample recovery]\label{thm:samples}
+Using the untruncated joins and exact optimization, the probability
+of failing to return the true unrooted topology is at most
+\[
+        2(|X|-3)e^{-rp_*}
+        +2\binom{|X|}{4} e^{-m g^2/2}.
+\]
+\end{theorem}
+\begin{proof}
+A specified projected edge fails to appear in its panel with
+probability at most $(1-p_*)^r\le e^{-rp_*}$.
+If all designated pairs appear, Theorem~\ref{thm:join}
+supplies every true split in both orientations, so the true
+tree is feasible. For each four-set and each alternate
+topology, the per-gene difference of the corresponding
+indicators lies in $[-1,1]$ and has mean at least $g$.
+Hoeffding's inequality bounds the chance that its sample sum
+is nonpositive by $e^{-m g^2/2}$. If every true quartet has a
+strict count advantage, then the true species tree uniquely
+maximizes the total score, since a different binary species tree
+changes at least one quartet. Union bounds give the result;
+no independence across queried four-sets is required.
+\end{proof}
+
+This separates candidate coverage from identification by the
+quartet score. Nute et al.~\cite[Theorems 7--9]{nute}
+give consistency and obstructions for other ASTRAL augmentations
+under incomplete observations. Our two-panel condition covers a
+structured case in which both sides of a true split may be absent
+as full sides in every individual panel. Quartet coverage may
+come from extra small panels. The present bound assumes true
+gene trees and untruncated joining.
+
+The supplied fixture has ten taxa, two overlapping incomplete
+panels, and one correctly restricted gene tree per four-set.
+The true central split has five taxa on each side, and neither
+side is contained in any single gene taxon set. The native
+tree-local cluster rule from the paper, with raw sides and
+their full complements, cannot represent that split. From a
+specified NNI seed the reference search improves exact quartet
+agreement from 216 to 260, the planted optimum, using only
+incomplete genes. From the ASTRAL-X v1.1.0 S1 release's saved
+tree, direct scoring and native score-only mode give 168, and
+the same expansion reaches 245. On this example the release's
+inference summary prints 132 for the saved tree. The comparison
+uses the score of the saved tree as independently counted.
+Native integration of the join, performance on large empirical
+datasets and robustness under estimated gene trees remain open.
+
+\paragraph{Credits.}
+Anik Saha and Md. Shamsuzzoha Bayzid posed the question.
+The-Anh Vu-Le directed the work. OpenAI Codex helped develop
+the proofs and drafted the manuscript, checks and Lean targets.
+
+\begin{thebibliography}{9}
+\bibitem{astx}
+A. Saha and M. S. Bayzid. ASTRAL-X: Scaling Coalescent-Based
+Species Tree Inference to 300,000 Taxa. September 20, 2026 version.
+\href{https://doi.org/10.64898/2026.07.31.742122}{doi:10.64898/2026.07.31.742122}.
+
+\bibitem{astralii}
+S. Mirarab and T. Warnow. ASTRAL-II: coalescent-based species
+tree estimation with many hundreds of taxa and thousands of genes.
+\emph{Bioinformatics} 31, i44--i52, 2015.
+\href{https://doi.org/10.1093/bioinformatics/btv234}{doi:10.1093/bioinformatics/btv234}.
+
+\bibitem{mai}
+U. Mai and S. Mirarab. Completing gene trees without species
+trees in sub-quadratic time. \emph{Bioinformatics} 38, 1532--1541, 2022.
+\href{https://doi.org/10.1093/bioinformatics/btab875}{doi:10.1093/bioinformatics/btab875}.
+
+\bibitem{nni}
+The-Anh Vu-Le. Exact unrestricted NNI refinement with input-linear space.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1795}{Research draft for astral-x.2}.
+
+\bibitem{closure}
+S. Gr\"unewald, M. Steel and M. S. Swenson.
+Closure operations in phylogenetics.
+\emph{Math. Biosci.} 208, 521--537, 2007.
+\href{https://doi.org/10.1016/j.mbs.2006.11.005}{doi:10.1016/j.mbs.2006.11.005}.
+
+\bibitem{nute}
+M. Nute, J. Chou, E. K. Molloy and T. Warnow.
+The performance of coalescent-based species tree estimation methods under models of missing data.
+\emph{BMC Genomics} 19, 286, 2018.
+\href{https://doi.org/10.1186/s12864-018-4619-8}{doi:10.1186/s12864-018-4619-8}.
+\end{thebibliography}
+\end{document}

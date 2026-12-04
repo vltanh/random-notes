@@ -1,0 +1,13 @@
+{
+  "id": "astral-x.1--answer--astral-x.1-panel-joining",
+  "question_id": "astral-x.1",
+  "answer_id": "answer--astral-x.1-panel-joining",
+  "type": "partial_answer",
+  "scope": "Exact output-sensitive candidate expansion, incremental optimization and model-specific recovery for uncovered splits with two-panel witnesses. Native integration, performance at scale and estimated gene-tree error remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}
