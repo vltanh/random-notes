@@ -1,0 +1,17 @@
+{
+  "id": "kleinman2012.6--literature--kleinman2012.4",
+  "question_id": "kleinman2012.6",
+  "answer_id": "literature--kleinman2012.4",
+  "type": "resolution",
+  "scope": "Kleinman's Definition 4.1.1 and the paragraph defining $f$ quantify over the same two binary unrooted trees on a common leaf set as Markin's Section 2. If $N$ is the input leaf count and $k$ the target agreement size, then $f(k)$ is the threshold at which the worst-case $\\operatorname{mast}(N)$ reaches $k$. Markin's Theorem 2 (p. 617) makes this threshold $2^{\\Theta(k)}$. Observation 5 (p. 619) gives $\\operatorname{mast}(N)\\ge\\log_2(N)/48$ for sufficiently large $N$, so every $N\\ge 2^{48k}$ works for sufficiently large $k$. This asymptotically improves Remark 4.2.3's $c(3k)^{k/2}$ bound.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    },
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

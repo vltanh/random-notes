@@ -9,6 +9,7 @@
   "statement": "Improve the upper bound $f(n) < c(3n)^{n/2}$ of Remark 4.2.3 by a more delicate analysis.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Markin's Theorem 2 and Observation 5 replace the bound by $f(k)=2^{\\Theta(k)}$. In particular, the published lower bound of $\\log_2(N)/48$ on guaranteed agreement gives $f(k)\\le 2^{48k}$ for sufficiently large targets $k$.",
   "credits": [
     {
       "contributor": "vltanh",
