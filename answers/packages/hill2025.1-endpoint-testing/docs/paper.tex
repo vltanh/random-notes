@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Sharp endpoint testing for two-leaf species trees with variable rates}
+\author{The-Anh Vu-Le\\\small Research direction and review coordination\\\small Proof development and drafting with OpenAI Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hill and Roch ask whether a quadratic lower bound on the number of loci survives
+when the unobserved mutation rate stays above zero. For their two-leaf experiment, a
+positive Lipschitz density on a compact rate interval gives squared Hellinger distance
+$\frac{a g(a)}{4d}f^2\log(1/f)+O(f^2/d)$, uniformly over baseline heights $d$ bounded
+below. Both a likelihood-ratio test and a clipped inverse-distance statistic attain the
+resulting fixed-error sample order $d/(f^2\log(1/f))$. The uniform rate law therefore
+refutes the proposed general lower bound, even along suitable diverging heights.
+A fixed finite number of Jukes--Cantor sites per locus restores the quadratic locus
+order for fixed height.
+\end{abstract}
+
+\section{Experiment and attribution}
+Hill and Roch~\cite[pp.~15--16 and 21--26, Eq.~(15)--(16)]{hill} distinguish
+ultrametric two-leaf species trees of heights $d$ and $d-f$, with $d>f>0$.
+One gene copy is sampled from each leaf. The observations are independent scaled gene
+tree heights. The rate $R=\theta$ is drawn independently of $E\sim\mathrm{Exp}(1)$,
+and the one-locus observation at species height $s$ is $T=R(s+E)$. This follows
+also by specializing their Eq.~(8) to a single root-population coalescence.
+The scaled height and the pairwise path length differ by a known factor of two.
+The rate law is prescribed and shared by both hypotheses, and individual rates
+are latent. Write $P_s$ for the law of $T$ and use the source's
+unnormalized convention
+$H^2(P,Q)=\int_\R (\sqrt p-\sqrt q)^2\,dt$ from Eq.~(12).
+
+Theorem~2 in~\cite{hill} covers rates with positive density all the way to zero
+and a growth condition. Section~3.4 asks about a strictly positive lower
+endpoint, gives the example $R\sim\mathrm{Unif}[1,2]$ with $d=1$, and studies
+the local Hellinger integral. The calculation in their Lemma~7 motivates the
+logarithm. Its displayed integration establishes a lower bound in intent, and
+the preceding additive remainder in Eq.~(34) requires finer control to justify
+that bound. Here we use a relative estimate of the density difference, control
+the whole integral, and deduce the testing upper bound. Positive support boundaries
+and critical rates in nonregular endpoint estimation had previously been studied
+by Smith~\cite{smith}. The scaled-exponential experiment changes density shape
+as well as endpoint with the parameter. The constants below control arbitrarily
+large baseline heights.
+
+\section{Sharp squared Hellinger distance}
+Fix $0<a<b<\infty$ and a probability density $g$ that vanishes off $[a,b]$.
+Assume its representative on $[a,b]$ is Lipschitz and strictly positive there,
+including its right limit $g(a)$ at the lower endpoint. Conditioning on $R$
+gives, with a zero integral below $as$,
+\begin{equation}
+ p_s(t)=\int_a^{\min(b,t/s)}\frac{g(r)}{r}e^{s-t/r}\,dr.                 \tag{1}
+\end{equation}
+
+\begin{theorem}\label{thm:hellinger}
+For each fixed $d_0>0$, as $f\downarrow0$,
+\[
+ H^2(P_d,P_{d-f})=\frac{a g(a)}{4d}\,f^2\log(1/f)+O(f^2/d)
+ \qquad(d\ge d_0)
+\]
+with a uniform remainder. Its constant and the admissible upper bound on $f$
+depend only on $g,a,b,d_0$.
+\end{theorem}
+\begin{proof}
+Take $f<d_0/2$. Choose a fixed $\eta>0$ sufficiently small that
+$ad+\eta<b(d-f)$ for all $d\ge d_0$ and all sufficiently small $f$.
+For $0\le x\le\eta+af$ and $s\ge d_0/2$, within this endpoint
+region the substitution $r=a+y/s$ gives
+\[
+ p_s(as+x)=\frac1s\int_0^x
+ \frac{g(a+y/s)}{a+y/s}\exp\!\left(-\frac{x-y}{a+y/s}\right)dy
+ =\frac{g(a)}{as}x\bigl(1+O(x)\bigr).
+\]
+The error is uniform because $a>0$, $s\ge d_0/2$ and $g$ is Lipschitz.
+In the strip $a(d-f)\le t<ad$ only the shorter density contributes,
+and its total mass there is $O(f^2/d)$.
+
+For $as<t<bs$, differentiation at fixed $t$ gives
+\[
+ \partial_s p_s(t)=p_s(t)-g(t/s)/s.
+\]
+Take $t=ad+x$, $0\le x\le\eta$ and $s\in[d-f,d]$.
+Then $t/s-a=(x+a(d-s))/s$. The endpoint estimate and the Lipschitz
+bound imply
+\[
+ p_{d-f}(ad+x)-p_d(ad+x)
+ =\frac{g(a)f}{d}\bigl(1+O(x+f)\bigr).
+\]
+Rationalizing the difference of square roots now yields
+\[
+ (\sqrt{p_{d-f}(ad+x)}-\sqrt{p_d(ad+x)})^2
+ =\frac{a g(a) f^2}{d}
+ \frac{1+O(x+f)}{(\sqrt{x+af}+\sqrt{x})^2}.                         \tag{2}
+\]
+The denominator is at least $x+af$, so integrating the relative error costs
+$O(f^2/d)$. The kernel without its relative error has bounded integral on
+$[0,af]$. On $[af,\eta]$ it equals $1/(4x)+O(af/x^2)$, and therefore its
+integral from zero to $\eta$ is $\frac14\log(1/f)+O(1)$.
+
+It remains to bound the portion $t\ge ad+\eta$. We show uniformly for
+$s\ge d_0/2$ that
+\begin{equation}
+ \int_{as+\eta}^\infty
+ \frac{(\partial_s p_s(t))^2}{p_s(t)}\,dt\le \frac{C_\eta}{s}.       \tag{3}
+\end{equation}
+In the interior $as+\eta\le t\le bs$, let $u=t/a-s$ and substitute
+$v=t/r-s$ in (1). Then
+$p_s(t)=\int_0^u e^{-v}h(v)dv$ where
+$h(v)=g(t/(s+v))/(s+v)$. On $[0,u]$, $h$ is Lipschitz with constant at
+most $(\|g\|_\infty+b\operatorname{Lip}(g))/s^2$.
+Thus $|p_s(t)-h(0)|\le C(e^{-u}/s+1/s^2)$.
+Strict positivity of $g$ and integration over
+$0\le v\le\min(1,\eta/a)$ give $p_s(t)\ge c_\eta/s$.
+Consequently the contribution to (3) is bounded by a constant times
+$\int_{as+\eta}^{bs}(e^{-2(t/a-s)}/s+1/s^3)\,dt=O(1/s)$.
+For $t>bs$, $\partial_s p_s(t)=p_s(t)$ by (1). The tail mass is
+\[
+ \int_a^b g(r)e^{-s(b/r-1)}dr
+ \le \|g\|_\infty\int_a^b e^{-s(b-r)/b}dr\le b\|g\|_\infty/s.
+\]
+This proves (3). At $t\ge ad+\eta$, the square root of the density is
+absolutely continuous in $s$ over $[d-f,d]$. It is positive there and the
+formula is piecewise differentiable with the pieces joined continuously at $bs=t$.
+Cauchy--Schwarz in $s$, followed by Tonelli and (3), bounds the contribution
+beyond $ad+\eta$ by
+$\frac f4\int_{d-f}^d C_\eta/s\,ds=O(f^2/d)$.
+\end{proof}
+
+\section{Optimal tests and locus count}
+For $0<\varepsilon<1/2$, let $m_\varepsilon(d,f)$ be the smallest number
+of independent loci for which a test has both error probabilities at most
+$\varepsilon$. A simple hypothesis here specifies its height, and both
+tests below know $d,f$ and $g$.
+
+\begin{theorem}\label{thm:samples}
+Under the assumptions of Theorem~\ref{thm:hellinger},
+\[
+ m_\varepsilon(d,f)=\Theta_\varepsilon\!\left(
+                 \frac{d}{f^2\log(1/f)}\right)
+\]
+uniformly for $d\ge d_0$. In particular, for $g=\mathbf 1_{[1,2]}$ at
+$d=1$, $H^2(P_1,P_{1-f})=\frac14 f^2\log(1/f)+O(f^2)$.
+Even requiring both errors to tend to zero allows $m=o(f^{-2})$
+at fixed $d$, or at a height $d\to\infty$ with $d=o(\log(1/f))$.
+\end{theorem}
+\begin{proof}
+If $H^2=H^2(P_d,P_{d-f})$, the affinity is $\rho=1-H^2/2$.
+For $m$ observations, the sum of the errors of the density comparison
+test is $\int\min(p_d^{\otimes m},p_{d-f}^{\otimes m})\le\rho^m$.
+Hence both errors are at most $e^{-mH^2/2}$. Under any test with
+both errors at most $\varepsilon$, the product total variation is at least
+$1-2\varepsilon$. The product Hellinger bound~\cite[Lemma~2]{hill} gives
+$1-2\varepsilon\le\sqrt{mH^2}$. Applying Theorem~\ref{thm:hellinger}
+gives both sample bounds. For the vanishing-error conclusion choose
+$m$ as the ceiling of $d L/(f^2\log(1/f))$ for
+$L=\sqrt{\log(1/f)/d}$, which diverges in the stated regime.
+\end{proof}
+
+The information comes from the common support above $ad$. The support-strip
+event suggested in~\cite[Section~3.4]{hill} has probability
+$\frac{a g(a)}{2d}f^2(1+O(f))$ under the shorter tree, by the endpoint
+expansion with $s=d-f$. Its detection probability alone gives a larger
+sample order $d/f^2$.
+
+\begin{proposition}\label{prop:statistic}
+The sample mean of
+\[
+ Z(t)=\frac{\mathbf 1_{[ad,ad+\eta]}(t)}{t-ad+af}
+\]
+attains the fixed-error order in Theorem~\ref{thm:samples} when compared
+to the midpoint of its two expectations. Each observation requires a constant
+number of arithmetic operations after this threshold is set.
+\end{proposition}
+\begin{proof}
+The pointwise difference estimate above (2) gives
+$\E_{d-f} Z-\E_d Z\ge c(f/d)\log(1/f)$ for small fixed $\eta$.
+The endpoint density bounds imply under either hypothesis that
+$\E Z^2\le (C/d)\int_0^\eta 1/(x+af)\,dx\le C'\log(1/f)/d$.
+Apply Chebyshev's inequality for the two midpoint errors.
+\end{proof}
+
+\section{Effect of a fixed finite locus length}
+Suppose one observes $k$ independent sites conditional on the scaled height
+$T$, under a stationary Jukes--Cantor model on the two leaves. The one-site
+mismatch probability is $u(T)=\frac34(1-e^{-\lambda T})$ for a known
+$\lambda>0$ that includes the factor converting height to path length.
+The number of mismatches is sufficient because the pattern distribution
+given this count is uniform under both hypotheses.
+\begin{proposition}\label{prop:finite}
+For fixed $k\ge1$, fixed $d>0$ and each fixed $\varepsilon\in(0,1/2)$,
+the optimal number of loci is $\Theta_\varepsilon(f^{-2})$ as $f\to0$.
+For each $d,f$ and any fixed target error, sufficiently large finite $k$
+depending on $d,f$ and the target permits the scaled-height sample order of
+Proposition~\ref{prop:statistic}, with constants independent of $d,f$.
+\end{proposition}
+\begin{proof}
+The mismatch count probabilities are
+$q_j(s)=\E[\binom kj u(R(s+E))^j(1-u(R(s+E)))^{k-j}]$.
+They are positive and locally Lipschitz at $d$, since $R\le b$ and the
+binomial probability polynomials and $u'$ are bounded. Thus the squared
+Hellinger distance of the count laws is $O(f^2)$ and the product lower
+bound applies. The first site's mismatch expectation has derivative
+$\E[\frac34\lambda R e^{-\lambda R(s+E)}]>0$, by dominated convergence.
+Comparing the sample mean of this bit to its two-expectation midpoint
+attains $O_\varepsilon(f^{-2})$ with Hoeffding's inequality.
+For the second assertion, condition on $T$ and use the empirical mismatch
+fraction and the inverse of $u$ to estimate $T$. Give the score value zero
+when the fraction lies outside the range of $u$. The estimated height
+converges almost surely to $T$, and the bounded score $Z$ is continuous
+except at two endpoints of probability zero. Its first and second moments
+converge under both hypotheses. For each $d,f$, choose $k$ large enough to
+preserve at least half the score expectation gap and at most twice the
+common second moment bound. The same Chebyshev calculation works.
+\end{proof}
+
+\paragraph{Credits.}
+Max Hill and Sebastien Roch posed the question and derived the initial
+uniform-law calculation. The-Anh Vu-Le directed this work. OpenAI Codex
+assisted with proof development, manuscript preparation, numerical checks,
+and the Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{hill}
+M.~Hill and S.~Roch, Lower bounds on the sample complexity of species tree
+estimation when substitution rates vary across loci.
+\emph{Bulletin of Mathematical Biology} 87, article 152 (2025).
+\href{https://doi.org/10.1007/s11538-025-01533-y}{doi:10.1007/s11538-025-01533-y}.
+\bibitem{smith}
+R.~L.~Smith, Maximum likelihood estimation in a class of nonregular cases.
+\emph{Biometrika} 72(1), 67--90 (1985).
+\href{https://doi.org/10.1093/biomet/72.1.67}{doi:10.1093/biomet/72.1.67}.
+\end{thebibliography}
+\end{document}

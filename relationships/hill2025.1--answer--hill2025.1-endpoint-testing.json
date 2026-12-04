@@ -1,0 +1,13 @@
+{
+  "id": "hill2025.1--answer--hill2025.1-endpoint-testing",
+  "question_id": "hill2025.1",
+  "answer_id": "answer--hill2025.1-endpoint-testing",
+  "type": "resolution",
+  "scope": "Refutes the proposed general $\\Omega(f^{-2})$ bound for mutation rates bounded positively in the original scaled gene tree observation model. Gives the sharp order for the uniform example and strictly positive Lipschitz densities with compact positive support. The comparison uses two specified hypotheses and a known shared rate law. Fixed finite sequence length changes the answer for fixed baseline height.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "answer--hill2025.1-endpoint-testing",
+  "title": "Sharp endpoint testing for two-leaf species trees with variable rates",
+  "statement": "For a positive Lipschitz rate density $g$ on a compact interval $[a,b]$ with $a>0$, the original scaled gene tree experiment has squared Hellinger distance $\\frac{a g(a)}{4d}f^2\\log(1/f)+O(f^2/d)$, uniformly over baseline heights $d$ bounded below. Its fixed-error locus order is $\\Theta(d/(f^2\\log(1/f)))$, refuting the proposed universal $\\Omega(f^{-2})$ bound, including for a uniform rate law. A clipped statistic attains this order. Fixed finite Jukes–Cantor locus length and fixed $d$ instead give $\\Theta(f^{-2})$.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/hill2025.1-endpoint-testing",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Max Hill and Sebastien Roch posed the question and derived the initial endpoint calculation. The manuscript credits research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1007/s11538-025-01533-y",
+    "https://doi.org/10.1093/biomet/72.1.67"
+  ]
+}

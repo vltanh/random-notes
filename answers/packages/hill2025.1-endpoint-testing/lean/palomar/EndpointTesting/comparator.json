@@ -1,0 +1,18 @@
+{
+  "challenge_module": "EndpointTesting.Challenge",
+  "solution_module": "EndpointTesting.Solution",
+  "theorem_names": [
+    "EndpointTestingDraft.hellinger_endpoint_expansion",
+    "EndpointTestingDraft.scaled_sample_order",
+    "EndpointTestingDraft.clipped_test_attains_order",
+    "EndpointTestingDraft.fixed_site_count_order",
+    "EndpointTestingDraft.growing_site_count_attains_scaled_order"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

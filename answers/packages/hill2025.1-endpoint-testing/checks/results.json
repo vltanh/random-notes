@@ -1,0 +1,11 @@
+{
+  "coefficient_checks": 72,
+  "density_normalizations": 18,
+  "fixed_count_quadratic_checks": 36,
+  "max_absolute_normalized_remainder": 1.8453858987203668,
+  "max_relative_leading_error_at_f_1e_9": 0.8884893552284985,
+  "max_relative_log_slope_error": 1.5133663043398471e-05,
+  "method": "deterministic Gauss\u2013Legendre quadrature and finite binomial mixtures",
+  "score_checks": 72,
+  "strip_checks": 72
+}

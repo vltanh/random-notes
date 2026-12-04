@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Sharp endpoint testing for two-leaf species trees"
+  description: "A sharp and uniform endpoint Hellinger expansion and matching tests for scaled coalescent heights."
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.ST", "math.PR", "q-bio.PE"]
+  msc2020: ["62G20", "62F05", "92D15"]
+sources:
+  - title: "Sharp endpoint testing for two-leaf species trees with variable rates"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "Lower Bounds on the Sample Complexity of Species Tree Estimation when Substitution Rates Vary Across Loci"
+    authors: ["Max Hill", "Sebastien Roch"]
+    id: "doi:10.1007/s11538-025-01533-y"
+    type: paper
+    location: "Equations 8, 15–16 and Section 3.4"
+    relationship: background
+    author_endorsement: not-contacted
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 5
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "EndpointTestingDraft.hellinger_endpoint_expansion"
+      file: "palomar/EndpointTesting/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/EndpointTesting/comparator.json"
+    - declaration: "EndpointTestingDraft.scaled_sample_order"
+      file: "palomar/EndpointTesting/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/EndpointTesting/comparator.json"
+    - declaration: "EndpointTestingDraft.clipped_test_attains_order"
+      file: "palomar/EndpointTesting/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/EndpointTesting/comparator.json"
+    - declaration: "EndpointTestingDraft.fixed_site_count_order"
+      file: "palomar/EndpointTesting/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/EndpointTesting/comparator.json"
+    - declaration: "EndpointTestingDraft.growing_site_count_attains_scaled_order"
+      file: "palomar/EndpointTesting/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/EndpointTesting/comparator.json"
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Primary-source audit, asymptotic proof, numerical checks and Lean statement draft."
+  notes: "The-Anh Vu-Le directed the work. Max Hill and Sebastien Roch posed the question."
+fidelity:
+  divergences: >-
+    A rate density is specified on its compact support interval. The finite-site
+    draft expresses the sufficient count experiment. The testing claims use
+    upper and lower sample-size inequalities rather than an asymptotic notation
+    for a least sample size. The ancillary strip calculation and asymptotic
+    counterexample sequence appear in the manuscript.
+review:
+  status: "source and numerical checks complete; formal and independent review pending"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean and Comparator deferred."
+alignment:
+  namespace: "EndpointTestingDraft"
+  target_count: 5
+  status: "source text matched; elaboration pending"

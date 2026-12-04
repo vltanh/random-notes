@@ -9,6 +9,7 @@
   "statement": "When the mutation rate $\\theta$ is bounded below by a positive constant $a > 0$ (for instance uniform on $[1, 2]$), does distinguishing two 2-leaf species trees whose distances differ by $f$ still require $\\Omega(f^{-2})$ loci? The heuristic argument suggests so, but the Hellinger-distance proof of Theorem 2 fails since $H^2(P, Q) = \\Theta(-f^2 \\log f)$.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub refutes the universal $\\Omega(f^{-2})$ locus lower bound under the original scaled gene tree observations. For a uniform rate law on $[1,2]$ and fixed baseline height, the sharp order is $\\Theta(1/(f^2\\log(1/f)))$. The draft gives a general compact positive rate-density theorem and a matching test.",
   "credits": [
     {
       "contributor": "vltanh",
