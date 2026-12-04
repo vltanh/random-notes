@@ -1,0 +1,17 @@
+{
+  "id": "scampp-fasttree.1--answer--scampp-fasttree.1-gamma-underflow",
+  "question_id": "scampp-fasttree.1",
+  "answer_id": "answer--scampp-fasttree.1-gamma-underflow",
+  "type": "resolution",
+  "scope": "Explains the RAxML-style discrete-gamma versus FastTree-style per-site CAT numerical contrast through an implementation-level cause, with a matched GTR replay and a one-policy intervention. The replay isolates negative-infinite likelihoods from memory exhaustion and establishes a reproducible mechanism in the pinned programs. The individual historical failures await a replay of the original inputs.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

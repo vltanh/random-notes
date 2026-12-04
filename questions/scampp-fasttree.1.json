@@ -9,6 +9,7 @@
   "statement": "Why does pplacer have numeric problems when placing into large placement trees with RAxML numeric parameters but not with FastTree numeric parameters?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub explains the contrast through stock pplacer's shared gamma exponent rule. An all-zero rate vector suppresses rescaling even when another rate remains positive. On matched nucleotide fixtures the stock four-category mixture produces invalid scores at shape 0.05, while per-site CAT stays finite. The earlier gPlace correction restores finite scores on the checked fixture, with agreement against independent log-space likelihoods.",
   "credits": [
     {
       "contributor": "vltanh",

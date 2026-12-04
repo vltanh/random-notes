@@ -1,0 +1,19 @@
+{
+  "challenge_module": "GammaScaling.Challenge",
+  "solution_module": "GammaScaling.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "GammaScaling.zero_category_blocks_stock",
+    "GammaScaling.positive_categories_same_rule",
+    "GammaScaling.zero_pruning_absorbs",
+    "GammaScaling.shift_preserves_decoded",
+    "GammaScaling.positive_pruning_message",
+    "GammaScaling.centered_mixture_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

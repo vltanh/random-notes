@@ -1,0 +1,127 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A controlled nucleotide diagnosis of pplacer's gamma scaling failure",
+    "description": "A zero category maximum contributes exponent 0 to pplacer's shared gamma threshold test and can suppress scaling of other, positive category blocks. The pinned gamma quantile cutoff makes a zero-rate category at shape 0.05. A matched nucleotide replay reproduces the CAT versus gamma contrast and, on identical mixture inputs, the corrected positive-category selector restores finite scores that agree with independent log-space pruning.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "math.NA"
+    ],
+    "msc2020": [
+      "65G50",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A controlled nucleotide diagnosis of pplacer's gamma scaling failure",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "SCAMPP+FastTree: improving scalability for likelihood-based phylogenetic placement",
+      "authors": [
+        "Gillian Chu",
+        "Tandy Warnow"
+      ],
+      "type": "paper",
+      "id": "doi:10.1093/bioadv/vbad008",
+      "location": "Section 4, p. 8; supplement Section 4, p. 15",
+      "relationship": "background"
+    },
+    {
+      "title": "gPlace: fast, memory-bounded phylogenetic placement with results identical to pplacer",
+      "authors": [
+        "Pierre-Alain Chaumeil",
+        "Donovan H. Parks"
+      ],
+      "type": "paper",
+      "id": "doi:10.64898/2026.11.23.768714",
+      "location": "Associated model documentation, pplacer’s gamma underflow on large trees",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Explains the RAxML-style discrete-gamma versus FastTree-style per-site CAT numerical contrast through an implementation-level cause, with a matched GTR replay and a one-policy intervention. The replay isolates negative-infinite likelihoods from memory exhaustion and establishes a reproducible mechanism in the pinned programs. The individual historical failures await a replay of the original inputs.",
+    "sorry_count": 3,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Pinned source audit, native placement replay, independent pruning, deferred Lean."
+      }
+    ],
+    "notes": "Gillian Chu and Tandy Warnow posed the question. Pierre-Alain Chaumeil and Donovan H. Parks identified the gamma underflow defect and implemented the correction. The-Anh Vu-Le directed the threshold analysis and matched nucleotide reproduction, with OpenAI Codex assistance."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Three proof bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean specifies the threshold rules abstractly using frexp's zero axiom, exact real pruning and scales, and mixture algebra. The finite-precision trace, gamma cutoffs, and native executable runs are covered by the analysis and reproducible checks."
+  },
+  "alignment": {
+    "namespace": "GammaScaling",
+    "statements": [
+      {
+        "source": "Proposition 1, zero-category threshold",
+        "lean": "GammaScaling.zero_category_blocks_stock",
+        "module": "GammaScaling.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 1, all-positive equivalence",
+        "lean": "GammaScaling.positive_categories_same_rule",
+        "module": "GammaScaling.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 2, propagation",
+        "lean": "GammaScaling.zero_pruning_absorbs",
+        "module": "GammaScaling.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 2, exponent shift",
+        "lean": "GammaScaling.shift_preserves_decoded",
+        "module": "GammaScaling.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, positive child pruning message",
+        "lean": "GammaScaling.positive_pruning_message",
+        "module": "GammaScaling.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 3, centered finite mixture",
+        "lean": "GammaScaling.centered_mixture_identity",
+        "module": "GammaScaling.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

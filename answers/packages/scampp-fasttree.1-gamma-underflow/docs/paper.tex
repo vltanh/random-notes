@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\title{A controlled nucleotide diagnosis of pplacer's gamma scaling failure}
+\author{The-Anh Vu-Le (research direction) \\ OpenAI Codex (AI-assisted research and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chu and Warnow observed numerical failures on large pplacer reference trees with RAxML parameters and asked why the FastTree workflow fares better. Chaumeil and Parks identified an error in the gamma rescaling rule. We derive the threshold condition, exhibit a second route into the error through pplacer's gamma discretization, and isolate it in a nucleotide experiment with a common tree, alignment, branch lengths and GTR exchangeabilities. Across five fixture sizes from 256 to 4,096 tips the four-category mixture at shape 0.05 produces negative-infinite scores, whereas the single-rate CAT control succeeds. Switching only the zero-category policy in gPlace 0.1.2 restores finite scores at 1,024 tips. Independently evaluated log-space likelihoods agree within $5\cdot 10^{-8}$ at the reported placement coordinates.
+\end{abstract}
+
+\section{The source question}
+Section~4, p.~8 of Chu and Warnow~\cite{chu} asks why pplacer encounters numerical problems on large placement trees with RAxML parameters while the FastTree workflow scales further. Sections~2.2.1--2.2.4 distinguish RAxML model fitting and the FastTree/CAT workflow. Supplement~\S2.2 gives a \texttt{GTRGAMMA} command and notes that the RNASim branch lengths came from FastTree even though RAxML supplied the rate matrix and gamma distribution. Supplement~\S4, p.~15, explains that CAT20 assigns one fixed rate to each site whereas the RAxML analysis uses four categories to approximate the distribution at every site. The authors' pinned example reference package contains a \texttt{Price-CAT} model with 20 possible rates and one selected category per site~\cite{catpkg}. These are two layouts in pplacer. The reference tree and its branch lengths alone do not determine which layout pplacer uses.
+
+The observation includes a practical difference in memory demand. For the same state alphabet the partial vectors at each site have four times as many entries in a four-rate model as in CAT. The pplacer FAQ discusses the associated memory use~\cite{faq}, and the paper identifies a FastTree run limited by memory in Fig.~3 and its caption. Below, the reproduced failure is a successful process exit with invalid numerical outputs. The historical benchmark runs and their parameter files were not replayed.
+
+\section{Likelihood scaling and the zero-category condition}
+At one site and reference node, a rate category $r$ has a nonnegative state vector $v_r$ and maximum $m_r=\max_x v_r(x)$. Stock pplacer stores the decoded likelihood vector as $2^e v_r$, with a common integer $e$ for all category blocks. Write $b(z)$ for the exponent returned by \texttt{frexp}, so $z=2^{b(z)}f$ with $1/2\le f<1$ at positive $z$, and $b(0)=0$. The gamma routine compares
+\[
+J_{\rm stock}=\max_r b(m_r)
+\]
+with a negative threshold $t$. It multiplies all blocks by $2^{-J_{\rm stock}}$ and adds $J_{\rm stock}$ to $e$ when $J_{\rm stock}<t$. In v1.1.alpha19, \texttt{like\_stree.ml} calls the routine with $t=-50$ in reference recursion and \texttt{pplacer\_run.ml} also uses $t=-10$ in a later pull. The \texttt{Price-CAT} routine has just one block per site and uses its state maximum for the threshold test~\cite{stock}.
+
+\begin{proposition}[When a zero block changes the decision]
+Suppose the finite list of blocks includes at least one zero maximum and at least one positive maximum. If $t<0$ and each positive maximum has exponent below $t$, the stock rule skips scaling, and the maximum taken over positive blocks triggers it. The two rules make identical decisions when every maximum is positive.
+\end{proposition}
+\begin{proof}
+The zero block contributes $b(0)=0\ge t$ to the stock maximum. Removing the zero block leaves a nonempty finite set all of whose exponents are below $t$. When the blocks are all positive the two sets coincide.
+\end{proof}
+
+\begin{lemma}[Propagation and rescaling]
+The zero vector stays zero when transformed by a transition matrix or multiplied pointwise by a sibling contribution. An exponent shift at any live block preserves its exact decoded value, since $(2^{-j}v)2^{e+j}=v2^e$.
+\end{lemma}
+\begin{proof}
+Each summand of the evolved vector is zero, and each subsequent product with it is zero. The second assertion uses the exponent law.
+\end{proof}
+
+A slow category can become zero through rounding of small nonzero products. In binary64 a scalar illustration starts with two positive unit mantissas, repeatedly multiplies them by $2^{-50}$ and $2^{-2}$ respectively, and applies the $-50$ threshold. In the supplied replay the slow block becomes zero at step 22 in both policies. At step 600 the stock rule has lost both blocks, whereas the positive-block rule retains the fast block and yields the exact log of the mixture up to ordinary rounding. This scaling policy acts only on extant blocks and still uses the original category weights.
+
+There is also a direct route to a zero block in the released gamma implementation. The inverse-CDF routine sets a gamma cut point to zero when the unit-scale quantile is below $10^{-7}$. With four categories and shape $0.05$, the first cut point is set to zero, and the resulting category means are approximately
+\[
+(0,\ 1.06169\times10^{-6},\ 0.00529932,\ 3.99469961).
+\]
+The zero-rate transition is the identity. A subtree containing two different observed bases at a site has zero likelihood for that category. Thus the threshold error can be activated by a legitimately zero block in the model actually evaluated, even before other blocks approach underflow. Mixture weights remain $1/4$ each, including on the zero contribution. When all positive blocks eventually round to zero, the computed site likelihood is zero and its log is $-\infty$. A normalization over all such placement scores can give NaN ratios. In CAT a zero block would mean that the sole category at that site has zero computed likelihood. There is no separate live category to block.
+
+\section{Independent likelihood at a fixed placement}
+For transition matrix $P_{r,t}$ of a category and edge, a child contribution is $m_r(x)=\sum_y P_{r,t}(x,y)v_r(y)$. If the matrix is entrywise positive and $v_r$ is a nonnegative vector with one positive entry, then each $m_r(x)>0$, as witnessed by that entry. Products of such messages remain positive. Induction from an observed tip with one compatible state proves positivity at the root of a finite tree in a positive-rate JC69 category when all edge lengths are positive. A zero length gives an identity transition, which can be handled without a logarithm of a positive value for every matrix entry. The fixture's reported placements used positive subdivided lengths.
+
+\begin{proposition}[Centered log likelihood]
+Let $I$ be the nonempty finite set of categories with positive weight $w_r$ and positive site likelihood $p_r=e^{\ell_r}$. For any real $h$,
+\[
+\log\sum_{r\in I} w_rp_r
+  = h+\log\sum_{r\in I} w_r\exp(\ell_r-h).
+\]
+Taking $h=\max_{r\in I}\ell_r$ keeps every exponential at most one and at least one equal to one.
+\end{proposition}
+\begin{proof}
+Factor $e^{-h}$ out of the sum on the right. Both sums are positive by the finite support hypothesis. Apply the product identity for the logarithm. The bounds follow by the definition of the maximum.
+\end{proof}
+The same identity inside Felsenstein pruning~\cite{felsenstein} makes it possible to evaluate a fixed placement without exponentiating its entire likelihood. The implementation uses $-\infty$ for exactly zero entries and uses \texttt{expm1} to calculate the JC69 off-diagonal transition $-\operatorname{expm1}(-4rt/3)/4$ accurately when $rt$ is small. Work per category and site is linear in the number of edges with a fixed alphabet. Per-rate integer scalers are an established alternative, for example in RAxML-NG~\cite{raxmlng}. Izquierdo-Carrasco et al.~\cite{scaling} also discuss rate-mixture dynamic range independently of the particular \texttt{frexp} decision.
+
+\section{Controlled nucleotide replay}
+The rooted representation of every reference has three arms partitioning the tip indices at $\lfloor n/3\rfloor$ and $\lfloor2n/3\rfloor$. We bisect each index interval recursively, and assign length $0.01$ to every edge. At site $j$, tip $i$ has base $(i+j)\bmod 4$ and the query has base $j\bmod4$, in the order A, C, G, T. Every row has 16 sites and four of each base. All six exchangeabilities are 1 and empirical frequencies are uniform, giving JC69 as a special case of GTR. Each CAT reference assigns rate 1 to every site. We hold every other input fixed in the four-rate discrete gamma runs at shapes $0.05$, $0.1$, and $1.0$. We use a fixed query, the same pitch limit and one worker.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Tips & CAT & $\alpha=0.05$ & $\alpha=0.1$ & $\alpha=1$ \\
+\midrule
+128  & $-8127.02$   & $-6101.10$ & $-6133.58$   & $-6850.18$ \\
+256  & $-16259.16$  & $-\infty$ & $-12248.80$  & $-13682.66$ \\
+512  & $-32519.21$  & $-\infty$ & $-24476.90$  & $-27344.36$ \\
+1024 & $-65058.30$  & $-\infty$ & $-48945.53$  & $-54683.41$ \\
+2048 & $-130118.61$ & $-\infty$ & $-97870.88$  & $-109346.65$ \\
+4096 & $-260283.08$ & $-\infty$ & $-195750.29$ & $-218708.95$ \\
+\bottomrule
+\end{tabular}
+
+Best reported placement log likelihoods in stock pplacer v1.1.alpha19.
+\end{center}
+
+Chaumeil and Parks describe the zero-block defect, a switch that excludes zero maxima, and a WAG+gamma comparison on their GTDB reference package 8~\cite{gplace,models}. We use their original and corrected policies within the same released gPlace executable on the 1,024-tip nucleotide fixture. The legacy policy gives negative infinity throughout. The corrected policy returns four finite rows and a best score of $-48685.4301046$. We split each edge of the returned jplace tree at its reported distal coordinate and graft the stated pendant length. Independent log-space evaluation of all four corrected rows agrees to $4.69\cdot 10^{-8}$ or better. The analogous stock CAT check gives a largest difference of $4.76\cdot 10^{-8}$. These are comparisons at the reported coordinates, with the precision of printed score and branch lengths. The models have different likelihood objectives and their best scores need not agree.
+
+The contrast in Chu and Warnow's question follows at the implementation level. RAxML-style mixture input exposes multiple category blocks to one threshold decision, and stock pplacer's zero exponent can suppress a needed pull on their surviving blocks. FastTree-style CAT input does not use that decision across categories. The controlled reproduction isolates this mechanism with fixed branch lengths and shows how to test for it independently of memory exhaustion. The size of onset depends on the data, fitted rates, branch lengths, and floating-point path. The reference solution uses the discretization of the pinned program and does not infer the fitted shape parameters from the historical RNASim runs.
+
+\paragraph{Attribution.}
+Gillian Chu and Tandy Warnow posed the question. Chaumeil and Parks identified the shared-exponent defect and implemented the zero-block correction. This draft gives the threshold argument, the cutoff-induced case, the matched nucleotide replay and the log-space cross-check. The-Anh Vu-Le directed the research, with OpenAI Codex assistance.
+
+\begin{thebibliography}{9}
+\bibitem{chu} G. Chu and T. Warnow. SCAMPP+FastTree: Improving scalability for likelihood-based phylogenetic placement. \emph{Bioinformatics Advances} 3, vbad008, 2023. \href{https://doi.org/10.1093/bioadv/vbad008}{doi:10.1093/bioadv/vbad008}.
+\bibitem{catpkg} G. Chu. \href{https://github.com/gillichu/PLUSplacer-taxtastic/blob/8163169c824690affc3ad8e99f92d328c5ad4dcb/examples/output.jplace.refpkg/phylo_model2i69o5p4.json}{PLUSplacer-taxtastic example reference model}, pinned revision \texttt{8163169c}.
+\bibitem{faq} F. A. Matsen and collaborators. \href{https://matsen.github.io/pplacer/faq.html}{pplacer FAQ}, memory and rate mixture.
+\bibitem{stock} F. A. Matsen and collaborators. \href{https://github.com/matsen/pplacer/tree/807f6f3b396a1722da38d4670849b3999e41a173/pplacer_src}{pplacer v1.1.alpha19 source}, \texttt{gmix\_model.ml}, \texttt{gcat\_model.ml}, \texttt{like\_stree.ml}, \texttt{pplacer\_run.ml}, and \texttt{gamma.ml}.
+\bibitem{gplace} P.-A. Chaumeil and D. H. Parks. gPlace: fast, memory-bounded phylogenetic placement with results identical to pplacer. bioRxiv preprint, 2026. \href{https://doi.org/10.64898/2026.11.23.768714}{doi:10.64898/2026.11.23.768714}.
+\bibitem{models} P.-A. Chaumeil and D. H. Parks. gPlace \href{https://cmc-aau.github.io/gPlace/models.html\#pplacer-s-gamma-underflow-on-large-trees}{model documentation} and \href{https://github.com/cmc-aau/gPlace/blob/3221b7d891da08e4c2c562bd461430a666eda25e/gplace/engine/csrc/xp.c}{v0.1.2 implementation}.
+\bibitem{felsenstein} J. Felsenstein. Evolutionary trees from DNA sequences: A maximum likelihood approach. \emph{J. Mol. Evol.} 17, 368--376, 1981. \href{https://doi.org/10.1007/BF01734359}{doi:10.1007/BF01734359}.
+\bibitem{scaling} F. Izquierdo-Carrasco, S. A. Smith, and A. Stamatakis. Algorithms, data structures, and numerics for likelihood-based phylogenetic inference of huge trees. \emph{BMC Bioinformatics} 12, 470, 2011, discussion of RAxML scaling. \href{https://doi.org/10.1186/1471-2105-12-470}{doi:10.1186/1471-2105-12-470}.
+\bibitem{raxmlng} A. M. Kozlov, D. Darriba, T. Flouri, B. Morel, and A. Stamatakis. RAxML-NG: a fast, scalable and user-friendly tool for maximum likelihood phylogenetic inference. \emph{Bioinformatics} 35, 4453--4455, 2019. \href{https://doi.org/10.1093/bioinformatics/btz305}{doi:10.1093/bioinformatics/btz305}. See the \href{https://github.com/amkozlov/raxml-ng/releases/tag/1.1.0}{v1.1.0 release notes} for per-rate scalers.
+\end{thebibliography}
+\end{document}
