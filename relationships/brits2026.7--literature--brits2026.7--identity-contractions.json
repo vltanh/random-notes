@@ -1,0 +1,13 @@
+{
+  "id": "brits2026.7--literature--brits2026.7--identity-contractions",
+  "question_id": "brits2026.7",
+  "answer_id": "literature--brits2026.7--identity-contractions",
+  "type": "partial_answer",
+  "scope": "Identifies a specific zero-length contraction giving a multifurcating triangle and graphical sufficient conditions for analogous boundary containments. The binary variety comparison and the identity contraction do not determine arbitrary stochastic boundary intersections.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "answer--brits2026.7-tree-boundary",
+  "title": "Exact tree-valued intersections on the level-one transition boundary",
+  "statement": "For JC, K2P and K3P on binary semi-directed level-one networks, an exact cycle and effective-channel criterion decides whether a boundary distribution can be represented by a single tree, including a given comparison topology. The JC tree-valued intersection reduces to common tree contractions. A Kimura five-sunlet with a partial-eigenvalue boundary edge gives a tree distribution whose positive splits occur together in no displayed tree.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/brits2026.7-tree-boundary",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Jari Brits, Niels Holtgrefe, Leo van Iersel and Samuel Martin posed the question and proved the strict-domain results. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with proofs, code, synthetic checks and Lean interfaces.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2607.12919v3",
+    "https://arxiv.org/abs/2606.26673v1",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1813",
+    "https://doi.org/10.1137/17M1134238",
+    "https://doi.org/10.1007/s11538-026-01695-3"
+  ]
+}

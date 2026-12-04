@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Id}{\boldsymbol 1}
+\title{Tree-valued boundary distributions of level-one phylogenetic networks}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the nontrivial Fourier eigenvalues on a binary level-one network belong
+to $(0,1]$ and allow inheritance weights in $[0,1]$. We give a necessary and
+sufficient test for the resulting displayed-tree mixture to equal a single
+tree distribution under JC, K2P or K3P. The test uses the edges between a
+cycle's reticulation parents, two three-leaf compatibility conditions and
+the stochasticity of explicit effective tree channels. Under JC the
+tree-valued locus is a union of models of displayed trees with zero-length
+edges allowed. Under Kimura, a five-leaf example produces a tree whose two
+internal splits occur together in no displayed tree of the network.
+\end{abstract}
+
+\section{Model and question}
+Brits, Holtgrefe, van Iersel and Martin~\cite{brits}, Section 6, p.~25, ask
+which new intersections occur when the nontrivial transition eigenvalues
+in their Section 2.2 may attain $1$. Their Corollary 4.10 allows inheritance
+weights to reach $0$ and $1$ while retaining the open transition interval.
+We study the stochastic eigenvalue domain literally, including the
+partial Kimura boundary where one eigenvalue is $1$ and two are smaller.
+We characterize intersections containing a point in a single-tree model
+and give the criterion for any specified comparison tree.
+
+Write $G=\{0,1,2,3\}$ for the Klein four group with bitwise addition.
+All stochastic channels in this paper are symmetric group-based channels
+with uniform stationary distribution. In Fourier coordinates write
+$a_0=1$ and $0<a_h\leq1$ for $h\ne0$. The entries are nonnegative exactly
+when
+\begin{equation}\label{eq:stoch}
+1+a_h\geq a_j+a_k\qquad(\{h,j,k\}=\{1,2,3\}).
+\end{equation}
+Under JC the three nontrivial eigenvalues are equal. Under K2P fix $a_1=a_3$
+as in the source's $C,T$ convention. K3P imposes no equality. We denote
+this positive, stochastic domain with endpoints by $\mathcal A$. The
+description concerns finite eigenvalues bounded away from zero pointwise.
+If continuous-time embeddable edge matrices are required, apply the
+additional test $a_h\geq a_j a_k$ in \eqref{eq:stoch} and on the input.
+Indeed $-\log a_h$ are the three split-character decay rates and their
+pairwise triangle inequalities give the nonnegative group rate parameters.
+We prove a pointwise characterization for either choice; the JC image
+statements use the same JC domain in both choices.
+
+The underlying undirected graph of the source's binary semi-directed
+level-one network consists of cut edges and disjoint simple cycles.
+Each cycle has a unique reticulation $z$ with parents $u,v$. The path
+$u\leadsto v$ avoiding $z$ is its backbone. Every cycle vertex has one
+cut-edge attachment and every such attachment leads to at least one taxon.
+Switches independently retain one reticulation edge per cycle with
+probabilities $\delta,1-\delta$. We call a cycle active if both
+probabilities are positive. Perform deterministic deletions for inactive
+cycles first, retaining vertices until any eventual degree-two suppression.
+A switched tree with edge spectra $a_e$ has Fourier coordinate
+$\prod_e a_e(\sum_{i\text{ on one side of }e} g_i)$ for
+$\sum_i g_i=0$, and zero otherwise. This follows by taking $X_{\rm child}$
+to be $X_{\rm parent}$ plus the independent edge increment in $G$ and
+using the uniform root; the formula is independent of which side is used.
+The mixture is linear in these coordinates.
+
+\section{Three- and four-port calculations}
+When only one leaf is retained in each chosen attachment of a cycle,
+averaging the switches outside that cycle yields one effective channel
+per retained attachment. Indeed each connects its attachment vertex to
+the retained leaf by a path for each outside switching, with the other
+leaves summed out. The resulting Fourier spectrum is a weighted mean of
+products of positive stochastic spectra, so is positive and stochastic.
+The chosen attachment components are disjoint and their switches
+independent. This fact uses stochastic model closure under products and
+convex combinations, and does not require embeddability of the effective
+channel in the narrower continuous-time convention. In all formulas
+below one can factor the effective pendant spectrum out at each port.
+
+\begin{lemma}[Three-port criterion]\label{lem:three}
+Let $f$ be the coordinatewise product of the spectra along the backbone
+and set $A_h=\delta d_h$, $B_h=(1-\delta)e_h$ for the two channels into $z$,
+where $0<\delta<1$. The joint three-port distribution with one observation
+at each of $u,v,z$ factors on a star with positive real spectra,
+possibly with signed transition entries, if and only if either $f=\Id$,
+or for a nonzero $s$ and the two other nonzero characters $j,k$,
+\begin{equation}\label{eq:local}
+ f_s=1,\qquad f_j=f_k=a<1,\qquad A_jB_k=A_kB_j.
+\end{equation}
+The unique positive spectra of the star, for each $h\ne0$, are
+\begin{equation}\label{eq:recover}
+\begin{gathered}
+ L_h=\sqrt{f_h m_h/n_h},\qquad R_h=\sqrt{f_h n_h/m_h},
+ \qquad Z_h=\sqrt{m_h n_h/f_h},\\
+ m_h=A_h+B_hf_h,\qquad n_h=A_h f_h+B_h.
+\end{gathered}
+\end{equation}
+Adding any positive pendant channels on the three ports multiplies these
+three spectra by the respective pendant spectra and does not change the
+factorization criterion.
+\end{lemma}
+\begin{proof}
+For $g+h+t=0$ the normalized coordinate is
+$F_{g,h,t}=A_t f_h+B_t f_g$. For each $t\ne0$ the pair coordinates on
+$uv,uz,vz$ are $f_t,m_t,n_t$. Pair products give the only possible positive
+star factors, namely \eqref{eq:recover}. For the other two nonzero
+characters $j,k$ of a fixed character $t$, a star must satisfy
+\[
+ \frac{F_{j,k,t}F_{k,j,t}}{f_j f_k}=\frac{m_tn_t}{f_t}.
+\]
+Expanding and cancelling the strictly positive $A_t B_t$ gives
+$f_j/f_k+f_k/f_j=f_t+1/f_t$. If $x_i=-\log f_i\geq0$ this is
+$x_t=|x_j-x_k|$. For $x_i\le x_j\le x_k$, the equation for $k$ implies
+$x_k=x_j-x_i$, so $x_i=0$ and $x_j=x_k$. This proves the spectral
+restriction.
+
+When $f=\Id$, the two parent labels coincide, and
+$(L,R,Z)=(\Id,\Id,\delta d+(1-\delta)e)$ realizes the distribution.
+Otherwise, for $s$ as in \eqref{eq:local} we have $L_s=R_s=1$.
+The two permutations with $s$ at the hybrid port force
+$L_jR_k=L_kR_j=a$, or $L_j=L_k$ since $L_hR_h=a$ for $h=j,k$.
+The function $(r+a)/(ar+1)$ is strictly increasing for $r>0$ and
+$0<a<1$, so the equality of $m_h/n_h$ for $h=j,k$ is equivalent to
+$A_jB_k=A_kB_j$. This proves necessity. Conversely this last equality
+gives $L_j=L_k$ and $R_j=R_k$. The permutations with $s$ in the first
+port then give $R_jZ_k=n_k$ or $R_kZ_j=n_j$, and those with $s$ at the
+second port give the corresponding $m$ coordinates. With $s$ at the
+third port they give $a Z_s$. Thus all six remaining nonzero
+coordinates agree. Nonzero pendant factors cancel in the necessity
+calculation and multiply the recovered star factors.
+\end{proof}
+
+\begin{lemma}[Two nonidentity backbone edges obstruct every tree]\label{lem:four}
+If the active backbone has the spectrum in \eqref{eq:local} and at least
+two edges are nonidentity, some four-leaf marginal is outside every
+single-tree model.
+\end{lemma}
+\begin{proof}
+The product of the backbone $s$-eigenvalues is $1$, so each is $1$.
+For an edge with $a_s=1$, stochasticity \eqref{eq:stoch} forces
+$a_j=a_k$, and a nonidentity edge has $a_j<1$. Pick a backbone vertex
+$w$ between two nonidentity edges. Use one taxon each from the
+attachments at $u,w,v,z$ and consider one fixed character $j$ in these
+four coordinates. After dividing out the corresponding pendant
+factors, let $b,c\in(0,1)$ be the $j$-products along $u\leadsto w$ and
+$w\leadsto v$, and write $A=A_j,B=B_j$. The normalized four-character
+coordinate is $Ac+Bb$. The pair coordinates on $uw,wv,uv,uz,wz,vz$ are
+$b,c,bc,A+Bbc,Ab+Bc,Abc+B$, respectively. The differences between the
+four-character coordinate and the three products for the bipartitions
+$uw|vz,uz|wv,uv|wz$ are
+\[
+ Ac(1-b^2),\qquad Bb(1-c^2),\qquad Ac(1-b^2)+Bb(1-c^2).
+\]
+All are positive. In a tree at least one such difference vanishes,
+since the two within-side character assignments each sum to zero
+across its split. A star forces all three to vanish. The same strict
+differences persist after restoring the common positive pendant product.
+\end{proof}
+
+\section{Exact criterion and intersections}
+\begin{theorem}[Tree-valued boundary criterion]\label{thm:criterion}
+Fix a binary semi-directed level-one network on at least three taxa
+with the parameters above. Its leaf-pattern distribution lies in some
+single-tree model with the same channel type if and only if these
+steps succeed.
+\begin{enumerate}
+\item For each active cycle, either its whole backbone is identity,
+or exactly one backbone edge is nonidentity and its spectrum and
+parental channels satisfy \eqref{eq:local}.
+\item In the first case contract the backbone, replacing its two
+parallel channels into $z$ by $\delta d+(1-\delta)e$. In the second
+case contract all identity backbone edges, keeping the attachments
+at the resulting $u,v,z$, and replace the core by a star with
+connectors \eqref{eq:recover}. Retain all bridges. Suppress unlabeled
+degree-two vertices by multiplying spectra to obtain a single
+tree $U$, whose effective spectra must satisfy \eqref{eq:stoch} and
+$0<a_h\le1$ on every edge. Apply the additional product inequalities
+if embeddability is required.
+\end{enumerate}
+For a specified comparison tree $T$, the same test suffices with one
+extra condition. Every split of $U$ supported by any nonunit effective
+eigenvalue must also be an edge split of $T$.
+\end{theorem}
+\begin{proof}
+A single tree marginal on three chosen leaves is a star after suppression,
+with positive spectra. Lemma~\ref{lem:three} therefore applies at each
+active cycle. If all $f_h=1$, every backbone edge is identity.
+Otherwise Lemma~\ref{lem:four} rules out two nonidentity edges.
+This proves the first step is necessary.
+
+The replacement in the second step preserves the whole leaf-pattern
+distribution even if intermediate connectors have signed entries.
+For each switching, the joint law on all retained vertices equals
+$1/4$ times the product of symmetric channel entries on that tree.
+Independent switches give a product of cut-edge factors and one local
+mixture factor per cycle. Identity channels identify their endpoint
+states in the summation. For a reduced triangle the remaining local
+factor at $u,v,z$ is four times its uniform-root joint distribution.
+Lemma~\ref{lem:three} preserves that factor under the star replacement,
+including if other bridges attach to $u$ or $v$. Summing over the
+new central vertex is exactly the tensor contraction giving the factor.
+Multiplying channels across degree-two vertices preserves the same
+joint law. Thus we have a formal tree representation with positive
+effective spectra. Equalities of eigenvalues defining JC or K2P are
+preserved by the connector formulas and products. If all effective
+channels are admissible, this formal tree is a valid statistical model.
+
+For necessity of admissibility, fix a nonzero character $h$. The
+quantities $D_{ab}=-\log q_{ab}(h)$ equal path sums on $U$ with real
+weights $-\log a_h$. Any single-tree representation with spectra
+in $(0,1]$ induces nonnegative path weights. If an internal edge of
+$U$ has negative weight, choose a quartet with one leaf in each of
+two other attachment directions at each endpoint. Its three sums
+violate the four-point condition, because the same-side pairing has
+the unique largest sum. If a pendant edge has negative weight, use
+two other directions from its interior endpoint to exhibit a triangle
+inequality violation. Thus all effective spectra must be at most $1$.
+
+Nonnegative tree metric split weights are unique, allowing weight-zero
+edges. One can apply Buneman's tree-metric uniqueness~\cite{buneman}
+after adding the same positive length to all pendant edges, then subtract
+that common amount. In particular $U$ and any comparison tree must
+associate the same $h$-eigenvalue to each split. This holds for all three
+characters, with absent splits carrying eigenvalue $1$. Consequently a
+bad channel on an effective edge cannot be corrected by choosing another
+tree topology. Conversely, one can put the recovered channel for each
+supported split on $T$ and assign identities to other edges to obtain
+the same full Fourier distribution. This also proves the assertion for
+the narrower embeddable domain, since it tests the uniquely recovered
+edge spectra after composing the formal connectors.
+\end{proof}
+
+The cycle checks and tree construction require a scan of the edges.
+For rational input, products of square roots in \eqref{eq:recover}
+can be represented by their positive rational squares, and the
+stochastic tests use exact comparisons of sums with at most three
+square roots. This returns a feasible tree and its exact effective
+spectra or an obstruction. The appendix-free prototype implements
+the checks and validates full synthetic pattern tables.
+
+\begin{corollary}[JC tree-valued intersections]\label{cor:jc}
+Write $\M^\le_T$ for the JC image on a tree with transition
+eigenvalues in $(0,1]$. For binary level-one $N$ with all inheritance
+weights in $(0,1)$, the part of the image lying in any tree model is
+$\M^\le_{B(N)}$, where $B(N)$ is its tree of blobs. If endpoints are
+allowed for the inheritance weights, the tree-valued image is precisely
+$\bigcup_{T\text{ displayed by }N}\M^\le_T$.
+For two such networks, their intersection restricted to tree-valued
+distributions can therefore be written as a union of common-contraction
+tree models. With open inheritance use just the pair of trees of blobs;
+with endpoints use all pairs of displayed trees. A common-contraction
+tree has exactly the shared edge splits of the corresponding two trees.
+\end{corollary}
+\begin{proof}
+JC precludes the nonidentity case in \eqref{eq:local}. Contraction and
+averaging therefore give $B(N)$ at interior weights. Conversely,
+assign identity to all cycle edges and give each surviving cut-edge
+path its desired effective spectrum by setting one edge to that
+spectrum and the others to identity. This lifts every parameter choice.
+With endpoints, each wholly frozen switching gives its displayed
+tree model. Any partial freezing followed by active-cycle collapse
+produces a contraction of a wholly displayed tree, because retaining
+one of the reticulation edges on a collapsed cycle gives the same
+underlying contraction. For the common tree claim, per-character split
+uniqueness in Theorem~\ref{thm:criterion} confines all positive splits
+to the common split set, and identities realize every such contraction.
+\end{proof}
+
+\begin{example}[Kimura boundary mimicry beyond displayed trees]\label{ex:five}
+Use a five-sunlet with four backbone vertices $u_0,u_1,u_2,u_3$ and
+reticulation $z$ with parents $u_0,u_3$. The outer leaves $0,1,2,3,4$
+attach to these vertices in order. Use identity on $u_0u_1$ and
+$u_2u_3$, and use spectrum $(1/4,1,1/4)$ at $u_1u_2$ in the order
+$1,2,3$. Assign $(1/2,1/2,1/2)$ to both parental channels and to
+all five leaf edges, and give each switch probability $1/2$.
+The two connectors from the replacement star to the left and right
+two-leaf hubs both have spectrum $(1/2,1,1/2)$. The effective pendant
+to leaf $4$ has spectrum $(5/16,1/4,5/16)$. Both spectra are stochastic
+and embeddable. The positive splitting channels give
+$01|234$ and $23|014$ simultaneously. A displayed tree with the retained
+parent $u_0$ has only the second of these two splits, and the one with
+retained parent $u_3$ has only the first. Both splits must occur on
+any comparison tree by Theorem~\ref{thm:criterion}. Terminal channels
+are the original $(1/2,1/2,1/2)$ on leaves $0$ through $3$.
+The rational verifier compares all $4^5$ ordinary-state patterns.
+\end{example}
+
+Even a single triangle exhibits a partial-eigenvalue boundary effect.
+Use backbone $(1/4,1,1/4)$, parental channels $(1/2,1/2,1/2)$ and
+weights $1/2$, and three terminal channels $(1/2,1/2,1/2)$.
+All six network edges are nonidentity. Formula \eqref{eq:recover}
+yields a stochastic star with ordinary strictly positive transition
+entries. For a contrasting triangle replace the backbone by
+$(1/16,1,1/16)$ and the hybrid terminal channel by $(3/4,3/4,3/4)$.
+The recovered hybrid spectrum $(51/64,3/8,51/64)$ violates
+\eqref{eq:stoch}, despite all eigenvalues being positive and at most
+$1$. This illustrates why the final tree check is needed.
+
+\section{Relation to prior work}
+Gross and Long~\cite{gross}, Example 4.10, set all Fourier eigenvalues
+on a specified four-cycle edge to $1$ and obtain a contracted
+triangle with a multifurcation. Their comparison with binary triangle
+networks is at the level of varieties. Sullivant~\cite{sullivant},
+Example 4.7, shows how an identity channel permits an otherwise
+unavailable graphical edge contraction. These give boundary
+containments; Theorem~\ref{thm:criterion} supplies a necessity
+criterion for the tree-valued slice and shows why partial eigenvalue
+boundaries require additional cases. Currie et al.~\cite{currie},
+Section 2 and Theorems 3.1--3.2, give semialgebraic descriptions of
+JC triangles and orientation intersections for strictly positive
+branch lengths. Englander et al.~\cite{englander}, Proposition 2.15,
+and Brits et al.~\cite{brits}, Lemmas 4.1--4.2 and Theorem 4.9, give
+strict-domain trinet and level-one separation statements.
+Kriebel's strict-domain higher-level Kimura collision~\cite{kriebel}
+uses a level-two theta graph. The local factorization and quartet
+obstruction used here assume disjoint level-one cycles.
+
+The general intersection between two level-one networks at
+distributions outside all single-tree images remains open here.
+The work concerns exact population distributions and does not give a
+finite-data test. The-Anh Vu-Le directed the work. OpenAI Codex drafted
+the mathematical arguments, synthetic checks, and deferred Lean interfaces.
+The source authors are credited for the question and the strict-domain results.
+
+\begin{thebibliography}{9}
+\bibitem{brits} J. Brits, N. Holtgrefe, L. van Iersel and S. Martin.
+\emph{On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks}.
+\href{https://arxiv.org/abs/2607.12919v3}{arXiv:2607.12919v3}, 2026.
+\bibitem{buneman} P. Buneman. A note on the metric properties of trees.
+\emph{J. Combin. Theory Ser. B} 17 (1974), 48--50.
+\href{https://homepages.inf.ed.ac.uk/opb/homepagefiles/phylogeny-scans/metricproperties.pdf}{Author scan}.
+\bibitem{gross} E. Gross and C. Long. Distinguishing phylogenetic networks.
+\emph{SIAM J. Appl. Algebra Geom.} 2 (2018), 72--93.
+\href{https://doi.org/10.1137/17M1134238}{DOI:10.1137/17M1134238}.
+\bibitem{sullivant} S. Sullivant. Phylogenetic network models as graphical models.
+\emph{Bull. Math. Biol.} 88 (2026), 136.
+\href{https://doi.org/10.1007/s11538-026-01695-3}{DOI:10.1007/s11538-026-01695-3}.
+\bibitem{currie} B. Currie et al. Semialgebraic conditions for identifying
+triangles in phylogenetic networks.
+\href{https://arxiv.org/abs/2606.26673v1}{arXiv:2606.26673v1}, 2026.
+\bibitem{englander} A. K. Englander et al. Identifiability of phylogenetic
+level-two networks under the Jukes--Cantor model.
+\href{https://doi.org/10.1101/2025.04.18.649493}{doi:10.1101/2025.04.18.649493}.
+\bibitem{kriebel} A. Kriebel. Exact tree--theta-trinet collisions under the Kimura
+2- and 3-parameter models, manuscript 1.2.7.
+\href{https://doi.org/10.5281/zenodo.22136869}{Zenodo}, 2026.
+\end{thebibliography}
+\end{document}

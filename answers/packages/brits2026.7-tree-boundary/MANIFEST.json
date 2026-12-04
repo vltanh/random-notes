@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "BoundaryTrees-source.tar.gz",
+      "bytes": 100702,
+      "sha256": "0932359fbc87308e8530a57c6e02b5d40e9a310c9c7103d6d4cff320c2f15a7f"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1223,
+      "sha256": "44986a6f7167fadd9fe19534a7064d779ccda736f611b00384a5ed52bdd8b8b6"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 748,
+      "sha256": "be0a313f7dd12d63ae380bbbeb4d0caf22c00a3d747fbfe7bde68e5a2f27d7f6"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 4137,
+      "sha256": "d3b1a1813142bb408222544362a2175af02fe0ef82a6ba3fb9e2da14bce81035"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 8696,
+      "sha256": "cc2954b5040535c456398d030faec2230fb06ff03e45bacd6d4b6456f4703825"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 3621,
+      "sha256": "0b3cc33f2435886a85ffcc0e0085c384aaf508e9f4a2f72af892bdbf9fbff6fb"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 85540,
+      "sha256": "c03e425b45d8478600c0575507f22e180c87a8ae1b0c733604c7924e111bd523"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 19971,
+      "sha256": "fd6028fbb1669c6cccb3c5d2e9d39c3d442bf137255340bdbfa887c4c3634d73"
+    },
+    {
+      "path": "lean/BoundaryTrees/Defs.lean",
+      "bytes": 3276,
+      "sha256": "8d5c55b201effa8c98e448bf2cb0fd2c8407ef8da2fff22bbb0349bd765077d2"
+    },
+    {
+      "path": "lean/BoundaryTrees.lean",
+      "bytes": 26,
+      "sha256": "2a9af7207e9643d03c21a5c30497150ef684d088584e5062bb0e57bedb73aff7"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 726,
+      "sha256": "400269852fe9e4cd84c7463fe1b904737a0ba6cee6a37eda351b402ee2857421"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 617,
+      "sha256": "1e48300c48e6383f166648d3532b0e1272dae8b37a0246cc35e39686e5572b15"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/BoundaryTrees/Challenge.lean",
+      "bytes": 1846,
+      "sha256": "01a1547845a99790b9768793c556ffeb4044b11c6ae1b0ac410de82cdfd5664e"
+    },
+    {
+      "path": "lean/palomar/BoundaryTrees/Solution.lean",
+      "bytes": 1846,
+      "sha256": "01a1547845a99790b9768793c556ffeb4044b11c6ae1b0ac410de82cdfd5664e"
+    },
+    {
+      "path": "lean/palomar/BoundaryTrees/comparator.json",
+      "bytes": 485,
+      "sha256": "edd2c0f8da733fe0eab2c672a2d3c2294e915ef7fcb07490f0770d8f96a0893c"
+    },
+    {
+      "path": "lean/palomar/BoundaryTrees/formalization.yaml",
+      "bytes": 1710,
+      "sha256": "99c2dee99dcadc8eb20fa6646b4bda1b919925defba8083f508d90e5e9e654d4"
+    },
+    {
+      "path": "src/boundary_trees.py",
+      "bytes": 6759,
+      "sha256": "675ce30c9edce8bdbe87c285d2775401d8ba554922552dfa6cf3780bc336ed32"
+    }
+  ]
+}

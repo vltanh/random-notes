@@ -1,0 +1,43 @@
+{
+  "id": "literature--brits2026.7--identity-contractions",
+  "title": "Published identity-edge contractions for displayed-tree network models",
+  "statement": "Gross and Long give a concrete zero-length cycle-edge contraction yielding the nonbinary triangle quarnet model, and Sullivant gives a graphical identity-channel contraction with stochastic conditions. These establish specific boundary containments.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "citation": {
+        "title": "Distinguishing phylogenetic networks",
+        "authors": "Elizabeth Gross and Colby Long",
+        "year": 2018,
+        "venue": "SIAM Journal on Applied Algebra and Geometry 2(1), 72–93",
+        "url": "https://doi.org/10.1137/17M1134238"
+      },
+      "location": "Example 4.10, Figures 8–9, and Section 5",
+      "shows": "Setting the Fourier parameters to 1 on the selected undirected edge of a four-sunlet gives exactly the displayed-tree distribution on its contracted, multifurcating triangle for each fixed remaining parameter choice. The additional comparison with binary triangle quarnets is at the level of model varieties."
+    },
+    {
+      "citation": {
+        "title": "Phylogenetic Network Models as Graphical Models",
+        "authors": "Seth Sullivant",
+        "year": 2026,
+        "venue": "Bulletin of Mathematical Biology 88, 136",
+        "url": "https://doi.org/10.1007/s11538-026-01695-3"
+      },
+      "location": "Example 4.7 and Proposition 3.9",
+      "shows": "Identity on the prescribed edge permits the illustrated local contraction. The closed JC transition family is closed under products and convex combinations, so the displayed-tree contraction retains stochastic admissibility."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Elizabeth Gross, Colby Long and Seth Sullivant establish the cited contractions.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/pdf/1706.03060",
+    "https://arxiv.org/html/2507.23056v2"
+  ]
+}

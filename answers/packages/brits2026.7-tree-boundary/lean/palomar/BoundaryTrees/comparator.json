@@ -1,0 +1,17 @@
+{
+  "challenge_module": "BoundaryTrees.Challenge",
+  "solution_module": "BoundaryTrees.Solution",
+  "theorem_names": [
+    "BoundaryTreesChallenge.three_port_boundary",
+    "BoundaryTreesChallenge.three_port_connectors",
+    "BoundaryTreesChallenge.two_nonidentity_backbone_obstruction",
+    "BoundaryTreesChallenge.supported_tree_comparison"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

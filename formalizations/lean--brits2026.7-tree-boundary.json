@@ -1,0 +1,27 @@
+{
+  "id": "lean--brits2026.7-tree-boundary",
+  "target_type": "answer",
+  "target_id": "answer--brits2026.7-tree-boundary",
+  "package": "answers/packages/brits2026.7-tree-boundary/lean",
+  "declarations": [
+    "BoundaryTreesChallenge.three_port_boundary",
+    "BoundaryTreesChallenge.three_port_connectors",
+    "BoundaryTreesChallenge.two_nonidentity_backbone_obstruction",
+    "BoundaryTreesChallenge.supported_tree_comparison"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four draft proofs address the local star criterion, connector uniqueness, quartet obstruction and weighted tree split comparison. The cycle graph replacement and the JC union corollary remain at manuscript level. Lean and Comparator compilation are deferred."
+}

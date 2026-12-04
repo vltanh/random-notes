@@ -9,6 +9,7 @@
   "statement": "Describe the further intersections between network models when transition parameters may equal 1 (branches of length zero), extending $\\Theta_0$ from $(0,1)$ to $(0,1]$.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Published work gives concrete identity-edge contractions. A draft characterizes the single-tree part of the level-one JC/K2P/K3P boundary models and gives a Kimura collision with a tree absent from the displayed set. General intersections outside the single-tree part remain open.",
   "credits": [
     {
       "contributor": "vltanh",

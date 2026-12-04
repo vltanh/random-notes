@@ -1,0 +1,13 @@
+{
+  "id": "brits2026.7--answer--brits2026.7-tree-boundary",
+  "question_id": "brits2026.7",
+  "answer_id": "answer--brits2026.7-tree-boundary",
+  "type": "partial_answer",
+  "scope": "Characterizes every tree-valued point of each level-one boundary model and its feasible comparison trees. Gives exact JC common-contraction unions and a Kimura collision beyond the displayed trees. Intersections outside the single-tree slice remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

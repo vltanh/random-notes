@@ -1,0 +1,54 @@
+version: v0.4
+project:
+  name: Tree-valued boundary distributions of level-one networks
+  description: Draft character and split-system results for brits2026.7
+  authors:
+  - The-Anh Vu-Le
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.ST
+  - q-bio.PE
+  msc2020:
+  - 62B10
+  - 92D15
+sources:
+- title: Tree-valued boundary distributions of level-one phylogenetic networks
+  authors:
+  - The-Anh Vu-Le
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Accompanying original draft
+- title: On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks
+  authors:
+  - Jari Brits
+  - Niels Holtgrefe
+  - Leo van Iersel
+  - Samuel Martin
+  id: arxiv:2607.12919v3
+  type: preprint
+  location: https://arxiv.org/abs/2607.12919v3
+  relationship: background
+  note: Section 2.2 and Section 6, p. 25
+  author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: Four draft statements on three-port and four-port formulas and canonical tree split comparisons. The graphical reduction and JC union remain at paper level. Lean and Comparator compilation deferred.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: OpenAI Codex
+    tool_setup: Repository and primary literature audit with rational exact checks
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The draft states the local spectral results and the comparison after cycle replacement. The cycle decomposition and replacement argument and the JC union corollary remain at manuscript level.
