@@ -1,0 +1,13 @@
+{
+  "id": "ectoblob.2--literature--ectoblob.2--ane-cut-anomaly",
+  "question_id": "ectoblob.2",
+  "answer_id": "literature--ectoblob.2--ane-cut-anomaly",
+  "type": "partial_answer",
+  "scope": "Example 1 refutes an unqualified extension of the true-cut T1 ordering to correlated inheritance. It lies outside the non-anomalous parameter domain of Proposition 5.1 in the question source. The binary common-inheritance results provide part of the qualified extension.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

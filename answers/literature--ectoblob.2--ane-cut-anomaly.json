@@ -1,0 +1,23 @@
+{
+  "id": "literature--ectoblob.2--ane-cut-anomaly",
+  "title": "Published correlated-inheritance cut anomalies and common-inheritance non-anomaly",
+  "statement": "Ané et al. show that a binary quartet network with a $3_2$-cycle and a single displayed split has a correlated-inheritance anomaly for each fixed $\\rho<1$. The displayed split is a cut, and its probability falls below the two equal discordants. The paper also establishes common-inheritance non-anomaly and the displayed-quartet criterion for binary 4-blobs.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "ane2024",
+      "location": "Lemma 1, pp. 9–10, Example 1 and Figure 3, p. 13, Theorem 8, p. 17, and Proposition 12, p. 21",
+      "shows": "The binary displayed-quartet criterion, common-inheritance non-anomaly, and a $3_2$-cycle counterexample to unconditional directional cut ordering with correlated inheritance."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Cécile Ané, John Fogg, Elizabeth S. Allman, Hector Baños and John A. Rhodes proved these published results.",
+  "dependencies": [],
+  "references": []
+}

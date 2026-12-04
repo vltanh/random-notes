@@ -9,6 +9,7 @@
   "statement": "Conjecture: Assumption 1 (the generic quartet-probability conditions for quarnets with trivial and non-trivial 4-blobs) also holds for the network multispecies coalescent with common or correlated inheritance.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub verifies the common and correlated quartet conditions in the source’s degree class, with the no-anomaly qualification for correlated ordering. Ané et al. give a published counterexample to unconditional correlated ordering.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "InheritanceQuartets.Challenge",
+  "solution_module": "InheritanceQuartets.Solution",
+  "theorem_names": [
+    "InheritanceQuartetsChallenge.correlated_discordant_equality",
+    "InheritanceQuartetsChallenge.common_inheritance_strict_order",
+    "InheritanceQuartetsChallenge.sign_free_entry_is_unique",
+    "InheritanceQuartetsChallenge.explicit_anomalous_cut"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title{ECToBlob quartet conditions under common and correlated inheritance}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\maketitle
+
+\begin{abstract}
+We verify the ECToBlob star and T1 conditions for common inheritance in the degree-two-or-three blob class of the source, allowing multifurcations outside blobs. For each fixed correlation in the Dirichlet inheritance model, exchangeability gives the exact probability equalities and deterministic inheritance gives the generic exclusions, separately on every hybrid-zero length stratum. True cut splits have the required strict ordering generically on the no-hard-anomaly parameter set. A sign-free criterion recovers true cut splits generically even outside that set. The published $3_2$-cycle anomaly excludes unconditional T1 ordering for every correlation below one, and we give explicit strictly positive branch lengths for that obstruction.
+\end{abstract}
+
+\section{The question and its hypotheses}
+
+Rhodes et al. \cite[Assumption 1 and Proposition 5.1]{ecto} use the following population quartet CF patterns under one lineage per taxon. For a set of four sampled taxa, a trivial 4-blob gives the uniform CF. Uniformity is excluded generically for other quarnets. A cut-edge split $ab|cd$ gives $p_{ab|cd}>p_{ac|bd}=p_{ad|bc}$, and the same pattern for that split is excluded generically on quarnets lacking the split. Their Proposition 5.1 assumes all nodes in nontrivial blobs have degree two or three and restricts the independent-inheritance parameter domain to networks without anomalous quartets. Their next paragraph asks about common and correlated inheritance. The same paper specifies the length measure as Lebesgue on positive tree lengths, and a sum of an atom at zero and Lebesgue measure on nonnegative hybrid lengths. Consequently every choice of which hybrid edges have length zero must be handled separately.
+
+Let $\rho\in[0,1]$ be fixed. We use the Dirichlet-process inheritance specified by An\'e et al. \cite[p.\ 7]{ane}. At each hybrid and each locus, the vector of parent probabilities is drawn from a Dirichlet distribution with mean given by the inheritance parameters and concentration $\kappa=(1-\rho)/\rho$. Conditional on this vector, assignments of arriving lineages are independent. The endpoint $\rho=0$ is ordinary independent inheritance and $\rho=1$ is common inheritance, in which one parent is chosen for all lineages at that hybrid in a locus. In the common model, conditioning on the parental choices gives an ordinary coalescent in a displayed species tree. An\'e et al. \cite[Lemma 1 and Proposition 12]{ane} establish the binary displayed-quartet topology criterion and common-inheritance non-anomaly. Rhodes et al. \cite[Proposition 6.5]{rhodes} give related CF patterns for outer-labeled planar blobs. We use the general binary criterion, handle the source's external multifurcations and length strata explicitly, and examine each fixed $\rho$.
+
+\begin{theorem}\label{thm:main}
+Let $N$ satisfy the degree condition of ECToBlob Proposition 5.1. Tree edges have positive finite lengths, hybrid edges have finite nonnegative lengths, and inheritance probabilities are interior. For every fixed $\rho\in[0,1]$ the following hold.
+\begin{enumerate}
+\item A trivial 4-blob is exactly uniform. A quarnet cut-edge split has equal discordant CFs, at every parameter point.
+\item On each stratum of prescribed zero hybrid lengths, outside a set of measure zero, a nontrivial 4-blob has three pairwise different CFs, and a cut split's CF differs from its two equal discordant CFs. Thus, generically, the unique different entry in a two-equal nonuniform vector identifies its cut split regardless of which entry is larger.
+\item For $\rho=1$, a cut split's CF is strictly larger than the discordants throughout the parameter domain. For an arbitrary fixed $\rho$, its CF is strictly larger generically on the parameter subset with no hard-anomalous quartets. In this sense all clauses of Assumption 1 hold under the inherited no-anomaly qualification. Strict ordering can fail on an open set when that qualification is removed.
+\end{enumerate}
+\end{theorem}
+
+A hard anomaly here means a nondisplayed quartet is strictly more probable than a displayed one \cite[Definition 4]{ane}. A tie is allowed in its complement. The generic qualification in item 3 removes the cut ties as well as the exceptional equalities for nontrivial blobs.
+
+\section{Equalities, displayed witnesses and length strata}
+
+\begin{lemma}\label{lem:binary}
+If an induced four-taxon network in the degree class of Theorem~\ref{thm:main} has no trivial 4-blob, its displayed quartet topologies can be computed by the binary quartet criterion of An\'e et al. A cut split is the only displayed quartet. A nontrivial 4-blob displays at least two distinct resolved quartets. Every such chosen resolved displayed quartet has positive internal length, even if all hybrid edges are zero.
+\end{lemma}
+\begin{proof}
+Restrict to the induced ancestral network and start at the least stable ancestor. Each bridge separates nonempty leaf sets. Indeed, if the root is on the taxon side of a bridge then the other side has a vertex with no retained descendant, contradicting induced ancestry. If the root is on the taxon-free side, the bridge's child is on every root-to-leaf path, contradicting removal above the least stable ancestor. Restriction and suppression of degree-two vertices preserve the degree bound on retained nontrivial blobs. A vertex that becomes trivial lies on no cycle, and all its incident edges are bridges. A trivial vertex of degree four would then have one leaf beyond each incident bridge, making it the trivial 4-blob. A larger trivial vertex is impossible with four leaves and all bridge sides nonempty. Therefore every vertex has undirected degree at most three in the cases of the lemma.
+
+A root of outdegree three can be refined by adding one tree edge of length zero and a binary root. Suppressing the new root recovers the same semidirected topology. The zero-length edge has no coalescence and preserves the distribution. Unary vertices are suppressed in the usual way. Thus the binary criterion \cite[Lemma 1]{ane} applies, without changing the unrooted displayed quartet set. The internal path of any resolved displayed quartet has at least one genuine tree edge of positive length. In a switched rooted tree, each unrooted branching endpoint is an original tree branching vertex or the artificial child introduced at the root. At least one endpoint is original. Choose an original endpoint downstream of the point where the paths diverge, or the downstream original endpoint if the path is directed. The last edge into that endpoint is a genuine tree edge. If one endpoint is the artificial child, it cannot have another branching endpoint above it apart from the degree-two root, so the other original endpoint can still be used. This proves the positivity claim.
+\end{proof}
+
+To see the equalities in item 1, first condition on the latent inheritance vectors. For a quartet cut edge, orient the edge away from the root, and let $a,b$ be the two descendant-side labels. If they coalesce before reaching the upper end of the cut edge, that coalescence fixes $ab|cd$. If they reach its upper end separately, they are exchangeable from that point onward. Interchanging their labels interchanges the two discordant topologies. This yields equality of the discordants, then averaging over the latent vectors preserves it. For a trivial 4-blob, at least three of the four single lineages enter the central tree vertex from three different descendant arms. They have remained separate and become exchangeable there. Permutations of three labels act transitively on unrooted quartet topologies, which gives uniformity. This argument also applies when the root is in the fourth arm.
+
+For item 2, consider the finite ancestral state process for four lineages. Its transition probabilities along an edge are analytic in its length, by finite-state Kingman transition matrices. At a binary hybrid, the probability of a fixed assignment of $a$ lineages to parent one and $b$ to parent two is
+\[
+ \mathbb E[\theta^a(1-\theta)^b]
+    =\frac{(\kappa\gamma)_a(\kappa(1-\gamma))_b}{(\kappa)_{a+b}}
+\]
+for $0<\rho<1$, where $(z)_j$ is a rising factorial. At $\rho=0$ this is the product of the relevant powers of $\gamma$ and $1-\gamma$. At $\rho=1$ assignments using both parents have probability zero, and unmixed assignments have probabilities $\gamma$ or $1-\gamma$. In every case the assignment law is polynomial in $\gamma$ at fixed $\rho$ and extends to deterministic choices at $\gamma=0,1$. The product over hybrid visits and integration over finite edge transitions therefore make CF differences real analytic on each hybrid-zero stratum, with continuous extension at deterministic parental corners.
+
+On a nontrivial 4-blob, take any pair of different CF coordinates. By Lemma~\ref{lem:binary}, at least one of their quartets is displayed. At a parental corner selecting that quartet, the reduced species tree has positive internal length, and the two coordinates differ by the ordinary tree-coalescent formula. This corner exists on each length stratum, as the positivity proof uses a tree edge. The difference is therefore not identically zero on the open inheritance domain. The same argument applies to the difference between a true cut split and one discordant coordinate. A nonzero real analytic function has a Lebesgue-null zero set on each connected stratum. Taking the finite union over CF comparisons, zero-length patterns and quartets proves item 2. The displayed choices on a restricted quarnet can be extended to the full network by choosing parents of unused hybrids arbitrarily. Thus the argument also witnesses nonidentity in the unreduced full parameter space before restricting to the quartet.
+
+In the common model the conditional displayed-tree CFs for a true cut all prefer that split strictly, so their positive-weight average does too. For any fixed $\rho$, on the no-hard-anomaly domain the sole displayed cut split has CF at least as large as the discordants. Strictness follows off the cut tie set of item 2. This proves item 3. In an anomalous quarnet a true cut may give a distinct \emph{smaller} entry. The sign-free criterion in item 2 still recovers the cut quartet and its split generically, so tree-of-blobs identifiability can use those cut splits without the directional T1 ordering. The original T1 and MQS procedures use ordering and have a different scope.
+
+\section{A positive-length family failing unconditional T1}
+
+The published $3_2$-cycle of An\'e et al. \cite[Example 1, Fig.\ 3 and Theorem 8]{ane} displays only $a_1a_2|b_1b_2$. The sole displayed quartet is its cut split. The two reticulate parents are attached to $b_1,b_2$, and the reticulation leads via a tree edge to the cherry $a_1,a_2$. Its discordants have equal probability by exchangeability. The source's limiting argument already gives the anomaly for every fixed $\rho<1$.
+
+For an explicit interior certificate for the same topology, put $\delta=1-\rho>0$, $\gamma_1=\gamma_2=1/2$, and set $\epsilon=\delta/32$. Use attenuation $1-\epsilon$ on the edge to the cherry and on both hybrid edges, and attenuation $1/2$ along the suppressed opposite tree edge. These are strictly positive finite lengths. The source's Example 1 formula gives
+\begin{align*}
+p_{\mathrm{cut}}
+ &=\epsilon+(1-\epsilon)\left[
+          \frac{\delta}{12}
+          +\left(1-\frac{\delta}{2}\right)\left(\frac13+\frac{2\epsilon}{3}\right)\right]\\
+ &=\frac13-\frac{\delta}{12}
+     +\left(\frac43-\frac{\delta}{4}\right)\epsilon
+     -\left(\frac23-\frac{\delta}{3}\right)\epsilon^2
+ <\frac13-\frac{\delta}{24}.
+\end{align*}
+The inequality remains strict on an open neighborhood by continuity. It fails the directional T1 condition on a true cut throughout that neighborhood. The obstruction respects the source degree condition. Without the no-anomaly qualification, the correlated part of the conjecture is false.
+
+\section{Verification}
+
+The exact prototype treats the first encountered coalescence in a bottom-up processing of the populations. Its pair determines the unrooted quartet topology. Incomparable populations can only contain disjoint ancestral labels. If they both experience a first event, the pairs are complementary and determine the same split. For $k$ lineages on one edge the probability of no event is $e^{-\binom{k}{2}\ell}$, and the first pair is uniform conditional on an event. Thus the prototype integrates histories until their quartet is decided using rational attenuations and the finite Dirichlet moments above. It uses only synthetic network fixtures.
+
+The checks cover 80 assignment laws, a trivial star with a root-side lineage, 16 fixed-correlation and hybrid-zero combinations for a 4-blob and its zero-length root refinement, and 92 exact anomalous cases with their common-inheritance counterparts. They replay the positive-length inequality and the published formula. Generic statements and reduction of arbitrary induced networks are proved in the manuscript. Lean and Comparator compilation are deferred.
+
+\paragraph{Attribution.}
+John A. Rhodes, Elizabeth S. Allman, C\'ecile An\'e and Hector Ba\~nos posed the ECToBlob conjecture. C\'ecile An\'e, John Fogg, Elizabeth S. Allman, Hector Ba\~nos and John A. Rhodes established the correlated inheritance model analysis, the binary quartet criterion and the $3_2$-cycle anomaly result used here. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, arithmetic checks, implementation and Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{ecto} J. A. Rhodes, E. S. Allman, C. An\'e, and H. Ba\~nos. Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors. bioRxiv (2026). \url{https://doi.org/10.64898/2026.05.28.728501}.
+\bibitem{ane} C. An\'e, J. Fogg, E. S. Allman, H. Ba\~nos, and J. A. Rhodes. Anomalous networks under the multispecies coalescent: theory and prevalence. \emph{J. Math. Biol.} 88 (2024), 29. \url{https://doi.org/10.1007/s00285-024-02050-7}.
+\bibitem{rhodes} J. A. Rhodes, H. Ba\~nos, J. Xu, and C. An\'e. Identifying circular orders for blobs in phylogenetic networks. \emph{Adv. Appl. Math.} 163 (2025), 102804. \url{https://doi.org/10.1016/j.aam.2024.102804}.
+\end{thebibliography}
+\end{document}

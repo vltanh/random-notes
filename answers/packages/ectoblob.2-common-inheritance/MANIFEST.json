@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "InheritanceQuartets-source.tar.gz",
+      "bytes": 7282,
+      "sha256": "0da5ac1d048d2c72c67877481c144bc13b09f43fd40df0b0d3e0f7719ba3bbb3"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1005,
+      "sha256": "ded7ec9a641e47d3a1c8823db3d8642c4a90e0d4e244414bb0bf060895668966"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 432,
+      "sha256": "95970775a0838f8d62761e9dd0e3d16b89f5b12f6ab98a00213d113f00736447"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 3989,
+      "sha256": "c4cceba5a5c7c79c15537c61961369c5df4dbd8361d2cb76a19bd98abe37670d"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 3707,
+      "sha256": "28b8cf16da204a56e42ad2590f2176446c24d60766fe132b6bb039faf42567b9"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 1922,
+      "sha256": "391db34675c43606f673c9ddac0f2d7fdc1c73cdd6e52c5129e425015ca7b750"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 61356,
+      "sha256": "ae7dc18395c4c7334c9218b1a336bf7a726ff667c81eca7e20b21d61bdc00233"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 14745,
+      "sha256": "0ed9233d540b0292d77d489d3f3a07db293fe5c9d8c6c556a78a1d42a8dedc9a"
+    },
+    {
+      "path": "lean/InheritanceQuartets/Defs.lean",
+      "bytes": 606,
+      "sha256": "4e326126cb352ba957b8324dc4be9ce25d83368e46f208f2ef4473f739ec8a30"
+    },
+    {
+      "path": "lean/InheritanceQuartets.lean",
+      "bytes": 32,
+      "sha256": "00ea3c3d476b8d36499b58a09863803c5940066fb8284ee18194d06f33cd076c"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 557,
+      "sha256": "2bb12406fb696c4ec053fa15b6ec800a598460678fec3adabbdb2c136be6afba"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 659,
+      "sha256": "a9701d68a9f8d7dd3b10b335578c63a3a2179dd9f478ec26611223b3d02613b3"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/InheritanceQuartets/Challenge.lean",
+      "bytes": 1431,
+      "sha256": "6d1ab0ec39fc01cde258991ea0e141f68805b942720a5059af66c56f5f35f1d2"
+    },
+    {
+      "path": "lean/palomar/InheritanceQuartets/Solution.lean",
+      "bytes": 1429,
+      "sha256": "287127c18d6dc60d2d53eda79da7918d7489c5f64a741694a348c52dc00ca2dc"
+    },
+    {
+      "path": "lean/palomar/InheritanceQuartets/comparator.json",
+      "bytes": 528,
+      "sha256": "bd57507f70ebc4595af13672b0b05282176b4204544aba1393cf6aef332145a0"
+    },
+    {
+      "path": "lean/palomar/InheritanceQuartets/formalization.yaml",
+      "bytes": 1576,
+      "sha256": "4f8421ceb37723a062ee24bf45af5d6396d3a53bf90158683d95be6674e357b5"
+    },
+    {
+      "path": "src/quartet.py",
+      "bytes": 3953,
+      "sha256": "c80f96d9fd91b9a2514903d2609d61b08ce89145885754329478ce215e908c88"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ectoblob.2--answer--ectoblob.2-common-inheritance",
+  "question_id": "ectoblob.2",
+  "answer_id": "answer--ectoblob.2-common-inheritance",
+  "type": "resolution",
+  "scope": "Verifies the common-inheritance extension and the generic correlated-inheritance extension in the degree class and non-anomaly scope inherited from Proposition 5.1. It treats every fixed correlation and hybrid-zero stratum, and supplies a precise counterexample to an unconditional correlated interpretation.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

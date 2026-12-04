@@ -1,0 +1,27 @@
+{
+  "id": "lean--ectoblob.2-common-inheritance",
+  "target_type": "answer",
+  "target_id": "answer--ectoblob.2-common-inheritance",
+  "package": "answers/packages/ectoblob.2-common-inheritance/lean",
+  "declarations": [
+    "InheritanceQuartetsChallenge.correlated_discordant_equality",
+    "InheritanceQuartetsChallenge.common_inheritance_strict_order",
+    "InheritanceQuartetsChallenge.sign_free_entry_is_unique",
+    "InheritanceQuartetsChallenge.explicit_anomalous_cut"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four draft statements cover the averaging equalities, sign-free uniqueness and explicit positive-length anomaly. Four proofs are unfinished. The analytic genericity and the network reduction remain at manuscript level. Lean and Comparator were not compiled."
+}

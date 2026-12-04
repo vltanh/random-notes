@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: ECToBlob quartet conditions under common and correlated inheritance
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft quartet averaging and anomalous cut statements.
+classification:
+  arxiv: ["math.ST", "q-bio.PE"]
+sources:
+  - title: ECToBlob quartet conditions under common and correlated inheritance
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript Theorem 1 and the explicit positive-length example
+    type: original-proof
+    relationship: other
+  - title: Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors
+    authors: ["John A. Rhodes", "Elizabeth S. Allman", "Cécile Ané", "Hector Baños"]
+    id: "10.64898/2026.05.28.728501"
+    location: https://doi.org/10.64898/2026.05.28.728501
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Source audits, proof of quartet conditions, exact synthetic checks and draft Lean statements.
+status:
+  scope: Discordant equality, common inheritance order, sign-free uniqueness and a positive-length anomalous cut.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Mixture equalities are stated for finite mixtures. The Dirichlet expectation, analytic genericity and the network reduction remain in the manuscript.

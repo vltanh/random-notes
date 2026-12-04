@@ -1,0 +1,28 @@
+{
+  "id": "answer--ectoblob.2-common-inheritance",
+  "title": "ECToBlob quartet conditions under common and correlated inheritance",
+  "statement": "For networks whose nontrivial blob vertices have degree two or three, Assumption 1 holds under common inheritance. For each fixed Dirichlet inheritance correlation it holds generically with the source’s no-hard-anomaly qualification. Equal discordant probabilities and a sign-free generic cut criterion hold even without that qualification, on every hybrid-zero length stratum. Explicit positive-length $3_2$-cycle instances demonstrate the ordering obstruction for all $\\rho<1$.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/ectoblob.2-common-inheritance",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "John A. Rhodes, Elizabeth S. Allman, Cécile Ané and Hector Baños posed the conjecture. Cécile Ané, John Fogg, Elizabeth S. Allman, Hector Baños and John A. Rhodes established the binary quartet and anomaly results used here. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, arithmetic checks, prototype and Lean statements.",
+  "dependencies": [
+    "literature--ectoblob.2--ane-cut-anomaly"
+  ],
+  "references": [
+    "https://doi.org/10.64898/2026.05.28.728501",
+    "https://doi.org/10.1007/s00285-024-02050-7",
+    "https://doi.org/10.1016/j.aam.2024.102804"
+  ]
+}
