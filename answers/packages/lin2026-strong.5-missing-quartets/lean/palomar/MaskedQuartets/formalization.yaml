@@ -1,0 +1,147 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Testing quartet compatibility with arbitrary missing entries",
+    "description": "A quartet oracle returning one resolved split or a missing symbol per four-set admits a one-sided nonadaptive compatibility tester with polynomial inverse-distance query complexity independent of the taxon count, for distance normalized by all cells. The same samples estimate distance and report density. For distance normalized by reports, a density floor restores the upper bound; equal-mask examples require order the inverse density queries, reaching linear table size at fixed reported-cell distance.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "68Q25",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Testing quartet compatibility with arbitrary missing entries",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Strong testability of full quartet consistency with polynomial query bounds",
+      "authors": [
+        "Chuang-Chieh Lin"
+      ],
+      "type": "paper",
+      "id": "arXiv:2608.00987v2",
+      "location": "Sections 1.1 and 7, p. 23",
+      "relationship": "background"
+    },
+    {
+      "title": "A subsampling theorem for constraint satisfaction problems with large arity",
+      "authors": [
+        "Martino Bernasconi",
+        "Matteo Castiglioni",
+        "Andrea Celli",
+        "Gabriele Farina",
+        "Giulio Malavolta"
+      ],
+      "type": "paper",
+      "id": "arXiv:2608.00203v1",
+      "location": "Definition 2.1 and Theorem 3.3",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Settles testing under arbitrary fixed erasures in the inherited dense quartet-oracle model. Gives a polynomial-query one-sided tester with a full-grid distance guarantee, tolerant estimation under either normalization with the specified density hypotheses, and an adaptive sparse lower bound at reported-cell distance one third. The bounds concern query complexity and the exact sample optimizer has exponential sample-size runtime.",
+    "sorry_count": 9,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source audit, exact subset dynamic program, independent unrooted-tree enumeration, position-mask and sparse-gadget checks, deferred Lean."
+      }
+    ],
+    "notes": "Chuang-Chieh Lin posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance. The template lemma and the iid virtual-copy transfer were developed jointly with the companion draft for lin2026-strong.4."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Nine theorem bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states the exact tree fit, sampling properties, amplified bounds, density-floor conversion and adaptive lower bound. The proof of the template lemma and the executable score recurrence appear in the manuscript and checks. The nine theorem bodies are unfinished."
+  },
+  "alignment": {
+    "namespace": "MaskedQuartets",
+    "statements": [
+      {
+        "source": "Section 1, agreement optimum and compatible repair",
+        "lean": "MaskedQuartets.compatibility_iff_zero_distance",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, Computing the exact sample score",
+        "lean": "MaskedQuartets.dynamic_score_exact",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1 completeness, position-clade construction",
+        "lean": "MaskedQuartets.compatible_sample",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 4, single-sample score and density estimates",
+        "lean": "MaskedQuartets.estimate_with_polynomial_sample",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, single-sample one-sided test",
+        "lean": "MaskedQuartets.one_sided_nonadaptive_sample_test",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, amplified one-sided test",
+        "lean": "MaskedQuartets.amplified_one_sided",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, amplified additive estimation",
+        "lean": "MaskedQuartets.amplified_distance_and_density",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, density-floor ratio guarantee",
+        "lean": "MaskedQuartets.relative_error_from_components",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, adaptive equal-density lower bound",
+        "lean": "MaskedQuartets.sparse_density_query_lower_bound",
+        "module": "MaskedQuartets.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

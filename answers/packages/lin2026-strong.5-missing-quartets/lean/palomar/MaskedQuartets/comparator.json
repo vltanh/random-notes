@@ -1,0 +1,22 @@
+{
+  "challenge_module": "MaskedQuartets.Challenge",
+  "solution_module": "MaskedQuartets.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "MaskedQuartets.compatibility_iff_zero_distance",
+    "MaskedQuartets.dynamic_score_exact",
+    "MaskedQuartets.compatible_sample",
+    "MaskedQuartets.estimate_with_polynomial_sample",
+    "MaskedQuartets.one_sided_nonadaptive_sample_test",
+    "MaskedQuartets.amplified_one_sided",
+    "MaskedQuartets.amplified_distance_and_density",
+    "MaskedQuartets.relative_error_from_components",
+    "MaskedQuartets.sparse_density_query_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

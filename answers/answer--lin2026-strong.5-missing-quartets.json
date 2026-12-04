@@ -1,0 +1,74 @@
+{
+  "id": "answer--lin2026-strong.5-missing-quartets",
+  "title": "Testing quartet compatibility with arbitrary missing entries",
+  "statement": "A quartet oracle returning one resolved split or a missing symbol per four-set admits a one-sided nonadaptive compatibility tester with polynomial inverse-distance query complexity independent of the taxon count, for distance normalized by all cells. The same samples estimate distance and report density. For distance normalized by reports, a density floor restores the upper bound; equal-mask examples require order the inverse density queries, reaching linear table size at fixed reported-cell distance.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lin2026-strong.5-missing-quartets",
+  "sources": [
+    {
+      "paper": "lin2026-strong",
+      "location": "Section 1.1 and Section 7, p. 23",
+      "shows": "Specifies the full-table dense quartet oracle and asks for testing with missing entries."
+    },
+    {
+      "citation": {
+        "title": "Testing consistency of quartet topologies: A parameterized approach",
+        "authors": "Maw-Shang Chang, Chuang-Chieh Lin, Peter Rossmanith",
+        "year": 2013,
+        "venue": "Information Processing Letters 113, 852–857",
+        "url": "https://doi.org/10.1016/j.ipl.2013.08.006"
+      },
+      "location": "Sections 2–3, Improved-TC-Tester; Lin dissertation Chapter 4, Theorem 4.2",
+      "shows": "Uses the full-grid count of observed disagreements and requires a bound on the number of missing cells."
+    },
+    {
+      "citation": {
+        "title": "On the compatibility of quartet trees",
+        "authors": "Noga Alon, Sagi Snir, Raphael Yuster",
+        "year": 2014,
+        "venue": "SIAM Journal on Discrete Mathematics 28, 1493–1507",
+        "url": "https://doi.org/10.1137/130941043"
+      },
+      "location": "Theorems 3.1 and 4.5",
+      "shows": "Constructs incompatible sets with many locally compatible subsets. The blowup can decrease density as the required witness size grows."
+    },
+    {
+      "citation": {
+        "title": "A subsampling theorem for constraint satisfaction problems with large arity",
+        "authors": "Martino Bernasconi, Matteo Castiglioni, Andrea Celli, Gabriele Farina, Giulio Malavolta",
+        "year": 2026,
+        "venue": "arXiv:2608.00203v1",
+        "url": "https://arxiv.org/abs/2608.00203v1"
+      },
+      "location": "Definition 2.1 and Theorem 3.3",
+      "shows": "Controls the expected optimum of induced samples of ordered bounded-payoff CSPs under the stated normalization."
+    },
+    {
+      "citation": {
+        "title": "On the testability and repair of hereditary hypergraph properties",
+        "authors": "Tim Austin, Terence Tao",
+        "year": 2010,
+        "venue": "Random Structures & Algorithms 36, 373–463",
+        "url": "https://doi.org/10.1002/rsa.20300"
+      },
+      "location": "Definition 1.18 and Theorem 1.5",
+      "shows": "Gives one-sided directed hereditary testability, permitting a qualitative test after adding the missing color."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Chuang-Chieh Lin posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance. The template lemma and the iid virtual-copy transfer were developed jointly with the companion draft for lin2026-strong.4.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1950"
+  ]
+}

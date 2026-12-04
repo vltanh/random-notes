@@ -1,0 +1,17 @@
+{
+  "id": "lin2026-strong.5--answer--lin2026-strong.5-missing-quartets",
+  "question_id": "lin2026-strong.5",
+  "answer_id": "answer--lin2026-strong.5-missing-quartets",
+  "type": "resolution",
+  "scope": "Settles testing under arbitrary fixed erasures in the inherited dense quartet-oracle model. Gives a polynomial-query one-sided tester with a full-grid distance guarantee, tolerant estimation under either normalization with the specified density hypotheses, and an adaptive sparse lower bound at reported-cell distance one third. The bounds concern query complexity and the exact sample optimizer has exponential sample-size runtime.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

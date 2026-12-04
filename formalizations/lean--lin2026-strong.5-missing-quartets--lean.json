@@ -1,0 +1,32 @@
+{
+  "id": "lean--lin2026-strong.5-missing-quartets--lean",
+  "target_type": "answer",
+  "target_id": "answer--lin2026-strong.5-missing-quartets",
+  "package": "answers/packages/lin2026-strong.5-missing-quartets/lean",
+  "declarations": [
+    "MaskedQuartets.compatibility_iff_zero_distance",
+    "MaskedQuartets.dynamic_score_exact",
+    "MaskedQuartets.compatible_sample",
+    "MaskedQuartets.estimate_with_polynomial_sample",
+    "MaskedQuartets.one_sided_nonadaptive_sample_test",
+    "MaskedQuartets.amplified_one_sided",
+    "MaskedQuartets.amplified_distance_and_density",
+    "MaskedQuartets.relative_error_from_components",
+    "MaskedQuartets.sparse_density_query_lower_bound"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "Mathlib commit 31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    }
+  ],
+  "attribution_note": "Nine proof bodies are unfinished. Lean compilation and Comparator execution are deferred."
+}

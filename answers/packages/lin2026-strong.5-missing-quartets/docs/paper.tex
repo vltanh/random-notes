@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Testing quartet compatibility with arbitrary missing entries}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quartet oracle may give one resolved split or report that the entry is missing.
+We give a one-sided nonadaptive tester for compatibility with a binary phylogenetic
+ tree, with a query bound polynomial in the inverse fraction of all cells that must
+change and independent of the taxon count. Missing entries can be adversarial.
+The same sample estimates the distance and supports tolerant testing. If distance
+is measured among reported cells, the tester requires a lower bound on their density.
+With arbitrary density we prove an adaptive lower bound of order the inverse density,
+which can reach the entire table size at constant reported-cell distance.
+\end{abstract}
+
+\section{Model and results}
+Let $X$ be a known $n$-taxon set, $n\ge4$, and $N=\binom n4$.
+A single query asks for a four-set $Y$ and returns either one of its three
+resolved splits, $Q(Y)$, or the missing symbol $\bot$. The input is fixed
+before the queries. A binary unrooted phylogenetic $X$-tree $T$ has all
+internal vertices of degree three and displays one split $Q_T(Y)$ on $Y$.
+Put $P=\{Y:Q(Y)\ne\bot\}$, $\rho=|P|/N$, and
+\[
+ s(Q)=\max_T\frac{|\{Y\in P:Q_T(Y)=Q(Y)\}|}{N},\qquad
+ d(Q)=\rho-s(Q),\qquad d_P(Q)=d(Q)/\rho
+\]
+with $d_P(Q)=0$ when $P$ is empty. In each distance the numerator is the
+minimum number of reported cells that disagree with a single tree.
+Replacing the disagreeing entries by the tree's splits attains that number
+with the same mask. Erasing those entries also attains it. Conversely, any
+repair to a compatible partial table has to edit every original reported
+cell that disagrees with a tree completing the repaired table. Thus $d$ is
+also the normalized Hamming distance to the property of compatible partial
+quartet tables. This extends the full-table distance used by Lin~\cite{lin},
+Section~1.1. His question about missing entries is in Section~7, p.~23.
+
+\begin{theorem}[Testing and estimation]\label{thm:upper}
+For $0<\tau<1$ and $0<\delta\le1/3$, there is a nonadaptive one-sided tester
+that accepts every compatible table and rejects every table with $d(Q)\ge\tau$
+with probability at least $1-\delta$. Its query bound is
+\[
+ B(\tau,\delta)=O\!\left(\tau^{-24}\log^8(2/\tau)\log(1/\delta)\right).
+\]
+The same bound suffices to estimate $d(Q)$ and $\rho$ simultaneously to
+additive error $\tau$ with probability at least $1-\delta$. Hence a positive
+threshold gap $g$ permits tolerant $d$-testing in $B(g,\delta)$ queries.
+With a promised density floor $\rho\ge r>0$, the bounds are $B(r\varepsilon,\delta)$
+for one-sided testing at $d_P\ge\varepsilon$ and $B(rg,\delta)$ for tolerant
+$d_P$-testing across gap $g$. The sample compatibility computation is exact
+and can take exponential time in the sample size.
+\end{theorem}
+
+\begin{theorem}[Density lower bound]\label{thm:lower}
+For integers $n\ge5b\ge5$ let $\rho_b=3b^4/\binom n4$. For $0<\delta<1/2$,
+a randomized tester with error at most $\delta$ distinguishing compatible
+partial tables of density $\rho_b$ from inputs of the same density with
+$d_P=1/3$ makes at least $(1-2\delta)/\rho_b$ quartet queries in the worst
+case. The bound holds for adaptive testing even if the density is given.
+\end{theorem}
+
+\section{Approximating the best tree score}
+We give the template argument used in the companion result on tolerant
+full-table testing~\cite{companion}, including the details that apply to
+missing entries. A template $G$ is a binary tree with $K$ named leaves.
+An assignment sends each taxon to a template leaf. A reported quartet
+scores one if its assigned labels are distinct and the corresponding
+split in $G$ agrees. All other cells score zero. Let $A_G$ be the maximum
+average score over assignments, with the same denominator $\binom n4$.
+Let $A_K=\max_G A_G$. By substituting binary subtrees for used leaves
+and restricting away unused leaves, an assignment gives an original-leaf
+tree displaying every quartet that it scores. Hence $A_K\le s$.
+
+\begin{lemma}[Template approximation]\label{lem:templates}
+For $0<\eta<1$, $K=\lceil400/\eta\rceil$ suffices for $s-\eta\le A_K\le s$
+for every partial quartet table.
+\end{lemma}
+\begin{proof}
+We compress a tree attaining $s$. Set $b=\max(1,\lfloor\eta(n-1)/12\rfloor)$.
+Root it at an internal vertex. Traverse upward, counting leaves that have
+not been charged to lower vertices. Whenever a subtree has more than $b$
+such leaves, mark its root, charge those leaves and pass zero upward.
+The $r$ marks charge disjoint groups of at least $b+1$ leaves. Deleting
+all marks leaves components of at most $b$ taxa, since the highest vertex
+in each removed-mark component passed a count of at most $b$ upward.
+As $b<n$, at least one mark exists.
+
+Take the minimal subtree connecting the marks. Distinguish the marked
+vertices and the branch vertices of this subtree. There are at most $2r$
+distinguished vertices and at most $2r$ open chain segments between them.
+Each off-subtree component attaches in one place and has at most $b$ taxa.
+At a distinguished vertex take one group per attached component, at most
+$6r$ groups in total. Any taxon on the connecting subtree forms its own group,
+with at most $r$ such taxa. On each open chain, in attachment order,
+accumulate components up to the first point at which their total reaches
+$b$, then start a new group. Keep the final nonempty group of each chain.
+These groups have at most $2b-1$ taxa each and there are at most $n/b+2r$
+of them. In all there are at most $10n/b\le320/\eta$ groups.
+
+Restrict the tree to one representative per group. For quartets with four
+different groups, choosing another taxon in a group changes only the pendant
+path off the connecting subtree or shifts the path's endpoint within its
+chain interval. Intervals of distinct groups are disjoint on every chain.
+Thus the order of attachment points on each chain and their incidences at
+vertices are preserved, so the induced split agrees. Extra unused leaves
+can be added to the template to reach $K$. The fraction of four-sets with
+any repeated group is at most six times the probability that a uniform
+pair of distinct leaves shares a group. This is at most
+$6(2b-2)/(n-1)\le\eta$, proving the score bound. In particular the proof
+bounds the loss by all unpreserved cells, regardless of the mask.
+\end{proof}
+
+\begin{lemma}[Sample scores]\label{lem:sample}
+Write $\alpha_j=(j)_4/j^4$. Draw $m=\lceil C\eta^{-6}\log^2(2/\eta)\rceil$
+independent uniform taxa from $X$ and index the draws by their positions.
+Each position quartet with repeated original taxa is assigned $\bot$.
+Otherwise inherit the oracle answer using the position labels. Let $S$
+be the resulting sample table. For a sufficiently large absolute $C$,
+with probability at least $2/3$ both
+\[
+ |\alpha_m s(S)/\alpha_n-s(Q)|\le c\eta,
+ \qquad |\alpha_m\rho(S)/\alpha_n-\rho(Q)|\le c\eta
+\]
+hold for an absolute $c$.
+\end{lemma}
+\begin{proof}
+A fixed template gives a predicate on each ordered tuple of four distinct
+variables, taking values in $[0,1]$. A missing cell gives the zero predicate.
+In Bernasconi et al.~\cite{bernasconi}, Definition~2.1, these predicates
+are normalized by the fourth power of the number of variables. Their
+Theorem~3.3 compares global and expected induced optima to $O(\eta)$ at
+sample size $O(\eta^{-6}\log^2(16K/\eta))$, for a sufficiently large population.
+
+For the population hypothesis introduce $R$ copies of each original taxon.
+A tuple with repeated originals has payoff zero. The global CSP optimum
+in this population equals $\alpha_n A_G(Q)$. Every original assignment can
+be copied to attain its scaled score. In the other direction choose a
+uniform copy independently per original taxon, and apply its label to the
+original. The expected assignment value under this rounding equals the
+copy assignment value divided by $\alpha_n$. This verifies the equality.
+For large $R$, the subsampling theorem applies. A uniform sample of $m$
+distinct copies has, in the limit $R\to\infty$, the law of $m$ iid original
+labels, since the probability of any repeated copy in $m$ iid draws is at
+most $\binom m2/(nR)$. Hence $\alpha_m A_G(S)$ has expectation within
+$O(\eta)$ of $\alpha_n A_G(Q)$.
+
+The sample score changes by at most $4/m$ if one original draw changes,
+so bounded differences gives failure probability at most
+$2\exp(-m\eta^2/8)$ for a deviation of $\eta$ from its expectation.
+There are $(2K-5)!!$ template trees, whose logarithm is $O(K\log K)$.
+A union bound gives the same $O(\eta)$ control on the maximum template
+optimum with probability at least $5/6$ after increasing $C$.
+Applying Lemma~\ref{lem:templates} on both sides and using
+$\alpha_n\ge3/32$ proves the first bound with probability at least $5/6$.
+
+For any sample four-set, the probability of a report is $\alpha_n\rho(Q)$.
+It follows that $\mathbb E\rho(S)=\alpha_n\rho(Q)$, and bounded differences
+applies to $\rho(S)$ with the same $4/m$ sensitivity. On dividing by
+$\alpha_n$ and using $1-\alpha_m\le 6/m$, we get the second inequality with
+probability at least $5/6$. The two bounds then hold together.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+For a compatible table, restrict a compatible tree to the drawn originals
+and attach the different positions for each original as a clade. This
+realizes the reports of $S$. Conversely if the sample position table is
+compatible, selecting one position per sampled original shows that the
+restriction to the distinct sampled taxa is compatible. The algorithm
+rejects on a sample exactly if there is no such tree. When $d(Q)\ge\tau$,
+choose $\eta$ a sufficiently small fixed multiple of $\tau$. On the event
+of Lemma~\ref{lem:sample}, the value $\alpha_m(\rho(S)-s(S))/\alpha_n$
+is positive. This implies rejection. Query all sample cells in advance
+in each of $O(\log(1/\delta))$ independent repetitions and reject if any
+sample is incompatible. Each sample needs at most $\binom m4$ queries,
+with cached answers allowed. If $n\le m$, query and solve $Q$ directly.
+
+The scaled sample differences and scaled sample densities give additive
+estimators. Amplify by taking coordinatewise medians, then clip to $[0,1]$.
+For the ratio, if each error is at most $u\le r/2$, then the estimated
+positive denominator is at least $r/2$. Using $0\le d\le\rho$ shows that
+the ratio error is at most $4u/r$. For gap $g$ take $u\le rg/16$ and
+compare to the midpoint. For the ordinary reported-cell test use
+$d\ge r\varepsilon$. All hidden constants are independent of $n$.
+\end{proof}
+
+\paragraph{Computing the exact sample score.}
+Root a tree by subdividing an edge. At an internal node whose descendant
+leaves are $C=A\sqcup B$, count each reported split if it has one pair in
+each child or if one pair is wholly inside one child, its other pair has
+one leaf in the opposite child and its last leaf is outside $C$. A displayed
+quartet receives exactly one charge: at the common ancestor of all four
+when it splits $2+2$, or at the ancestor of the three-leaf side of the
+$3+1$ split. Each charged split is displayed. For the whole sample label
+set $U$ and the resulting charge $w(A,B)$ with exterior $U\setminus C$,
+\[
+ F(C)=\max_{A\sqcup B=C,\ A,B\ne\varnothing}
+         \{F(A)+F(B)+w(A,B)\},\qquad F(\{a\})=0.
+\]
+This yields the exact score in $O(3^m m^4)$ time and $O(2^m+m^4)$ space
+by scanning the reports for each split. For the ordinary tester it may be
+applied on the distinct sample taxa, by the equivalence above.
+
+\section{Sparse tables}\label{sec:sparse}
+On five named leaves $r,a,b,c,d$ use the three quartet reports
+$ab|cr$, $ac|dr$, and $ad|br$. Deleting $r$ and rooting on its former
+attachment translates these into $ab|c$, $ac|d$, and $ad|b$ as rooted
+triplets. Any displaying tree must put $a,b$ in one root child subtree,
+$a,c$ in one, and $a,d$ in one. This would place all four leaves in
+one root child subtree, impossible on the four-leaf restriction.
+The rooted tree $(((a,b),c),d)$ displays the first two, and would replace
+the third by $ab|dr$. It follows that the incompatible table has error
+number one, while that replacement gives a compatible table with the
+same mask.
+
+For $b>1$, replace each of the five leaf labels by a class of $b$ taxa.
+Report each base quartet on all transversal choices of its four classes,
+preserving the split. Leave every other entry missing, including those
+using any of the $n-5b$ spare taxa. The density is $\rho_b$.
+On every transversal of all five classes at least one report is violated.
+Each reported cell belongs to exactly $b$ of these $b^5$ transversals, so
+any tree violates at least $b^4$ reports. The blowup of the base tree
+with a binary clade for each class attains this bound, so $d_P=1/3$.
+Changing the third class of reports to the base tree's split produces a
+compatible table. Extra taxa can attach to any edge.
+
+Randomly relabel the two tables together. For any algorithms' fixed random
+tape, the query list along the all-missing transcript is fixed. Each cell
+in this list has probability $\rho_b$ of being reported, by symmetry.
+Until the list hits the mask, both coupled transcripts agree. With at most
+$q$ queries the chance of any hit is at most $q\rho_b$. After averaging over
+the tape, the difference in acceptance probabilities is at most $q\rho_b$.
+The tester's two promised error bounds require a difference at least
+$1-2\delta$. This proves Theorem~\ref{thm:lower}. At $b=1$ this is
+$\Omega(\binom n4)$ for fixed $\delta$. In the oracle model with an
+unrestricted mask a constant fraction of reports can be inconsistent
+while locating even one report requires linear table-size queries.
+
+\section{Prior work and scope}
+Chang, Lin and Rossmanith~\cite{chang} give nonadaptive one-sided testers
+for the same $d$ normalization with a promise of at most $k$ missing
+cells. For $k\ge1$ their improved bound is $O(kn^3/\varepsilon)$ queries and
+$O(1.7321^k k n^3/\varepsilon)$ time, as also developed in Lin's
+thesis~\cite{thesis}, Chapter~4, Theorem~4.2. The present query bound depends
+on the distance and confidence, with arbitrary masks. The parameterized
+method can be much faster when $k$ is small and the population is moderate.
+
+Alon, Snir and Yuster~\cite{alon}, Theorems~3.1 and~4.5, construct sparse
+and blown-up dense incompatible quartet sets where all sufficiently small
+collections of reports are compatible. In Theorem~4.5 the density can
+decrease as the required compatible-subset size increases. Our number of
+queried cells depends on the full-grid distance or the promised density
+floor, which permits larger witnesses when density falls. These theorems
+explain why transferring Lin's constant-size quintet characterization
+from complete inputs would be insufficient. Lin's thesis gives an explicit
+six-taxon example in Figure~3.2 in which all quintets are compatible.
+
+At the qualitative level the partial-table property is hereditary. Adding
+a fourth color for $\bot$ in Lin's equivariant directed encoding gives an
+exact agreement of normalized edit distances by the repair identity above.
+This permits an application of Austin and Tao~\cite{austin}, Theorem~1.5,
+to get a qualitative one-sided tester. The score method supplies polynomial
+query dependence and tolerant testing. The bounds concern arbitrary fixed
+masks and random-access cell queries. Direct access to a list of reported
+entries or to uniform reported-cell draws would give a different lower-bound
+problem. Exact compatibility on all taxa remains NP-complete in general
+(Steel~\cite{steel}, Theorem~1, p.~104). A conflicting pair of reports on the same four-set, if permitted in the input formulation, can be detected directly and mapped to the distinct-scope five-leaf obstruction in Section~\ref{sec:sparse}.
+
+The-Anh Vu-Le directed the work. OpenAI Codex assisted with proof development,
+implementation, checks and the deferred Lean draft. The shared template and
+sampling argument was developed in parallel for catalogue question
+\texttt{lin2026-strong.4} and is reproduced here for partial tables.
+
+\begin{thebibliography}{9}
+\bibitem{lin} C.-C. Lin. Strong testability of full quartet consistency with
+polynomial query bounds. \href{https://arxiv.org/abs/2608.00987v2}{arXiv:2608.00987v2}, 2026.
+\bibitem{companion} T.-A. Vu-Le, with OpenAI Codex assistance.
+Polynomial-query tolerant testing of full quartet consistency.
+Companion draft, Formal Phylogenetics catalogue question \texttt{lin2026-strong.4}, 2026.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1950}{PR 1950, Lemmas 2--3 and Section 4}.
+\bibitem{bernasconi} M. Bernasconi, M. Castiglioni, A. Celli, G. Farina and
+G. Malavolta. A subsampling theorem for constraint satisfaction problems
+with large arity. \href{https://arxiv.org/abs/2608.00203v1}{arXiv:2608.00203v1}, 2026.
+\bibitem{chang} M.-S. Chang, C.-C. Lin and P. Rossmanith. Testing consistency of quartet
+ topologies: A parameterized approach. \emph{Inform. Process. Lett.} 113 (2013), 852--857.
+\href{https://doi.org/10.1016/j.ipl.2013.08.006}{DOI:10.1016/j.ipl.2013.08.006}.
+\bibitem{thesis} C.-C. Lin. \emph{A study on fixed-parameter algorithms and property testing}. Dissertation,
+National Chung Cheng University, 2011.
+\href{https://josephcclin.github.io/paper/PHD_DISSERTATION_JOSEPH_CCLIN.pdf}{Author copy}, Chapters 3--4.
+\bibitem{alon} N. Alon, S. Snir and R. Yuster. On the compatibility of quartet trees.
+\emph{SIAM J. Discrete Math.} 28 (2014), 1493--1507.
+\href{https://doi.org/10.1137/130941043}{DOI:10.1137/130941043}.
+\bibitem{austin} T. Austin and T. Tao. On the testability and repair of hereditary
+hypergraph properties. \emph{Random Structures Algorithms} 36 (2010), 373--463.
+\href{https://arxiv.org/abs/0801.2179v2}{Author preprint}.
+\bibitem{steel} M. Steel. The complexity of reconstructing trees from qualitative characters
+and subtrees. \emph{J. Classification} 9 (1992), 91--116.
+\href{https://doi.org/10.1007/BF02618470}{DOI:10.1007/BF02618470}.
+\end{thebibliography}
+\end{document}

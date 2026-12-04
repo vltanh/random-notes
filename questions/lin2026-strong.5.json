@@ -9,6 +9,7 @@
   "statement": "Test quartet consistency when quartet entries may be missing.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft proves polynomial-query one-sided testing and additive distance estimation with arbitrary fixed missing quartet entries when distance counts all four-sets. When distance counts only reported entries, a density floor supplies the appropriate query bound, and an unrestricted sparse mask can force testing to query a constant fraction of the whole table.",
   "credits": [
     {
       "contributor": "vltanh",
