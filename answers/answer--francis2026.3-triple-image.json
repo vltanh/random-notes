@@ -1,0 +1,26 @@
+{
+  "id": "answer--francis2026.3-triple-image",
+  "title": "Exact recognition of the rooted-triple image of near-reticulation-free normal networks",
+  "statement": "A deterministic greedy peel-and-replay criterion recognizes precisely the complete displayed rooted-triple sets of binary normal networks without near reticulations. On success it reconstructs the unique network. The recognizer uses O(n^7) time and O(n^3) space with indexed triple tests and cubic display verification, with no level bound.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/francis2026.3-triple-image",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Andrew Francis and Charles Semple posed the question and established injective encoding and the promised reconstruction rules. The-Anh Vu-Le directed this extension. OpenAI Codex assisted with the image proof, executable checker, and draft Lean.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1007/s00285-026-02483-2",
+    "https://doi.org/10.1007/s00453-021-00802-1",
+    "https://arxiv.org/abs/0805.1859v2"
+  ]
+}

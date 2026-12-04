@@ -1,0 +1,13 @@
+{
+  "challenge_module": "TripleImage.Challenge",
+  "solution_module": "TripleImage.Solution",
+  "theorem_names": [
+    "TripleImageChallenge.candidate_from_one_seed",
+    "TripleImageChallenge.replay_rows_complete",
+    "TripleImageChallenge.forgetting_frontier_vertex",
+    "TripleImageChallenge.forced_visibility_arc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

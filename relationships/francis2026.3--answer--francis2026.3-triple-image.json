@@ -1,0 +1,13 @@
+{
+  "id": "francis2026.3--answer--francis2026.3-triple-image",
+  "question_id": "francis2026.3",
+  "answer_id": "answer--francis2026.3-triple-image",
+  "type": "resolution",
+  "scope": "Gives an exact constructive characterization of the complete rooted-triple image on the stated binary normal network class. Handles arbitrary input tables with checked reverse reductions and returns the unique realization. Incomplete inputs are a separate question.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

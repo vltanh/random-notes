@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Recognizing the displayed rooted-triple sets of normal networks without near reticulations}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Francis and Semple proved that the displayed rooted triples
+encode binary normal networks without near reticulations.
+We characterize the image by a deterministic peel-and-replay test.
+The parser accepts arbitrary rooted-triple tables precisely when
+they are the \emph{complete} displayed set of a network in the
+class, and returns the unique realization. Reverse reduction
+requires a single visibility-matched arc, a check of the network
+class, and exact equality of the new triple rows. The parser takes
+$O(n^7)$ time with indexed triples and cubic display verification.
+\end{abstract}
+
+\section{Question and notation}
+For a rooted binary phylogenetic network $N$ on a nonempty taxon set
+$X$, let $R(N)$ be the set of its embedded rooted triples $xy|z$.
+The pair $xy$ is unordered. Embedded means a rooted subdivision of
+the triple, equivalently a triple shown by at least one binary tree
+displayed by choosing one incoming edge at each reticulation.
+A boundary vertex with one taxon is allowed as in Francis and
+Semple~\cite{francis}. A binary network is normal if it is tree-child
+and has no reticulation arc with an alternate directed path.
+The near-sibling and near-stack exclusions are those in their
+Section 2, p.~5. In particular, a tree vertex with a reticulation
+child and a tree-vertex child that is parent of another reticulation
+makes a near-sibling pair. A reticulation whose tree-vertex child
+is parent of another reticulation makes a near-stack pair.
+Let $\mathcal N_0(X)$ denote the binary normal networks satisfying
+both exclusions, up to taxon-preserving isomorphism.
+
+Francis and Semple, Theorem 1.3, prove that $N\mapsto R(N)$ is
+injective on $\mathcal N_0(X)$ and outline how to reconstruct a
+network promised to belong to the class. Their Section 7, p.~18,
+asks for an image characterization. Our input is an arbitrary set
+$R$ of triples on the specified roster $X$. The acceptance condition
+is equality $R=R(N)$. The problem of extending observed subsets is
+a separate question in the source.
+
+\section{The triple conditions and the reverse lift}
+Write $R|_Y$ for triples entirely in $Y$. Start by requiring that
+every three-set of $X$ occurs in at least one row of $R$.
+This is necessary because each network displays a tree. No such
+requirement applies if $|X|\le2$. Fix an order on the taxon roster.
+
+At a current pair $(Y,R|_Y)$, a \emph{cherry certificate} is a pair
+$a,b$ for which every $x\in Y-\{a,b\}$ has exactly the row $ab|x$
+among its three possible rows on $\{a,b,x\}$.
+A \emph{reticulated-cherry certificate} is an ordered pair $a,b$
+with $ab|x\in R|_Y$ for every such $x$, and a nonempty
+$W\subseteq Y-\{a,b\}$ satisfying the following conditions.
+Set $D=Y-(W\cup\{a,b\})$. All memberships below are in $R|_Y$.
+\begin{enumerate}
+\item For $c\in W$, the row $bc|x$ is present for every $x\in
+D\cup\{a\}$ and $ac|b$ is absent.
+\item For distinct $c,d\in W$, $bc|d$ is absent.
+\item For $c\in W$ and $x\in D$, $cx|a$ is present exactly when
+$bx|a$ is present.
+\item For distinct $x,y\in D$, if $bx|y$ is present and $ax|y$
+is absent, then $cx|y$ is present for every $c\in W$.
+\item For $c\in W$, if $ac|x$ is present for every $x\in D$,
+then $ax|c$ and $ax|b$ are absent for every $x\in D$.
+\end{enumerate}
+These are (W1)--(W5) of Francis and Semple, Definition 4.2,
+written on a set with no realization promise. If $c\in W$,
+conditions 1--2 imply that the only possible $W$ with this seed is
+\begin{equation}\label{eq:seed}
+ \{c\}\cup\{x\in Y-\{a,b,c\}:bc|x\notin R|_Y\}.
+\end{equation}
+We test all seeds and explicitly check all five conditions.
+Thus the certificate search does not enumerate arbitrary subsets.
+
+The visibility set $V_N(v)$ consists of the leaves $x$ such that
+every root-to-$x$ path passes through $v$. In a DAG it is computed
+from dominator sets in topological order:
+$\mathrm{dom}(v)=\{v\}\cup\bigcap_{p\to v}\mathrm{dom}(p)$,
+with root dominator set the root singleton. A cherry lift at $a$
+subdivides the arc into $a$ and adds the new leaf $b$ as its sibling.
+For a reticulated-cherry lift, subdivide the arc into $a$ and a
+second arc into a vertex $v$ with visibility set $W$. Make both
+subdivision vertices parents of a new reticulation with child $b$.
+
+\begin{lemma}[Eligible visible arc]\label{lem:visibility}
+Take $M\in\mathcal N_0(Y-\{b\})$ and a nonempty $W$ excluding $a$.
+If a near-reticulation-free normal reticulated-cherry lift has
+visibility set $W$ at the new parent on its second arc, then
+exactly one vertex of $M$ has visibility set $W$. This vertex has
+one incoming arc, which is the required second arc.
+\end{lemma}
+\begin{proof}
+Restoring $b$ adds no path to any old leaf. The new parent intercepts
+exactly the root-to-old-leaf paths that traverse the old arc, and
+its old child is necessarily nonreticulate because of tree-childness.
+That child has indegree one in $M$, so its visibility coincides
+with $W$.
+
+Here is the equal-visibility restriction used in the proof of
+Francis and Semple, Theorem 1.3. All holders of a given nonempty
+visibility set are comparable by reachability, because they all
+dominate a common leaf. Choose the highest holder $u$.
+A tree-child path from $u$ to a leaf uses only indegree-one vertices
+after $u$. Its leaf is visible from $u$, so the path passes through
+any lower holder $v$. Every intermediate vertex on the path from
+$u$ to $v$ also has visibility set $W$: it dominates all leaves
+that are dominated by $v$, and its incoming tree path forces
+every leaf it dominates to be dominated by $u$.
+An internal tree vertex on this path before $v$ must have a
+reticulation as its off-path child. Otherwise a tree-child path
+through that other child ends at a leaf visible from $u$ but
+avoiding $v$. The two indegree-one paths cannot merge.
+
+If $u$ is a reticulation and $v$ lies below its immediate child,
+the intermediate tree vertex adjacent to $u$ has a reticulation
+child, giving a near-stack pair. If $u$ is a tree vertex and there
+is such an intermediate first child, the two consecutive tree
+vertices have distinct off-path reticulation children, giving a
+near-sibling pair. Distinctness follows because a shared
+reticulation would give a shortcut. The root cannot be $u$
+because its visibility set contains $a$. Thus if there are two
+holders they are adjacent, and there cannot be a third. A
+reticulate holder always shares its visibility set with its
+unique nonreticulate child.
+
+If the highest holder is a reticulation, subdividing either
+incoming arc into it would make the old and new reticulations
+siblings. Subdividing the arc to its one child would make a
+near-stack pair. If the highest holder is a tree vertex with
+a second holder as one child, its other child is a reticulation.
+Subdividing the arc into either holder then creates a near-sibling
+pair involving that old reticulation and the new one. Thus a valid
+lift requires exactly one holder, which is neither root nor
+reticulation. Its unique incoming arc is forced.
+\end{proof}
+
+\section{The image characterization}
+\begin{theorem}[Greedy image test]\label{thm:image}
+A triple set $R$ is in the image of $\mathcal N_0(X)$ if and only
+if the following deterministic procedure accepts. On acceptance
+it returns the unique labelled realization.
+\begin{enumerate}
+\item Require the three-set coverage condition. While $|Y|>2$,
+choose the first cherry certificate in the fixed order if one
+exists. Otherwise choose the first reticulated-cherry certificate
+found with \eqref{eq:seed}. Reject if there is none. Record $a,b$
+and the optional $W$, and record all rows containing $b$. Delete
+$b$ from the roster and those rows from the table.
+\item Start the replay with the unique tree on the remaining
+one or two taxa, where the triple table is empty.
+For an ordinary record use the cherry lift. For a reticulation
+record require that $W$ occurs at just one vertex of the
+currently realized network and that this vertex has one
+incoming arc. Use that arc as the second lift arc.
+\item At every lift verify that the resulting graph belongs to
+$\mathcal N_0$ on its enlarged roster and that the set of all its
+displayed triples containing $b$ equals the recorded rows.
+Reject on a failed check. Otherwise continue and return the last
+network.
+\end{enumerate}
+The procedure takes $O(n^7)$ time and $O(n^3)$ space using indexed
+row membership and the cubic resolved-triplet routine below.
+\end{theorem}
+\begin{proof}
+For a realizable input, every syntactic cherry certificate is a
+true cherry by Francis and Semple, Lemma 4.1. Lemmas 3.2 and 4.3
+give completeness and soundness of the reticulated-cherry
+certificates and identify the true visibility set.
+Their Lemma 2.2 guarantees at least one of the two reductions.
+Ordinary cherry deletion preserves the class, as in their proof
+of Theorem 1.3. Their Lemma 5.1 proves the same for the
+reticulated-cherry deletion of $b$ and its parent, suppressing
+the two resulting degree-two vertices. In each case the reduced
+network displays exactly $R|_{Y-\{b\}}$.
+
+Inductively the replay reconstructs the actual reduced network.
+The ordinary lift is unique. In the reticulated case,
+Lemma~\ref{lem:visibility} identifies its only possible donor arc.
+Thus a realizable input succeeds in every check, regardless of
+the deterministic choice among detected certificates.
+
+For the converse, the base object has the empty triple set.
+Each accepted lift displays exactly the earlier triples and
+the verified new rows. For the earlier triples, deleting the
+added leaf and suppressing the new pendant subdivision vertices
+recovers the previous graph. A rooted-triple embedding with
+other leaf labels does not traverse a branch leading only to
+$b$. In a reticulated lift the new reticulation also leads
+only to $b$, so no such embedding uses it. Subdivision and
+suppression along the remaining arcs preserve all these
+embeddings in either direction. At the end the graph is in
+$\mathcal N_0(X)$ and displays precisely $R$. The uniqueness
+claim follows from Francis and Semple, Theorem 1.3.
+
+For the complexity bound, use Boolean arrays indexed by
+ordered triples of taxa with a normalized paired part. At a
+stage of $m$ taxa, there are $O(m^3)$ pair--seed combinations
+and a candidate can be checked in $O(m^3)$ time, dominated by
+condition 4. The $O(m^6)$ selector cost sums to $O(n^7)$.
+Only changed rows need to be stored on the reduction stack;
+each original row is removed once. A tree-child network on $m$
+taxa has $O(m)$ vertices. In fact tree paths starting at the
+root or at different reticulations end in different leaves,
+since they cannot merge at an indegree-one vertex or traverse
+another reticulation. There are at most $m-1$ reticulations,
+and the degree counts give the vertex bound. The cubic routine
+below takes $O(m^3)$ time and space per lift. Checking the
+network class and its visibility is polynomial by reachability
+and the dominator recurrence, within the same bound.
+\end{proof}
+
+\section{Verifying complete displayed rows}
+Jansson, Mampentzidis, Rajaby and Sung~\cite{jmr}, Lemma 2.3
+and Section 2.1.3, give resolved-triplet enumeration by reachability
+in a state graph. We use the following binary version, specifying
+the verification routine to make the recognizer self-contained.
+
+\begin{lemma}[Binary resolved-triplet sweep]\label{lem:dp}
+All embedded resolved triples of a binary directed acyclic
+network on $v$ vertices can be listed in $O(v^3)$ time and space.
+\end{lemma}
+\begin{proof}
+Fix a strict topological ranking of the vertices. Start a
+two-head state at both ordered pairs of children of every
+outdegree-two vertex. The first head tracks the outgroup
+path and the second tracks the path before the cherry fork.
+Advance the earliest active head by one outgoing arc, holding
+any finished leaf head fixed. At the second head before the
+fork, also permit a transition that replaces it by its two
+children, when it is the earliest active head and has two
+children. This creates a three-head state. Discard any
+transition with coincident heads. A two-head state whose
+second head is already a leaf cannot produce a fork.
+A three-head state ending at leaves $z,x,y$ emits $xy|z$.
+
+Any discarded vertex precedes every active head in topological
+order, because only the earliest head is advanced. Frozen
+leaf heads stay present for collision checks. Thus a reachable
+state has pairwise disjoint histories except at the two
+branching vertices, and no continuing head can revisit a
+discarded vertex. A completed state gives the desired embedding.
+Conversely, fix any embedding. Start at its upper branching
+point and advance the earliest active head along its specified
+path, branching at the lower branching point once its head
+is earliest. The disjointness of the embedding validates
+every step. Finished leaf heads impose no delay.
+All rooted triples are therefore found.
+There are $O(v^2)$ two-head and $O(v^3)$ three-head states,
+each with a constant number of transitions.
+\end{proof}
+
+\section{Scope and checks}
+The image test has no maximum-level input. To see that this
+matters, take a rooted network with two descending spines
+connected at the top by the root and at each of $k$ levels
+by a shared reticulation with its own leaf. Both spines end
+in tree leaves. In the underlying graph each arc entering a
+reticulation lies in the same nontrivial block. Subdivide
+each reticulation arc once and give its subdivision vertex
+a private leaf. Every new reticulation parent now has a
+reticulation child and a leaf, so there is no shortcut or
+near-sibling reticulation. An original reticulation's child
+is a leaf, so there is no near-stack reticulation either.
+Subdivision and pendant leaves preserve the block level.
+The recognizer thus applies to classes of unbounded level.
+
+Other exact triplet-realization algorithms, such as van Iersel
+and Kelk~\cite{iersel}, address bounded level in general network
+classes. Computing equality of a display set of complete trees
+as in Bordewich, Linz and Semple~\cite{bls} uses different data.
+The checklist here turns the promised Francis--Semple
+reconstruction into a recognizer for arbitrary rooted-triple
+sets with no level bound.
+
+The exact synthetic checker independently enumerates switchings.
+It handles all 2,408 dense inputs on three or four fixed taxa,
+replays 1,125 realizable tables through five taxa, and tests
+ten padded ladder instances. The Python prototype uses a fixed
+order of integer taxon labels and complete input tables.
+The-Anh Vu-Le directed the work. OpenAI Codex assisted with
+the new recognition proof, implementation, checks and draft Lean.
+
+\begin{thebibliography}{9}
+\bibitem{francis} A. Francis and C. Semple.
+Binary normal networks without near reticulations can be
+reconstructed from their rooted triples.
+\emph{J. Math. Biol.} 93 (2026), 69.
+\href{https://doi.org/10.1007/s00285-026-02483-2}{Published article}.
+\bibitem{jmr} J. Jansson, K. Mampentzidis, R. Rajaby and W.-K. Sung.
+Computing the rooted triplet distance between phylogenetic networks.
+\emph{Algorithmica} 83 (2021), 1786--1828.
+\href{https://doi.org/10.1007/s00453-021-00802-1}{Published article}.
+\bibitem{iersel} L. van Iersel and S. Kelk.
+Constructing the simplest possible phylogenetic network from triplets.
+\href{https://arxiv.org/abs/0805.1859v2}{arXiv:0805.1859v2}.
+\bibitem{bls} M. Bordewich, S. Linz and C. Semple.
+When is a set of phylogenetic trees displayed by a normal network?
+\href{https://doi.org/10.1016/j.jcss.2026.103811}{Published article}.
+\end{thebibliography}
+\end{document}

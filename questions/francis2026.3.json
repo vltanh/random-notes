@@ -9,6 +9,7 @@
   "statement": "Describe the image of the map sending a normal network without near reticulations to its set of rooted triples, so as to obtain a bijection between this class and a well-described family of sets of rooted triples.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft characterizes the image by exact greedy reductions and verified reverse lifts. It recognizes complete displayed rooted-triple sets in polynomial time and returns their unique binary normal realization without near reticulations.",
   "credits": [
     {
       "contributor": "vltanh",
