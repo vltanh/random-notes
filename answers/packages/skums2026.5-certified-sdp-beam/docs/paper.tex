@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\cost}{\operatorname{BME}}
+\begin{document}
+\title{A certified alternative-merge beam for SDP rounding in balanced minimum evolution}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\maketitle
+
+\begin{abstract}
+We extend Skums's one-cherry semidefinite rounding to a beam that considers several alternative merges at each agglomeration. The relaxation ranks merges. Separately, an exact lower-bound calculation scans every possible next merge in cubic time per retained state. A scalar tracks the cheapest branch excluded by the local fanout or the global beam width. This gives an additive certificate for unrestricted balanced minimum evolution even when the priorities come from a depth-capped or approximate relaxation. A two-cherry refinement strengthens the bound while retaining a cubic computation for a single reduced matrix. The exact prototype is checked against independently enumerated binary trees.
+\end{abstract}
+
+\section{Problem and prior work}
+
+Skums \cite[\S2.4]{skums} repeatedly solves a semidefinite relaxation on the active dissimilarity matrix, ranks potential cherries by separability or profile similarity, and replaces each selected cherry by its parent. The new distances to its parent are arithmetic means. Section 4, item (iv), asks for several alternative merges per iteration, citing Catanzaro, Dehaybe, and Pesenti \cite{beam}. We treat a single cherry per transition, the default $L=1$ stated in the paper. A beam retains several competing forests formed by these transitions.
+
+BeamNJ and BeamLPNJ already branch over alternative cherries for BME \cite[\S3.3]{beam}. Their equation (22) gives a conditional child LP bound and equation (24) gives their cheaper reconstruction-path ranking from the parent relaxation. Their reported optimality gap uses a separate LP lower bound. We use the two SDP ranking rules of Skums and track certified lower bounds on the branches that the limited beam actually drops. Our conditional scan uses only the dissimilarities and can be combined with certified child bounds. Kraft-based lower bounds and exact BME branch-and-bound precede this work \cite{entropy,exact,weights}. The contribution here is the exact all-pair scan and its use in a budgeted SDP-guided search.
+
+\section{Exact state and a fast scan}
+
+Fix a symmetric zero-diagonal real matrix $D$ on $m\ge3$ active labels. For an unrooted binary tree $T$ on them, let $\tau_T(i,j)$ count edges on the $i$--$j$ path and put $w_T(i,j)=2^{1-\tau_T(i,j)}$ for $i\ne j$. Use
+\[
+    \cost_D(T)=\sum_{i<j}D_{ij}w_T(i,j).
+\]
+This equals the ordered-pair sum with weights $2^{-\tau_T(i,j)}$ in Skums. Every state is a forest of rooted binary trees with contracted matrix $D$ and accumulated offset $c$. At the root of the search the forest consists of singletons and $c=0$. At $m=3$ there is one quotient tree and its objective is $c+(D_{12}+D_{13}+D_{23})/2$.
+
+\begin{lemma}[Cherry contraction]\label{lem:contract}
+For $m\ge4$, force $\{i,j\}$ to be a cherry. Delete its leaves and name the exposed parent $p$. If $T'$ is the quotient, set $D'_{pk}=(D_{ik}+D_{jk})/2$ for each surviving $k$. Other off-diagonal distances stay the same. Then
+\[
+                       c+\cost_D(T)=c+\tfrac12 D_{ij}+\cost_{D'}(T').
+\]
+Every binary quotient $T'$ has exactly one lift with the forced cherry.
+\end{lemma}
+\begin{proof}
+The cherry pair has weight $1/2$. Each of its leaves has weight $w_{T'}(p,k)/2$ to $k$ because one edge was removed from each path. Every other path length is unchanged. Substituting into the sum proves the identity. Attach both children to the pendant parent $p$ to invert the contraction.
+\end{proof}
+
+\begin{proposition}[All-pair lower bounds]\label{prop:scan}
+For $m\ge4$, let $D_{i,(1)}\le D_{i,(2)}\le D_{i,(3)}$ be the three smallest off-diagonal entries in row $i$ and set
+\[
+ r_i = \tfrac12 D_{i,(1)}+\tfrac14(D_{i,(2)}+D_{i,(3)}),
+ \qquad H(D)=\tfrac12\sum_i r_i .
+\]
+For $m=3$ take $H(D)=\frac12(D_{12}+D_{13}+D_{23})$. Then $\cost_D(T)\ge H(D)$ for every $T$. At a state with $m\ge4$, the conditional bounds
+\[
+                         h_{ij}=c+\tfrac12D_{ij}+H(D^{ij})
+\]
+for all next cherries can be computed in $O(m^3)$ arithmetic operations using $O(m^2)$ ancillary space. Here $D^{ij}$ is the matrix in Lemma~\ref{lem:contract}.
+\end{proposition}
+\begin{proof}
+Starting at leaf $i$, take its incident edge and subsequently choose uniformly between the two onward edges until a leaf is encountered. This hits each other leaf $j$ with probability $w_T(i,j)$, so the row sums to one. When $m\ge4$, at most one weight is $1/2$ since $i$ has at most one cherry partner. The other weights are at most $1/4$. For any ordering of the weights the first one, two, and all later partial sums are at most $1/2$, $3/4$, and $1$. These are the partial sums of the vector $(1/2,1/4,1/4,0,\ldots)$. In increasing distance order, summation by parts gives the bound $r_i$ on the directed row contribution. Halve the sum over rows. A triangle has all weights $1/2$, giving equality. Lemma~\ref{lem:contract} gives the conditional inequality.
+
+At $m=4$ each conditional value is the exact triangle cost, evaluated in constant work. For $m\ge5$, keep the first five entries with their labels in each row, or the whole row if it has just four entries. In a surviving row, delete at most the two chosen entries. Its first three surviving entries, or all surviving entries if fewer, must be in its stored list. Insert the averaged entry and take the first three of this small list. For the new row, scan the $m-2$ averages once to keep its three minima. This costs $O(m)$ for one pair without constructing $D^{ij}$, and there are $\binom m2$ pairs.
+\end{proof}
+
+\begin{proposition}[Two required cherries]\label{prop:two}
+Let $m\ge4$. For a potential partner $j$ let $a_i(j)\le b_i(j)$ be the two smallest entries in row $i$ after omitting columns $i,j$. Define
+\[
+ e_{ij}=\tfrac12 (D_{ij}+D_{ji})
+           +\tfrac14(a_i(j)+b_i(j)+a_j(i)+b_j(i))-r_i-r_j.
+\]
+Every $e_{ij}$ is nonnegative, and
+\[
+ H_2(D)=H(D)+\tfrac12\min_{\{i,j\}\cap\{k,l\}=\varnothing}(e_{ij}+e_{kl})
+ \quad\text{satisfies}\quad H(D)\le H_2(D)\le\cost_D(T).
+\]
+The minimum in $H_2$ can be computed in $O(m^3)$ arithmetic and comparisons. With $m=3$, use $H_2(D)=H(D)$.
+\end{proposition}
+\begin{proof}
+Given cherry partner $j$, row $i$ puts weight $1/2$ on $D_{ij}$. Its remaining mass is $1/2$, with each weight at most $1/4$. Its best possible relaxed contribution is therefore $D_{ij}/2+(a_i(j)+b_i(j))/4$. This satisfies the original row caps, so it is at least $r_i$. The internal vertices of $T$ induce a tree with $m-2\ge2$ vertices. Its two or more leaves have two pendant taxon neighbors each. This supplies two disjoint cherries with the stated penalties. All other rows can still be bounded by $r_i$. The claimed lower bound follows after halving the row sum.
+
+Compute each $e_{ij}$ from first-three row lists. Sort the edges by increasing penalty. For each edge, find the first disjoint edge by scanning this order. At most $2m-3$ edges meet one of the two endpoints, so the scan takes $O(m)$ comparisons per edge. Minimize over the first edge.
+\end{proof}
+
+\section{Rounding with a certificate}
+
+Let $B,t$ be the beam width and local fanout. At each retained state run the SDP of \cite[(32)]{skums}, and order the pairs by either the increasing full-row $\ell_1$ distances of $\Delta=\sum_k\beta_kY^{(k)}$ from equation (33), or the decreasing number of levels in which their normalized co-membership attains the greatest off-diagonal entry. For the unrooted score the coefficients are $\beta_0=\beta_1=2$ and $\beta_k=4^k-4^{k-1}$ for $k\ge2$. Break ties by a stable label order. A depth cap or finite-precision solve can affect this order. Neither enters the exact bound arithmetic.
+
+Seed an incumbent with any completed tree, for instance the one obtained by choosing the smallest $h_{ij}$ at each step. Write $U$ for its exact score. Compute all $h_{ij}$ in each retained state. Discard children with verified lower bound at least $U$. Consider expanding just the first $t$ ranked choices, recording the lower bound of each other choice in a running minimum $G$. The intersection of the first $t$ choices and the children eligible by their bounds is sufficient for this rule. Optional strengthening for an eligible child consists of maximizing its bound with $c'+H_2(D')$ or $c'$ plus a rigorous relaxation lower bound on its quotient. To certify the unrestricted objective using the native relaxation, all relevant quotient trees must admit feasible lifts. The full depth cap $m'-1$ for $m'$ remaining labels suffices. Any numerical dual certificate must have a rigorously safe objective value. A smaller cap may still be used for ranking.
+
+Evaluate selected terminals exactly and update $U$ and its tree. Pool the nonterminal candidates, sort by verified bound with priority and label tie breaks, and retain at most $B$. Include each extra candidate's bound in $G$. A bound at least the current $U$ may be discarded without updating $G$. On stopping, let $A$ be the minimum valid lower bound among retained, unresolved states. Empty minima are $+\infty$. The result is
+\[
+                 \bigl[\max\{H(D_{\mathrm{input}}),\min\{U,G,A\}\},\ U\bigr].
+\]
+The prototype stops when the beam is exhausted, so $A=+\infty$. The accumulator stores only a scalar. A method that later revisits discarded states would retain their descriptors as well.
+
+\begin{theorem}[Certified SDP beam]\label{thm:beam}
+For any priorities and any positive $B,t$, the interval contains the unrestricted BME minimum of the input matrix. If its endpoints coincide the incumbent tree minimizes BME. Considering every merge and never applying the width truncation gives equality at termination. With fanout $t$, at most $B$ native relaxations per level are needed for priorities, and the explicit all-pair screen costs $O(Bm^3)$ arithmetic at a level with $m$ active labels before optional strengthening and candidate sorting.
+\end{theorem}
+\begin{proof}
+Initially every possible tree extends the singleton forest. Every nonterminal quotient has a cherry, so every completion of an expanded state belongs to at least one child. Lemma~\ref{lem:contract} preserves full objective values along every transition. Some completions belong to several children, which still provides the needed coverage.
+
+For any original tree, repeatedly follow a compatible child until one is discarded, a terminal is evaluated, or an unresolved state is retained at stopping. Bounds from children excluded by width or fanout dominate $G$. Children pruned against an earlier incumbent have objective at least the final incumbent value, which can only decrease. A completed terminal likewise has objective at least the final incumbent. An unresolved state has objective at least $A$. Thus every tree has objective at least $\min\{U,G,A\}$, and Proposition~\ref{prop:scan} gives the other lower bound. The incumbent witnesses the upper bound. With full branching and no width cutoff only terminal evaluation and safe pruning close any branch. This gives equality when all branches have been processed. The cost bound follows from the number of retained states and Proposition~\ref{prop:scan}.
+\end{proof}
+
+\section{Exact checks and scope}
+
+The Python prototype uses rational distances throughout the bound arithmetic. It supports either of the published SDP ranking rules and arbitrary alternative priorities. A MATLAB adapter calls the pinned public relaxation routine and applies the paper's formulas to its returned level matrices. The release driver's inlined greedy scoring truncates levels, treats entries affected by row diagonals differently and resolves separability maxima differently. The adapter uses the published formulas. The MATLAB/YALMIP/MOSEK execution remains untested in this environment.
+
+The checks generate every unrooted binary labeled tree through seven leaves independently, by inserting a new leaf on each edge of each smaller tree. On 30 metric and 30 signed matrices the checks compare all 624 conditional score multisets under cherry contraction, test both bounds, and check 228 returned trees and intervals against the exact minima. The two-cherry bound strictly improves the row bound on 16 inputs. In one six-label metric example, the narrow beam returns $381/64$ and proves the lower bound $177/32$, while the exact optimum is $379/64$. The ranker for these tests uses equation (33) at an explicitly tree-realizable point. Its scores enter only priorities. These checks establish neither a speed comparison with BeamLPNJ nor accuracy gains on empirical data. Simultaneous multi-cherry transitions and post-rounding local search are separate implementation choices.
+
+\paragraph{Attribution.}
+Pavel Skums posed the SDP rounding question. Daniele Catanzaro, Henri Dehaybe, and Raffaele Pesenti introduced the BME beam heuristics that Skums cited. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, implementation, synthetic checks, and draft Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{skums} P. Skums. Phylogenetic inference under the balanced minimum evolution criterion via semidefinite programming. \emph{Bioinformatics} 42 (2026), btag591. \url{https://doi.org/10.1093/bioinformatics/btag591}.
+\bibitem{beam} D. Catanzaro, H. Dehaybe, and R. Pesenti. New heuristics for phylogeny estimation under the balanced minimum evolution criterion. \emph{Bioinformatics} 41 (2025), btaf361. \url{https://doi.org/10.1093/bioinformatics/btaf361}.
+\bibitem{entropy} D. Catanzaro, M. Frohn, and R. Pesenti. An information theory perspective on the balanced minimum evolution problem. \emph{Oper. Res. Lett.} 48 (2020), 362--367. \url{https://doi.org/10.1016/j.orl.2020.04.010}.
+\bibitem{exact} D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. A massively parallel branch-\&-bound algorithm for the balanced minimum evolution problem. \emph{Comput. Oper. Res.} 158 (2023), 106308. \url{https://doi.org/10.1016/j.cor.2023.106308}.
+\bibitem{weights} L. Chindelevitch, M. Penn, and S. Bhatt. A compact weight-space integer programming formulation for balanced minimum evolution. Preprint (2026). \url{https://arxiv.org/abs/2610.23947}.
+\end{thebibliography}
+\end{document}

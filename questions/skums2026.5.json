@@ -9,6 +9,7 @@
   "statement": "Consider several alternative merges at each agglomerative iteration of the rounding, as in beam search.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives an SDP-guided beam with exact bounds for the branches it discards, and hence an optimality interval for its output. It handles one cherry per transition and gives exact synthetic checks.",
   "credits": [
     {
       "contributor": "vltanh",

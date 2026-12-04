@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: A certified alternative-merge beam for SDP rounding
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft arithmetic statements for the alternative-merge BME beam.
+classification:
+  arxiv: ["math.OC", "q-bio.PE"]
+sources:
+  - title: A certified alternative-merge beam for SDP rounding in balanced minimum evolution
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Lemma 1, Propositions 2 and 3, and Theorem 4
+    type: original-proof
+    relationship: other
+  - title: Phylogenetic inference under the balanced minimum evolution criterion via semidefinite programming
+    authors: ["Pavel Skums"]
+    id: "10.1093/bioinformatics/btag591"
+    location: https://doi.org/10.1093/bioinformatics/btag591
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Source comparison, arithmetic proof, exact synthetic checks and draft Lean statements.
+status:
+  scope: Arithmetic kernels of the contraction, row caps, two-cherry lower bound and beam certificate.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Finite real-valued scores encode the arithmetic after path and cherry coverage identities. Tree topology, the SDP and operational complexity remain in the manuscript.

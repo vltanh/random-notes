@@ -1,0 +1,13 @@
+{
+  "id": "skums2026.5--answer--skums2026.5-certified-sdp-beam",
+  "question_id": "skums2026.5",
+  "answer_id": "answer--skums2026.5-certified-sdp-beam",
+  "type": "resolution",
+  "scope": "Constructs the several-alternative-merge beam for the paper’s default one cherry per transition, with both native rounding priority rules and a verified objective interval for every truncated run. A prototype and an optional native ranking interface are included. Solver performance and empirical accuracy comparisons remain unmeasured.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

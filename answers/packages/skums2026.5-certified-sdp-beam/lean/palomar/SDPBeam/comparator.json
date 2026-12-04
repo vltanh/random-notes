@@ -1,0 +1,17 @@
+{
+  "challenge_module": "SDPBeam.Challenge",
+  "solution_module": "SDPBeam.Solution",
+  "theorem_names": [
+    "SDPBeamChallenge.cherry_contraction_cost",
+    "SDPBeamChallenge.sorted_row_floor",
+    "SDPBeamChallenge.disjoint_cherries_strengthen_floor",
+    "SDPBeamChallenge.certified_frontier_interval"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

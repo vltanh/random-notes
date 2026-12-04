@@ -1,0 +1,29 @@
+{
+  "id": "answer--skums2026.5-certified-sdp-beam",
+  "title": "Certified alternative merges for SDP rounding in balanced minimum evolution",
+  "statement": "A bounded-width, bounded-fanout beam considers alternative cherries proposed by either of Skums’s published SDP rounding rules. Exact cherry contraction and a cubic scan over all possible children bound the global unrestricted balanced-minimum-evolution objective, including branches excluded by the beam. A two-cherry bound can strengthen the gap, and an exhaustive run certifies optimality.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/skums2026.5-certified-sdp-beam",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Pavel Skums posed the SDP rounding question. Daniele Catanzaro, Henri Dehaybe and Raffaele Pesenti introduced BeamLPNJ and BeamNJ. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, algorithms, implementation, synthetic checks and Lean draft.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1093/bioinformatics/btag591",
+    "https://doi.org/10.1093/bioinformatics/btaf361",
+    "https://doi.org/10.1016/j.orl.2020.04.010",
+    "https://doi.org/10.1016/j.cor.2023.106308",
+    "https://arxiv.org/abs/2610.23947",
+    "https://github.com/compbel/SDPTree/tree/244a0f75e462332d352587f52be0cd2d3a951bd7/code"
+  ]
+}
