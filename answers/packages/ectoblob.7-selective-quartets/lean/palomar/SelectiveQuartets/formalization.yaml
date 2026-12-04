@@ -1,0 +1,124 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Selective and simultaneous quartet tests for a data-dependent guide tree",
+    "description": "Finite conditional and simultaneous tests after quartet-based guide selection.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "math.ST"
+    ],
+    "msc2020": [
+      "62F03",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Selective and simultaneous quartet tests for a data-dependent guide tree",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors",
+      "authors": [
+        "John A. Rhodes",
+        "Elizabeth S. Allman",
+        "Cécile Ané",
+        "Hector Baños"
+      ],
+      "type": "preprint",
+      "id": "doi:10.64898/2026.05.28.728501",
+      "location": "Sections 5.2 and 10",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Finite conditional count distribution, score intervals, bias witness counts and simultaneous control.",
+    "sorry_count": 7,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source review, exact rational enumeration, Gaussian simulation, and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le’s direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states the finite bounds and the score slice. The conditional Gaussian distribution and the whole-locus plug-in limit remain in the paper. Seven theorem bodies are unfinished."
+  },
+  "alignment": {
+    "namespace": "SelectiveQuartets",
+    "statements": [
+      {
+        "source": "Theorem 1, guide event for minor counts",
+        "lean": "SelectiveQuartets.selection_window",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, finite conditional p-value bound",
+        "lean": "SelectiveQuartets.discrete_conditional_calibration",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, composite T1 order constraint at the boundary",
+        "lean": "SelectiveQuartets.selected_order_monotone",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, scalar comparison inequalities for normal and radial inference",
+        "lean": "SelectiveQuartets.score_slice_iff",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, five-taxon guide selection numerator",
+        "lean": "SelectiveQuartets.witness_selection",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, five-taxon joint selection and rejection numerator",
+        "lean": "SelectiveQuartets.witness_rejection",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 2, arbitrary-guide familywise protection",
+        "lean": "SelectiveQuartets.weighted_simultaneous",
+        "module": "SelectiveQuartets.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

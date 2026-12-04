@@ -1,0 +1,69 @@
+{
+  "bias": {
+    "conditional": {
+      "equality_5pct": "32/251",
+      "t1_10pct": "32/251"
+    },
+    "selection_probability": "19327/1417176",
+    "unconditional": {
+      "equality_5pct": "4875503/1088391168",
+      "t1_10pct": "50807/11337408"
+    },
+    "witness": {
+      "gaussian_failures": {
+        "equal_minors": "The normal probability of the selection interval underflowed",
+        "order": "The normal probability of the selection interval underflowed"
+      },
+      "gaussian_ranges": {
+        "equal_minors": null,
+        "order": null,
+        "star": null
+      },
+      "gaussian_selective": {
+        "equal_minors": null,
+        "order": null,
+        "star": 1.0,
+        "t1": null
+      },
+      "guide": "(0, 1)|(2, 4)",
+      "quartet_counts": [
+        6,
+        0,
+        6
+      ],
+      "simultaneous_finite": {
+        "star": "163840/177147",
+        "t1": "1"
+      },
+      "unconditional_finite": {
+        "equal_minors": "1/32",
+        "order": "165376/177147",
+        "star_marginal_bound": "8192/177147",
+        "t1": "1/16"
+      }
+    }
+  },
+  "finite_checks": 2496,
+  "gaussian": {
+    "levels": [
+      0.05,
+      0.2,
+      0.5,
+      0.8
+    ],
+    "radial_error": [
+      0.048624058468193,
+      0.19703184428369006,
+      0.5011559400402714,
+      0.8023715415019763
+    ],
+    "samples": 30000,
+    "scalar_error": [
+      0.05004101722723544,
+      0.19733015139085688,
+      0.5013796703706466,
+      0.7987172794391827
+    ],
+    "selected": 13409
+  }
+}

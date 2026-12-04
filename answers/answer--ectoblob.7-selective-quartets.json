@@ -1,0 +1,74 @@
+{
+  "id": "answer--ectoblob.7-selective-quartets",
+  "title": "Selective and simultaneous quartet tests for a data-dependent guide tree",
+  "statement": "The draft gives an exact five-taxon example of excess conditional rejection after guide selection. It calibrates star and T1 tests exactly for a four-taxon maximum-support guide and gives scalar and radial conditional Gaussian tests with whole-locus plug-in limits for a fixed candidate family. A separate finite-sample simultaneous correction protects against arbitrary guide and quartet selection.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/ectoblob.7-selective-quartets",
+  "sources": [
+    {
+      "paper": "ectoblob",
+      "location": "Sections 3, 5.2, and 10, pp. 9, 14, 25–26",
+      "shows": "Defines the maximum-quartet-support guide and the star and T1 nulls, and asks for correction of guide-selection bias."
+    },
+    {
+      "citation": {
+        "title": "Hypothesis testing near singularities and boundaries",
+        "authors": "Jonathan D. Mitchell, Elizabeth S. Allman, John A. Rhodes",
+        "year": 2019,
+        "venue": "Electronic Journal of Statistics 13, 2150–2193",
+        "url": "https://doi.org/10.1214/19-EJS1576"
+      },
+      "location": "Species tree examples and boundary asymptotics",
+      "shows": "Develops the likelihood-ratio tests for the quartet model including the star boundary."
+    },
+    {
+      "citation": {
+        "title": "Exact post-selection inference, with application to the lasso",
+        "authors": "Jason D. Lee, Dennis L. Sun, Yuekai Sun, Jonathan E. Taylor",
+        "year": 2016,
+        "venue": "Annals of Statistics 44, 907–927",
+        "url": "https://doi.org/10.1214/15-AOS1371"
+      },
+      "location": "Theorem 5.2",
+      "shows": "Provides the scalar truncated-Gaussian pivot for polyhedral selection."
+    },
+    {
+      "citation": {
+        "title": "Selective inference in regression models with groups of variables",
+        "authors": "Joshua R. Loftus, Jonathan E. Taylor",
+        "year": 2015,
+        "venue": "arXiv preprint",
+        "url": "https://arxiv.org/abs/1511.01478"
+      },
+      "location": "Theorem 3.1",
+      "shows": "Provides the group pivot based on the selected radius and conditioning on direction."
+    },
+    {
+      "citation": {
+        "title": "Valid post-selection inference",
+        "authors": "Richard Berk, Lawrence Brown, Andreas Buja, Kai Zhang, Linda Zhao",
+        "year": 2013,
+        "venue": "Annals of Statistics 41, 802–837",
+        "url": "https://doi.org/10.1214/12-AOS1077"
+      },
+      "location": "Introduction",
+      "shows": "Uses simultaneous inference to protect a later data-dependent choice."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "John A. Rhodes, Elizabeth S. Allman, Cécile Ané, and Hector Baños posed the question. The-Anh Vu-Le directed the draft with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": [
+    "https://academic.oup.com/bioinformatics/article/42/12/btag775/8956101"
+  ]
+}

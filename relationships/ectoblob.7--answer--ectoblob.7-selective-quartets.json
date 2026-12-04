@@ -1,0 +1,17 @@
+{
+  "id": "ectoblob.7--answer--ectoblob.7-selective-quartets",
+  "question_id": "ectoblob.7",
+  "answer_id": "answer--ectoblob.7-selective-quartets",
+  "type": "partial_answer",
+  "scope": "Quantifies selection bias at a fixed true T1 quartet null, gives exact tests conditional on a four-taxon guide, and gives conditional asymptotics for a linearly scored fixed set of larger candidates. Finite unconditional simultaneous control applies to arbitrary guides under iid loci. The full conditional law for native ASTRAL search, rare selection, and empirical power comparisons remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

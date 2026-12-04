@@ -9,6 +9,7 @@
   "statement": "Study the bias from using the same genomic data both to estimate the starting tree T0 and to test its edges, and strategies to avoid it, such as post-selection p-values conditional on the selection of edges in T0 (selective inference).",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives an exact five-taxon bias example, exact four-taxon conditional tests, Gaussian selective tests for a fixed guide family, and finite simultaneous protection after arbitrary guide selection under the quartet nulls.",
   "credits": [
     {
       "contributor": "vltanh",

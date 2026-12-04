@@ -1,0 +1,20 @@
+{
+  "challenge_module": "SelectiveQuartets.Challenge",
+  "solution_module": "SelectiveQuartets.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "SelectiveQuartets.selection_window",
+    "SelectiveQuartets.discrete_conditional_calibration",
+    "SelectiveQuartets.selected_order_monotone",
+    "SelectiveQuartets.score_slice_iff",
+    "SelectiveQuartets.witness_selection",
+    "SelectiveQuartets.witness_rejection",
+    "SelectiveQuartets.weighted_simultaneous"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
