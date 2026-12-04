@@ -9,6 +9,7 @@
   "statement": "Are semi-binary stack-free orchard networks encoded by their (unmodified) μ-representations? This original problem remains open.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Murakami gives a collision with a nonorchard competitor. A draft on GitHub gives two nonisomorphic seven-leaf semi-binary stack-free orchards with equal ordinary representations and explicit complete reduction sequences, and constructs exponential-size fibres by grafting.",
   "credits": [
     {
       "contributor": "vltanh",

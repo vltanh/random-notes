@@ -1,0 +1,13 @@
+{
+  "id": "reichling2026.3--literature--reichling2026.3--murakami-strong-encoding",
+  "question_id": "reichling2026.3",
+  "answer_id": "literature--reichling2026.3--murakami-strong-encoding",
+  "type": "partial_answer",
+  "scope": "Settles the negative strong-encoding variant in which the second network can be any semi-binary stack-free network. Murakami's competing network is nonorchard, leaving the within-class injection question open in that work.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}

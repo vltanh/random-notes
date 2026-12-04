@@ -1,0 +1,29 @@
+{
+  "id": "literature--reichling2026.3--murakami-strong-encoding",
+  "title": "An ordinary path-count collision with a nonorchard competitor",
+  "statement": "A binary stack-free orchard network and a semi-binary stack-free nonorchard network on three fixed labeled leaves have equal ordinary path-count multisets. They are nonisomorphic, as their numbers of reticulations differ.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "citation": {
+        "title": "On Phylogenetic Encodings and Orchard Networks",
+        "authors": "Yukihiro Murakami",
+        "year": 2021,
+        "venue": "PhD thesis, Delft University of Technology",
+        "url": "https://doi.org/10.4233/uuid:049932ab-4124-4639-a7e3-146ac4fd805d"
+      },
+      "location": "Section 6.3, Theorem 24 and Fig. 6.1, pp. 148–149; Section 6.5, pp. 155–156",
+      "shows": "Theorem 24 and Fig. 6.1 refute strong encoding among all semi-binary stack-free competitors. Section 6.5 leaves within-orchard encoding open and formulates Conjecture 6 on reticulation indegrees."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "The published counterexample and sharp distinction between strong and weak encodings are due to Yukihiro Murakami.",
+  "dependencies": [],
+  "references": []
+}

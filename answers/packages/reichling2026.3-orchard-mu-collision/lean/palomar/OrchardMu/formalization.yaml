@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Equal path-count representations of distinct semi-binary orchard networks
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft Lean statements for an explicit two-orchard counterexample to ordinary mu encoding.
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+sources:
+  - title: Equal path-count representations of distinct semi-binary orchard networks
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorem 1
+    type: original-proof
+    relationship: other
+  - title: Metrics for classes of semi-binary phylogenetic networks using mu-representations
+    authors: ["Christopher Reichling", "Leo van Iersel", "Yukihiro Murakami"]
+    id: "10.1016/j.aam.2025.102953"
+    location: https://doi.org/10.1016/j.aam.2025.102953
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Source audit, explicit counterexample and reduction certificates, synthetic checks, and draft Lean.
+status:
+  scope: The seven-taxon finite counterexample with explicit graph, bounded path counts, and cherry reductions.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Exponential graft extension remains at manuscript level. The core draft counts paths up to vertex cardinality on the proposed finite DAG.

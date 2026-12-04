@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Equal path-count representations of distinct semi-binary orchard networks}
+\author{Formal Phylogenetics project}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two nonisomorphic semi-binary stack-free orchard networks on
+seven labeled leaves with the same unmodified $\mu$-representation.
+Their path-count vectors in fact agree vertex by vertex. Both networks
+have explicit cherry-picking certificates, five reticulations, and the
+same reticulation indegree multiset. Independent grafts give an
+exponential-size fibre. The example answers Reichling, van Iersel and
+Murakami's question and refutes Murakami's conjecture that the
+individual reticulation indegrees are recoverable within the orchard
+class.
+\end{abstract}
+
+\section{Question and definitions}
+
+Reichling, van Iersel and Murakami \cite[Section 5, p.~33]{reichling}
+ask whether semi-binary stack-free orchard networks are encoded by
+their ordinary $\mu$-representations. Their modified representation
+stores each vertex's indegree together with its path-count vector.
+Theorem 1 establishes encoding for that modified representation.
+Their Theorem 4 uses the ordinary representation under strong
+reticulation visibility.
+
+Murakami \cite[Theorem 24 and Fig.~6.1]{thesis} gives an orchard
+network and a nonorchard stack-free competitor with equal ordinary
+representations. This rules out recovery when the competitor may be
+any semi-binary stack-free network. Section 6.5 of the thesis
+distinguishes that condition from recovery within the orchard class.
+Conjecture 6 on pp.~155--156 asks whether two semi-binary stack-free
+orchards with the same ordinary representation have the same
+indegree at reticulations with equal path-count vectors.
+Bai et al.\ \cite[Theorem 3.2]{bai} give a related positive
+recovery result in the binary stack-free orchard setting.
+
+Our networks are simple rooted directed acyclic graphs. Each leaf
+has indegree one and its own taxon label. The root has outdegree two,
+nonroot tree vertices have indegree one and outdegree two, and
+reticulations have indegree at least two and outdegree one.
+Stack-free means that no arcs connect reticulations directly.
+The vector $\mu(v)$ has as its coordinate for taxon $i$ the number
+of directed paths from $v$ to leaf $i$. A zero-edge path is
+counted for each leaf to itself. The unmodified representation
+is the multiset of $\mu(v)$ over all vertices.
+
+In an ordered pair $(b,a)$, a cherry reduction removes the first
+leaf if both share their parent. A reticulated-cherry reduction
+deletes the arc from the tree parent of $a$ to the reticulation
+parent of $b$, when that arc exists. These operations suppress
+vertices that become elementary, and a unary root can be
+contracted. A network is orchard if such reductions can leave a
+single labeled leaf.
+
+\section{A collision within the orchard class}
+
+\begin{theorem}
+There are two nonisomorphic semi-binary stack-free orchard networks
+on the same seven labels whose ordinary $\mu$-vectors agree vertex
+by vertex under a bijection preserving leaves and vertex types.
+The reticulation parent of the same labeled leaf has indegree two
+in one network and three in the other.
+\end{theorem}
+
+\begin{proof}
+Use taxa $a,b,c,d,e,f,g$. Both networks have the same vertex set
+and their outgoing neighbors are as follows, with $\rho$ as root.
+\[
+\begin{array}{cl@{\qquad}cl}
+ \toprule
+ \text{Vertex}&\text{Children}&\text{Vertex}&\text{Children}\\
+ \midrule
+ \rho & s_L,s_R & p_A & d,A\\
+ s_L & u,s_{AC} & p_C & e,C\\
+ s_R & p_{XY},s_{XY} & p_X & f,X\\
+ s_{AC} & p_A,p_C & p_Y & g,Y\\
+ s_{XY} & p_X,p_Y & p_{XY} & X,Y\\
+ X&x&x&A,B\\
+ Y&y&y&B,C\\
+ A&a&B&b\\
+ C&c&u& (X,C)\text{ in }N_0,\ (A,Y)\text{ in }N_1\\
+ \bottomrule
+\end{array}
+\]
+The seven labeled leaves have no children.
+The only reticulations are $A,B,C,X,Y$. Their indegrees in
+that order are $(2,2,3,3,2)$ in $N_0$ and $(3,2,2,2,3)$ in
+$N_1$. The table is acyclic: the scaffold and auxiliary
+tree vertices precede $X,Y$, then $x,y$, then $A,B,C$, then
+the leaves. Each nonroot nonreticulation has one parent.
+The reticulation children are all nonreticulations.
+The differing parent indegree at leaf $a$ excludes a
+label-preserving directed-graph isomorphism.
+
+The path vectors agree at the leaves. Denote by $e_i$ the vector
+for leaf $i$. Then
+\[
+\mu(A)=e_a,\quad \mu(B)=e_b,\quad \mu(C)=e_c,\quad
+\mu(X)=\mu(x)=e_a+e_b,\quad
+\mu(Y)=\mu(y)=e_b+e_c
+\]
+in both networks. Thus
+\[
+\mu_{N_0}(u)=\mu(X)+\mu(C)
+            = e_a+e_b+e_c
+            = \mu(A)+\mu(Y)=\mu_{N_1}(u).
+\]
+At every other vertex the outgoing neighbors are unchanged. Working
+upward in a common topological order, the child-sum recurrence
+proves equality at every vertex. In particular the multiset records
+all multiplicities, including those from a reticulation and its
+unique child. The modified vectors at the two copies of $e_a$ have
+different indegrees, in accordance with the modified encoding
+theorem of Reichling et al.\ \cite{reichling}.
+
+For $N_0$, the following table certifies the reticulate part of
+a complete orchard sequence. Which vertices are suppressed
+follows from the current indegrees and the child list.
+\[
+\begin{array}{cll}
+\toprule
+(b,a)&\text{Arc removed}&\text{Vertices suppressed}\\
+\midrule
+(a,d)&p_A A&p_A,A\\
+(c,e)&p_C C&p_C\\
+(b,a)&x B&x,B\\
+(c,b)&y C&y,C\\
+(a,c)&u X&u\\
+(b,g)&p_Y Y&p_Y,Y\\
+(a,b)&p_{XY} X&p_{XY},X\\
+\bottomrule
+\end{array}
+\]
+For example, the first step leaves $a$ attached directly to $x$.
+The third step then leaves $b$ as the ordinary child of $y$ and
+$a$ as the reticulation child of $X$. In the fourth step the
+remaining parent of $C$ is $u$, so $c$ becomes the ordinary
+child of $u$ and may support the fifth step. After the seventh
+step the remaining rooted tree, expressed by nested cherries,
+is $((c,(d,e)),(b,((f,a),g)))$. It is reduced to leaf $f$ by
+$(e,d),(c,d),(a,f),(g,f),(b,f),(d,f)$.
+The table for $N_1$ follows by interchanging $a,c$, $d,e$,
+and $f,g$ in the certificate. The full vertex table is carried
+from one network to the other by that relabeling together with
+swapping $A,C$, $X,Y$, $x,y$, $p_A,p_C$, and $p_X,p_Y$.
+The relabeling proves orchard membership for the second network
+and leaves the earlier nonisomorphism argument on fixed labels
+in force.
+\end{proof}
+
+Both reticulation parents of $a$ have ordinary vector $e_a$.
+The example thus refutes Murakami's Conjecture 6 in addition
+to the proposed within-class encoding. Both networks have
+exactly five reticulations and hybridization number seven.
+The multiset of reticulation indegrees also coincides, so
+recording that global multiset alone does not restore injectivity.
+
+\begin{theorem}
+For each $n\ge 7$, some unmodified $\mu$-representation on $n$
+labeled leaves is shared by at least $2^{\lfloor n/7\rfloor}$
+pairwise nonisomorphic semi-binary stack-free orchard networks.
+\end{theorem}
+
+\begin{proof}
+Write $n=7k+t$ with $0\le t<7$. Use a rooted binary tree with
+$k+t$ terminal slots, and place a copy of either collision
+variant in each of the first $k$ slots on a disjoint seven-label
+block. Keep the other $t$ slots as ordinary singleton leaves.
+Identify the root of each copy with its slot. If $k=1,t=0$,
+take the collision itself.
+
+The identified roots have outdegree two and are tree vertices.
+All reticulation arcs remain inside their respective copies and
+retain their endpoint types. A complete reduction inside any
+one copy replaces its slot by a single leaf, because the local
+root either becomes unary and is suppressed or is already the
+global root. Reduce every copy in turn and then reduce the
+remaining scaffold tree. This proves orchard membership.
+
+Within any module the path vectors agree by the first
+theorem, extended by zero on the other taxon blocks. At every
+scaffold vertex the vector is the sum of the unchanged
+contributions of the modules and the singleton leaves below it.
+Thus the common multiset does not depend on the $k$ choices.
+The indegree of the parent of leaf $a$ in each fixed block
+identifies that module's variant, so distinct choices give
+nonisomorphic networks on the labeled taxa.
+\end{proof}
+
+\section{Verification and credit}
+The companion checker verifies the complete adjacency lists,
+degree and stack-free constraints, every ordered reduction,
+and equality of every path vector by integer dynamic programming.
+It independently checks arbitrary choices of several disjoint
+copies. The result distinguishes networks by an explicit
+labeled degree invariant and does not assume a particular
+vertex matching for possible isomorphisms.
+
+Reichling, van Iersel and Murakami posed the question.
+Murakami's earlier strong-encoding counterexample and
+distinct weak-encoding conjecture motivated the construction.
+The-Anh Vu-Le directed the work. OpenAI Codex assisted with
+the construction, executable checks, manuscript, and Lean
+statement draft.
+
+\begin{thebibliography}{9}
+\bibitem{reichling} C. Reichling, L. van Iersel and Y. Murakami.
+Metrics for classes of semi-binary phylogenetic networks using
+$\mu$-representations. Advances in Applied Mathematics 172:102953,
+2026. \href{https://doi.org/10.1016/j.aam.2025.102953}{doi:10.1016/j.aam.2025.102953}.
+\bibitem{thesis} Y. Murakami. On phylogenetic encodings and orchard
+networks. PhD thesis, Delft University of Technology, 2021.
+\href{https://doi.org/10.4233/uuid:049932ab-4124-4639-a7e3-146ac4fd805d}{TU Delft thesis}.
+\bibitem{bai} L. Bai, P. L. Erd\H{o}s, C. Semple and M. Steel.
+Defining phylogenetic networks using ancestral profiles.
+Mathematical Biosciences 332:108537, 2021.
+\href{https://doi.org/10.1016/j.mbs.2021.108537}{doi:10.1016/j.mbs.2021.108537}.
+\end{thebibliography}
+\end{document}

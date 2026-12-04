@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OrchardMu.Challenge",
+  "solution_module": "OrchardMu.Solution",
+  "theorem_names": [
+    "OrchardMuChallenge.valid_network_pair",
+    "OrchardMuChallenge.complete_orchard_certificates",
+    "OrchardMuChallenge.vertexwise_path_counts",
+    "OrchardMuChallenge.distinguish_fixed_leaf_parents"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

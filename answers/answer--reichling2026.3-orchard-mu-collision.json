@@ -1,0 +1,26 @@
+{
+  "id": "answer--reichling2026.3-orchard-mu-collision",
+  "title": "Equal path-count representations of distinct semi-binary orchard networks",
+  "statement": "Two nonisomorphic semi-binary stack-free orchard networks on seven labeled leaves have identical ordinary path vectors vertex by vertex. Both have five reticulations and the same reticulation indegree multiset, but the parent of the same labeled leaf has different indegree. Grafting disjoint copies yields a fibre of size at least $2^{\\lfloor n/7\\rfloor}$ for every $n\\ge 7$.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/reichling2026.3-orchard-mu-collision",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Reichling, van Iersel and Murakami posed the encoding question. Murakami supplied the earlier strong-encoding obstruction and posed the reticulation indegree conjecture. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the new two-orchard witness, proofs, checker and statement draft.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.aam.2025.102953",
+    "https://doi.org/10.4233/uuid:049932ab-4124-4639-a7e3-146ac4fd805d",
+    "https://doi.org/10.1016/j.mbs.2021.108537"
+  ]
+}

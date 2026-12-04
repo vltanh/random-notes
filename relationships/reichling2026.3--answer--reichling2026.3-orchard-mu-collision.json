@@ -1,0 +1,13 @@
+{
+  "id": "reichling2026.3--answer--reichling2026.3-orchard-mu-collision",
+  "question_id": "reichling2026.3",
+  "answer_id": "answer--reichling2026.3-orchard-mu-collision",
+  "type": "resolution",
+  "scope": "Negatively answers the stated question even when both competing networks are semi-binary stack-free orchard. Each network has an explicit complete orchard reduction certificate, and equality holds for the unmodified multiset with its full multiplicities. Also refutes Murakami's Conjecture 6 on indegrees of the reticulations with matching ordinary path vectors.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

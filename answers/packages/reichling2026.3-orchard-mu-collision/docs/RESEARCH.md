@@ -1,0 +1,11 @@
+# Research record
+
+Reichling, van Iersel and Murakami pose the question about ordinary path vectors in Section 5, p. 33. A vertex vector records the number of directed paths from the vertex to each fixed labeled leaf, and the representation is their multiset. The question preserves multiplicities and leaves out the added indegree coordinate. Theorem 1 proves strong encoding for the modified representation, and Theorem 4 assumes strong reticulation visibility for ordinary vectors. The exact stable ID and the ordinary stack-free orchard encoding wording were checked against the repository and all pull request states. [Original paper](https://doi.org/10.1016/j.aam.2025.102953)
+
+Murakami's prior thesis, Theorem 24 and Fig. 6.1, shows equal ordinary representations for a binary stack-free orchard and a semi-binary stack-free nonorchard. Its discussion in Section 6.5 explicitly distinguishes this obstruction to strong encoding from injectivity within the orchard class. Conjecture 6 on pp. 155–156 asks whether reticulations with identical vectors have matching indegrees when both networks are orchard. The new pair keeps both networks orchard and gives unequal reticulation indegrees at the parent of the same labeled leaf, whose unmodified vector is its unit vector in both. [Murakami's thesis](https://doi.org/10.4233/uuid:049932ab-4124-4639-a7e3-146ac4fd805d)
+
+Bai et al.'s Theorem 3.2 gives a positive binary stack-free result. The new examples have indegree-three reticulations and do not contradict it. The two variants also preserve the indegree multiset, so retaining only that multiset cannot resolve the ambiguity. [Bai et al.](https://doi.org/10.1016/j.mbs.2021.108537)
+
+The companion checker verifies all graph constraints, the two 13-move certificates, and vertexwise integer path counts. It checks graft extensions with 7–17 leaves and all 16 choices across four disjoint copies on 28 leaves. The lower bound on fibre size is a constructive theorem. No minimality claim is made.
+
+Reichling, van Iersel and Murakami formulated the question. Murakami established the earlier strong-encoding counterexample and posed the indegree conjecture. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the new within-class construction, proofs, executable checks and Lean draft.

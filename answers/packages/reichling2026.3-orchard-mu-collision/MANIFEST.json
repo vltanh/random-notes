@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "OrchardMu-source.tar.gz",
+      "bytes": 8185,
+      "sha256": "df8c6350b238dfc5a8c8da0582310da8b5cada4dbfbf15be28c7806170547846"
+    },
+    {
+      "path": "README.md",
+      "bytes": 908,
+      "sha256": "e72925dbf8db5046626c8ab6bb3787f2c7c73d4bc1468d8a0f84b5ef540b41c1"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 708,
+      "sha256": "10b3da8b57f8d4cf15205ef8b093d8b002e93941a4ad9cb5bd594af8e36f6cdc"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 3939,
+      "sha256": "1ee3ac4aa6c8a23ca49fa42495209baad7b9a0573176e6e16393226b2500a409"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 3975,
+      "sha256": "9cc7b16192dfcd2bde9066b4f87317d15bb0191932569051c1321f2d21006b64"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 2304,
+      "sha256": "322d2b3dee560b364dc8a819c85555c8c506783d60cb5cf8511692cdec37b05c"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 53307,
+      "sha256": "0bebdad39c528e2b53c4ae8945d6788535107dfd4b108df6edb27fdff1e01767"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 9836,
+      "sha256": "9093a29471172015488920f0515d35456f79999e3e82514b6ccc0783f7331cff"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/OrchardMu/Defs.lean",
+      "bytes": 3817,
+      "sha256": "40f11345e97208f13d480125773a69f46ba0923489b4085e5e9afb9d147fad02"
+    },
+    {
+      "path": "lean/OrchardMu.lean",
+      "bytes": 22,
+      "sha256": "3695ed9df650c607b5c903fdfbe422eeb32640779815ce13228faeaff9bfb455"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 1052,
+      "sha256": "c46e2e147a64fe9da2170db018fc2e67f71706970f6859a6f7f499e1bf75e602"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 589,
+      "sha256": "736b0b48278d4c37f0467744517ff6857fd84012d3dce840c19d0a3b56ab4b7e"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/OrchardMu/Challenge.lean",
+      "bytes": 523,
+      "sha256": "6c3fe34661e9ed36a069e489e45f9ae9dfd4f8c7741b7247d7965ca88b02fcba"
+    },
+    {
+      "path": "lean/palomar/OrchardMu/Solution.lean",
+      "bytes": 523,
+      "sha256": "6c3fe34661e9ed36a069e489e45f9ae9dfd4f8c7741b7247d7965ca88b02fcba"
+    },
+    {
+      "path": "lean/palomar/OrchardMu/comparator.json",
+      "bytes": 443,
+      "sha256": "acda511af61e384ead070fd42f0ea62f960b467f1695742ac1068b3bb31ee806"
+    },
+    {
+      "path": "lean/palomar/OrchardMu/formalization.yaml",
+      "bytes": 1544,
+      "sha256": "87901bfbc38bd71508c3f9fda8deacc7760e1ef60a011d81f5a93f2da37ccaf5"
+    },
+    {
+      "path": "src/collision.py",
+      "bytes": 4323,
+      "sha256": "c678ac45de4b76ceaa9279dcdcd0018f00a21915e4e6472aec1dd3d42497bf9b"
+    }
+  ]
+}
