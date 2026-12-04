@@ -9,6 +9,7 @@
   "statement": "A computer should be able to measure when one lineage cannot be aligned with another and so reach objective criteria for data exclusion.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Fast Statistical Alignment can leave low-support residues unaligned, including most positions in a benchmark of unrelated sequences. PREQUAL supplies an explicit posterior threshold for masking unsupported segments before alignment. A calibrated, general comparison of reconstructed ancestors across whole lineages remains open.",
   "credits": [
     {
       "contributor": "vltanh",

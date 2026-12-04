@@ -1,0 +1,34 @@
+{
+  "id": "literature--kjer2009.11-unsupported-homology",
+  "title": "Published criteria for leaving unsupported residues unaligned",
+  "statement": "Fast Statistical Alignment uses pairwise posterior homology and rewards correctly unaligned residues, so it can retain unaligned pieces instead of forcing matches. PREQUAL masks regions with insufficient posterior homology support against a set of candidate relatives before multiple alignment.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "fsa",
+      "location": "Sequence annealing, p. 4; Unrelated sequence, pp. 9–10 and Tables 4–5",
+      "shows": "An expected-accuracy objective allows unaligned residues. In 50 datasets of ten unrelated short sequences, the reported sum-of-pairs fractions of random sequence aligned were 4% for protein and 5% for DNA."
+    },
+    {
+      "citation": {
+        "title": "PREQUAL: detecting non-homologous characters in sets of unaligned homologous sequences",
+        "authors": "Simon Whelan, Iker Irisarri, and Fabien Burki",
+        "year": 2018,
+        "venue": "Bioinformatics 34(22), 3929–3930",
+        "url": "https://doi.org/10.1093/bioinformatics/bty448"
+      },
+      "location": "Methods and Results, pp. 3929–3930",
+      "shows": "Uses pair HMM forward–backward probabilities to measure support for cross-sequence homology at ungapped residues and filters contiguous low-support sequence before alignment. The method is developed primarily for protein sequences and accepts coding DNA."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "The expected-accuracy alignment and benchmarking are due to Bradley and coauthors. PREQUAL is due to Whelan, Irisarri and Burki.",
+  "dependencies": [],
+  "references": []
+}

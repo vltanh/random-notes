@@ -1,0 +1,13 @@
+{
+  "id": "kjer2009.11--literature--kjer2009.11-unsupported-homology",
+  "question_id": "kjer2009.11",
+  "answer_id": "literature--kjer2009.11-unsupported-homology",
+  "type": "partial_answer",
+  "scope": "Provides objective model-based criteria for refusing low-support residue matches and excluding sequence segments before alignment. This directly addresses local cross-sequence incompatibility, with tests on unrelated simulated sequences and curated protein inputs. The source also suggests whole-lineage judgments from reconstructed ancestors. Calibration for that setting and for deeply diverged structured RNA remains open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    }
+  ]
+}
