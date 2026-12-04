@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Certificates and a disk-dual model for the minimum-face COOP problem}
+\author{The-Anh Vu-Le with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the decision version of Phipps and Bereg's minimum-face
+problem for circularly ordered outer-labelled planar realizations.
+For rational data, a feasible instance has a polynomial-size
+rational certificate even if the face bound is encoded in binary.
+We give an exact bounded search through rotation systems and
+shortest-path trees. In the split disk dual, the same optimum
+counts the minimum number of internal vertices realizing
+the input as an interval terminal-cut matrix. The cut formulation
+also supplies a nested choice of optimal cuts when intervals grow.
+The general hardness question remains open.
+\end{abstract}
+
+\section{The exact objective}
+Phipps and Bereg~\cite{phipps}, Section 1, fix a circular order on
+taxa \(t_0,\ldots,t_{n-1}\) and a weighted circular split system
+\(S\) inducing a distance matrix \(d_S\). A COOP realization is an
+undirected weighted plane graph whose leaves are the taxa in that
+order on the outer face and whose shortest distances equal \(d_S\).
+The counted faces are the bounded faces: a tree has zero.
+Section 6, page 546, asks about minimizing that number.
+We consider rational distances and nonnegative edge lengths.
+The certificate result also applies to strictly positive lengths.
+We assume \(n\ge3\), as the two-taxon case is a single edge.
+
+Bao and Bereg~\cite{bao}, Theorem 1, minimize the number of faces
+in a \emph{split network} that realizes its specified split system.
+Their optimum is the number \(q\) of incompatible split pairs.
+This supplies an upper bound of \(q\) for the COOP problem,
+using zero pendant edges if needed to make the taxa leaves.
+It can be strict. Phipps and Bereg's Section 2 already gives a
+single face for appropriate fully incompatible circular split
+systems, even when \(q>1\). Their Theorem 1 decides the
+one-face case by a clique test in an incident graph
+on the nonisolated splits. We retain their general objective
+and arbitrary external cyclic leaf order throughout.
+
+\section{Polynomial certificates and an exact search}
+
+\begin{lemma}\label{lem:size}
+A COOP realization of face count \(f\) can be normalized to
+a simple graph of face count at most \(f\), with at most
+\(n+2f-2\) internal vertices and \(2n+3f-3\) edges.
+Independently of \(f\), any feasible realization has another
+of no greater face count with \(O(n^4)\) vertices and edges.
+\end{lemma}
+\begin{proof}
+Delete loops, keep one cheapest edge from each parallel class,
+and suppress any unlabelled vertex of degree two by adding
+its two lengths. Prune unlabelled leaves created by these
+operations. Each change preserves terminal distances, and the
+operations can be made inside the original disc embedding
+or by deleting edges from it. The prescribed leaf order
+is preserved. After normalization, each internal vertex has
+degree at least three. If the number of internal vertices is
+\(r\), the new graph has \(m=n+r-1+f'\) edges, where \(f'\le f\).
+The inequality \(2m\ge n+3r\) gives the stated bounds.
+
+For the second claim choose one shortest path between each
+pair of taxa, resolving all ties consistently. For example,
+take the sum of distinct powers of two assigned to the
+edges of a path as a secondary positive length, ordered
+lexicographically after the true length. This gives a unique
+chosen simple geodesic for every pair of vertices.
+Subpaths of chosen geodesics are the chosen geodesics
+for their endpoints. Thus two chosen paths intersect
+in either nothing or one path, which can be a single vertex.
+Keep the union of the \(\binom n2\) chosen terminal paths.
+A surviving unlabelled branch vertex of degree at least
+three is an endpoint of the intersection of two paths:
+choose two paths with different sets of incident edges
+at that vertex. There are at most two such endpoints per
+pair of paths. Suppressing degree-two vertices and deleting
+parallel edges as above preserves the paths' distances and
+does not raise face count. The graph is planar and simple
+after normalization, so the edge bound follows from its
+vertex bound. This also preserves positivity of edge lengths
+when that is required.
+\end{proof}
+
+\begin{theorem}\label{thm:np}
+The rational minimum-face decision problem belongs to NP.
+For a supplied face cap \(F\), direct exact optimization
+through these candidates takes
+\[
+ 2^{\,O((n+F+nF)\log(n+F))}\operatorname{poly}(L)
+\]
+time for input bit length \(L\), and returns a realization
+when one exists.
+\end{theorem}
+\begin{proof}
+Let \(D=\max_{i,j} d_S(t_i,t_j)\). We may require \(0\le w_e\le D\),
+since clipping any longer edge to \(D\) leaves all witnessed
+shortest distances unchanged. A path using a clipped edge
+still has length at least \(D\), and a shortest path of smaller
+length used no such edge. Fix a candidate graph and for each
+taxon \(s\) choose one spanning shortest-path tree \(T_s\);
+a consistent positive tie-breaking rule gives such a tree
+even when lengths are zero. There are variables \(w_e\)
+and vertex potentials \(p_s(v)\). Set \(p_s(s)=0\) and
+\(p_s(t)=d_S(s,t)\) for every taxon \(t\).
+For each edge \(uv=e\), impose
+\[
+ |p_s(u)-p_s(v)|\le w_e.
+\]
+For each edge \(uv=e\) in \(T_s\) with parent \(u\) and
+child \(v\), impose \(p_s(v)-p_s(u)=w_e\).
+These conditions are linear and can be tested in rational
+polynomial time. The inequalities bound every \(s\)-to-\(t\)
+path length below by the desired distance. Equality along
+the tree supplies a path of exactly that length.
+Conversely, actual shortest distances and a shortest-path
+tree satisfy the system. To require positive lengths,
+maximize a common lower bound \(\eta\) subject to
+\(0\le\eta\le w_e\) for every edge, and test whether the
+maximum is positive.
+
+The feasible system is bounded. Edge lengths have been
+capped and vertex potentials are bounded by tree path
+lengths from their zero roots. Clearing denominators and
+using a rational vertex of the polytope bounds the bit
+length of a solution by the usual determinant bound
+for a matrix with polynomially many entries and polynomial
+bit lengths. This applies also to the maximizing vertex
+for \(\eta\). Lemma~\ref{lem:size} bounds the witness graph
+size independently of the numerical value of \(F\).
+A verifier checks a rotation system and a designated
+outer face, the order of the labelled leaves, Euler's
+face count, and all rational shortest distances.
+This is a polynomial-size, polynomial-time certificate.
+
+For the search, enumerate all graphs with the first size
+bound of Lemma~\ref{lem:size} and enumerate rotation systems.
+There are \(2^{O((n+F)\log(n+F))}\) descriptions. Filter by
+connectedness, Euler characteristic two, the terminal
+leaf order and the cap. Each spanning tree omits exactly
+\(f'\) edges when the graph has rank \(f'\le F\). Hence an
+\(m\)-edge graph has at most \(\binom m{f'}\) candidates.
+At most \(m^{nF}\) collections of shortest-path tree
+candidates need to be considered. Solve the linear
+system for each collection. Reversing the proof constructs
+a realization from any feasible system. Inspecting
+the feasible cyclic ranks returns a minimum at most \(F\).
+\end{proof}
+
+Chen, Pylyavskyy and Tan~\cite{repel}, Theorems 1 and 23,
+give a complementary fixed-embedding feasibility test for
+nonnegative lengths using compatible shortest-path structures.
+Using that preprint's constructive test in place of the
+shortest-path-tree enumeration removes the \(nF\) term
+in the exponent for the nonnegative model. Our certificate
+and direct search above do not depend on that result.
+Their Theorem 36 constructs minimum-\emph{edge} realizations
+in the disk model with boundary terminals. If \(m_*(d_S)\)
+is their minimum edge count, our normalization gives
+a lower bound
+\[
+ f_{\min}\ \ge\
+ \max\left(0,\left\lceil\frac{m_*(d_S)-2n+3}{3}\right\rceil\right).
+\]
+Their disk model allows boundary terminals of arbitrary
+degree. For the equilateral three-terminal metric, a triangle
+with unit edges and a tripod with half-unit edges both
+minimize the edge count. They have one face and zero faces
+respectively. A two-edge path cannot realize the metric.
+
+\section{The interval cut model}
+
+Place the COOP realization in a disc whose only boundary
+vertices are the taxa, and add a boundary cycle through
+them. Let \(g_i\) name the dual vertex in the inner face
+incident to the boundary arc from \(t_i\) to \(t_{i+1}\)
+(indices modulo \(n\)). These \(n\) faces are distinct:
+a spanning tree of the original graph separates the
+\(n\) boundary gaps into \(n\) such faces, and adding
+edges can only split faces further. Besides those gap
+vertices the disk dual \(H\) has one hidden vertex per
+original bounded face. Keep only the duals of the original
+edges and put capacity \(w_e\) on the dual of \(e\).
+This is the split outer-face dual construction used in
+planar terminal-cut work such as~\cite{cutdual}, Section 3.1.
+
+For \(0\le i<j<n\), define \(I_{ij}=\{g_i,\ldots,g_{j-1}\}\).
+For a boundary gap subset \(I\) write \(\lambda_H(I)\)
+for the minimum capacity of a cut whose source side
+contains exactly \(I\) among the gaps. The sides of the
+hidden vertices may be chosen freely.
+
+\begin{theorem}\label{thm:dual}
+In the nonnegative model, the fewest bounded faces of a
+COOP realization of \(d_S\) equals the fewest hidden
+vertices of a connected disk-embedded capacitated graph
+on gaps \(g_0,\ldots,g_{n-1}\) in prescribed order with
+\(\lambda_H(I_{ij})=d_S(t_i,t_j)\) for every pair.
+\end{theorem}
+\begin{proof}
+For the forward map, a simple primal path from \(t_i\) to
+\(t_j\) is a separating arc in the disc. No other terminal
+can lie in its interior because the terminals are leaves.
+The two sides of the arc give a dual cut with the desired
+boundary assignment. Every cut edge arises from an
+edge of the arc. Hence \(\lambda_H(I_{ij})\le d_S(t_i,t_j)\).
+
+Conversely, color the faces of the augmented primal by
+the sides of an interval cut in \(H\). Among the primal
+edges retain those whose incident inner faces have opposite
+colors. Around an interior primal vertex the number of
+color changes is even. At a boundary vertex it has
+parity one exactly when the two neighboring boundary
+gaps differ in color. Thus only \(t_i,t_j\) have odd
+degree in the retained edge set. They belong to one
+connected component and there is a path between them.
+Its length is no greater than the cut capacity. This
+proves equality, including ties and zero lengths.
+
+For the inverse map, put a boundary cycle around the
+supplied embedded gap graph and take the interior-face
+dual of the resulting graph. For each boundary edge
+\(g_{i-1}g_i\), put a new leaf \(t_i\) on the boundary
+and connect it with zero length to the inner face
+incident to that edge. Again the original edges in the
+new graph correspond to capacitated dual edges. The same
+arc and parity proof gives the desired distances.
+If the gap graph has \(m\) edges and \(h\) hidden vertices,
+it has \(m-h+1\) inner faces after the boundary cycle
+is added. The inverse graph before pruning therefore
+has cycle rank \(m-(m-h+1)+1=h\). The new leaves add
+no cycles. Unlabelled leaves or loops can be removed
+without raising that count. The two constructions give
+opposite inequalities for the optimal counts.
+\end{proof}
+
+\begin{lemma}\label{lem:nested}
+For every prescribed gap set \(I\), there is a unique
+inclusion-minimal minimum source side \(U(I)\). If
+\(I\subseteq J\) then \(U(I)\subseteq U(J)\).
+\end{lemma}
+\begin{proof}
+For two feasible source sides \(U,V\) with prescribed
+boundary sets \(I,J\), the cut function is submodular.
+If \(I\subseteq J\), then \(U\cap V\) is feasible for \(I\)
+and \(U\cup V\) for \(J\). When \(U,V\) are minimum,
+submodularity forces both of those feasible sides to
+be minimum as well. In particular the intersection of
+the minima for a single \(I\) is minimum, giving the
+unique inclusion-minimal choice. For nested sets minimality
+of \(U(I)\) now implies \(U(I)=U(I)\cap U(J)\).
+\end{proof}
+For a fixed start gap, each hidden vertex enters
+the canonical source side at most once as the interval
+grows. This gives a compact monotone certificate for
+the interval cuts of a supplied dual graph.
+
+\section{Checks and scope}
+The accompanying standard-library implementation constructs
+the disk dual from a rotation system and reverses it.
+It computes interval values by exact rational max flow.
+An independent oracle enumerates hidden-vertex assignments
+on small graphs and compares both optimum weights and
+the minimum source sides with the flow implementation.
+It also checks primal shortest paths and the reverse
+construction on stars, rings and grids. The Lean draft states
+the finite correspondence, normalization bounds and
+certificate conditions, and identifies unfinished proofs.
+Lean and Comparator compilation are deferred.
+The complexity classification of the unrestricted COOP
+problem remains open.
+
+\paragraph{Credit}
+Paul Phipps and Sergey Bereg posed the minimum-face
+question. The-Anh Vu-Le directed the contribution.
+OpenAI Codex assisted with the proofs, implementation,
+finite checks, manuscript, and draft formalization.
+
+\begin{thebibliography}{9}
+\bibitem{phipps} P. Phipps and S. Bereg.
+Optimizing Phylogenetic Networks for Circular Split Systems.
+IEEE/ACM TCBB 9, pp.~535--547, 2012.
+\href{https://doi.org/10.1109/TCBB.2011.109}{doi:10.1109/TCBB.2011.109}.
+\bibitem{bao} L. Bao and S. Bereg. Counting Faces in Split Networks.
+ISBRA 2009, LNCS 5542, pp.~112--123.
+\href{https://doi.org/10.1007/978-3-642-01551-9_12}{doi:10.1007/978-3-642-01551-9\_12}.
+\bibitem{repel} Y. Chen, P. Pylyavskyy, and Z. Tan.
+Paths and Intersections: Repelling Pairs, 2026.
+\href{https://arxiv.org/abs/2607.02883v2}{arXiv:2607.02883v2}.
+\bibitem{cutdual} Y. Chen and Z. Tan.
+Cut-Preserving Vertex Sparsifiers for Planar and Quasi-Bipartite Graphs.
+ICALP 2025.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2025.53}{doi:10.4230/LIPIcs.ICALP.2025.53}.
+\end{thebibliography}
+\end{document}

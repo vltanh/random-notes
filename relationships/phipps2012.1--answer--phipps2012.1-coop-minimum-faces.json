@@ -1,0 +1,17 @@
+{
+  "id": "phipps2012.1--answer--phipps2012.1-coop-minimum-faces",
+  "question_id": "phipps2012.1",
+  "answer_id": "answer--phipps2012.1-coop-minimum-faces",
+  "type": "partial_answer",
+  "scope": "Gives an NP upper bound, an exact bounded search and a budget-preserving reformulation for the original fixed-order COOP objective. Neither a hardness proof nor an unrestricted polynomial-time algorithm is known here.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

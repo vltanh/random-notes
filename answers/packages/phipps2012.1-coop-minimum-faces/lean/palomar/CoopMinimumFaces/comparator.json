@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CoopMinimumFaces.Challenge",
+  "solution_module": "CoopMinimumFaces.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CoopMinimumFaces.normalized_size_bounds",
+    "CoopMinimumFaces.small_realization",
+    "CoopMinimumFaces.certificate_exact",
+    "CoopMinimumFaces.cheapest_sides_are_nested",
+    "CoopMinimumFaces.bounded_faces_iff_bounded_hidden",
+    "CoopMinimumFaces.faces_lower_from_edges"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

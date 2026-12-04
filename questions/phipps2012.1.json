@@ -9,6 +9,7 @@
   "statement": "What is the complexity of computing a phylogenetic (COOP) network realizing the split metric with the minimum number of faces; is it NP-hard?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves membership in NP for rational data, gives an exact bounded search, and recasts the optimum as a minimum number of hidden vertices in a disk-embedded interval-cut realization. NP-hardness and polynomial-time solvability remain open.",
   "credits": [
     {
       "contributor": "vltanh",

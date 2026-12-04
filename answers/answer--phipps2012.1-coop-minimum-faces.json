@@ -1,0 +1,61 @@
+{
+  "id": "answer--phipps2012.1-coop-minimum-faces",
+  "title": "Certificates and a disk-dual model for the minimum-face COOP problem",
+  "statement": "The rational COOP decision problem is in NP. A realization with at most $F$ faces can be found by exact bounded search in $2^{O((n+F+nF)\\log(n+F))}\\operatorname{poly}(L)$ time for $n$ taxa and input bit length $L$. The face optimum equals the minimum number of hidden vertices of an embedded graph that realizes the metric by interval terminal cuts. The minimal optimal source sides are nested along growing intervals.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/phipps2012.1-coop-minimum-faces",
+  "sources": [
+    {
+      "paper": "phipps2012",
+      "location": "Sections 1–3 and 6, pp. 536–538 and 546",
+      "shows": "Defines the COOP distance and face objective, characterizes one face, and poses the unrestricted complexity question."
+    },
+    {
+      "citation": {
+        "title": "Counting Faces in Split Networks",
+        "authors": "Lichen Bao, Sergey Bereg",
+        "year": 2009,
+        "venue": "ISBRA, LNCS 5542, 112–123",
+        "url": "https://doi.org/10.1007/978-3-642-01551-9_12"
+      },
+      "location": "Theorem 1",
+      "shows": "Gives the exact incompatible-split-pair count in the split-network model."
+    },
+    {
+      "citation": {
+        "title": "Cut-Preserving Vertex Sparsifiers for Planar and Quasi-Bipartite Graphs",
+        "authors": "Yu Chen, Zihan Tan",
+        "year": 2025,
+        "venue": "ICALP, article 53",
+        "url": "https://doi.org/10.4230/LIPIcs.ICALP.2025.53"
+      },
+      "location": "Section 3.1 and Lemma 9",
+      "shows": "Uses the split-face duality between planar terminal cuts and paths."
+    },
+    {
+      "citation": {
+        "title": "Paths and Intersections: Repelling Pairs",
+        "authors": "Yu Chen, Pavlo Pylyavskyy, Zihan Tan",
+        "year": 2026,
+        "venue": "arXiv v2",
+        "url": "https://arxiv.org/abs/2607.02883v2"
+      },
+      "location": "Theorems 1, 23 and 36",
+      "shows": "Tests disk feasibility and constructs minimum-edge realizations for ordered boundary terminals."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Paul Phipps and Sergey Bereg posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}
