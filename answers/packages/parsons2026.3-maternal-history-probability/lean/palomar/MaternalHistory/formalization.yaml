@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: When maternal-only DLCoal histories are rare
+  description: Exact terminal history probabilities, geometric count envelopes and weighted quartet risk bounds.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.PR
+  - q-bio.PE
+  msc2020:
+  - 60J80
+  - 92D15
+sources:
+- title: When maternal-only DLCoal histories are rare
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript, interval evaluator and exact checks are bundled.
+- title: On the correctness of gene tree tagging under a unified model of gene duplication, loss, and coalescence
+  authors:
+  - Rachel A. Parsons
+  - Yunzhuo Liu
+  - Parth Dua
+  - Alexey Markin
+  - Erin K. Molloy
+  type: preprint
+  location: Version 2, pp. 14–15, lines 305–335
+  relationship: background
+  author_endorsement: not-contacted
+- title: Unified modeling of gene duplication, loss, and coalescence using a locus tree
+  authors:
+  - Matthew D. Rasmussen
+  - Manolis Kellis
+  type: article
+  location: DLCoal model and Methods
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Six statement targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, exact probabilities, rational enclosures, synthetic checks and Lean drafting.
+fidelity:
+  divergences: The draft encodes numerical laws and recurrences. The stochastic history coupling and Riemann enclosure algorithm are stated and proved in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: pruned_side_law
+  lean: MaternalHistoryChallenge.pruned_side_law
+- id: pruned_weighted_multicopy
+  lean: MaternalHistoryChallenge.pruned_weighted_multicopy
+- id: subcritical_terminal_bound
+  lean: MaternalHistoryChallenge.subcritical_terminal_bound
+- id: no_loss_raw_maternal_closed_form
+  lean: MaternalHistoryChallenge.no_loss_raw_maternal_closed_form
+- id: width_exposure_bound
+  lean: MaternalHistoryChallenge.width_exposure_bound
+- id: weighted_truncation_bound
+  lean: MaternalHistoryChallenge.weighted_truncation_bound

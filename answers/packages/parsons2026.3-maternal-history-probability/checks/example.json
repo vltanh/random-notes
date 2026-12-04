@@ -1,0 +1,11 @@
+{
+  "duplication_rate": "1/5",
+  "loss_rate": "1/10",
+  "terminal_lengths": ["1", "1", "1", "1"],
+  "internal_lengths": ["1/4", "1/4"],
+  "terminal_pair_rates": ["1", "2", "1", "2"],
+  "internal_pair_rates": ["1", "1"],
+  "minimum_multicopy_terminals": 2,
+  "cutoff": 8,
+  "subdivisions": 96
+}

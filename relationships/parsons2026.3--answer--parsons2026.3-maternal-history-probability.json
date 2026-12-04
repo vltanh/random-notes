@@ -1,0 +1,17 @@
+{
+  "id": "parsons2026.3--answer--parsons2026.3-maternal-history-probability",
+  "question_id": "parsons2026.3",
+  "answer_id": "answer--parsons2026.3-maternal-history-probability",
+  "type": "resolution",
+  "scope": "Affirmative quantitative answer for the source balanced quartet scenario. Distinguishes the exact strict raw no-merger event, upper bounds for partially coalesced terminal lineages, and an exact observable envelope after pruning. Rarity of the obstruction alone does not establish consistency.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

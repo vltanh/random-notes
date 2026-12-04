@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\title{When maternal-only DLCoal histories are rare}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We quantify the terminal-duplication histories in the quartet
+exchangeability obstruction of Parsons et al. Branch-specific
+coalescence rates give explicit inverse-rate upper bounds on
+retaining extra ancestral lineages, even after partial coalescence.
+For raw maternal-only histories with positive losses, an ordered
+integral computes the exact mass with no mergers below the root.
+An observable count envelope incorporates internal births hidden
+by pruning and gives a simple bound conditional on all four species
+being present. We bound the expected number of affected quartet
+choices as well as their family probability, and give a certified
+finite evaluator.
+\end{abstract}
+
+\section{Events and model}
+
+Parsons et al.\ \cite[pp.~14--15, lines 305--335]{parsons}
+ask for parameter settings in which the exchangeability obstruction
+is rare. Their example has the balanced species tree
+$((A,B),(C,D))$, no internal duplications, and terminal duplications
+only in the continuing mother locus. Gene copies can survive to a
+shared ancestral population and change the correct duplication tags
+when lineages are swapped. The source separates absolute branch
+duration from its effective population width. We use common
+duplication rate $\lambda$, common loss rate $\mu$, and one lineage
+at the species root. The locus birth--death process and bounded
+coalescent are those of Rasmussen and Kellis \cite{dlcoal}.
+
+Let $T_i$ and $c_i$ be the terminal lengths and pair coalescence
+rates. Write $\ell_L,\ell_R$ and $c_L,c_R$ for the two interior
+lengths and pair rates. We distinguish three precisely quantified events.
+\begin{enumerate}
+\item A raw maternal-only history has no births on either interior
+branch and every terminal birth is on the original continuing mother
+lineage of that terminal. Daughter lineages may be lost.
+\item A strict no-merger history also has all four species present,
+at least $r$ multicopy terminals, and no gene mergers between any
+surviving sampled copies below the species root.
+\item The pruned count envelope has all species present, no
+\emph{visible} interior duplication in the surviving locus tree,
+and at least $r$ multicopy terminals. This envelope allows terminal
+births on any locus and imposes no gene coalescence constraint.
+\end{enumerate}
+Here $1\le r\le4$. Setting $r=1$ matches the occurrence of any
+retained terminal duplication with the specified origin condition.
+Setting $r=2$ tracks the cases with at least two independently
+multicopy terminal species that can drive the two-species pairing
+bias in \cite{raw,pl}. The no-merger event for all sampled copies is
+stronger than no coalescence for four marked copies. The count
+envelope applies also when imposing only the latter condition.
+
+\section{An observable envelope with positive loss}
+
+\begin{theorem}\label{thm:pruned}
+For a birth--death process started at one lineage and run for time
+$t$, write $a_t=\Pp(Z_t>0)$ and $b_t=\Pp(Z_t\ge2\mid Z_t>0)$.
+Let $F_t$ be the probability generating function of $Z_t$.
+Put
+\[
+ D=\left[ F'_{\ell_L}((1-a_{T_A})(1-a_{T_B}))a_{T_A}a_{T_B}\right]
+   \left[ F'_{\ell_R}((1-a_{T_C})(1-a_{T_D}))a_{T_C}a_{T_D}\right].
+\]
+For $q=(q_i)$, let $B_r(q)$ be the probability of at least
+$r$ successes in independent Bernoulli trials with probabilities $q_i$.
+Then the pruned count envelope has probability $D B_r(b)$, and its
+expected quartet-choice mass is
+\[
+ D\prod_i(1-b_{T_i})^{-1} B_r((2b_{T_i}-b_{T_i}^2)_i).
+ \tag{1}
+\]
+Here the quartet-choice mass weights each family by
+$\prod_i Z_i^{\rm tip}$, the number of ways to choose one copy
+from each species. Conditional on all four species being present,
+the event probability is at most $B_r(b)$.
+\end{theorem}
+
+\begin{proof}
+Fix the left pair of species. Conditional on the $M$ lineages
+at the end of the left interior branch, the terminal descendants
+of these lineages are independent. A lineage can have descendants
+in neither terminal with probability
+$\theta=(1-a_{T_A})(1-a_{T_B})$, or in both with probability
+$a_{T_A}a_{T_B}$. With both species present, no visible interior
+duplication means exactly one of the $M$ lineages has any surviving
+descendant, and that lineage has both. Indeed two distinct internal
+lineages with descendants must have a duplication MRCA on the
+interior edge, with both child subtrees surviving pruning.
+The probability is
+$\E[M\theta^{M-1}] a_{T_A}a_{T_B}$, with the zero-lineage term
+taken as zero. The right-side calculation is independent.
+Conditional on this event on both sides, the four surviving
+terminal counts are independent ordinary birth--death terminal
+counts conditioned to be positive. This gives the Bernoulli tail.
+
+For completeness the backward generating-function equation is
+$\partial_t F_t(z)=\lambda(F_t(z)^2-F_t(z))+\mu(1-F_t(z))$. Solving the resulting logistic equation for $1-F_t(z)$
+gives $F_t(z)=1-a_t(1-z)/(1-b_tz)$, with
+\[
+ a_t=\frac{\lambda-\mu}{\lambda-\mu e^{-(\lambda-\mu)t}},
+ \qquad
+ b_t=\frac{\lambda(1-e^{-(\lambda-\mu)t})}
+                  {\lambda-\mu e^{-(\lambda-\mu)t}}
+ \quad(\lambda\ne\mu).
+\]
+For equal rates $a_t=1/(1+\lambda t)$ and
+$b_t=\lambda t/(1+\lambda t)$. Thus the conditional positive law
+is geometric on $1,2,\ldots$ with mean $(1-b_t)^{-1}$.
+Tilting it by its count makes the multicopy probability
+$1-(1-b_t)^2$. Apply this independent tilt at all four terminals
+to obtain (1). For the conditional upper bound, the event requires
+no visible interior duplication, whose probability given presence
+is at most one.
+\end{proof}
+
+For $\mu>\lambda$ the formula gives $b_{T_i}\le\lambda/\mu$
+uniformly in terminal duration. In particular the conditional
+probability of two or more multicopy terminals in the envelope is
+at most $6(\lambda/\mu)^2$. Under fixed finite durations and
+$\lambda\to0$ the corresponding $r$-terminal bound is $O(\lambda^r)$.
+Equation (1) offers a separate bound for expected quartet mass
+in both regimes. This accounts for events on unobserved extinct
+subtrees without imposing any mother-only assumption on the
+surviving tree.
+
+\section{Raw maternal histories and coalescence widths}
+
+Given a terminal of length $T$, let the original maternal lineage
+live until time $U$, measured forward from its top. The case
+$m=1$ has $U=T$ and probability $e^{-\mu T}$; the case $m=0$ has
+death density $\mu e^{-\mu u}$ at $U=u<T$. Conditional on lifespan,
+births on the mother have Poisson rate $\lambda$ until $U$.
+For a daughter born at $s$, put $h=\lambda+\mu$ and
+\[
+ a(s)=e^{-h(T-s)},\qquad
+ b(s)=\frac{\mu}{h}(1-e^{-h(T-s)}).
+\]
+These are the probabilities of surviving with no daughter birth
+and dying before any daughter birth, respectively.
+The $h=0$ case has $a(s)=1,b(s)=0$. The factors distinguish the
+raw history from the pruned one.
+
+\begin{theorem}\label{thm:terminal}
+For a terminal with pair coalescence rate $c$, conditional on
+mother state $(m,U)$ the mass of exactly $k$ surviving daughters,
+no daughter births, and no mergers among the $m+k$ sampled
+copies up to the top of the branch is
+\[
+ K(U)\lambda^k\int_{0<s_1<\cdots<s_k<U}
+ \prod_{j=1}^k a(s_j)e^{-c(m+k-j)s_j}\,
+             ds_1\cdots ds_k,
+ \qquad K(U)=\exp\left[-\lambda U+\lambda\int_0^U b(s)\,ds\right].
+ \tag{2}
+\]
+Use the empty integral value one for $k=0$. If $M_i(j)$ denotes
+the resulting mass for $j$ surviving copies after averaging over
+mother survival and death, the strict no-merger probability is
+\[
+ e^{-(\lambda+\mu)(\ell_L+\ell_R)}
+ \sum_{j_i\ge1\,:,\#\{i:j_i\ge2\}\ge r}
+ \left[\prod_i M_i(j_i)\right]
+ e^{-c_L\ell_L\binom{j_A+j_B}{2}
+    -c_R\ell_R\binom{j_C+j_D}{2}} .
+ \tag{3}
+\]
+Inserting $\prod_i j_i$ sums its quartet-choice mass.
+\end{theorem}
+
+\begin{proof}
+The ordered Poisson birth density supplies $e^{-\lambda U}$
+and a factor $\lambda$ for each mother birth. Integration over
+any number of lost daughters produces
+$\exp(\lambda\int_0^U b)$, by independent Poisson marking.
+The surviving daughters' ordered times contribute the product
+of $a(s_j)$. Each has just one sampled lineage on its daughter
+edge, so its bounded coalescence condition is automatic.
+Backward, its lineage enters the mother at $s_j$. A pair of
+surviving daughters shares the mother for time
+$\min(s_j,s_k)$, a pair with a surviving mother for time $s_j$.
+Summed over pairs, this is $\sum_{j=1}^k(m+k-j)s_j$.
+The no-merger probability is the exponential of minus $c$
+times this integrated pair hazard. This gives (2).
+
+With all species present, raw absence of interior births
+requires the single lineage on either interior edge to survive,
+so the interior birth--death factor in (3) is exact. There
+are $j_A+j_B$ lineages in the left interior if terminal
+mergers were absent, and $j_C+j_D$ in the right interior.
+Their no-merger probabilities give the remaining exponential.
+Terminal outcomes are independent before this step.
+\end{proof}
+
+When $\mu=c=0$, formula (2) reduces to
+$M_i(j)=e^{-\lambda T_i}(1-e^{-\lambda T_i})^{j-1}/(j-1)!$.
+Thus if all coalescent conditions are dropped, with $\mu=0$,
+the probability of a raw maternal-only history with at least
+one birth is
+\[
+ e^{-\lambda(\ell_L+\ell_R+\sum_i T_i)}
+ \left[\exp\left(\sum_i(1-e^{-\lambda T_i})\right)-1\right].
+\]
+This is small both for few expected births and for long total
+duration at fixed positive rate.
+
+The width dependence extends beyond the all-no-merger event.
+Let $G_c(T)=\int_0^T e^{-cs}\,ds$.
+For a terminal, the probability of a raw maternal-only history
+with at least two ancestral lineages from that species at its
+upper end is at most
+\[
+ \min\{1-e^{-\lambda T},\ (\lambda+\lambda^2T)G_c(T)\}.
+ \tag{4}
+\]
+To see this, if the mother is sampled, some daughter must remain
+separate from her ancestral lineage, and if she is absent some
+pair of daughters must remain separate. After both lineages
+enter the same mother population and while they are distinct,
+their merger clock has rate $c$, including in the presence of
+other lineage mergers. Suppressing losses and daughter
+restrictions in the birth-time count gives a rate-$\lambda$
+Poisson process on $[0,T]$ dominating the potential maternal
+births. A union bound for mother--daughter pairs contributes
+$\lambda G_c(T)$, and one for daughter--daughter pairs contributes
+$\lambda^2\int_0^T(T-s)e^{-cs}\,ds\le\lambda^2T G_c(T)$.
+At least one maternal birth is necessary, giving the first
+bound in (4).
+
+The same calculation with terminal copy weight gives an upper
+bound $(2+\lambda T)\lambda G_c(T)
+ +(3+\lambda T)\lambda^2T G_c(T)$. In the Poisson sum the one
+marked birth contributes one additional copy and the two
+marked births contribute two, besides the mother and the
+remaining mean count $\lambda T$. For at least $r$ terminals
+with retained distinct lineages, sum the products of the
+$r$ corresponding bounds over their choices; for the weighted
+bound multiply other terminals by their mean copy bound
+$1+\lambda T_i$. The terminal birth and coalescence processes
+are independent before the interior edges. Further mergers
+there can only remove pairs of distinct lineages.
+In particular, increasing the terminal pair coalescence rates
+decreases these bounds as $O(1/c_i)$ per relevant terminal
+with $\lambda,T_i$ fixed.
+
+\section{Certified evaluation}
+
+In (2), for fixed $k,m$ compute successive ordered integrals
+$I_0(u)=1$, $I_j(u)=\int_0^u f_j(t)I_{j-1}(t)\,dt$ where
+$f_j(t)=a(t)e^{-c(m+k-j)t}$. Each $I_j$ is nondecreasing
+and each $f_j$ is monotone. On a grid interval, the product
+of their endpoint lower bounds and of their endpoint upper
+bounds enclose the integrand. These give lower and upper
+Riemann sums. For maternal death the additional outer
+density is $\mu e^{-\mu u}K(u)$, which is nonincreasing
+since $0\le b(s)\le1$. Use the same construction.
+The implementation encloses each exponential with an
+inverted positive Taylor sum and a geometric tail after
+range reduction, and rounds arithmetic outwards on a
+fixed rational grid.
+
+Keeping $j_i\le K+1$ in (3) omits only histories with
+more than $K$ aggregate raw maternal births. Dominate by
+$P\sim\operatorname{Pois}(\lambda\sum_i T_i)$ using
+independent never-killed mothers. The ordinary omitted
+mass is at most $\Pp(P>K)$, and the weighted mass is at
+most $\E[(1+P)^4\one_{P>K}]$, since the copy count per
+terminal is at most one plus its raw maternal births.
+Both tails have geometric upper bounds from the ratio
+of successive terms, given $K$ large enough.
+For probability conditional on all four species present,
+inclusion--exclusion over absent species computes the
+denominator. For a specified absent set, propagate the
+probability of no descendants in that set using $F_t$
+on each edge and products at the speciations. This uses
+the unpruned marginal GDL law, with independent lineages.
+A simple alternative lower bound on the denominator is
+the probability of no births or losses on any branch.
+
+In the bundled example with $(\lambda,\mu)=(1/5,1/10)$,
+terminal lengths one, internal lengths $1/4$, terminal
+pair rates $(1,2,1,2)$ and interior rates one, the certified $r=2$ bounds are
+\[
+\begin{aligned}
+ 0.002800909279 &\le \text{strict probability} \le 0.002875639628,\\
+ 0.085269669499 &\le \text{pruned count envelope} \le 0.085269669500.
+\end{aligned}
+\]
+The pruned quartet-choice mass is below $0.488607505366$.
+Multiplying every terminal pair rate by twenty cuts the
+computed strict upper bound by more than a factor ten.
+This also illustrates why frequency and expected quartet
+mass are different quantities. The counterexamples in
+\cite{raw,pl} have rare terminal double-lineage events
+whose contribution still dominates an even smaller species
+quartet signal.
+
+\section*{Credits}
+Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and
+Erin K. Molloy posed the question. Matthew Rasmussen and
+Manolis Kellis developed DLCoal. The-Anh Vu-Le directed
+this research. OpenAI Codex (GPT-6.2) assisted with the
+probability formulas, bounds, interval implementation,
+checks and Lean draft.
+
+\begin{thebibliography}{6}
+\bibitem{parsons}
+R. A. Parsons, Y. Liu, P. Dua, A. Markin and E. K. Molloy.
+On the correctness of gene tree tagging under a unified model
+of gene duplication, loss, and coalescence.
+bioRxiv, version 2 (12 April 2026).
+\href{https://doi.org/10.64898/2026.01.20.700722}{doi:10.64898/2026.01.20.700722}.
+\bibitem{dlcoal}
+M. D. Rasmussen and M. Kellis.
+Unified modeling of gene duplication, loss, and coalescence
+using a locus tree.
+Genome Research 22(4), 755--765 (2012).
+\href{https://doi.org/10.1101/gr.123901.111}{doi:10.1101/gr.123901.111}.
+\bibitem{raw}
+Formal Phylogenetics research draft. Inconsistency of exclusion-only
+quartet scoring under DLCoal.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1903}{Draft PR 1903}.
+\bibitem{pl}
+Formal Phylogenetics research draft. Inconsistency of the ASTRAL-Pro
+per-locus objective under DLCoal.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1906}{Draft PR 1906}.
+\end{thebibliography}
+\end{document}

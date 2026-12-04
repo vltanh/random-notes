@@ -1,0 +1,27 @@
+{
+  "id": "answer--parsons2026.3-maternal-history-probability",
+  "title": "When maternal-only DLCoal histories are rare",
+  "statement": "Maternal-only terminal histories with retained duplicate lineages are suppressed by high pair coalescence rates, and multicopy exposures in the pruned envelope are suppressed when loss dominates duplication. Exact positive-loss formulas, rigorous truncation and bounds on quartet-choice mass quantify these parameter regimes.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/parsons2026.3-maternal-history-probability",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and Erin K. Molloy posed the question. OpenAI Codex derived the strict event and pruned envelope, proved width and loss bounds, and prepared certified checks and a Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://www.biorxiv.org/content/10.64898/2026.01.20.700722v2",
+    "https://doi.org/10.1101/gr.123901.111",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1903",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1906"
+  ]
+}

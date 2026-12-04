@@ -1,0 +1,19 @@
+{
+  "challenge_module": "MaternalHistory.Challenge",
+  "solution_module": "MaternalHistory.Solution",
+  "theorem_names": [
+    "MaternalHistoryChallenge.pruned_side_law",
+    "MaternalHistoryChallenge.pruned_weighted_multicopy",
+    "MaternalHistoryChallenge.subcritical_terminal_bound",
+    "MaternalHistoryChallenge.no_loss_raw_maternal_closed_form",
+    "MaternalHistoryChallenge.width_exposure_bound",
+    "MaternalHistoryChallenge.weighted_truncation_bound"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

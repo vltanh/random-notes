@@ -9,6 +9,7 @@
   "statement": "Do specific settings of the duplication rate, loss rate, species tree branch lengths and widths make the adversarial scenarios (duplications only on terminal branches, acting on the mother locus) that block the consistency proof have low probability under the DLCoal model?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft derives exact positive-loss terminal-history probabilities and an observable envelope permitting hidden duplications on extinct lineages. It gives inverse coalescence-rate and subcritical loss-rate bounds, including bounds weighted by the number of quartet choices.",
   "credits": [
     {
       "contributor": "vltanh",
