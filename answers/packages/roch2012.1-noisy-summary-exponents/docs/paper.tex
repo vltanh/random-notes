@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Error exponents of three-species summaries with estimated gene trees}
+\author{The-Anh Vu-Le (research direction) and OpenAI Codex (analysis and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Roch's three-species analysis to gene trees reconstructed
+from finite clocklike Jukes--Cantor alignments. Rooted topology
+voting and mean coalescence each have explicit positive failure
+exponents at every positive fixed locus length. For growing
+locus lengths, the exact-gene exponents hold along every joint
+sequence of locus numbers and lengths. The distance calculation
+uses a clipped Jukes--Cantor inverse and a uniform exponential
+moment bound through the three-taxon UPGMA map. A calibrated
+weighted vote uses estimated gene ages and tie counts, and
+recovers the optimal sequence exponent at one site per locus.
+\end{abstract}
+
+\section{Question and related results}
+
+Roch~\cite[\S4, p.~303]{roch} asks to extend his failure exponent
+analysis to estimated gene trees and branch lengths. We use
+three species \(A,B,C\), one lineage per species, equal constant
+population sizes and independent loci. The true sister pair is
+\(AB\) with divergences \(0<a<b\), internal length \(t=b-a\),
+and within-population pair-merger rate one. Conditional on the
+genealogy, the \(m\) sites at a locus follow a clocklike
+Jukes--Cantor (JC) process with positive eigenvalue rate \(\theta\)
+per coalescent unit of branch length. Let
+\[
+   r(d)=\tfrac14(1+3e^{-2\theta d}),\qquad p(d)=1-r(d)
+\]
+be the one-site match and mismatch probabilities for gene
+coalescence at age \(d\). Roch computes exact-gene exponents for
+topology summaries \(R^*\), STAR, and MDC (Claim 3.2), as well as
+the coalescence summaries STEAC and SC (Claim 3.3).
+The companion draft~\cite{glass} treats GLASS/Maximum Tree
+and integrated likelihood in this same sequence model. It gives
+fixed-length GLASS exponent zero, an exact matched-family
+likelihood exponent and a positive bound for profiled likelihood.
+
+Zhu and Yang~\cite[pp.~4000--4001, Two-Step Method]{zhu2021}
+show consistency of clock JC topology voting with finite sites.
+They use the finite pattern count law of Yang~\cite[Eq.~(12)]{yang2002}
+and compare estimates by finite error probabilities and Gaussian
+approximations. Their two-step formula at a locus counts strict
+site-pattern winners. We state exact exponents for that abstaining
+variant and for uniformly resolved input. DeGiorgio and
+Degnan~\cite[Theorem 3]{smrt} prove consistency for a different
+pipeline, which pools sites and estimates rooted triples under
+a binary substitution model. Liu et al.~\cite[Equations (6)--(7)
+and Theorem 1]{liu} introduce STEAC and STAR and analyze
+consistency from genealogies under the coalescent.
+Dasarathy et al.~\cite[Theorems 3--4]{metal} compare sequence-based
+distance means and give finite-sample reconstruction bounds,
+without reconstructing each locus's gene tree. We analyze the
+reconstructed-gene versions here.
+
+\section{Estimated genealogy scores}
+
+For each pair \(i\in\{AB,AC,BC\}\), let \(N_i\) count the sites on
+which just that pair matches. The fraction of mismatching sites
+is \(\hat p_i=1-(N_\mathrm{all}+N_i)/m\), where \(N_\mathrm{all}\)
+counts all-equal sites. Select a minimum mismatch pair \(H\),
+breaking ties uniformly and independently across loci.
+For the abstaining vote record no topology on a non-unique
+minimum. For a fixed \(0<\eta<1/2\), define the clipped estimated
+age of pair \(i\) by
+\[
+ d_i=-\frac1{2\theta}\log
+   \max\{1-4\hat p_i/3,(m+1)^{-\eta}\}.
+\]
+This age is a nondecreasing function of mismatch, so \(H\)
+is also a minimum estimated-age pair. Assign it age \(U=d_H\)
+and the two other pairs common age \(V=\frac12\sum_{i\ne H}d_i\).
+This is the three-taxon clock UPGMA tree, with raw mismatches
+used to select among ties introduced by clipping. Its ages
+\(D_i\) are \(U\) for \(i=H\) and \(V\) otherwise.
+Averaging \(D_i\) across loci and selecting the smallest mean
+is STEAC, and agrees with SC for one allele per species.
+Applying \(R^*\), STAR, or MDC to the completed rooted
+three-taxon topologies is equivalent to counting the \(H\)
+labels, as in Roch's calculation. Species-level ties are
+uniform. With \(L\) independent loci define an exponent by
+\(-\lim_{L\to\infty}L^{-1}\log\Pp(\text{error})\).
+
+\begin{theorem}[Fixed finite locus length]
+Under \(AB\mid C\), let \(r_m\) and \(q_m\) be the probabilities
+of a vote for \(AB\) and for a specified wrong pair, respectively,
+for either selection convention. Then \(r_m>q_m>0\) and the
+exponent is
+\[
+  \alpha_{\rm vote}(m)=-\log(1-r_m-q_m+2\sqrt{r_m q_m}).
+\]
+Let \(X_m=D_{AB}-D_{AC}\). It has negative mean and both signs
+have positive probability for every \(m\ge1\). The STEAC/SC
+exponent is
+\[
+  \alpha_{\rm mean}(m)=-\log\min_{s\ge0}\E e^{sX_m}.
+\]
+All these quantities are computed from the finite law of the
+five site-pattern counts at one locus.
+\end{theorem}
+\begin{proof}
+Condition on the early gene sector, where an \(AB\) coalescence
+at \(y<b\) precedes the gene root at \(w>b\). For a fixed such
+genealogy the multinomial site categories satisfy
+\(\pi_{AB}>\pi_{AC}=\pi_{BC}>0\), since
+\(\pi_{AB}-\pi_{AC}=r(y)-r(w)\). For a histogram with
+\(N_{AB}>N_{AC}\), its probability divided by the probability
+of the histogram with those two counts exchanged is
+\((\pi_{AB}/\pi_{AC})^{N_{AB}-N_{AC}}>1\).
+In the first histogram the conditional vote difference
+\(\Pp(H=AB)-\Pp(H=AC)\) is nonnegative, for either tie convention.
+It is strictly positive when every site is \(AB\)-only.
+Exchanging the two counts negates that difference.
+Histograms with tied counts have zero expected vote difference
+by symmetry, giving strict positivity after averaging.
+
+The same exchange proof applies to the reconstructed mean ages.
+If \(N_{AB}>N_{AC}\), then \(AC\) cannot be chosen as \(H\).
+If \(AB\) is chosen, its reconstructed age is at most that of
+\(AC\); if \(BC\) is chosen, those ages are equal. The case of
+all \(AB\)-only sites gives a strict inequality even with clipping.
+The late gene sector is exchangeable and contributes zero to
+both expected differences. Both contrast signs have positive
+mass under the true law because all possible locus histograms
+have positive probability.
+
+The vote count contrast between \(AC\) and \(AB\) is \(-1,0,1\)
+with probabilities \(r_m,1-r_m-q_m,q_m\).
+Its moment is minimized at \(s=\tfrac12\log(r_m/q_m)\).
+For either contrast Cram\'er's theorem gives the rate at zero
+for both strict and weak inequalities, because zero lies in
+the interior of the convex hull of the support. The two wrong
+comparisons have the same exponent by symmetry. A strict
+wrong comparison forces an error and absence of weak wrong
+comparisons forces success. Together these facts give the
+three-way exponent with the stated tie convention.
+\end{proof}
+
+For direct computation define \(u=r_{\rm all}(y,w)\) with
+\[
+ u=\tfrac1{16}(1+3e^{-2\theta y}+6e^{-2\theta w}
+                          +6e^{-\theta(y+2w)}).
+\]
+The five pattern probabilities are \(u\), \(r_i-u\) for
+each pair \(i\), and \(1-\sum_i r_i+2u\), where \(r_i=r(y)\)
+for the first gene pair and \(r(w)\) otherwise. These are
+Zhu and Yang's Eq.~(3) in our scaling. For an early history,
+\(y=a+\mathrm{Exp}(1)\) truncated at \(b\), and
+\(w=b+\mathrm{Exp}(1)\). Otherwise the first root event has
+rate three and the final root event has rate one. Integrate
+each multinomial histogram probability against those densities,
+or expand it as a polynomial in the exponential factors and
+integrate each term analytically. This uses
+\(\binom{m+4}{4}\) histograms, with no Monte Carlo needed for
+the one-locus law.
+
+\section{Any joint increase in locus length and count}
+
+\begin{lemma}[Exponential moment control]
+Write \(G=(T_{AB},T_{AC},T_{BC})\) for the true age vector and
+\(X=T_{AB}-T_{AC}\). For every \(|s|<1\),
+\[
+    \E e^{sX_m}\longrightarrow \E e^{sX}
+       =\frac{3e^{-st}-s^2e^{-t}}{3(1-s^2)} .
+\]
+\end{lemma}
+\begin{proof}
+The clipped inverse is Lipschitz with constant
+\(K_m=2(m+1)^\eta/(3\theta)\) in mismatch frequency.
+Applied to true probabilities it returns
+\(G_i' = \min(T_i,\eta\log(m+1)/(2\theta))\), an ultrametric
+age vector. If the noisy input lies within \(\epsilon\) of
+that vector in sup norm, UPGMA's output lies within
+\(3\epsilon\). For a correct minimum selection, averaging
+the remaining scores gives the bound \(\epsilon\). For a
+different selection, minimality of the noisy score implies
+the two true levels differ by at most \(2\epsilon\).
+Thus every output score differs from its true entry by
+at most \(3\epsilon\).
+
+Let \(\epsilon=K_m\max_i|\hat p_i-p(T_i)|\). Conditional on the
+genealogy, Hoeffding and a union bound give
+\[
+ \Pp(\epsilon>x\mid G)\le6\exp(-2m x^2/K_m^2).
+\]
+Hence for every fixed \(c>0\), \(\E(e^{c\epsilon}\mid G)=1+o(1)\)
+uniformly in \(G\), by integrating the tail since
+\(K_m/\sqrt m\to0\). We have
+\(|X_m-(G'_{AB}-G'_{AC})|\le6\epsilon\). The clipped
+contrast tends almost surely to \(X\), and its magnitude
+is at most \(|X|\). In either gene sector, \(|X|\le t+E\)
+with \(E\) exponential of rate one. This is an integrable
+exponential envelope when \(|s|<1\), and the uniform error
+bound proves moment convergence. The last equality is
+Roch's moment in Claim 3.3, obtained by conditioning on an
+early coalescence and on the exchangeable late histories.
+\end{proof}
+
+\begin{theorem}[Growing lengths]
+For every positive integer sequence \(m=m(L)\to\infty\),
+the topology-vote and STEAC/SC error probabilities have
+the same limiting exponents as in Roch's exact-gene
+comparison. This holds for both completed and abstaining
+topology votes.
+\end{theorem}
+\begin{proof}
+Conditional on the true genealogy, empirical distances
+converge to correct JC distances. A gene's true first pair
+is almost surely unique. Thus the probabilities of a
+correct or discordant vote converge to
+\(1-2e^{-t}/3\) and \(e^{-t}/3\), and abstention tends to
+zero. Boundedness gives convergence of all vote moments.
+
+For any of the contrasts denote the moments by \(M_m(s)\).
+By the preceding bounds, moments, first derivatives, and
+second derivatives converge locally on the interior of
+the limiting moment domain. For the mean this follows
+by bounding polynomial factors in the contrast by
+nearby exponential moments, or differentiating under
+uniformly integrable exponential envelopes. The limiting
+moment has negative slope at zero and its minimum is at
+a positive interior \(s_*\). For the mean this follows
+from the displayed moment and divergence as \(s\uparrow1\).
+Chernoff at \(s_*\) gives the upper probability bound.
+
+For the reverse exponential bound choose a fixed
+\(s>s_*\) arbitrarily close to \(s_*\) and still in the
+interior moment domain. Under the one-locus exponential
+tilt by \(s\), the mean tends to a positive value
+\(\mu(s)=M'(s)/M(s)\) and the variances stay bounded.
+Chebyshev gives probability tending to one that the
+average of \(L\) tilted contrasts lies strictly between
+zero and \(2\mu(s)\). The likelihood change gives a
+lower probability bound
+\(M_{m(L)}(s)^L e^{-2sL\mu(s)}(1-o(1))\) on this event.
+Letting \(s\downarrow s_*\) identifies the exponent.
+The two symmetric competitor comparisons again preserve
+the exponent. No specific relation between \(m(L)\) and
+\(\log L\) is assumed.
+\end{proof}
+
+\section{Calibrated weighted votes}
+
+Besides the completed topology \(H\), retain the invariant
+feature \(Z=(U,V,B)\), where \(B\) is the number of tied
+minimum raw distances at the locus. For each possible
+fixed-length feature \(z\), calculate from the histogram
+law
+\[
+  R_z=\Pp(Z=z,H=AB),\qquad Q_z=\Pp(Z=z,H=AC)
+                              =\Pp(Z=z,H=BC).
+\]
+The same exchange argument in Theorem 1 restricted to the
+feature \(z\) gives \(R_z\ge Q_z>0\) on the observed support.
+The feature is invariant to permutations, and each
+histogram has positive probability under all three models
+with equal nuisance values. Therefore the optimal rule
+for these compressed data weights each vote by
+\(\log(R_z/Q_z)\). The weight does not depend on the
+candidate assignment apart from whether it matches \(H\).
+Its exact matched-family error exponent is
+\[
+     -\log\sum_z (Q_z+2\sqrt{R_zQ_z}).
+\]
+Indeed the compressed laws have symmetric pairwise
+affinities and finite support. The tilted overlap argument
+used for sequence likelihood~\cite{glass} applies to these
+laws. This weighted-vote exponent is at least each of the
+topology and mean summary exponents: their scores,
+including the abstention decision, are functions of
+\((H,Z)\), and the compressed likelihood rule minimizes
+uniform-prior finite-sample error.
+
+At \(m=1\), each exactly two-equal site votes for the matched
+pair; an all-equal or all-different site gives all three
+estimated ages equal. The estimated mean therefore counts
+the informative patterns and ignores the others.
+The full matched likelihood does the same, as shown for
+pooled counts in Zhu and Yang~\cite[Theorem 3]{zhu2021}.
+The abstaining and calibrated scores also reach this
+exponent. Under uniform per-locus completion the two
+neutral patterns assign positive probability to every
+topology, each with likelihood ratio one before compression.
+For the \(AB,AC\) hypotheses, the vote label \(AB\) mixes
+a neutral outcome with an informative one with a different
+likelihood ratio. Strict Cauchy--Schwarz makes the affinity
+larger and gives strict error-exponent loss. At one site
+the estimated mean thus beats completed topology voting
+even for short internal branches, where Roch's exact-gene
+comparison favors the topology vote.
+
+\section{Scope}
+
+This establishes the fixed- and growing-length exponents
+for the explicitly described clock JC reconstruction pipeline.
+The calibration assumes matched known coalescent and mutation
+parameters. Arbitrary gene-tree reconstruction procedures,
+nonclock errors, and the exact profiled likelihood exponent
+outside the companion's bound remain open. S\'ebastien Roch
+posed the question.
+
+\begin{thebibliography}{9}
+\bibitem{roch} S. Roch. An analytical comparison of multilocus methods
+under the multispecies coalescent: the three-taxon case.
+\emph{Pacific Symposium on Biocomputing}, 297--306, 2013.
+\url{https://arxiv.org/abs/1207.4074}.
+\bibitem{glass} T.-A. Vu-Le and OpenAI Codex. A finite-sequence
+threshold for GLASS and its comparison with likelihood. Draft, 2026.
+\url{https://github.com/vltanh/phylogenetics-open-questions/pull/1933}.
+\bibitem{zhu2021} T. Zhu and Z. Yang. Complexity of the simplest
+species tree problem. \emph{Molecular Biology and Evolution},
+38(9):3993--4009, 2021. \url{https://doi.org/10.1093/molbev/msab009}.
+\bibitem{yang2002} Z. Yang. Likelihood and Bayes estimation of ancestral
+population sizes in hominoids using data from multiple loci.
+\emph{Genetics}, 162(4):1811--1823, 2002.
+\url{https://doi.org/10.1093/genetics/162.4.1811}.
+\bibitem{smrt} M. DeGiorgio and J. H. Degnan. Fast and consistent
+estimation of species trees using supermatrix rooted triples.
+\emph{Molecular Biology and Evolution}, 27(3):552--569, 2010.
+\url{https://doi.org/10.1093/molbev/msp250}.
+\bibitem{liu} L. Liu, L. Yu, D. K. Pearl, and S. V. Edwards.
+Estimating species phylogenies using coalescence times among sequences.
+\emph{Systematic Biology}, 58(5):468--477, 2009.
+\url{https://doi.org/10.1093/sysbio/syp031}.
+\bibitem{metal} G. Dasarathy, R. Nowak, and S. Roch. Data requirement
+for phylogenetic inference from multiple loci: a new distance method.
+\emph{IEEE/ACM Trans. Comput. Biol. Bioinform.}, 12(2):422--432, 2015.
+\url{https://doi.org/10.1109/TCBB.2014.2361685}.
+\end{thebibliography}
+\end{document}

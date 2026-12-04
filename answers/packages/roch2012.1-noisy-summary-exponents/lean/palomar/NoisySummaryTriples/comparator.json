@@ -1,0 +1,21 @@
+{
+  "challenge_module": "NoisySummaryTriples.Challenge",
+  "solution_module": "NoisySummaryTriples.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "NoisySummaryTriples.fixed_vote_exponent",
+    "NoisySummaryTriples.fixed_mean_exponent",
+    "NoisySummaryTriples.upgma_stability",
+    "NoisySummaryTriples.mean_moment_convergence",
+    "NoisySummaryTriples.growing_vote_exponent",
+    "NoisySummaryTriples.growing_mean_exponent",
+    "NoisySummaryTriples.calibrated_exponent",
+    "NoisySummaryTriples.one_site_comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

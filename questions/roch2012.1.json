@@ -9,7 +9,7 @@
   "statement": "Extend the large-deviations analysis of multilocus methods to incorporate gene tree estimation error, instead of assuming gene trees and their branch lengths are reconstructed without error.",
   "kind": "theoretical",
   "related_questions": [],
-  "known": "Later papers derive sample-size bounds directly from sequences and therefore include the information loss caused by finite loci. The exact comparison of large-deviation error rates for the seven methods in the original analysis with estimated gene trees remains open.",
+  "known": "A draft derives exact fixed-length topology-vote and coalescence-mean failure exponents with clock JC sequences and UPGMA gene estimates, plus exact-gene exponents whenever both locus count and length grow. A likelihood-calibrated vote uses estimated ages and tie multiplicities. Other gene tree estimators and general error models remain open here.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,79 @@
+{
+  "id": "answer--roch2012.1-noisy-summary-exponents",
+  "title": "Error exponents of three-species summaries with estimated gene trees",
+  "statement": "With three-species clocklike Jukes–Cantor sequences and estimated clock UPGMA gene trees, completed and abstaining topology votes and STEAC/SC have exact positive fixed-length failure exponents. Their exact-gene exponents are recovered along any joint increase in sequence length and locus count. An age- and tie-calibrated vote attains the best compressed-data exponent, and at one site per locus it ties full matched likelihood and strictly improves on random completion.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/roch2012.1-noisy-summary-exponents",
+  "sources": [
+    {
+      "paper": "roch2012",
+      "location": "Claims 3.2–3.3 and Section 4, p. 303",
+      "shows": "Establishes exact-gene exponents and poses the noisy-gene extension."
+    },
+    {
+      "paper": "metal",
+      "location": "Theorems 3–4",
+      "shows": "Treats sequence-based distance averages and data requirements."
+    },
+    {
+      "citation": {
+        "title": "Complexity of the simplest species tree problem",
+        "authors": "Tianqi Zhu, Ziheng Yang",
+        "year": 2021,
+        "venue": "Molecular Biology and Evolution 38(9), 3993–4009",
+        "url": "https://doi.org/10.1093/molbev/msab009"
+      },
+      "location": "Equations (3)–(5), Theorem 3, Two-Step Method",
+      "shows": "Gives five-pattern likelihoods, pooled-count consistency, and analyzes finite-length topology voting."
+    },
+    {
+      "citation": {
+        "title": "Likelihood and Bayes estimation of ancestral population sizes in hominoids using data from multiple loci",
+        "authors": "Ziheng Yang",
+        "year": 2002,
+        "venue": "Genetics 162(4), 1811–1823",
+        "url": "https://doi.org/10.1093/genetics/162.4.1811"
+      },
+      "location": "Equation (12)",
+      "shows": "Gives the finite-locus pattern likelihood integrated over genealogies."
+    },
+    {
+      "citation": {
+        "title": "Estimating species phylogenies using coalescence times among sequences",
+        "authors": "Liang Liu, Lili Yu, Dennis K. Pearl, Scott V. Edwards",
+        "year": 2009,
+        "venue": "Systematic Biology 58(5), 468–477",
+        "url": "https://doi.org/10.1093/sysbio/syp031"
+      },
+      "location": "Equations (6)–(7) and Theorem 1",
+      "shows": "Introduces STEAC and STAR and proves coalescent consistency for known genealogies."
+    },
+    {
+      "citation": {
+        "title": "Fast and consistent estimation of species trees using supermatrix rooted triples",
+        "authors": "Michael DeGiorgio, James H. Degnan",
+        "year": 2010,
+        "venue": "Molecular Biology and Evolution 27(3), 552–569",
+        "url": "https://doi.org/10.1093/molbev/msp250"
+      },
+      "location": "Theorem 3",
+      "shows": "Proves consistency for inference by pooled rooted triples in a clocklike binary model."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Sébastien Roch posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance in research, checking, and drafting.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1933"
+  ]
+}

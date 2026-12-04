@@ -1,0 +1,17 @@
+{
+  "id": "roch2012.1--answer--roch2012.1-noisy-summary-exponents",
+  "question_id": "roch2012.1",
+  "answer_id": "answer--roch2012.1-noisy-summary-exponents",
+  "type": "partial_answer",
+  "scope": "Extends the summary-method comparison to a finite-sequence clocklike JC model with one allele per species, completed or abstaining topology votes, and clipped clock UPGMA ages. Other gene tree estimators, nonclock errors, and exact profiled likelihood remain outside this calculation.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}
