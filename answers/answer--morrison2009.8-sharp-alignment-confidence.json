@@ -1,0 +1,76 @@
+{
+  "id": "answer--morrison2009.8-sharp-alignment-confidence",
+  "title": "Sharp alignment confidence from a common posterior summary",
+  "statement": "A shared reference distribution defines a gap-aware posterior partner-agreement score for independently generated alignments and an exact weighted column decomposition. Pairwise marginals determine this score but can leave whole-column confidence undetermined. Unit flows in the alignment grid give sharp ranges for expected exact-column scores and signed comparisons from pairwise and arc constraints. Fixed arc marginals also give an attainable excess-flow and bottleneck interval for an anchored block.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/morrison2009.8-sharp-alignment-confidence",
+  "sources": [
+    {
+      "paper": "morrison2009",
+      "location": "Quantifying alignment quality, pp. 144–145, Fig. 10",
+      "shows": "Requests whole and positional measures, describes difficulty evaluating independent alignments with internal confidences, and shows divergence across scoring and selection procedures."
+    },
+    {
+      "citation": {
+        "title": "Alignment Metric Accuracy",
+        "authors": "Ariel S. Schwartz, Eugene W. Myers, and Lior Pachter",
+        "year": 2005,
+        "venue": "arXiv preprint q-bio/0510052",
+        "url": "https://arxiv.org/abs/q-bio/0510052"
+      },
+      "location": "Section 2 and Eq. (15); Section 3.2",
+      "shows": "Counts both matched and unmatched residue decisions, extends the score to multiple alignments, and derives expected accuracy for posterior scoring."
+    },
+    {
+      "citation": {
+        "title": "Multiple alignment by sequence annealing",
+        "authors": "Ariel S. Schwartz and Lior Pachter",
+        "year": 2007,
+        "venue": "Bioinformatics 23, e24–e29",
+        "url": "https://doi.org/10.1093/bioinformatics/btl311"
+      },
+      "location": "Sections 2–3, pp. e25–e26",
+      "shows": "Uses posterior pair and gap accuracy in an alignment procedure."
+    },
+    {
+      "location": "Methods, Scoring Alignment Columns",
+      "shows": "Aggregates weighted posterior residue-pair scores within an alignment column.",
+      "paper": "zorro"
+    },
+    {
+      "location": "Methods, posterior alignment probabilities, Eq. (5)",
+      "shows": "Represents alignment columns in a DAG and estimates joint probabilities from column or neighboring-column marginals under specified approximations.",
+      "paper": "herman2015"
+    },
+    {
+      "citation": {
+        "title": "Improving RNA assembly via safety and completeness in flow decompositions",
+        "authors": "Shahbaz Khan, Milla Kortelainen, Manuel Cáceres, Lucia Williams, and Alexandru I. Tomescu",
+        "year": 2022,
+        "venue": "Journal of Computational Biology 29, 1270–1287",
+        "url": "https://doi.org/10.1089/cmb.2022.0261"
+      },
+      "location": "Theorem 1 and Lemma 1",
+      "shows": "Proves the excess-flow lower endpoint for amounts carried by a prescribed subpath in a DAG flow decomposition."
+    },
+    {
+      "paper": "guidance2",
+      "location": "Materials and Methods, GUIDANCE2 algorithm",
+      "shows": "Measures alignment robustness by varying guide trees, gap penalties and co-optimal alignments, which defines an input ensemble with its own interpretation."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "David A. Morrison posed the question. The-Anh Vu-Le directed the research with OpenAI Codex assistance. Schwartz, Myers and Pachter introduced alignment metric accuracy. Herman and coauthors introduced the alignment DAG representation used here, and Khan and coauthors proved the excess-flow characterization of safe subpaths.",
+  "dependencies": [],
+  "references": []
+}

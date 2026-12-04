@@ -1,0 +1,18 @@
+{
+  "challenge_module": "AlignmentConfidence.Challenge",
+  "solution_module": "AlignmentConfidence.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "AlignmentConfidence.grouped_partner_agreement",
+    "AlignmentConfidence.three_pair_interval",
+    "AlignmentConfidence.alignment_flow_representation",
+    "AlignmentConfidence.additive_arc_score",
+    "AlignmentConfidence.anchored_segment_interval"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

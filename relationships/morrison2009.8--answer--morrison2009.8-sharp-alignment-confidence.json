@@ -1,0 +1,17 @@
+{
+  "id": "morrison2009.8--answer--morrison2009.8-sharp-alignment-confidence",
+  "question_id": "morrison2009.8",
+  "answer_id": "answer--morrison2009.8-sharp-alignment-confidence",
+  "type": "partial_answer",
+  "scope": "Provides whole and position-resolved numerical quality for the homology-fidelity objective under a specified common reference law or compatible marginals. The method can score independently generated alignments and identifies when exact-column confidence is undetermined. Cross-objective agreement and calibration on the original fibronectin example remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

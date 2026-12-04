@@ -9,6 +9,7 @@
   "statement": "Find an agreed, standardized quantitative measure of alignment quality, for the whole alignment and for each position, given that existing reliability measures disagree on what a reliable position is.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a gap-aware expected partner-agreement score, its exact whole-to-column decomposition, and sharp linear-programming bounds on exact-column support when only marginal homology probabilities are available. Identical pairwise scores can give different whole-column probabilities. The method compares independently generated alignments under a common homology reference. Consensus about conservation and downstream phylogenetic quality remains open.",
   "credits": [
     {
       "contributor": "vltanh",

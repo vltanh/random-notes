@@ -1,0 +1,138 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Sharp alignment confidence from a common posterior summary",
+    "description": "A shared reference distribution defines a gap-aware posterior partner-agreement score for independently generated alignments and an exact weighted column decomposition. Pairwise marginals determine this score but can leave whole-column confidence undetermined. Unit flows in the alignment grid give sharp ranges for expected exact-column scores and signed comparisons from pairwise and arc constraints. Fixed arc marginals also give an attainable excess-flow and bottleneck interval for an anchored block.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "math.OC"
+    ],
+    "msc2020": [
+      "90C35",
+      "92D20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sharp alignment confidence from a common posterior summary",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "A framework for phylogenetic sequence alignment",
+      "authors": [
+        "David A. Morrison"
+      ],
+      "type": "paper",
+      "id": "doi:10.1007/s00606-008-0072-5",
+      "location": "pp. 144–145, Figure 10",
+      "relationship": "background"
+    },
+    {
+      "title": "Efficient representation of uncertainty in multiple sequence alignments using directed acyclic graphs",
+      "authors": [
+        "Joseph L. Herman",
+        "Ádám Novák",
+        "Rune Lyngsø",
+        "Adrienn Szabó",
+        "István Miklós",
+        "Jotun Hein"
+      ],
+      "type": "paper",
+      "id": "doi:10.1186/s12859-015-0516-1",
+      "location": "Methods, Eq. (5)",
+      "relationship": "background"
+    },
+    {
+      "title": "Improving RNA assembly via safety and completeness in flow decompositions",
+      "authors": [
+        "Shahbaz Khan",
+        "Milla Kortelainen",
+        "Manuel Cáceres",
+        "Lucia Williams",
+        "Alexandru I. Tomescu"
+      ],
+      "type": "paper",
+      "id": "doi:10.1089/cmb.2022.0261",
+      "location": "Theorem 1 and Lemma 1",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Provides whole and position-resolved numerical quality for the homology-fidelity objective under a specified common reference law or compatible marginals. The method can score independently generated alignments and identifies when exact-column confidence is undetermined. Cross-objective agreement and calibration on the original fibronectin example remain open.",
+    "sorry_count": 5,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Source audit, exact rational checks, LP certificates and whole-path oracle, deferred Lean."
+      }
+    ],
+    "notes": "David A. Morrison posed the question. The-Anh Vu-Le directed the research with OpenAI Codex assistance. Schwartz, Myers and Pachter introduced alignment metric accuracy. Herman and coauthors introduced the alignment DAG representation used here, and Khan and coauthors proved the excess-flow characterization of safe subpaths."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Five theorem bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean represents the alignment graph as a topologically ordered DAG, with explicit arc paths and laws. The alignment labels, pair constraints and linear objectives use the general finite arc identity. The FASTA, fixed grid generation and LP certificate workflows are executable Python."
+  },
+  "alignment": {
+    "namespace": "AlignmentConfidence",
+    "statements": [
+      {
+        "source": "Proposition 1, positional decomposition",
+        "lean": "AlignmentConfidence.grouped_partner_agreement",
+        "module": "AlignmentConfidence.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 2, exact three-residue interval",
+        "lean": "AlignmentConfidence.three_pair_interval",
+        "module": "AlignmentConfidence.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 3, unit-flow representation",
+        "lean": "AlignmentConfidence.alignment_flow_representation",
+        "module": "AlignmentConfidence.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 3, additive objective",
+        "lean": "AlignmentConfidence.additive_arc_score",
+        "module": "AlignmentConfidence.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 4, sharp anchored segment interval",
+        "lean": "AlignmentConfidence.anchored_segment_interval",
+        "module": "AlignmentConfidence.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}
