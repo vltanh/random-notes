@@ -9,6 +9,7 @@
   "statement": "Remove the molecular clock assumption from the analysis, which the author expects not to be necessary.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft extends the three-taxon error comparison to exact rooted gene trees with fixed unequal species-branch substitution rates. Root-depth correction preserves the minimum exponent and gives a rate-dependent mean exponent. The correction can remove common locus multipliers when species heights differ. General nonclock profile likelihood and arbitrary branch-by-locus variation remain open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,17 @@
+{
+  "id": "roch2012.4--answer--roch2012.4-nonclock-exponents",
+  "question_id": "roch2012.4",
+  "answer_id": "answer--roch2012.4-nonclock-exponents",
+  "type": "partial_answer",
+  "scope": "Gives exact failure exponents for corrected minimum and mean coalescence and topology voting under deterministic species-branch-specific rates with exactly observed rooted gene trees. Matched-nuisance minimax optimality and common per-locus scaling are covered. General unknown-rate likelihood, independent edge-by-locus rates and estimation error remain outside the result.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

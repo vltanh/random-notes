@@ -1,0 +1,50 @@
+{
+  "id": "answer--roch2012.4-nonclock-exponents",
+  "title": "Failure exponents for three-taxon summaries without a substitution clock",
+  "statement": "Observed gene-root depths give a deterministic correction for fixed species-branch mutation effects. In the rooted three-taxon model corrected minimum coalescence errs with probability $(2/3)e^{-Lt}$ for $L$ loci and internal length $t$. A common locus-specific scale can also be removed when at least one species root-height contrast is nonzero. The corrected mean's exact Cramér exponent depends on the internal-to-ancestral rate ratio and its long-branch comparison with topology voting reverses across one half.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/roch2012.4-nonclock-exponents",
+  "sources": [
+    {
+      "paper": "roch2012",
+      "location": "Sections 2–4 and Claims 3.1–3.3",
+      "shows": "Defines the clocklike gene-tree comparison and poses extension beyond a molecular clock."
+    },
+    {
+      "citation": {
+        "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+        "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sébastien Roch",
+        "year": 2022,
+        "venue": "Journal of Mathematical Biology 84(5), 36",
+        "url": "https://doi.org/10.1007/s00285-022-01731-5"
+      },
+      "location": "Section 3.1, Propositions 1–2 and Theorem 3",
+      "shows": "Gets offsets by conditioning on unrooted weighted gene trees and proves rooted identifiability."
+    },
+    {
+      "citation": {
+        "title": "Data Requirement for Phylogenetic Inference from Multiple Loci: A New Distance Method",
+        "authors": "Gautam Dasarathy, Robert Nowak, Sébastien Roch",
+        "year": 2015,
+        "venue": "IEEE/ACM Transactions on Computational Biology and Bioinformatics",
+        "url": "https://arxiv.org/abs/1404.7055"
+      },
+      "location": "Theorems 3–4",
+      "shows": "Establishes nonclock unrooted species reconstruction and data requirements for sequence distances."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Sébastien Roch posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}

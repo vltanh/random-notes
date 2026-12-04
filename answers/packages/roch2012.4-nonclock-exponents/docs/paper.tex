@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Failure exponents for three-taxon summaries without a substitution clock}
+\author{The-Anh Vu-Le with OpenAI Codex}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Roch's three-taxon comparison assumes clocklike, exactly observed
+rooted gene trees. Under unknown species-branch substitution
+rates, observed root-to-tip lengths give a deterministic Farris
+correction for each rooted gene tree. Corrected minimum
+coalescence retains the exact error probability
+\((2/3)e^{-Lt}\) at \(L\) loci and internal coalescent length
+\(t\). The corrected average has an explicit Cram\'er rate
+depending on the internal-to-ancestral substitution-rate ratio.
+An internal ratio below one half reverses its large-\(t\)
+ordering against topology-only voting. When the species
+root-to-tip lengths differ, one observed contrast also removes
+an arbitrary common multiplier for each locus.
+\end{abstract}
+
+\section{Observation model and the correction}
+
+Roch~\cite[\S\S2--4]{roch} compares ML/GLASS/MT, R*/STAR/MDC,
+and STEAC/SC on exactly observed rooted three-taxon gene trees
+under the multispecies coalescent. Section~4 (pp.~303--304)
+asks to remove the clock assumption. We retain the concurrent
+sampling of one lineage from each of \(A,B,C\), independent
+genealogies across loci, and exact known gene roots and branch
+lengths. Branch lengths are observed in substitution units.
+The species topology is \(AB\mid C\), the sister speciation is
+at \(a>0\) and the species root is at \(b=a+t\), with \(t>0\)
+measured in the same coalescent units as Roch. The two relevant
+positive mutation rates per such unit are \(\mu_I\) on the
+internal \(AB\) branch and \(\mu_R\) above the species root.
+Each of the three pendant species branches has its own
+arbitrary positive rate. Rates are unobserved constants
+shared across loci unless stated otherwise.
+
+Let \(\beta_i\) be the total substitution length along the
+species lineage from leaf \(i\) to the species root. Let
+\(T_{ij}^{(\ell)}\) and \(S^{(\ell)}\) be the pair's coalescence
+time and the time of the root in gene tree \(\ell\).
+Define the signed monotone mutation-time map
+\[
+ F(u)=
+ \begin{cases}
+   \mu_I(u-b),&a\leq u<b,\\
+   \mu_R(u-b),&u\geq b.
+ \end{cases}
+\]
+Only an \(AB\) coalescence can occur below \(b\).
+Let \(H_i^{(\ell)}\) be the observed patristic length from the
+gene root to leaf \(i\), and \(D_{ij}^{(\ell)}\) the observed
+pair distance. Integration along species lineages gives
+\[
+ H_i^{(\ell)}=\beta_i+F(S^{(\ell)}),\qquad
+ D_{ij}^{(\ell)}=\beta_i+\beta_j+2F(T_{ij}^{(\ell)}).
+\]
+A pair that coalesces below the species root omits two copies of the
+same internal species segment from its path; a pair coalescing
+above the root adds two copies of the same ancestral segment.
+This explains the different rate regimes in the second equation.
+
+For any fixed reference taxon \(x\), compute
+\begin{equation}\label{eq:correction}
+ Z_{ij}^{(\ell)}=H_x^{(\ell)}+
+     \frac{D_{ij}^{(\ell)}-H_i^{(\ell)}-H_j^{(\ell)}}{2}
+       =\beta_x+F(T_{ij}^{(\ell)}).
+\end{equation}
+This is a deterministic rooted version of the Farris
+correction. Dasarathy, Mossel, Nowak and
+Roch~\cite[\S3.1, Propositions 1--2 and Theorem 3]{farris}
+recover the species-height differences by conditioning on the
+distribution of unrooted weighted gene trees. Our observation
+model supplies the gene root, so \(H_i^{(\ell)}-H_j^{(\ell)}\)
+gives the deterministic offset difference directly.
+The correction therefore needs no rates, species ages, or
+estimated offset parameters as inputs.
+
+\begin{proposition}
+Suppose all branch lengths in locus \(\ell\) have an unknown
+positive common multiplier \(\lambda_\ell\).
+When at least one species-height difference \(\beta_i-\beta_j\)
+is nonzero, the rates \(\lambda_\ell\) can be removed from
+the corrected summaries by dividing \eqref{eq:correction},
+using the observed lengths, by
+\(\left|H_i^{(\ell)}-H_j^{(\ell)}\right|\).
+\end{proposition}
+\begin{proof}
+Choose an observed nonzero contrast at any locus and use that
+same pair in every locus. Its denominator is
+\(\lambda_\ell|\beta_i-\beta_j|\), so the result is
+\((\beta_x+F(T_{uv}^{(\ell)}))/|\beta_i-\beta_j|\) for each
+pair \(u,v\). The remaining scaling is common to all loci and
+pairs. This cancellation is locuswise and requires no
+distributional assumption on the multipliers.
+\end{proof}
+
+\section{Minimum and topology-only summaries}
+
+\begin{theorem}\label{thm:min}
+Choosing the pair with smallest corrected \(Z_{ij}^{(\ell)}\)
+over all loci has error probability
+\[
+                      \frac23 e^{-Lt}.
+\]
+Its failure exponent is \(t\). For the family of the three
+possible species topologies with \(t,\mu_I,\mu_R\) and
+\((\beta_A,\beta_B,\beta_C)\) held common, subject to positive
+realizable pendant rates, this error is minimax for the full
+rooted observations.
+\end{theorem}
+\begin{proof}
+The pairwise coalescence time falls below \(b\) for at least one
+locus whenever an \(AB\) coalescence on the internal species
+branch occurs. Then the corrected minimum for \(AB\) lies
+below \(\beta_x\), while both competing minima exceed it.
+If every locus fails to coalesce inside the internal branch,
+all three species enter the ancestral population at every
+locus. Conditional on this event their gene genealogies are
+exchangeable, so the corrected minimum selects each topology
+with probability \(1/3\). The event has probability \(e^{-Lt}\).
+Positive rates and continuous coalescence times ensure that
+the competing minima have no ties.
+
+For the lower bound choose the three hypotheses with common
+observed-parameter offsets \(\beta_i\), common \(a,b,\mu_I,\mu_R\),
+and arbitrary positive rates on their pendant species branches
+that realize the offsets. Such choices exist by taking each
+\(\beta_i>\mu_I t\): the rate of a sister's pendant branch
+can be \((\beta_i-\mu_I t)/a\), and the outgroup rate
+can be \(\beta_i/b\). On the all-fail event the full rooted
+gene topology and mutation-length observations have the same
+distribution under each of the three hypotheses. Under the
+uniform prior any estimator has conditional error at least
+\(2/3\). Its maximum risk is at least its average risk, which
+is at least \((2/3)e^{-Lt}\). The corrected minimum attains
+this bound at each hypothesis.
+\end{proof}
+
+The proof applies to a shared piecewise positive rate profile
+with a common monotone \(F\) across loci. In the matched
+hypothesis family the corrected rule is also Bayes for the
+uniform prior: on the complementary event the observed
+below-root coalescence identifies the hypothesis; on the
+all-fail event all three likelihoods agree. This matched family gives an optimality statement for the rooted
+observations. Profile likelihood under unrestricted unknown rate
+models remains open.
+
+The three rooted topology probabilities remain
+\(p=1-2q,q,q\), \(q=e^{-t}/3\), independently of the mutation
+rates. Therefore the rooted R*/STAR/MDC group has Roch's same
+failure exponent,
+\begin{equation}\label{eq:vote}
+                 I_{\rm vote}(t)=-\log(q+2\sqrt{pq}).
+\end{equation}
+For a comparison between the true pair and one competitor,
+the single-locus vote difference has masses \(p,q,q\) at
+\(-1,+1,0\), respectively. Minimizing its moment-generating
+function over positive tilts gives \eqref{eq:vote}; the other
+competitor contributes only a factor of at most two to the
+error probability, leaving its exponent the same.
+
+\section{Mean failure exponent and rate regimes}
+
+Let the corrected mean estimator choose the smallest average
+of \(Z_{ij}^{(\ell)}\), and write \(\eta=\mu_I/\mu_R>0\).
+The pairwise comparison variable for \(AB\) against \(AC\) is
+\(X=(Z_{AB}-Z_{AC})/\mu_R\). A positive sum of \(X\) gives
+a comparison error.
+\begin{theorem}\label{thm:mean}
+The failure exponent of the corrected mean is
+\[
+ I_\eta(t)=-\log\min_{0\leq s<1}\phi_\eta(t,s),\qquad
+ \phi_\eta(t,s)=
+ \frac{\int_0^t e^{-y-s\eta(t-y)}\,dy}{1+s}
+ +\frac{e^{-t}}3
+   \left(1+\frac1{1+s}+\frac1{1-s}\right).
+\]
+It reduces to Roch's Claim~3.3 at \(\eta=1\).
+For fixed \(t>0\), this exponent is strictly increasing in
+\(\eta>0\), lies below \(t\), and converges to \(t\) as
+\(\eta\) tends to infinity.
+\end{theorem}
+\begin{proof}
+If the \(AB\) coalescence occurs \(y<t\) units after the
+lineages enter the internal branch, its probability density
+in \(y\) is \(e^{-y}\). The remaining two lineages coalesce
+above the species root after an independent rate-one
+exponential waiting time \(E\). Then \(X=-\eta(t-y)-E\).
+If no coalescence occurs internally, the first rooted gene
+pair above the root is uniform, independently of \(E\), the
+interval from this event to the gene root. The three
+values of \(X\) in order \(AB,AC,BC\) are \(-E,+E,0\).
+Averaging gives the displayed moment-generating function.
+The distribution has negative mean and a nondegenerate
+positive part. Its moment-generating function is strictly convex
+on \((-1,1)\) and diverges at \(s=1\), so it attains a
+unique minimum in \((0,1)\). Cram\'er's theorem gives the
+exponent for the event \(\sum_{\ell=1}^L X_\ell\geq0\)
+and for the strict inequality, as zero is interior to the
+support of its sample means. Symmetry and the union bound
+give this same exponent for failure against either alternative.
+
+At \(\eta=1\) the integral is
+\((e^{-st}-e^{-t})/(1-s)\), and substituting simplifies to
+\((3e^{-st}-s^2e^{-t})/[3(1-s^2)]\).
+For \(s>0\) the integral strictly decreases in \(\eta\).
+Evaluating at the minimizing \(s\) for a smaller \(\eta\)
+proves strict improvement. The failure part of \(\phi_\eta\)
+is at least \(e^{-t}\), and the success part is positive,
+so \(I_\eta(t)<t\). Finally choose \(s=\eta^{-1/2}\) for
+large \(\eta\). The integral tends to zero by dominated
+convergence, while the failure part tends to \(e^{-t}\).
+\end{proof}
+
+\begin{corollary}\label{cor:regimes}
+For every fixed \(\eta>0\), as \(t\downarrow0\),
+\(I_\eta(t)=3t^2/8+O(t^3)\) and
+\(I_{\rm vote}(t)=3t^2/4+O(t^3)\).
+For \(0<\eta<1\), as \(t\to\infty\),
+\[
+             I_\eta(t)=\eta t+\log(2(1-\eta))+o(1).
+\]
+For \(\eta>1\) the corrected mean has \(I_\eta(t)=t-O(1)\).
+In particular topology voting is eventually more accurate
+in exponent if \(\eta<1/2\); the corrected mean is better
+if \(\eta\geq 1/2\) for sufficiently large \(t\).
+\end{corollary}
+\begin{proof}
+At \(t=0\), \(X\) is the equal mixture of \(-E,+E,0\);
+its variance is \(4/3\). For small \(t>0\), its mean is
+\[
+ -\bigl[1-e^{-t}+\eta(t-1+e^{-t})\bigr]=-t+O(t^2).
+\]
+Expansion at the minimizing \(s\), or the implicit function
+theorem at \((t,s)=(0,0)\), yields
+\(I_\eta(t)=t^2/(2(4/3))+O(t^3)\).
+The topology comparison has mean \(-t+O(t^2)\) and limiting
+variance \(2/3\), yielding the stated voting expansion.
+
+For \(0<\eta<1\), every \(s<1\) gives
+\[
+ \phi_\eta(t,s)\geq \frac{e^{-\eta t}-e^{-t}}{2(1-\eta)}
+\]
+by evaluating the integral with \(s=1\) and using \(1+s\le2\).
+Taking \(s=1-e^{-(1-\eta)t/2}\) shows that its infimum is
+asymptotic to \(e^{-\eta t}/[2(1-\eta)]\): the success
+part has that asymptotic, and the failure part divided by
+\(e^{-\eta t}\) tends to zero.
+For \(\eta>1\) take a fixed \(1/\eta<s<1\); both terms in
+\(\phi_\eta\) are \(O(e^{-t})\), with the universal lower
+bound \(e^{-t}\). At \(\eta=1\) use Roch's Claim~3.3, or
+monotonicity relative to \(\eta\) strictly between \(1/2\)
+and 1. Finally \eqref{eq:vote} is
+\(t/2-\log(2/\sqrt3)+o(1)\); comparison gives the threshold
+including equality.
+\end{proof}
+
+\section{Uncorrected distances and scope}
+
+The raw mean of \(D_{ij}\) includes offsets. For example
+\[
+ \mathbb E(D_{AC}-D_{AB})=\beta_C-\beta_B+
+ 2\mu_R\,[1-e^{-t}+\eta(t-1+e^{-t})].
+\]
+The limiting raw minima of the \(AB\) and \(AC\) distances
+are respectively \(\beta_A+\beta_B-2\mu_I t\) and
+\(\beta_A+\beta_C\), by the pairwise coalescence supports.
+For \(a=t=1\), \(\mu_I=\mu_R=1\), and pendant rates
+\((4,4,1/2)\), the height offsets are \((5,5,1)\).
+Both raw methods select a wrong pair with probability
+tending to one. The corrected summaries still have all the
+rates derived above in this example.
+
+The comparison covers deterministic species-specific mutation
+rates on the three-taxon tree and common locus scales in the
+nonzero-contrast case. Independent edge-by-locus rate effects,
+general nonclock profile likelihood, and noisy inferred gene
+roots or lengths remain outside the results. METAL
+\cite[Theorems~3--4]{metal} and the stochastic Farris transform
+address different input information, including sequence
+estimation. Their consistency and data-requirement results
+complement the rooted-gene exponent comparison here.
+
+The checker reproduces the correction in exact rational
+arithmetic and checks the moment formulas numerically.
+The-Anh Vu-Le directed this contribution with OpenAI Codex
+assistance in research, checking, and drafting. The Lean
+claims are drafts with explicit unfinished proof bodies.
+
+\begin{thebibliography}{9}
+\bibitem{roch} S. Roch.
+An analytical comparison of multilocus methods under the multispecies
+coalescent: the three-taxon case.
+\emph{Pacific Symposium on Biocomputing}, 297--306, 2013.
+\href{https://arxiv.org/abs/1207.4074}{2012 author preprint}.
+\bibitem{farris} G. Dasarathy, E. Mossel, R. Nowak, and S. Roch.
+A stochastic Farris transform for genetic data under the multispecies
+coalescent with applications to data requirements.
+\emph{J.\ Math.\ Biol.} 84, 36, 2022.
+\href{https://doi.org/10.1007/s00285-022-01731-5}{doi:10.1007/s00285-022-01731-5}.
+\bibitem{metal} G. Dasarathy, R. Nowak, and S. Roch.
+Data requirement for phylogenetic inference from multiple loci:
+a new distance method.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.}, 2015.
+\href{https://arxiv.org/abs/1404.7055}{Author preprint}.
+\end{thebibliography}
+\end{document}

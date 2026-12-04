@@ -1,0 +1,21 @@
+{
+  "challenge_module": "NonclockTriples.Challenge",
+  "solution_module": "NonclockTriples.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "NonclockTriples.rooted_correction_exact",
+    "NonclockTriples.common_scale_removed",
+    "NonclockTriples.minimum_selects_early",
+    "NonclockTriples.clock_mgf",
+    "NonclockTriples.mean_rate_monotone",
+    "NonclockTriples.small_rate_limits",
+    "NonclockTriples.long_branch_slow",
+    "NonclockTriples.long_branch_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

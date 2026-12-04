@@ -1,0 +1,31 @@
+{
+  "id": "lean--roch2012.4-nonclock-exponents--lean",
+  "target_type": "answer",
+  "target_id": "answer--roch2012.4-nonclock-exponents",
+  "package": "answers/packages/roch2012.4-nonclock-exponents/lean",
+  "declarations": [
+    "NonclockTriples.rooted_correction_exact",
+    "NonclockTriples.common_scale_removed",
+    "NonclockTriples.minimum_selects_early",
+    "NonclockTriples.clock_mgf",
+    "NonclockTriples.mean_rate_monotone",
+    "NonclockTriples.small_rate_limits",
+    "NonclockTriples.long_branch_slow",
+    "NonclockTriples.long_branch_order"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "Mathlib commit 31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    }
+  ],
+  "attribution_note": "Eight theorem proof bodies, Lean compilation, and Comparator execution are deferred."
+}

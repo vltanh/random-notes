@@ -1,0 +1,129 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Failure exponents for three-taxon summaries without a substitution clock",
+    "description": "Rooted correction, minimum support, and rate-dependent mean exponents.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "q-bio.PE",
+      "math.ST"
+    ],
+    "msc2020": [
+      "60F10",
+      "62P10",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Failure exponents for three-taxon summaries without a substitution clock",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "An analytical comparison of multilocus methods under the multispecies coalescent: the three-taxon case",
+      "authors": [
+        "Sébastien Roch"
+      ],
+      "type": "paper",
+      "id": "arxiv:1207.4074",
+      "location": "Sections 2–4",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Rooted calibration, deterministic separation, and analytic exponents.",
+    "sorry_count": 8,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary sources, exact rooted-tree path checks and moment quadrature."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran; Lean and Comparator were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states deterministic correction and early separation and the analytic mean exponent properties. The probability interpretation via the coalescent and Cramér's theorem, the matched-family minimax risk, and the raw-distance inconsistency in Theorem 1 are established in the paper. Eight theorem proof bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "NonclockTriples",
+    "statements": [
+      {
+        "source": "Equation (1), deterministic rooted Farris correction",
+        "lean": "NonclockTriples.rooted_correction_exact",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 1, shared scale cancellation",
+        "lean": "NonclockTriples.common_scale_removed",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, deterministic success when an early coalescence occurs",
+        "lean": "NonclockTriples.minimum_selects_early",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, recovery of the clock moment formula",
+        "lean": "NonclockTriples.clock_mgf",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, strict monotonicity and limit in the rate ratio",
+        "lean": "NonclockTriples.mean_rate_monotone",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 1, small-branch mean and voting rates",
+        "lean": "NonclockTriples.small_rate_limits",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 1, large-branch corrected mean asymptotic",
+        "lean": "NonclockTriples.long_branch_slow",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 1, threshold in the large-branch method comparison",
+        "lean": "NonclockTriples.long_branch_order",
+        "module": "NonclockTriples.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}
