@@ -9,6 +9,7 @@
   "statement": "Extend TriMouNet to level-2 networks, adapting trinet- and quarnet-based level-2 frameworks to noise and missing information in genomic-scale data while keeping TriMouNet's computational efficiency.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub reconstructs all four simple rooted binary level-2 generators with adaptive local markers, with an exact lower bound for nonadaptive queries and a finite bound under coverage and noise conditions.",
   "credits": [
     {
       "contributor": "vltanh",

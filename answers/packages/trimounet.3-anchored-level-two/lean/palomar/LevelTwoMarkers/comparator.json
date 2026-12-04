@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LevelTwoMarkers.Challenge",
+  "solution_module": "LevelTwoMarkers.Solution",
+  "theorem_names": [
+    "LevelTwoMarkersChallenge.projection_preserves_arc_concatenation",
+    "LevelTwoMarkersChallenge.omitted_adjacent_swap_is_invisible",
+    "LevelTwoMarkersChallenge.all_adjacent_comparisons_fix_permutation",
+    "LevelTwoMarkersChallenge.query_cover_requires_pairs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

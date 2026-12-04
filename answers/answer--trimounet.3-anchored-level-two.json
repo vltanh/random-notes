@@ -1,0 +1,28 @@
+{
+  "id": "answer--trimounet.3-anchored-level-two",
+  "title": "Adaptive anchored marker assembly for simple level-2 networks",
+  "statement": "All four simple rooted binary level-2 generators can be assembled using $O(n\\log n)$ induced rooted trinet or quarnet queries given a correct seed. A fixed-reference trinet scan gives an $O(n^2)$ seed search. Positive marker coverage and a conditional majority bias give a finite noisy-data bound. An adjacent-swap witness gives a quadratic nonadaptive lower bound and exact comparison ambiguity.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/trimounet.3-anchored-level-two",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Mao and Grünewald posed the question. The cited authors supply the rooted level-2 generator, prior trinet and quarnet encodings and adaptive level-1 context. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the new algorithm, analysis, synthetic checks and draft.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.02.14.705539",
+    "https://doi.org/10.1016/j.ipl.2022.106300",
+    "https://arxiv.org/abs/1210.0362",
+    "https://doi.org/10.1007/s11538-025-01510-5",
+    "https://arxiv.org/abs/2409.06034"
+  ]
+}

@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Adaptive anchored marker assembly for simple level-2 networks
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft statements for restricted arc-side order and the nonadaptive query bound.
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+sources:
+  - title: Adaptive anchored marker assembly for simple level-2 networks
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorem 1, partial-order criterion, and Proposition 3
+    type: original-proof
+    relationship: other
+  - title: "TriMouNet: An Algorithm for Inferring Level-1 Phylogenetic Networks from Multi-Locus Gene Tree Distributions"
+    authors: ["Qiyun Mao", "Stefan Grünewald"]
+    id: "10.64898/2026.02.14.705539"
+    location: https://doi.org/10.64898/2026.02.14.705539
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Source audit, graph reconstruction, synthetic checks and statement development.
+status:
+  scope: Arc-list projection, adjacent-swap invisibility, and finite pair-cover consequences.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Graph restriction is abstracted as filtering a side list at the Lean level. Generator parsing, seed discovery, and the noise bound remain in the paper.

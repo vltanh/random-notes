@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Adaptive anchored marker assembly for simple level-2 networks}
+\author{Formal Phylogenetics project}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an adaptive reconstruction algorithm for all four simple
+binary level-2 generators when a small generator-preserving
+seed identifies the reticulation sinks and necessary anchors.
+It uses $O(n\log n)$ induced rooted trinet or quarnet queries.
+An exact nonadaptive design requires quadratically many queries
+in the worst case even when only the order of leaves on one
+side is unknown. We give a finite error bound for covered
+noisy markers, and characterize order ambiguity when
+some comparisons are unavailable.
+\end{abstract}
+
+\section{Scope and source}
+Mao and Gr\"unewald \cite[Conclusion, p.~13]{tri} propose adapting
+trinet and quarnet frameworks for level-2 networks to noise and
+missing information without losing the computational advantages
+of TriMouNet. Van Iersel et al.\ \cite[Algorithms 1--3 and
+Theorem 3]{van} reconstruct a recoverable binary level-2 network
+when the complete true trinet set is supplied. Their method
+uses multiset votes for generator type, sides and leaf order.
+Its correctness guarantee uses the complete trinet set.
+Frohn et al.\ \cite{frohn} give a related adaptive quarnet
+assembly approach for semi-directed level-1 networks.
+Van Iersel and Moulton \cite{encoding} prove the prior
+identifiability result from the full trinet set. For
+semi-directed networks, the corresponding quarnet encoding
+result is available for binary level-2 networks \cite{quarnets}.
+We use rooted restrictions throughout.
+
+Our task is reconstruction of one recoverable simple strictly
+level-2 network. We show how to find a suitable seed and then
+reconstruct from it. A seed identifies the generator and its
+labeled reticulation sinks. We assume the
+marker for a requested subset has the meaning of the
+restriction in van Iersel et al.\ \cite[Definition 2]{van}.
+Thus take the subgraph on all paths from the subset's lowest
+stable ancestor to its selected leaves, repeatedly simplify
+parallel arcs to single arcs and suppress unary nonroot vertices.
+A trinet and a rooted quarnet here mean these restrictions on
+three and four labels, respectively. This restricted assembly
+stage leaves the task of finding cut-arc components of a general network, and classifying noisy
+markers from loci outside the theorem.
+
+\section{Generators and anchor queries}
+A simple network is obtained by subdividing each directed
+generator arc into an ordered chain of arc-side leaf parents,
+and attaching a single labeled leaf at each reticulation sink.
+Using new names for the vertices, the generators in Fig.~2 of
+\cite{van} are
+\[
+\begin{array}{cll}
+\toprule
+\text{Generator}&\text{Directed arcs}&\text{Reticulation sinks}\\
+\midrule
+2a&rp,ru,pu,pv,uv&v\\
+2b&rp,rv,pq,pu,qu,qv&u,v\\
+2c&rp,rq,pu,pv,qu,qv&u,v\\
+2d&rp,rv,pu,pu,uv&v\\
+\bottomrule
+\end{array}
+\]
+The source is $r$. The repeated $pu$ for $2d$ represents two
+parallel arcs in the generator. At least one of them has a leaf
+attachment when the expanded network has no parallel arcs.
+
+Call the labeled children of the reticulation sinks $D$.
+For $2c$ the seed designates a leaf $c$ on an arc side.
+For $2d$ it designates a leaf $c$ on one of the parallel arcs.
+For the other two generators no additional orientation leaf
+is required. The seed includes the needed local graph and
+its role assignments. Equalities below are all up to
+label-preserving rooted isomorphism.
+
+\begin{theorem}[Simple level-2 assembly with a correct seed]
+Given the stated seed, the following marker requests determine
+the underlying arc side for each nonsink leaf and its order
+among leaves on that side. The total number of requests is
+$O(n\log n)$ for $n$ leaves.
+\[
+\begin{array}{cll}
+\toprule
+\text{Generator} & \text{Locate }x & \text{Compare same-side }x,y\\
+\midrule
+2a & D\cup\{x\} & D\cup\{x,y\}\\
+2b & D\cup\{x\} & D\cup\{x,y\}\\
+2c & D\cup\{c,x\} & D\cup\{x,y\}\\
+2d & D\cup\{c,x\} & D\cup\{c,x,y\}\\
+\bottomrule
+\end{array}
+\]
+If a request has only two taxa, its graph can be read
+as a restriction of an available trinet with one extra taxon.
+\end{theorem}
+
+\begin{proof}
+All generator arcs lie on a path from $r$ to at least one
+reticulation sink. In $2b$ and $2c$, the two labeled sink
+leaves have lowest stable ancestor $r$. In $2a$ and $2d$
+there are alternative routes to the sole sink such that
+the only generator vertices stable for the sink leaf are
+$r$ and the sink itself. An additional arc-side leaf is
+outside the sink's descendant set. Thus every listed
+request has lowest stable ancestor $r$ and retains all
+generator paths to the sink leaves. Dropping unselected
+side leaves suppresses their subdividing tree vertices.
+If there are parallel arcs in the generator, the $2d$
+orientation leaf keeps their corresponding paths distinct
+in the retained network. Hence every required marker is
+the same generator with the selected leaf attachments in
+their original order. The same deletion argument gives
+the two-taxon requests from their trinet extensions.
+
+Generator $2a$ is rigid, and $2b$ has distinct sink positions
+and distinct tree vertex positions. Side identity follows
+directly. In $2c$, after fixing the sink leaf labels, the sole
+nontrivial symmetry swaps $p,q$ and simultaneously swaps
+their associated arcs. The extra leaf $c$ chooses the
+orientation of this swap for classification. In a comparison
+of $x,y$ already assigned to the same arc, such a swap
+preserves their relative directed order, so $c$ is
+unnecessary for that comparison. In $2d$, the only
+remaining symmetry exchanges the parallel arcs and the
+leaf $c$ distinguishes them. These statements can be seen
+by inspecting the possible vertex permutations of the
+displayed directed generators.
+
+Assign each leaf once, then comparison-sort the leaves
+assigned to each side. If their sizes are $n_i$ the cost
+is $O(n+\sum_i n_i\log n_i)=O(n\log n)$ queries.
+The marker graph has bounded size and the generator has
+constant size. Each marker can be parsed by suppressing
+its degree-two leaf-attachment vertices and testing the
+finitely many generator matches, preserving the path
+order of those labels. This is constant work per
+available marker. The ordered side lists and generator
+give the network itself.
+\end{proof}
+
+A seed can also be found with $O(n^2)$ exact trinet requests
+without prior generator or sink labels. Fix any reference
+taxon and inspect the trinets containing it. For $2b$ or
+$2c$, choose the other labels so that both sink leaves are
+present. For $2a$, include its unique sink leaf and an arc
+leaf. For $2d$, include its sink and a leaf on a parallel
+side. In every case a suitable trinet containing the fixed
+reference exists for $n\ge3$. It preserves both reticulations
+and the complete generator. Conversely, a trinet in this
+simple-network class preserving both reticulations must
+contain the sink leaves, since otherwise their sink
+vertices are removed. In $2d$ it must also distinguish
+the parallel arcs, as otherwise their collapse removes the
+first reticulation. Once these conditions hold, all
+generator arcs remain as in the previous proof. Thus the
+first strict level-2 trinet encountered supplies a correct
+seed, with the required orientation witness identifiable
+on that marker. There are at most $\binom{n-1}{2}$ requests
+for the seed scan. This gives an $O(n^2)$ bound on the whole
+query procedure for simple networks when no seed is given.
+
+The algorithm takes marker topologies as inputs.
+It therefore applies independently of the particular
+small-subnetwork estimator used upstream.
+
+\section{Missing and noisy markers}
+Suppose an estimator returns a rooted marker topology or
+a missing entry. For each eligible marker assume $k$
+independent repetitions, coverage probability at least
+$\rho>0$, and probability at least $1/2+\eta$ of the
+correct topology conditional on coverage. Dependence of
+estimates across different markers within one repetition
+is allowed. Use a strict majority among covered
+observations, treating unparseable nonmissing markers
+as failures. A comparison with no majority is unavailable.
+
+\begin{theorem}[Finite bound]
+Let $M$ count all potentially requested markers of the
+algorithm after its correct seed is fixed, including extensions
+used for two-taxon requests if necessary. If finding a seed,
+include every possible marker in the fixed-reference scan
+and the assembly markers for the first exact seed. There is a
+choice of extensions for which $M=O(n^2)$.
+With probability at least
+\[
+1-M\left[e^{-k\rho/8}+e^{-k\rho\eta^2}\right],
+\]
+the adaptive reconstruction succeeds.
+\end{theorem}
+
+\begin{proof}
+One classification marker per taxon and at most one
+comparison marker per unordered pair suffice, since the
+anchor sets are fixed. A query requiring an extra taxon
+can use a fixed deterministic choice. For any one marker,
+its number of covered repetitions is at least $k\rho/2$
+except on an event of probability at most $e^{-k\rho/8}$.
+Given the indicators of coverage, apply Hoeffding's
+inequality to the independent correctness indicators on
+the covered repetitions. With $b\ge k\rho/2$ covered
+observations the chance of at most half correct is at
+most $e^{-2b\eta^2}$. A union bound over the whole
+eligible marker family applies to adaptive sorting even
+when different comparisons reuse the same data. On the
+simultaneous correctness event the seed scan, if used,
+selects the same seed as an exact scan, so that no markers
+for other possible seeds enter this union.
+\end{proof}
+
+With known side assignments and a partial set of accurately
+oriented comparisons, the orders consistent with those
+observations are exactly the topological sorts of the
+directed comparison graph on each side. A cycle certifies
+incompatibility. For an acyclic graph the order is unique
+if and only if the reachability relation is total. Equivalently,
+each adjacent pair in one topological order must have a
+direct comparison arc. Indeed any path between adjacent
+positions cannot have an intermediate vertex, and if
+the arc is absent this adjacent swap preserves every
+comparison. Thus this comparison-only problem has an exact
+ambiguity certificate when some marker requests fail.
+
+\section{A nonadaptive lower bound}
+\begin{proposition}
+Fix a generator, its anchors, and one side with $m$
+additional leaves known to belong there in an unknown order.
+Any deterministic nonadaptive design using trinet and
+quarnet restrictions that reconstructs every such order
+must include a common marker for every pair of those
+$m$ leaves. It therefore needs at least $\binom m2/6$
+requests. Every exact deterministic adaptive design needs
+$\Omega(m\log m)$ requests in this family.
+\end{proposition}
+
+\begin{proof}
+For a pair absent from all jointly selected marker sets,
+construct two orders in which that pair is adjacent
+and its two labels are interchanged. Deleting one member
+of the pair produces identical rooted networks after
+suppressing its unary attachment vertex. The same is true
+after deleting both. Every requested restriction therefore
+agrees on the two orders. The anchored true generator
+preserves the directed order along a side, so the two full
+labeled networks differ. A four-taxon marker contains at
+most six pairs. The bound follows without any noise or
+statistical assumption. For the adaptive bound, each reply
+has at most a constant number of possibilities for its at most
+four labeled leaves and fixed generator. A decision tree for
+the $m!$ nonisomorphic orders therefore has depth
+$\Omega(\log(m!))$. This matches the order of the seeded
+comparison algorithm when one arc contains most of the taxa.
+\end{proof}
+
+\section{Checks and credit}
+The checker constructs each rooted generator as an explicit
+DAG, computes lowest stable ancestors from dominators,
+simplifies side restrictions and tests every permitted
+generator match. The tests cover 160 generated networks
+and 40 exact seed searches, and independently check acyclic comparison reconstruction
+against exhaustive order enumeration. They also test the
+adjacent-swap obstruction and the majority oracle.
+No runtime or marker-estimation claim on biological data
+is made. Lean and Comparator compilation are deferred.
+
+Mao and Gr\"unewald posed the problem. Van Iersel, Kole,
+Moulton and Nipius supplied the generator formulation
+and earlier complete-trinet algorithm. The-Anh Vu-Le
+directed the work. OpenAI Codex assisted with the adaptive
+design, proof, checks, and draft formalization.
+
+\begin{thebibliography}{9}
+\bibitem{tri} Q. Mao and S. Gr\"unewald. TriMouNet: An algorithm for
+inferring level-1 phylogenetic networks from multi-locus gene tree
+distributions. bioRxiv, 2026.
+\href{https://doi.org/10.64898/2026.02.14.705539}{doi:10.64898/2026.02.14.705539}.
+\bibitem{van} L. van Iersel, S. Kole, V. Moulton and L. Nipius.
+An algorithm for reconstructing level-2 phylogenetic networks from
+trinets. Information Processing Letters 178, 2022.
+\href{https://doi.org/10.1016/j.ipl.2022.106300}{doi:10.1016/j.ipl.2022.106300}.
+\bibitem{encoding} L. van Iersel and V. Moulton.
+Trinets encode tree-child and level-2 phylogenetic networks.
+Journal of Mathematical Biology, 2014.
+\href{https://arxiv.org/abs/1210.0362}{arXiv:1210.0362}.
+\bibitem{quarnets} K. T. Huber, L. van Iersel, M. Jones, V. Moulton and L. Veenema-Nipius.
+When are quarnets sufficient to reconstruct semi-directed
+phylogenetic networks? Bulletin of Mathematical Biology, 2025.
+\href{https://doi.org/10.1007/s11538-025-01510-5}{doi:10.1007/s11538-025-01510-5}.
+\bibitem{frohn} M. Frohn, N. Holtgrefe, L. van Iersel, M. Jones and S. Kelk.
+Reconstructing semi-directed level-1 networks using few quarnets.
+Journal of Computer and System Sciences 152:103655, 2025.
+\href{https://arxiv.org/abs/2409.06034}{arXiv:2409.06034}.
+\end{thebibliography}
+\end{document}
