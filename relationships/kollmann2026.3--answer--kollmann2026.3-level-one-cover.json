@@ -1,0 +1,17 @@
+{
+  "id": "kollmann2026.3--answer--kollmann2026.3-level-one-cover",
+  "question_id": "kollmann2026.3",
+  "answer_id": "answer--kollmann2026.3-level-one-cover",
+  "type": "partial_answer",
+  "scope": "Characterizes finite covering for the full rooted binary level-one class and gives a linear-time decision procedure, with an uncovered triple or common-survivor constructions. The unrestricted higher-level and nonbinary characterizations remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

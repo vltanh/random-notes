@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: Finite orchard covering for rooted binary level-one networks
+  description: A rooted-cycle obstruction criterion and constructive common survivors.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - '05C20'
+  - 92D15
+sources:
+- title: Finite orchard covering for rooted binary level-one networks
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The proof and exact executable verification are bundled with this package.
+- title: How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree?
+  authors:
+  - Bálint Kollmann
+  - Yukihiro Murakami
+  - Takatora Suzuki
+  type: preprint
+  location: arXiv 2608.19916v2, section 7 and Appendix A
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Five draft statement targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 5
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, structural proofs, exact checking and Lean drafting.
+fidelity:
+  divergences: The Lean model uses finite directed arc sets with an unsuppressed binary root, bridge-free components for the level, and switching hierarchies for display. Complexity claims are in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: tree_common_survivor
+  lean: LevelOneCoverChallenge.tree_common_survivor
+- id: level_one_orchard
+  lean: LevelOneCoverChallenge.level_one_orchard
+- id: long_shortcut_obstructs_triple
+  lean: LevelOneCoverChallenge.long_shortcut_obstructs_triple
+- id: short_galls_common_survivor
+  lean: LevelOneCoverChallenge.short_galls_common_survivor
+- id: level_one_finite_cover
+  lean: LevelOneCoverChallenge.level_one_finite_cover

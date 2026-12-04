@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\cover}{c_{\mathrm{or}}}
+\title{Finite orchard covering for rooted binary level-one networks}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A rooted binary level-one network has finite orchard covering number exactly when it has no shortcut cycle of rooted length at least five. In this criterion a shortcut cycle has an arc directly from its source to its hybrid vertex. Every failing network has an uncovered displayed rooted triple. On the finite side we construct, for every displayed subtree, a minimal cherry-picking sequence that reduces both the network and that subtree to the same leaf. The characterization yields linear-time recognition on rooted binary level-one inputs.
+\end{abstract}
+
+\section{Definitions and the cycle criterion}
+Kollmann, Murakami and Suzuki's \S7 and Appendix A ask which orchard networks have finite covering number \cite{kms}. A minimal cherry-picking sequence (CPS) must change the current full network at every pick, while the same ordered pair can have no effect on a target subtree. The target may have any nonempty subset of leaf labels. An ordinary cherry pick \((x,y)\) deletes \(x\) if \(x,y\) share a parent. A reticulated cherry pick deletes \(p_y\to p_x\) if \(p_x\) is a reticulation and \(p_y\) is its tree parent. The operations suppress unary vertices. For an orchard network \(N\), \(\cover(N)\) is the least number of its minimal CPSs covering all these displayed subtrees. Source trees are identified up to leaf-fixing isomorphism, so the set of target trees is finite. The covering number is finite exactly when every target admits some common minimal reduction. The prior four-leaf witness in the companion draft for \texttt{kollmann2026.4} is the smallest instance of the obstruction below \cite{common}.
+
+We use simple rooted binary networks with an outdegree-two root (or a single leaf). Each tree vertex has indegree one and outdegree two, and each reticulation has indegree two and outdegree one. On a rooted binary level-one network, every nontrivial biconnected component is an undirected cycle and contains one reticulation. Its arcs form two directed arms from a source \(s\) to a hybrid \(h\). Along the open arms the interior vertices have side attachments, and \(h\) has one child attachment. All these attached subnetworks have disjoint leaf sets and attach by cut arcs. This is the usual gall decomposition \cite{galls}. A shortcut means one arm has no interior vertex, so the arc \(s\to h\) exists. The other arm's \(q\) interior vertices give a rooted cycle of length \(q+2\). Here the root is not suppressed when counting cycle vertices.
+
+\begin{theorem}\label{thm:main}
+Let \(N\) be a rooted binary level-one network. The following are equivalent.
+\begin{enumerate}
+\item No cycle has a direct source--hybrid arc whose other arm has at least three interior vertices.
+\item \(\cover(N)<\infty\).
+\item Every displayed rooted triple is reduced by some minimal CPS of \(N\).
+\end{enumerate}
+Moreover, under condition 1 each displayed subtree admits a minimal CPS of \(N\) which reduces \(N\) and the subtree to the same leaf.
+\end{theorem}
+
+A rooted binary level-one network is orchard. Indeed, working up from its lowest attachments, each gall can be reduced to a tree once a reticulation pick at a nonempty arm can be made, and ordinary cherries then reduce the tree. The proof below constructs a compatible sequence even when a target is supplied.
+
+\section{A bad cycle obstructs a rooted triple}
+Use a shortcut cycle with \(q\ge3\). Number the interior vertices of its long arm \(v_1,\ldots,v_q\) from the source to the hybrid, with side attachments \(A_1,\ldots,A_q\). Let \(H\) be the hybrid child attachment. Choose distinct labels \(a\in A_1\), \(b\in A_2\), and \(x\in H\). The display choosing the long incoming arc contains the rooted triple \(bx\mid a\).
+
+Two facts control any sequence. First, if a leaf label of an unresolved target disappears from the full network before the target is a singleton, the continuation cannot reduce that target. Later effective steps are pairs of current full-network leaf labels. The missing label will remain in the target, and the final reduction from two leaves would need to use it. Second, if a pair is reducible in a network, some displayed tree has that pair as an ordinary cherry. For an ordinary cherry this holds in every display retaining the two labels. For a reticulated cherry choose the incoming arc joining the parent of the ordinary leaf to the reticulation. After deleting its other incoming arc and suppressing it, the two leaves become siblings.
+
+Consider a minimal sequence that could reduce the target \(bx\mid a\). Before the first pick at the bad cycle, each of its side attachments still has a leaf and every interior arm vertex still has two children. An operation inside an attachment cannot delete its last leaf. No pair between two attachments is an ordinary cherry at this stage. The only reticulation pick at the cycle must delete the last arc on its long arm, using leaves from \(H\) and \(A_q\). The direct arc cannot be picked since its source has the first long-arm vertex as its other child, and that vertex is not a leaf. Equivalently, the internal arm vertices and attachments persist until a first local pick, and these degree conditions enumerate its legal pairs.
+
+The target has just one leaf per occupied attachment. All earlier picks leave it unchanged, and the first cycle pick uses the label of an unoccupied target attachment \(A_q\), so also leaves it unchanged. The three target labels must have survived in the full network if the sequence is to work. After this pick, every display restricted to those labels has topology \(ab\mid x\), because the direct incoming arc was retained. Subsequent reductions can only delete choices and suppress paths, so while those labels remain, every display still has that topology on them. The target's first effective pair would need to be \((b,x)\) or \((x,b)\). Neither can be reducible in the full network, by the displayed-cherry fact. This proves \(3\Rightarrow1\) in Theorem~\ref{thm:main}; \(2\Rightarrow3\) is immediate.
+
+\section{Constructing common surviving reductions}
+We first record a tree fact. If a binary tree displays a nonempty target subtree, it has a CPS reducing both to the same leaf. Choose a target leaf to preserve. At each full-tree cherry, if only one label is in the current target, keep that one. If both are present they also form a target cherry, because restriction preserves a represented cherry. Choose the direction to preserve the specified leaf whenever it is involved. This maintains target containment and finishes with the same survivor. It is the constructive survival property considered for trees in \cite[\S3]{kms}.
+
+Assume now that all cycles satisfy condition 1. We induct over the rooted decomposition into leaves, binary forks and cycle blocks. Fix a displayed target and choose a switching of the full network whose restriction gives it. A topological embedding of a displayed tree extends to such a switching by choosing its used incoming arcs and making remaining choices arbitrarily. For each pendant attachment having target leaves, the restriction of the target to that attachment is a displayed subtree of that attachment. It is pendant in the target whenever represented. By induction, reduce each attachment to one leaf while reducing its target restriction to the same representative. For an attachment absent from the target, reduce it arbitrarily. The picks are effective in the full network and have the stated effect on the target because they lie inside their attachments. The remaining target has at most one representative per attachment, and its placement across the attachments is unchanged.
+
+If the top block is a binary fork, this leaves a tree with one ordinary cherry, so the tree fact finishes. If the top block is a cycle with two nonempty arms, both incoming arcs to its hybrid can now be picked. Cut the one absent in the chosen target display. The target stays displayed by the resulting tree, either unchanged or with a cherry deleted if that pick also has an effect on it. Apply the tree fact to finish.
+
+If the top block has a shortcut, only the last arc of the long arm can be picked. Denote the hybrid representative by \(x\) and the representative on the deepest long-arm side attachment by \(y\). Cut the long incoming arc with \((x,y)\). We only need to consider the case in which the target's chosen display kept that arc. If the long arm has at most one interior vertex, the two displays on the representatives have the same topology. With two interior vertices, the two displays can differ only on all three labels together. A target with at most two labels is displayed after the cut, even if \((x,y)\) removes one from it. A three-label target on the long display has cherry \(x,y\), so the pick removes \(x\), leaving a displayed two-label tree. In every case the tree fact finishes with a common survivor.
+
+All picks are effective in the full network. In our binary model the resulting sequence has length \(|X|-1+r\), where \(r\) is the number of reticulations, since each pick deletes a leaf or removes one reticulation. It also satisfies the usual CPS syntactic condition: each second label is either the final survivor or is deleted as a first label at a later ordinary cherry step. Thus the sequence is a valid minimal CPS in either formulation of minimality used in the cited work. We have proved \(1\Rightarrow2\) and the extra survivor statement.
+
+\section{Algorithmic consequences}
+Compute the undirected bridges and the cycle blocks in linear time. The binary level-one blocks have disjoint cycle vertices, so locating the source, identifying a direct source-to-hybrid arc, and counting the other arm's interior vertices are linear in the graph size. A failing block gives a negative certificate using one leaf in \(H\) and one in each of \(A_1,A_2\). A passing block structure gives the constructive induction above. The supplied Python routine decomposes the network and outputs a common surviving reduction for a displayed target. It works from a target tree, without a supplied switching: after shrinking the attachments, each local cycle has only two displays, and the implementation checks feasible local reticulation picks. Its clarity-oriented representation uses repeated graph traversals. The linear bound refers to the structural decision and negative witness, not to that implementation's complete sequence construction.
+
+For arbitrary binary orchard networks, one can decide finiteness by a universal--existential test in the polynomial hierarchy. Universally specify one incoming arc at every reticulation and a nonempty label subset. This defines a displayed subtree after suppression. Existentially supply a sequence of \(|X|-1+r\) pairs and verify in polynomial time that all picks are effective in the network and that both reductions reach a singleton. This gives a \(\Pi_2^{\mathrm P}\) upper bound for the binary finiteness decision problem, without asserting a lower bound. The structural equivalence in Theorem~\ref{thm:main} is restricted to level one. Higher-level normal networks can fail without the shortcut pattern, as shown in the companion draft \cite{common}. The value of the minimum cover size, even when it is finite, is a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{kms} B. Kollmann, Y. Murakami and T. Suzuki. How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree? \href{https://arxiv.org/abs/2608.19916v2}{arXiv:2608.19916v2}, \S7 and Appendix A.
+\bibitem{galls} K. Landry, O. Tremblay-Savard and M. Lafond. Finding agreement cherry-reduced subnetworks in level-1 networks. \href{https://arxiv.org/abs/2305.00033}{arXiv:2305.00033}, \S\S2.1 and 4.2.
+\bibitem{common} Formal Phylogenetics draft. Minimal common cherry-picking sequences for tree-child networks. \href{https://github.com/vltanh/phylogenetics-open-questions/pull/1848}{PR 1848}, covering-number interpretation and sharp witnesses.
+\end{thebibliography}
+\end{document}

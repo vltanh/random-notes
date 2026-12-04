@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LevelOneCover.Challenge",
+  "solution_module": "LevelOneCover.Solution",
+  "theorem_names": [
+    "LevelOneCoverChallenge.tree_common_survivor",
+    "LevelOneCoverChallenge.level_one_orchard",
+    "LevelOneCoverChallenge.long_shortcut_obstructs_triple",
+    "LevelOneCoverChallenge.short_galls_common_survivor",
+    "LevelOneCoverChallenge.level_one_finite_cover"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

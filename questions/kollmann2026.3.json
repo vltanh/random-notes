@@ -9,6 +9,7 @@
   "statement": "Characterize the orchard networks whose (orchard) covering number is finite.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub characterizes finite covering for rooted binary level-one networks by excluding shortcut cycles with at least three interior vertices on the other arm. Higher-level and nonbinary networks remain open.",
   "credits": [
     {
       "contributor": "vltanh",
