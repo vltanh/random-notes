@@ -9,6 +9,7 @@
   "statement": "Whether the model-corrected copy-number distances used (the SCONCE2 estimates and the in-house model) are additive on the true copy-number tree.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a finite in-house breakpoint counterexample and certifies population nonadditivity at the simulator defaults. It proves identifiability and additivity for a common correctly specified SCONCE2 population model with calibrated rates. Additivity of SCONCE2's finite-data and misspecified estimates remains unresolved.",
   "credits": [
     {
       "contributor": "vltanh",

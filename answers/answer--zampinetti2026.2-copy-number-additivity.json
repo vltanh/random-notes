@@ -1,0 +1,27 @@
+{
+  "id": "answer--zampinetti2026.2-copy-number-additivity",
+  "title": "Additivity of breakpoint and likelihood distances for copy-number trees",
+  "statement": "The in-house corrected endpoint leg sums can violate four-point on realized data and at population breakpoint proportions, including the benchmark defaults. In the published SCONCE2 model with calibrated common rates, the population transition matrix or calibrated two-window emissions identify all three pair times. The induced path distances are additive on a common correctly specified time tree.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/zampinetti2026.2-copy-number-additivity",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Vittorio Zampinetti, Harald Melin, Alva Hallin and Jens Lagergren posed the question. Sandra Hui and Rasmus Nielsen developed SCONCE2. OpenAI Codex developed the counterexamples, identification proof, certificates and Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.07.30.739152",
+    "https://doi.org/10.1186/s12859-022-04890-w",
+    "https://github.com/Lagergren-Lab/srnj/tree/84dd7453ab2d66ae5c98ba361f34f279ccba97b5",
+    "https://arxiv.org/abs/1306.4657"
+  ]
+}

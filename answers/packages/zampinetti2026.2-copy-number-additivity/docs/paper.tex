@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\title{Additivity of breakpoint and likelihood distances for copy-number trees}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The breakpoint correction used in the in-house SRNJ benchmark can violate
+the four-point condition on realized data and on the corrected population
+breakpoint proportions. A positive-probability four-leaf history establishes
+the finite failure. Integer-grid uniformization certifies a five-leaf
+population failure at the benchmark's default parameters, and a
+second-order calculation gives a small-rate family. For the published
+SCONCE2 pair model with known common rates, we identify all three
+evolutionary times from the population transition matrix. Known positive
+negative-binomial emissions also identify those times from a two-window
+read-count law. Under a common correctly specified time tree the resulting
+pair distances are additive.
+\end{abstract}
+
+\section{Models and quantities}
+
+Zampinetti et al.\ pose the additivity question in Appendix A.1, p.~30
+\cite{srnj}. For copy-number profiles $X,Y$ in $\{0,\ldots,K\}^m$ their
+equations (A1)--(A2) use
+\[
+ \widehat p(X,Y)=\frac1m\sum_{i=0}^{m-2}
+  \mathbf1_{X_{i+1}-X_i\ne Y_{i+1}-Y_i},\qquad
+ G(p)=-\frac1{K+1}\log\left(1-\frac{K+1}Kp\right).
+\]
+The pinned implementation \cite{code} also counts a first-bin mismatch,
+clips $p$ just below $K/(K+1)$, adds $10^{-10}$ inside the logarithm and
+truncates the resulting distance below by zero. We call this map $G_\epsilon$,
+with the clipping understood. Both maps are strictly increasing in the
+range used below.
+
+The in-house benchmark measures each leaf-to-LCA leg by applying the
+correction to the two profiles at its endpoints. Its symmetric pair
+distance $D_{ij}$ is the sum of the two leg values. The root-to-LCA
+entry is separate. Applying (A2) to the endpoints of every individual
+known tree edge and reusing these values as path weights would give an
+additive matrix by construction. The endpoint leg calculation can cross
+several edges, and it is this calculation that is tested here.
+
+In the source simulator, independently on each edge, the event count is
+Poisson of mean $\lambda$. An event starts at a uniform bin, has length
+$L=\max(1,\operatorname{Pois}(\mu))$ truncated at the right end of the
+profile, changes all covered counts by a fair $\pm1$, and clips them to
+$[0,K]$. The root has copy number two. The defaults are
+$(\lambda,\mu,m,K)=(5,200,1000,8)$. We use a \emph{population leg} to mean
+$G(\E\widehat p)$, or the corresponding native variant. This averages
+raw breakpoint proportions before the nonlinear correction.
+
+\section{Realized breakpoint distances}
+\begin{theorem}
+The benchmark's realized symmetric dissimilarity has positive probability
+of violating the four-point condition at the default parameters.
+The direct correction $G(\widehat p(X,Y))$ can violate the triangle inequality.
+Both conclusions hold with the native first-bin and logarithm conventions.
+\end{theorem}
+\begin{proof}
+Use the rooted quartet $((a,b),(c,d))$. The left ancestor $u$ gains one
+bin at position $10$. Leaves $a,b$ each lose bin $10$ and then gain
+one private bin at positions $20,30$, respectively. The right ancestor
+has no events. Leaves $c,d$ each gain one private bin at positions $40,50$,
+respectively. All profiles have counts two or three. Each specified
+event history (including its order on each edge) has positive
+probability; segment length one has positive Poisson probability.
+Every cross leg has two mismatched gradients (relative to the diploid
+root). Each $u$-to-leaf leg has four, and each right within leg has two.
+All first bins agree. Writing $G_*$ for either correction,
+\[
+ D_{ab}+D_{cd}=2G_*(4/m)+2G_*(2/m)
+  >4G_*(2/m)=D_{ac}+D_{bd}=D_{ad}+D_{bc}.
+\]
+A tree metric has its two largest four-point sums equal \cite{buneman};
+the unique largest sum here rules out every unweighted or
+nonnegatively weighted tree realization.
+
+For a direct comparison take the profiles with zero, one, and two
+private gains at separated interior bins. The three mismatch counts
+are two, two, and four. For the printed correction, strict convexity
+and $G(0)=0$ imply $G(4/m)>2G(2/m)$. For the native correction let
+$x=(K+1)2/(Km)$ and $\epsilon=10^{-10}$.
+Here $(1-x+\epsilon)^2-(1-2x+\epsilon)
+=x^2+\epsilon(1-2x)+\epsilon^2>0$, and all positive-distance
+evaluations are interior to the native clips. The same histories can
+be realized on distinct leaves with positive probability.
+\end{proof}
+
+\section{Population breakpoint distances}
+\begin{theorem}
+On the rooted five-leaf tree $(a,(b,(c,(d,e))))$ with default segment
+parameters, the population quartet on $a,b,c,d$ violates the four-point
+condition. With either the printed or native convention,
+\[
+   D_{ab}+D_{cd}<D_{ad}+D_{bc}<D_{ac}+D_{bd},\qquad
+   10^{-4}<D_{ac}+D_{bd}-D_{ad}-D_{bc}<2\cdot10^{-4}.
+\]
+For the printed correction the strict ordering also holds for all
+sufficiently small $\lambda>0$ at fixed $\mu=200$, $m=1000$, $K=8$.
+\end{theorem}
+
+\paragraph{Small-rate calculation.}
+Let $r_j$ be the probability that a segment covers exactly one of the
+adjacent bins at boundary $j$. Use a zero-probability boundary in the
+$m$-slot average for the printed count. For any fixed ancestor--descendant
+leg of $k$ edges at fixed ancestor depth, first omit clipping.
+Thinning leaves a $\operatorname{Pois}(k\lambda r_j)$ number of
+increments to the gradient difference, with independent fair signs.
+One increment always changes the gradient, and two change it with
+probability $1/2$. For $q=k\lambda r_j$ the mismatch probability is
+$q-3q^2/4+O(q^3)$. Along the union of ancestral paths involved, the
+clipped and unclipped processes agree if the total event count is at
+most two, since the root is diploid and $K\ge4$. The complementary
+event has probability $O(\lambda^3)$ at fixed topology. Writing
+$m_i=m^{-1}\sum_j r_j^i$, the corrected population leg is consequently
+\[
+ F_d(k)=\frac{m_1}K k\lambda+c_2 k^2\lambda^2+O(\lambda^3),\qquad
+ c_2=\frac{K+1}{2K^2}m_1^2-\frac{3}{4K}m_2
+ \le \frac{2-K}{4K^2}m_1^2<0 .
+\]
+The first inequality uses $m_2\ge m_1^2$ and $m_1>0$. Here $d$ is the
+depth of the leg's ancestor, and the displayed first two coefficients
+are independent of $d$. In the named quartet the cross-sum
+difference is $F_0(3)+F_1(3)-F_0(4)-F_1(2)$.
+It equals $-2c_2\lambda^2+O(\lambda^3)>0$. The first-order
+cross sums equal $8(m_1/K)\lambda$ and the within sum equals
+$6(m_1/K)\lambda$.
+
+\paragraph{Certificate at the defaults.}
+For the adjacent bins $(j,j+1)$, let $q_L,q_R,q_B$ be the probabilities
+that one random segment includes just the left bin, just the right
+bin, or both. Uniform starts give
+\[
+ q_L=\Pp(L\le j+1)/m,\quad q_R=1/m,\quad
+ q_B=\frac1m\sum_{i=2}^{j+2}\Pp(L\ge i).
+\]
+The native first bin uses a virtual fixed zero at its left, with
+$(q_L,q_R,q_B)=(0,1/m,0)$. The state is the two current copy numbers.
+Write $g(s)$ for the second minus the first. The initial state
+$s_0=(2,2)$ is replaced by $(0,2)$ for the virtual bin.
+Each of the six clipped signed moves has rate $\lambda q/2$.
+The total rate, including self moves, is at most
+$\lambda(\mu+3)/m<2$ because $\E L\le\mu+1$.
+Uniformization gives $U_k=\sum_{n\ge0}\Pp(\operatorname{Pois}(2k)=n)M^n$,
+where $M$ uses the six signed probabilities $\lambda q/4$ and
+complementary self mass. The expected match at that boundary is
+\[
+ \sum_s U_d(s_0,s)\,\sum_{t:g(t)=g(s)} U_k(s,t).
+\]
+Subtract from one for the mismatch and average over the relevant
+boundaries, with divisor $m$.
+
+Here are details of the integer verification in \texttt{checks/population.py}.
+The Poisson masses are bounded using a positive Taylor sum for the
+exponential and its geometric tail, inverted for the lower bound on
+$e^{-x}$. With $H=2^{96}$ the computed reciprocal has relative error
+less than $1/H$; each Poisson mass rounded to denominator $H$ has
+absolute error below $2/H$. For a move probability the propagation of
+this error in $q_L,q_R,q_B$ adds less than $1/B$, where $B=2^{31}$,
+and rounding to denominator $B$ adds less than another $1/B$.
+The self weight is the exact complement of the rounded moves. Hence
+the one-step row total variation is at most $12/B$.
+Forward distributions are propagated from $s_0$ on denominator $B$
+with downward rounding. The extra one-step $\ell_1$ error relative
+to propagation under the rounded kernel is at most $81/B$.
+Backward propagation of the $17$ gradient-indicator rewards has
+one-step extra sup error at most $1/B$; compare the relevant reward
+$g(s)$ at each state. The kernel error contributes at most $12/B$
+per step to an expectation of a reward in $[0,1]$, also when the
+forward distribution is used and the backward reward is fixed.
+Poisson mixtures use $0\le n\le48$, with tail below $1/B$ and
+coefficient error below $2/B$ each. Their mean step counts are at
+most $4$ and $8$ for the forward and backward computations, respectively.
+After final coordinate rounding in each mixture the combined error
+on each mismatch is at most
+\[
+ \frac{(12+81)\cdot4+99+81+(12+1)\cdot8+99+1}{B}<\frac{1024}{B}.
+\]
+All integer array products and sums within one boundary are bounded
+by $B^2$, since the retained probability and each reward are at
+most one. The last sum over boundaries uses unbounded integers.
+
+For the corrected leg use the first twelve terms of
+$-\log(1-x)=\sum_{j\ge1}x^j/j$ and a remainder bound
+$x^{13}/(13(1-x))$ with $x=(K+1)p/K$ or
+$x=(K+1)p/K-10^{-10}$, as appropriate. All relevant $p$ intervals
+are below the clip and have positive corrected length.
+For either convention the within sum is between $0.00645$ and
+$0.00646$, the smaller cross sum between $0.00794$ and $0.00796$,
+and the larger cross sum between $0.00807$ and $0.00809$. The sharper
+assertions in the theorem are checked using rational endpoints.
+This calculation conditions on the displayed tree and averages its
+segment process. The same calculation applies inside a larger tree
+when the relevant ancestral path lengths and start at the root are
+as displayed.
+
+\section{Population SCONCE2 likelihood distances}
+
+\begin{theorem}
+Fix $K\ge2$ and known common SCONCE2 rates $\alpha,\beta,\gamma\ge0$,
+where $\alpha+\beta>0$. In the model of Hui and Nielsen
+\cite[pp.~13--16, Eqs.~(2)--(10)]{sconce}, the population chain
+transition matrix $M$ identifies $t_1\ge0$, $t_2,t_3>0$. It also
+identifies them from the two-window observation law when the hidden
+distribution at the first of those windows has full support, and the
+emissions are known, valid negative binomials with positive distinct
+state means within each window and cell. Given a common rooted tree
+whose pairs follow this model with its actual path times, the
+identified $t_2+t_3$ are additive on that tree.
+\end{theorem}
+
+\begin{proof}
+On $S=\{0,\ldots,K\}^2$, the adjacent-bin generator $Q$ in Eq.~(2)
+is symmetric, commutes with swapping the bins, and is irreducible:
+its one-coordinate nearest-neighbor rates are $\alpha+\beta>0$.
+The start $z_0=(2,2)$ is fixed by swapping bins. Let $J$ be the
+joint law in Eq.~(5) indexed by the two cells at the first and
+second bins. Swap invariance makes $J$ symmetric and positive
+terminal times make every entry positive. Equation~(6) divides
+each row by its mass. Symmetry shows that the row mass $\pi$ is
+stationary for $M$, and positivity gives uniqueness. Thus
+$J=\operatorname{diag}(\pi)M$ is recovered. Re-index $J$ as the
+joint law of the two adjacent-bin terminal states $Z_A,Z_B$.
+
+Some real eigenfunction $f$ of $Q$ has eigenvalue $-\kappa<0$
+and $f(z_0)\ne0$. Otherwise the delta at $z_0$ would be
+orthogonal to all nonconstant eigenspaces and would be constant.
+The two marginal means identify $T_A=t_1+t_2$ and $T_B=t_1+t_3$
+via
+\[
+ \E f(Z_i)=e^{-\kappa T_i}f(z_0).
+\]
+Conditional independence of the two terminal evolutions gives
+\[
+ e^{\kappa(T_A+T_B)}\E[f(Z_A)f(Z_B)]
+ =e^{2\kappa t_1}\E_{z_0}[f(Z_{t_1})^2].
+\]
+The right side as a function of $t_1$ has derivative
+\[
+ e^{2\kappa t_1}\E_{z_0}\Gamma(f)(Z_{t_1}),\quad
+ \Gamma(f)(s)=\sum_{u\ne s} Q_{s,u}(f(u)-f(s))^2 .
+\]
+Indeed $Q(f^2)=2fQf+\Gamma(f)$. The derivative is positive for every
+$t_1>0$, since irreducibility gives full support at positive times
+and at least one edge joins states with different $f$ values. This
+gives unique $t_1$ also when zero, hence $t_2,t_3$. One can invert
+the strictly increasing function on $[0,\min(T_A,T_B)]$ by
+bisection. When the induced time triples are those of one tree,
+$t_2+t_3$ is precisely the sum of its edge times along the pair
+path.
+
+For the observation statement, the probability generating function
+of a negative binomial with shape $r>0$ and probability
+$0<p<1$ is $(p/(1-(1-p)z))^r$. A finite set of distinct parameters
+gives linearly independent probability sequences. In a putative
+linear relation, among terms with nonzero coefficients choose the
+nearest positive singularity $1/(1-p)$ and the largest $r$ at
+that singularity. Multiply the relation by
+$(1-(1-p)z)^r$ and approach the singularity from below. Its
+coefficient must vanish. This argument uses the identity of
+analytic functions on the interval before the first singularity.
+Distinct means guarantee distinct parameters in each window and
+cell. The conditional product distributions in Eqs.~(8)--(10)
+are therefore linearly independent in their four coordinates
+(the tensor products of linearly independent families are
+linearly independent). The two-window read-count law uniquely
+determines the joint hidden law at those windows. Normalize
+its rows to recover $M$. Full support holds after any step of
+the positive chain, so this argument permits a nonstationary
+initial distribution and known emissions that vary between windows.
+\end{proof}
+
+\paragraph{Scope.}
+The SCONCE2 paper describes $t_2+t_3$ as the pair path time
+\cite[p.~11, Fig.~8]{sconce}, and reports numerical accuracy
+under simulation. Its Eq.~(6) is a genomic Markov approximation
+to segment processes. The theorem above concerns recovery of
+the population parameters of the common correctly specified pair
+model with known rates and calibrated emissions. An unknown common
+multiplicative rate scale gives the usual common time rescaling.
+The theorem leaves recovery with estimated or pair-dependent rates,
+misspecified segment histories, finite-data optimization, and
+additivity of the CNAsim benchmark estimates open. The breakpoint
+population result concerns correction of expected proportions.
+The finite counterexample directly concerns the realized benchmark.
+
+\section*{Credits}
+
+Vittorio Zampinetti, Harald Melin, Alva Hallin and Jens Lagergren posed the question. Sandra Hui and
+Rasmus Nielsen developed SCONCE2. The-Anh Vu-Le directed this research.
+OpenAI Codex (GPT-6.2) assisted with the source audit, derivations,
+certified computations and Lean draft.
+
+\begin{thebibliography}{8}
+\bibitem{srnj} V. Zampinetti et al.
+Scalable and robust phylogenetic tree reconstruction from copy-number
+data with Sparse Rooted Neighbor Joining. bioRxiv (2026), Sec.~3 and App.~A.1.
+\href{https://doi.org/10.64898/2026.07.30.739152}{doi:10.64898/2026.07.30.739152}.
+\bibitem{code} SRNJ source,
+\texttt{src/sparsernj/utils/tree\_simulation.py},
+\texttt{utils/math\_utils.py}, and \texttt{distance\_provider.py}.
+Commit \texttt{84dd7453ab2d66ae5c98ba361f34f279ccba97b5}.
+\bibitem{sconce} S. Hui and R. Nielsen.
+SCONCE2: jointly inferring single cell copy number profiles and tumor
+evolutionary distances. BMC Bioinformatics 23, 348 (2022).
+\href{https://doi.org/10.1186/s12859-022-04890-w}{doi:10.1186/s12859-022-04890-w}.
+\bibitem{buneman} P. Buneman.
+The recovery of trees from measures of dissimilarity.
+In \textit{Mathematics in the Archaeological and Historical Sciences},
+pp.~387--395, Edinburgh University Press (1971).
+\end{thebibliography}
+\end{document}

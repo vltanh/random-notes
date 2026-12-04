@@ -1,0 +1,21 @@
+{
+  "challenge_module": "CnAdditivity.Challenge",
+  "solution_module": "CnAdditivity.Solution",
+  "theorem_names": [
+    "CnAdditivityChallenge.finite_quartet",
+    "CnAdditivityChallenge.direct_triangle_obstruction",
+    "CnAdditivityChallenge.population_quartet_default",
+    "CnAdditivityChallenge.population_quartet_small_rate",
+    "CnAdditivityChallenge.eigen_moment_increasing",
+    "CnAdditivityChallenge.sconce_times_identifiable",
+    "CnAdditivityChallenge.known_emission_transition_identifiable",
+    "CnAdditivityChallenge.negative_binomial_independent"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

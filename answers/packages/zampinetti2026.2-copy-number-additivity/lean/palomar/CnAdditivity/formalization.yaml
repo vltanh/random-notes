@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Additivity of breakpoint and likelihood distances for copy-number trees
+  description: In-house breakpoint counterexamples and identifiable SCONCE2 population times.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - q-bio.PE
+  - math.ST
+  msc2020:
+  - 60J28
+  - 92D15
+sources:
+- title: Additivity of breakpoint and likelihood distances for copy-number trees
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript and exact checks are bundled.
+- title: Scalable and robust phylogenetic tree reconstruction from copy-number data with Sparse Rooted Neighbor Joining
+  authors:
+  - Vittorio Zampinetti
+  - Harald Melin
+  - Alva Hallin
+  - Jens Lagergren
+  type: preprint
+  location: Appendix A.1, p. 30
+  relationship: background
+  author_endorsement: not-contacted
+- title: "SCONCE2: jointly inferring single cell copy number profiles and tumor evolutionary distances"
+  authors:
+  - Sandra Hui
+  - Rasmus Nielsen
+  type: article
+  location: pp. 13–16, equations (2)–(10)
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Eight statement targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 8
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source and code audit, proofs, exact arithmetic and Lean drafting.
+fidelity:
+  divergences: The default population inequalities use the exact infinite series and the standalone program certifies the finite truncation. The CTMC targets use the finite generator forward equation. Path additivity on a common tree and emission tensorization are assembled in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: finite_quartet
+  lean: CnAdditivityChallenge.finite_quartet
+- id: direct_triangle_obstruction
+  lean: CnAdditivityChallenge.direct_triangle_obstruction
+- id: population_quartet_default
+  lean: CnAdditivityChallenge.population_quartet_default
+- id: population_quartet_small_rate
+  lean: CnAdditivityChallenge.population_quartet_small_rate
+- id: eigen_moment_increasing
+  lean: CnAdditivityChallenge.eigen_moment_increasing
+- id: sconce_times_identifiable
+  lean: CnAdditivityChallenge.sconce_times_identifiable
+- id: known_emission_transition_identifiable
+  lean: CnAdditivityChallenge.known_emission_transition_identifiable
+- id: negative_binomial_independent
+  lean: CnAdditivityChallenge.negative_binomial_independent

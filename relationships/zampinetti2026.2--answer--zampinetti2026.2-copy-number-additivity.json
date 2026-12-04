@@ -1,0 +1,17 @@
+{
+  "id": "zampinetti2026.2--answer--zampinetti2026.2-copy-number-additivity",
+  "question_id": "zampinetti2026.2",
+  "answer_id": "answer--zampinetti2026.2-copy-number-additivity",
+  "type": "partial_answer",
+  "scope": "The in-house correction has realized and population counterexamples. The SCONCE2 result applies to the correctly specified population model with common known rates and calibrated emissions. Finite-data and misspecified SCONCE2 estimates remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}
