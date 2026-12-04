@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Adding one lineage to a balanced species subtree}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+McNulty conjectures that surviving lineage counts increase stochastically
+as the split between two recursively balanced species subtrees becomes more
+even. We give an exact tagged-lineage recursion for the difference of
+each pair of adjacent tails. The mean and the highest tail increase
+strictly at every step toward balance for every positive common branch
+length. The whole stochastic order holds for arbitrary relevant sample
+sizes when the smaller side has at most three leaves, and more generally
+whenever the larger insertion path is sufficiently long relative to the
+smaller path's exposed population. Exact polynomial certificates cover
+every split and threshold up to 25 leaves for all branch lengths.
+We identify an obstruction to a potential extension based on pointwise
+conditional survival and leave unrestricted stochastic ordering open.
+\end{abstract}
+
+\section{Setting}
+
+Write \(B_n\) for the rooted species tree with \(n\) leaves, recursively split
+into daughter trees of sizes \(\lfloor n/2\rfloor,\lceil n/2\rceil\). Every edge
+has one common length \(t\) in coalescent units. Sample one lineage per leaf
+and use independent Kingman processes on distinct branches, with death rate
+\(\lambda_m=\binom m2\) while there are \(m\) lineages. Let \(X_n\) be the
+count entering the root of \(B_n\). Attach a stem of length \(t\), and let
+\(W_n=Z^t_{X_n}\) be the count exiting that stem. Thus \(W_1=1\) and for
+\(n\ge2\),
+\[
+ W_n\ \stackrel{d}{=}\ Z^t_{W_{\lfloor n/2\rfloor}+W_{\lceil n/2\rceil}},
+\]
+using independent subtrees and stem. McNulty~\cite[Section 2.2, pp.~6--7
+and Appendix B.3, p.~24]{mcnulty} uses these distributions to study the
+number of lineages in two subtrees entering a species edge. His Lemma B.4
+proves that \(W_{\lfloor k/2\rfloor}+W_{\lceil k/2\rceil}\) stochastically
+dominates every other split at the same \(k\). He conjectures stochastic
+monotonicity at every intermediate split. Our adjacent comparison fixes
+\(1\le i<j\), puts \(k=i+j+1\), and asks whether
+\[
+ W_i+W_{j+1}\ \le_{\rm st}\ W_{i+1}+W_j.
+\]
+The equality case \(i=j\) is immediate. Within each sum the two counts are
+independent. The order compares all upper tails.
+
+\section{The insertion path}
+
+Label the tips \(0,\ldots,n-1\). Recursively split each leaf set by the
+lowest remaining binary digit, stopping at one leaf. Adding leaf \(n\)
+extends the tree at one pendant vertex and leaves all other branches
+unchanged. The affected path is determined by the successive low bits
+of \(n\). In the baseline tree, its descendant sizes, from the stem downward,
+are \(n_d=\lfloor n/2^d\rfloor\) for \(0\le d<\ell_n=1+\lfloor\log_2n\rfloor\).
+Indeed the occupied residue class containing the new index has exactly
+\(\lfloor n/2^d\rfloor\) previous indices. For a path vertex with
+\(n_d\ge2\), the sibling has \(n_d-\lfloor n_d/2\rfloor\) leaves.
+At the bottom path vertex there is one old tip and no previous sister subtree.
+The old and new pendant tips supply one lineage each to that vertex.
+Deleting the new tip lengthens the corresponding old terminal edge, on
+which the sole old lineage does not change. Baseline tagged restrictions
+therefore have the original \(B_n\) law.
+
+Let \(L_n\) denote the whole baseline count trajectory down this path,
+read in evolutionary time from tip to stem. Its load is
+\[
+ I_n=\sum_{\text{path edges }e}\int_0^t L_{n,e}(u)\,du.
+\]
+Run the baseline coalescent independently. Until the new lineage merges
+with a baseline lineage, its total pair-merger hazard is the number of
+baseline lineages in its current branch. Generating these events with an
+independent exponential clock in integrated hazard time gives the correct
+joint Kingman generator. After such a merger the tagged lineage adds no
+extra count; restriction to the old lineages continues at the baseline rates.
+This realizes the coupling
+\begin{equation}
+ W_{n+1}=W_n+D_n,\qquad
+ \Pr(D_n=1\mid L_n)=e^{-I_n},\quad D_n\in\{0,1\}.\label{eq:couple}
+\end{equation}
+There are \(\ell_n\) exposed edges. Write
+\[
+ A_n=\sum_{d\ge0}\lfloor n/2^d\rfloor=2n-\operatorname{popcount}(n).
+\]
+Since each baseline count on these edges is between one and its descendant
+size, \(\ell_nt\le I_n\le A_nt\).
+
+\begin{theorem}[Strict ordering of means]\label{thm:mean}
+For any positive finite \(t\), the increments
+\(\mathbb E W_{n+1}-\mathbb E W_n\) strictly decrease with \(n\). Consequently
+every adjacent step toward balance strictly increases the mean of the
+two-forest count.
+\end{theorem}
+\begin{proof}
+Align the paths for \(i<j\) at the stems and couple the baseline trajectories
+working upwards from the lowest shared depth. At any shared depth the sister
+size is nondecreasing with \(n\), with zero denoting a missing sister. The
+corresponding exiting sister counts are stochastically ordered by the
+nested-leaf coupling~\eqref{eq:couple}, with the size-zero count set to zero
+for the coupling. Couple each such pair of sister counts by common uniform
+quantiles, independently across depths. On entering the lowest shared edge,
+the smaller path starts at one. The larger one has at least one lineage
+there, even when it has additional lower edges. Sum the incoming path and
+sister counts at each higher node. Within any aligned edge, two
+death chains with ordered counts can move simultaneously at the smaller
+chain's rate while only the larger moves at the remaining rate. Whenever
+the counts agree their rates agree. The ordered counts remain ordered at
+all times, and each forest has independent correct marginal sister and
+branch processes.
+
+It follows that \(I_i\le I_j\) in the coupling. If the larger path has
+extra edges, this inequality is strict. If path lengths agree, there is a
+strict sister size increase at some depth, since the sister sizes sum to
+\(n-1\). A larger sister can exit with more lineages than the smaller sister's
+full sample size, with positive probability given by no coalescences on its
+finitely many edges. At that depth the larger path count is strictly larger
+upon entering the next edge, and holds the gap for a positive duration
+almost surely. Thus \(I_i<I_j\) with positive probability in either case.
+Take expectations of Equation~\eqref{eq:couple}.
+\end{proof}
+
+\begin{theorem}[Uniform tail cases]\label{thm:tails}
+For \(1\le i<j\), define
+\[
+ B_j(s)=\sum_{d=0}^{\ell_j-1}\max\{1,s-j+\lfloor j/2^d\rfloor\}.
+\]
+The proposed inequality holds at threshold \(r\) when
+\(B_j(\max\{1,r-1-i\})\ge A_i\), and holds at every threshold
+when \(\ell_j\ge A_i\). The uppermost tail, at threshold \(k=i+j+1\),
+strictly increases for all \(i<j\) and positive finite \(t\).
+\end{theorem}
+\begin{proof}
+In separate forests couple independent baseline counts \(W_i,W_j\) with
+their own increments as in Equation~\eqref{eq:couple}. At threshold \(r\)
+the change in tail probability from adding at \(j\) to adding at \(i\) is
+\begin{equation}
+ \mathbb E\left[\mathbf 1_{W_i+W_j=r-1}
+                 \left(e^{-I_i}-e^{-I_j}\right)\right].\label{eq:tail}
+\end{equation}
+If the larger baseline exits with \(s\) lineages, at most
+\(j-\lfloor j/2^d\rfloor\) of those lineages came from sister branches that
+had yet to join the path at depth \(d\). The count on that entire edge
+is therefore at least \(\max\{1,s-j+\lfloor j/2^d\rfloor\}\).
+Hence \(I_j\ge B_j(s)t\). On the event \(W_i+W_j=r-1\) we have
+\(s=W_j\ge\max\{1,r-1-i\}\), since \(W_i\le i\). If the stated bound
+holds, \(I_j\ge A_it\ge I_i\) on the event, and the integrand is nonnegative.
+Finally \(B_j(s)\ge\ell_j\), giving the uniform case.
+
+For the highest tail, obtaining every baseline lineage requires zero
+coalescences. Write \(q=e^{-t}\) and
+\(V_n=\lambda_n+V_{\lfloor n/2\rfloor}+V_{\lceil n/2\rceil}\) for
+\(n\ge2\), with \(V_1=0\). Then \(\Pr(W_n=n)=q^{V_n}\). The exponent
+increment \(V_{n+1}-V_n=A_n\) because the leaf increases the count by one
+on exactly the insertion path, where
+\(\lambda_{m+1}-\lambda_m=m\). For \(i<j\) we have \(A_i<A_j\), so
+\(q^{V_{i+1}+V_j}>q^{V_i+V_{j+1}}\) for \(0<q<1\).
+\end{proof}
+
+The mean proof uses dependent baseline trajectories to compare the
+integrated hazards. Equation~\eqref{eq:tail}, however, needs independent
+baselines within each forest. The mean coupling alone therefore yields no
+ordering at every threshold.
+
+\section{Exact probabilities and polynomial certificates}
+
+Let \(P_t(m,s)\) be the usual Kingman count transition and \(Q_t(m,s)\) the
+subprobability of exiting with \(s\) old lineages and an unmerged tag when
+entering with \(m\) old lineages and a tag. Before loss of the tag the
+diagonal holding rate is \(\lambda_m+m=\lambda_{m+1}\) and old-to-old
+death has rate \(\lambda_m\). Compare with the chain on total lineages
+started at \(m+1\) and stopped at \(s+1\). The holding factors of each
+path are the same. The ratio of jump rates telescopes, giving
+\begin{equation}
+ Q_t(m,s)=\frac{s(s+1)}{m(m+1)}P_t(m+1,s+1),\qquad 1\le s\le m.
+ \label{eq:killed}
+\end{equation}
+Let \(F_n(s)=\Pr(W_n=s)\) and \(H_n(s)=\Pr(W_n=s,D_n=1)\).
+Use convolution in counts and multiplication by transition matrices on the
+right. The initial laws are \(F_1=\delta_1\), \(H_1=q\delta_1\). For
+\(a=\lfloor n/2\rfloor,b=\lceil n/2\rceil\), the exact recursions are
+\begin{equation}
+ F_n=(F_a*F_b)P_t,\qquad H_n=(H_a*F_b)Q_t\qquad(n\ge2).\label{eq:rec}
+\end{equation}
+The tag reaches the endpoint of the path-side child with mass \(H_a\),
+joins the independent sister count, then must survive one more edge.
+For all \(r\), Equation~\eqref{eq:tail} is the coefficient at \(r-1\) of
+\begin{equation}
+ H_i*F_j-F_i*H_j.\label{eq:coeff}
+\end{equation}
+The identity \(F_{n+1}(s)=F_n(s)+H_n(s-1)-H_n(s)\) also follows directly
+from the coupling.
+
+The Kingman transition entries are rational polynomials in \(q\).
+Indeed \(P_t(m,m)=q^{\lambda_m}\), and by conditioning on the first death,
+a term \(c q^d\) from \(P_t(m-1,s)\) contributes
+\[
+ \frac{\lambda_m c}{\lambda_m-d}(q^d-q^{\lambda_m})
+\]
+to \(P_t(m,s)\). Here \(d\le\lambda_{m-1}<\lambda_m\) for \(m\ge2\).
+This produces exact polynomials for all coefficients of Equation~\eqref{eq:coeff}.
+
+To certify a tail difference, remove its factors \(q^u(1-q)^v\).
+For the remaining polynomial \(p(q)=\sum_{a=0}^d c_aq^a\), expand
+\(q^a(q+(1-q))^{d-a}\). The weight at \(q^h(1-q)^{d-h}\) is
+\(\sum_{a=0}^h c_a\binom{d-a}{h-a}\). Nonnegative weights certify
+\(p(q)\ge0\) on \([0,1]\), and the removed factors are nonnegative as
+well. The included finite exact calculation checks every nonconstant upper
+tail of every adjacent comparison for \(k\le25\), with all weights
+nonnegative. It also computes the tail differences independently by
+summing the two count convolutions. Together with Theorem~\ref{thm:tails}
+this establishes all thresholds for \(i\le3\) at any \(k\).
+For \(i=1\) the exposure condition always holds. The cases it leaves for
+\(i=2\) have \(j<4\), and for \(i=3\) have \(j<8\). They are within
+the finite certificate.
+
+\paragraph{An obstruction to conditional comparison.}
+One possible extension of Theorem~\ref{thm:tails} would establish
+\(H_i(s)/F_i(s)\ge H_j(s)/F_j(s)\) pointwise when \(i<j\).
+At \(q=1/2\), the exact values at \(s=4\) are
+\[
+ \frac{H_4(4)}{F_4(4)}=\frac1{128},\qquad
+ \frac{H_5(4)}{F_5(4)}=\frac{191}{24256}
+                     =\frac1{128}+\frac3{48512}.
+\]
+This is a failure of that stronger conditional comparison. The conjecture
+asks for the convolution inequalities~\eqref{eq:coeff}, which average
+over the two counts with their sum fixed. The unrestricted adjacent
+comparison for intermediate tails beyond the stated scope remains open.
+
+\paragraph{Credits.}
+Zachary McNulty formulated the conjecture. The-Anh Vu-Le directed the
+research. OpenAI Codex assisted with the proof development, code,
+verification and draft Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{mcnulty}
+Z. McNulty. An Improved Bipartition Cover Bound for the Multispecies
+Coalescent Model. arXiv:2604.09509v2, July 28, 2026.
+\href{https://arxiv.org/abs/2604.09509v2}{Primary preprint}.
+\end{thebibliography}
+\end{document}

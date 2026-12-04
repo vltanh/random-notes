@@ -9,6 +9,7 @@
   "statement": "Conjecture: for fixed $k$, the number of surviving lineages $Z_{X_i} + Z_{X_{k-i}}$ is (stochastically) increasing in $i$ for $1 \\leqslant i \\leqslant \\lfloor k/2 \\rfloor$, not merely maximized at the even split as Lemma B.4 proves.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves strict mean and top-tail monotonicity for every size and certifies the full stochastic order through 25 leaves and for all splits whose smaller side starts at one, two or three leaves. The unrestricted intermediate tails remain open.",
   "credits": [
     {
       "contributor": "vltanh",

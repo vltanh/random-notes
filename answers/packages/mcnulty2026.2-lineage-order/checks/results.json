@@ -1,0 +1,11 @@
+{
+  "adjacent_split_comparisons": 132,
+  "bernstein_weights": 294556,
+  "conditional_survival_at_count_four": [
+    "1/128",
+    "191/24256"
+  ],
+  "maximum_leaves": 25,
+  "nonconstant_tail_certificates": 2090,
+  "polynomial_injection_identities": 23
+}

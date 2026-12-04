@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Adding one lineage to a balanced species subtree"
+  description: >-
+    A tagged lineage recursion, strict mean and top-tail comparisons,
+    sufficient uniform tail inequalities and exact Bernstein certificates.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J28", "92D15"]
+
+sources:
+  - title: "Adding one lineage to a balanced species subtree"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "An Improved Bipartition Cover Bound for the Multispecies Coalescent Model"
+    authors: ["Zachary McNulty"]
+    id: "arxiv:2604.09509v2"
+    type: preprint
+    location: "Section 2.2 and Appendix B.3 after Lemma B.4"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 11
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "LineageOrderDraft.coupled_mean_strict"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.branch_death_rate"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.killed_ratio_telescopes"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.upper_exposure_increments"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.highest_tail_strict"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.tail_nonnegative_of_exposure"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.tail_gain_is_insertion_convolution"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.bernstein_certificate"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.insertion_mass_recursion"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.finite_all_tail_certificate"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+    - declaration: "LineageOrderDraft.conditional_insertion_obstruction"
+      file: "palomar/LineageOrder/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/LineageOrder/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Primary-source audit, tagged-lineage proofs, exact rational polynomial enumeration and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. Zachary McNulty posed the conjecture."
+
+fidelity:
+  divergences: >-
+    The weighted mean target expresses strict comparison given an
+    ordered positive-mass coupling. The continuous-time construction
+    of that coupling appears in the manuscript. The finite all-tails
+    target uses the exact polynomial kernel at a common q.
+
+review:
+  status: "source audit and exact executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and independent peer review are pending."
+
+alignment:
+  namespace: "LineageOrderDraft"
+  target_count: 11
+  status: "source text matched; elaboration pending"

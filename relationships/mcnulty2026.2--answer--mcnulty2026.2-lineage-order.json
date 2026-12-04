@@ -1,0 +1,13 @@
+{
+  "id": "mcnulty2026.2--answer--mcnulty2026.2-lineage-order",
+  "question_id": "mcnulty2026.2",
+  "answer_id": "answer--mcnulty2026.2-lineage-order",
+  "type": "partial_answer",
+  "scope": "Proves the adjacent means and highest tails for all positive finite common branch lengths. Gives complete stochastic ordering through 25 leaves and in a size-dependent exposure regime, and an exact obstruction to pointwise conditional comparison. Intermediate tails outside the certified regimes remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

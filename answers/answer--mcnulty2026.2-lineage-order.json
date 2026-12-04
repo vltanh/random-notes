@@ -1,0 +1,25 @@
+{
+  "id": "answer--mcnulty2026.2-lineage-order",
+  "title": "Adding one lineage to a balanced species subtree",
+  "statement": "A tagged-lineage coupling shows strict monotonicity of the mean and the highest upper tail at every step toward an even split of recursively balanced species subtrees with a common positive Kingman branch length. The coupling gives an exact convolution formula for every adjacent tail. The full order follows in an exposure-bounded regime, for all splits starting with a smaller side of at most three tips, and for every split and threshold through 25 leaves.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/mcnulty2026.2-lineage-order",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Zachary McNulty posed the conjecture. The draft documents research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2604.09509v2",
+    "https://msp.org/pjm/1959/9-4/pjm-v9-n4-p12-p.pdf"
+  ]
+}

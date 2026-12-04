@@ -1,0 +1,24 @@
+{
+  "challenge_module": "LineageOrder.Challenge",
+  "solution_module": "LineageOrder.Solution",
+  "theorem_names": [
+    "LineageOrderDraft.coupled_mean_strict",
+    "LineageOrderDraft.branch_death_rate",
+    "LineageOrderDraft.killed_ratio_telescopes",
+    "LineageOrderDraft.upper_exposure_increments",
+    "LineageOrderDraft.highest_tail_strict",
+    "LineageOrderDraft.tail_nonnegative_of_exposure",
+    "LineageOrderDraft.tail_gain_is_insertion_convolution",
+    "LineageOrderDraft.bernstein_certificate",
+    "LineageOrderDraft.insertion_mass_recursion",
+    "LineageOrderDraft.finite_all_tail_certificate",
+    "LineageOrderDraft.conditional_insertion_obstruction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
