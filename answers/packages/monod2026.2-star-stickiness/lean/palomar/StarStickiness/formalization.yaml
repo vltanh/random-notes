@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "An exact star Fréchet test and stickiness in tropical tree space"
+  description: "Polynomial star optimality and uniqueness and exchangeable-law stickiness."
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.PR", "math.CO", "cs.DM"]
+  msc2020: ["60D05", "62R01", "92D15"]
+sources:
+  - title: "An exact star Fréchet test and stickiness in tropical tree space"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "Tropical Geometry of Phylogenetic Tree Space: A statistical Perspective"
+    authors: ["Anthea Monod", "Bo Lin", "Ruriko Yoshida", "Qiwen Kang"]
+    id: "doi:10.1007/s10013-026-00795-w"
+    type: paper
+    location: "Equation (8) and Section 6"
+    relationship: background
+    author_endorsement: not-contacted
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 7
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "StarStickinessDraft.completing_pairs_reduces_slope"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+    - declaration: "StarStickinessDraft.rooted_star_cut_criterion"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+    - declaration: "StarStickinessDraft.optimal_star_iff_balanced_allocation"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+    - declaration: "StarStickinessDraft.nonunique_star_iff_closed_partition"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+    - declaration: "StarStickinessDraft.positive_star_atom_implies_uniqueness"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+    - declaration: "StarStickinessDraft.exchangeable_ambient_star_margin"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+    - declaration: "StarStickinessDraft.eventual_empirical_star"
+      file: "palomar/StarStickiness/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/StarStickiness/comparator.json"
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source and prior work audit, geometric and combinatorial proofs, independent rational checks and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. Anthea Monod, Bo Lin, Ruriko Yoshida and Qiwen Kang posed the question."
+fidelity:
+  divergences: >-
+    Quotient vectors are represented by real functions on distinct
+    unordered leaf pairs. Constant offsets have radius zero. A balanced
+    nonnegative allocation expresses the flow condition. The empirical
+    theorem takes convergence of finite slopes as a hypothesis, supplied
+    by the strong law in the manuscript.
+review:
+  status: "source and executable checks complete; formal and independent review pending"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean and Comparator deferred."
+alignment:
+  namespace: "StarStickinessDraft"
+  target_count: 7
+  status: "source text matched; elaboration pending"

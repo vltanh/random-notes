@@ -1,0 +1,7 @@
+# Source audit
+
+Monod et al., Section 6, pp. 27–28, ask for statistical adaptations to palm tree space and specifically identify computation and stickiness of tropical Fréchet means as future work. Their Equation (8) uses ordinary squared tropical distance. The draft addresses the rooted equidistant star and both finite samples and exchangeable population laws. It allows multifurcating observations and ties at their first and last merge levels. [Original question](https://doi.org/10.1007/s10013-026-00795-w)
+
+Ferry et al., Lemma 10 and Theorem 11, use ordinary convexity to characterize finite-sample tropical Fréchet means in the ambient quotient, and develop exact polyhedral optimization. Hotz et al. give sticky limit theorems on open books. The present draft adapts directional analysis to ultrametric partition rays: completing any pair set to the connected-component partition can only decrease the star derivative. This yields equivalence of rooted and ambient optimality for the star, a cut formulation, a separate polynomial rooted uniqueness test, and an exchangeability margin for the population. [Exact ambient optimization](https://doi.org/10.1016/j.jsc.2026.102572) and [open-book stickiness](https://doi.org/10.1214/12-AAP899)
+
+Exact-ID and semantic all-state PR searches found no previous package with these results. The findings are a Partial outcome for the broad statistical program. The proof does not give a limit law at other strata or treat the full unrooted quotient.

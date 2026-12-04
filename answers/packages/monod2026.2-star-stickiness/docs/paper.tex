@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dist}{d_{\mathrm{tr}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{An exact star Fr\'echet test and stickiness in tropical tree space}
+\author{The-Anh Vu-Le, research direction \\ OpenAI Codex, research assistance}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive exact star-tree tests for the squared tropical
+Fr\'echet loss on rooted equidistant tree space. One
+maximum flow decides whether the star is a mean.
+When it is optimal, a polynomial implication closure
+decides whether it is the unique rooted mean.
+For every nontrivial label-exchangeable ultrametric law
+with finite second moment, the star is a strict
+population mean and is eventually the unique empirical
+mean almost surely. The result allows tied merge
+levels and multifurcations. These theorems apply
+directional and polyhedral methods to the statistical
+question raised by Monod et al.
+\end{abstract}
+
+\section{Source convention and domain}
+Monod et al., Section 6, ask how to adapt statistical
+techniques for spaces with non-unique geodesics to palm
+tree space. They specifically identify computation
+and stickiness of tropical Fr\'echet means as future
+work. We use the ordinary squared tropical metric
+from their Equation (8) \cite{monod}. Ferry et al.
+develop exact polyhedral optimization for the finite
+sample problem in the ambient tropical projective
+torus \cite{ferry}. Hotz et al. prove sticky limit
+theorems on open books, which motivate the
+directional viewpoint \cite{hotz}. Our results concern
+the star in the equidistant subspace, a specific
+singularity shared by all its tree cones.
+
+Fix a labeled leaf set \(X\) of size \(n\ge 3\).
+Let \(E=\binom X2\) and \(M=|E|\). In the quotient
+\(\mathbb R^{E}/\mathbb R\mathbf1\), write
+\(\|u\|_{\rm tr}=\max_e u_e-\min_e u_e\). The
+tropical distance is \(\dist(u,v)=\|u-v\|_{\rm tr}\).
+Let \(\mathcal U\) consist of the ultrametric classes,
+that is, the pair vectors satisfying the three-point
+condition. The star is \(0\) in this quotient.
+The tropical loss is
+\[
+   F(u)=\E_\nu\|u-Y\|_{\rm tr}^2,
+\]
+for a law \(\nu\) on \(\mathcal U\) such that
+\(\E\|Y\|_{\rm tr}^2<\infty\). We also use an
+unnormalized finite positive weighted sum, which has
+the same minimizers. For one observation \(y\), write
+\[
+    r(y)=\|y\|_{\rm tr},\quad
+    A(y)=\{e:y_e=\min_f y_f\},\quad
+    B(y)=\{e:y_e=\max_f y_f\}.
+\]
+
+\section{Directional criteria and a flow algorithm}
+For \(W\subseteq E\), let \(u_W=-\mathbf1_W\).
+If \(\pi\) is a set partition of \(X\), let
+\(W_\pi\) consist of all within-block pairs.
+The direction \(u_{W_\pi}\) is ultrametric. The
+all-singleton and one-block cases represent zero
+in the quotient. For any \(W\), set
+\[
+    L(W)=\E\bigl[r(Y)\{\mathbf1(B(Y)\cap W\ne\varnothing)
+                            -\mathbf1(A(Y)\subseteq W)\}\bigr].
+\]
+In a finite sample the expectation is replaced by
+the sum with observation weights.
+
+\begin{lemma}[The finite directional test]
+\label{lem:directional}
+The star minimizes \(F\) on \(\mathcal U\) exactly when
+\(L(W_\pi)\ge0\) for every partition. It minimizes
+\(F\) on the full quotient exactly when
+\(L(W)\ge0\) for every \(W\subseteq E\).
+If the tested half-slopes for nonzero directions
+have a positive minimum \(\delta\), the corresponding
+loss satisfies \(F(u)\ge F(0)+2\delta\|u\|_{\rm tr}\).
+\end{lemma}
+\begin{proof}
+The right derivative at the star of one sample's
+distance along \(tu\) is
+\[
+  \max_{e\in A(y)}u_e-\min_{e\in B(y)}u_e.
+\]
+This follows by differentiating the maximum and
+minimum of finitely many affine functions at zero.
+The derivative of the squared distance multiplies
+this by \(2r(y)\), including zero when \(y=0\).
+The triangle inequality bounds the difference
+quotient for the square by
+\((2r(y)+t\|u\|_{\rm tr})\|u\|_{\rm tr}\).
+Dominated convergence therefore gives the derivative
+of \(F\).
+
+Order the coordinates of \(u\), and write the vector
+modulo constants as a nonnegative combination of
+negative indicators of successive lower-level
+coordinate sets. The sum of the coefficients is
+\(\|u\|_{\rm tr}\). For an ultrametric these lower
+level sets are within-block pair sets of nested
+partitions. On such an ordering cone the sample
+derivative is linear in the gap coefficients: the
+largest coordinate of \(A(y)\) and smallest of
+\(B(y)\) are specified by the same ordering.
+The half-derivative for a two-level vector
+\(u_W\) is \(L(W)\). Finally, \(F(tu)\) is convex in
+\(t\) because a norm is convex and squaring is convex
+and increasing on its nonnegative range. The sign of
+the derivative at zero is necessary and sufficient for
+minimality at zero along the ray. The supporting line
+inequality gives the margin bound.
+\end{proof}
+
+\begin{lemma}[Completing a pair set to a partition]
+\label{lem:complete}
+Let \(\overline W\) be the within-block pairs of
+the connected components of the graph with edges
+\(W\). Then \(L(\overline W)\le L(W)\).
+\end{lemma}
+\begin{proof}
+For every nonstar ultrametric, \(B(y)\) consists of
+the pairs going between distinct root-child blocks.
+If no edge of \(W\) crosses these blocks, no edge of
+\(\overline W\) crosses them either. The positive
+indicator in \(L\) therefore stays the same.
+Since \(W\subseteq\overline W\), the negative
+indicator can only become larger. A star observation
+has radius zero and makes no contribution.
+\end{proof}
+
+\begin{theorem}[Exact finite-sample optimality by maximum flow]
+\label{thm:flow}
+For finite weighted ultrametric samples, the star is a
+rooted-tree mean exactly when it is an ambient mean,
+and both are equivalent to saturating a single
+maximum-flow instance as follows. Write
+\(\lambda_i=w_i r(y_i)\), \(T=\sum_i\lambda_i\).
+Connect the source to a node \(a_i\) for each sample
+with capacity \(\lambda_i\), that node to all
+coordinate nodes in \(A(y_i)\) with large capacity,
+all coordinate nodes in \(B(y_i)\) to a node \(b_i\)
+with large capacity, and \(b_i\) to the sink with
+capacity \(\lambda_i\). The saturation value is \(T\).
+\end{theorem}
+\begin{proof}
+The equivalence of rooted and ambient optimality
+follows from Lemmas~\ref{lem:directional}
+and~\ref{lem:complete}. Take a capacity greater
+than \(T\) on each of the large arcs.
+For a cut whose source-side coordinates form \(W\),
+the cheapest choices put \(a_i\) on the source side
+exactly when \(A(y_i)\subseteq W\), and put \(b_i\)
+on that side exactly when \(B(y_i)\cap W\ne\varnothing\).
+The minimum capacity for that \(W\) equals
+\(T+L(W)\). The maximum flow saturates \(T\) exactly
+when there is no negative half-slope. If there is
+a negative min-cut set, completing it by
+Lemma~\ref{lem:complete} yields a descending
+partition direction. The completion cannot
+be zero because its slope is negative.
+\end{proof}
+
+\section{A finite-sample uniqueness test}
+\begin{theorem}
+\label{thm:unique}
+Suppose the star is a finite-sample rooted mean.
+A positive-weight star observation makes it unique.
+Otherwise it fails to be unique exactly when there is
+a nontrivial partition with
+\[
+ B(y_i)\cap W_\pi\ne\varnothing\quad\Longleftrightarrow\quad
+ A(y_i)\subseteq W_\pi\qquad\text{for every }i\text{ with }w_i>0.
+\]
+Such a partition can be found by polynomial closure.
+\end{theorem}
+\begin{proof}
+For a fixed direction \(u\), each sample distance
+is affine for sufficiently small \(t\ge0\),
+with initial value \(r_i\) and derivative
+\(b_i=\max_{A_i}u-\min_{B_i}u\).
+Thus the squared loss on a sufficiently short
+interval has quadratic coefficient \(\sum_i w_i b_i^2\).
+If some nonzero ultrametric \(u\) is also a mean, the
+loss is constant between zero and \(u\), by convexity
+on that ray. All positive-weight sample derivatives
+must then be zero. A star observation has derivative
+\(\|u\|_{\rm tr}>0\), precluding this.
+
+Write the direction using a nested chain of
+partition sets as in Lemma~\ref{lem:directional}.
+For one sample, along a nested chain the two
+predicates \(B_i\cap W\ne\varnothing\) and
+\(A_i\subseteq W\) are monotone. Their indicator
+difference cannot take both positive and negative
+values along the chain. Therefore zero derivative
+for this sample requires zero on each ray of
+positive coefficient in the decomposition. A single
+such ray must work for every sample, yielding the
+stated partition. Conversely, on a partition ray
+with zero individual derivatives, all sample
+distances are locally constant, so the star has
+other nearby minimizers.
+
+For the algorithm, impose only the implications
+\(b\in W\Rightarrow a\in W\) for
+\(b\in B_i,a\in A_i\) and each positive-weight
+sample. They imply that every sample's individual
+ray derivative is nonpositive. At an optimal star
+and for a partition set, their weighted sum is
+nonnegative by Lemma~\ref{lem:directional}.
+All radii and weights in the test are positive,
+so every individual derivative is zero. These
+implications and completion under connected
+components are monotone pair-addition rules.
+Starting from each single pair in turn, compute
+the least set closed under these rules. A proper
+result gives a nontrivial flat partition. If a
+nontrivial flat partition exists, starting with
+one of its pairs cannot produce anything outside
+it and must return a proper result. There are
+\(M\) starting sets, and each closure adds at
+most \(M\) pairs.
+\end{proof}
+
+As a simple example of nonuniqueness, on four leaves
+take the equally weighted three single-cherry trees
+of radius one whose cherries lie within one
+three-leaf set. Every single-cherry direction
+has positive combined slope. For a direction
+with at least two within-block pairs, every
+sample maximum set is hit, so its individual
+slope is nonnegative. The partition that puts
+precisely those three leaves together has all
+individual slopes zero, giving a flat ray.
+
+\section{Exchangeability and empirical stickiness}
+\begin{theorem}[A uniform strict margin]
+\label{thm:exchange}
+Let \(\nu\) be invariant under all leaf
+permutations, assume \(\E r(Y)^2<\infty\),
+and let \(\mu=\E r(Y)>0\). For every
+nonempty proper \(W\subset E\),
+\[
+     L(W)\ge \frac{\mu}{2M}.
+\]
+Thus the star is the unique ambient and rooted
+population mean, with
+\(F(u)-F(0)\ge(\mu/M)\|u\|_{\rm tr}\).
+For independent observations of law \(\nu\), almost
+surely the star is eventually the unique empirical
+rooted mean.
+\end{theorem}
+\begin{proof}
+Use the radius-biased probability measure
+\(r(y)\,d\nu(y)/\mu\). It is exchangeable and supported
+on nonstar ultrametrics. A pair chosen uniformly from
+\(A(y)\), or independently chosen uniformly from
+\(B(y)\), has a uniform marginal on \(E\), by
+transitivity of leaf permutations on pairs. Hence
+\(\Prob(A\subseteq W)\le |W|/M\) and
+\(\E[|B\cap W|/|B|]=|W|/M\), under the biased law.
+It follows that
+\[
+ \frac{L(W)}{\mu}\ge
+ \E\!\left[\mathbf1(B\cap W\ne\varnothing)
+                      \frac{|B\setminus W|}{|B|}\right].
+\]
+Choose two incident pairs \(e\in W\), \(f\notin W\).
+They exist because the line graph of the complete
+graph is connected. On \(\{e,f\in B\}\) the
+integrand is at least \(1/|B|\).
+
+Condition on the unordered sizes of the root-child
+blocks. Exchangeability makes the assignment of leaf
+labels to blocks uniform at those sizes, and \(|B|\)
+is fixed. Conditional on \(e\in B\), each orientation
+of its two endpoints relative to their respective
+blocks is equally likely. Given their unordered
+block sizes \(s,t\), the probability that the other
+endpoint of \(f\) lies outside the shared endpoint's
+block is
+\[
+ \frac{(n-s-1)+(n-t-1)}{2(n-2)}\ge\frac12,
+\]
+since \(s+t\le n\). Therefore
+\(\Prob(e,f\in B\mid\text{sizes})\ge |B|/(2M)\).
+Substitution in the preceding expectation proves the
+margin, with no assumption of a unique minimum pair
+or binary root. The loss bound follows from
+Lemma~\ref{lem:directional}.
+
+For every partition, the sample half-slopes are
+averages of independent variables dominated by
+\(r(Y)\) in absolute value. By the strong law
+and the finite number of partitions, eventually all
+nontrivial empirical partition slopes are strictly
+positive almost surely. Lemma~\ref{lem:directional}
+then gives the claimed exact empirical mean.
+\end{proof}
+
+When \(r(Y)\le R\) almost surely, Hoeffding's inequality
+also bounds the probability of failure of this
+sufficient strict-slope condition at sample size
+\(m\) by
+\[
+ (\operatorname{Bell}(n)-2)
+    \exp\!\left(-\frac{m\mu^2}{8M^2 R^2}\right).
+\]
+The term \(\operatorname{Bell}(n)-2\) counts the
+nontrivial leaf partitions. This result treats the
+equidistant star and the ordinary squared metric.
+Other strata and the larger program of transferring
+statistical techniques remain to be analyzed.
+
+\paragraph{Attribution.}
+Anthea Monod, Bo Lin, Ruriko Yoshida and Qiwen Kang posed
+the source question. The-Anh Vu-Le directed the work.
+OpenAI Codex assisted with the proof, implementation,
+checks and draft formalization.
+
+\begin{thebibliography}{9}
+\bibitem{monod}
+A. Monod, B. Lin, R. Yoshida and Q. Kang.
+Tropical Geometry of Phylogenetic Tree Space: A statistical
+Perspective. \textit{Vietnam Journal of Mathematics} (2026).
+\href{https://doi.org/10.1007/s10013-026-00795-w}{doi:10.1007/s10013-026-00795-w}.
+\bibitem{ferry}
+K. Ferry, B. Lin, C. Am\'endola, A. Monod and R. Yoshida.
+Tropical Fr\'echet means: a polyhedral approach to exact optimization.
+\textit{Journal of Symbolic Computation} 137 (2026), 102572.
+\href{https://doi.org/10.1016/j.jsc.2026.102572}{doi:10.1016/j.jsc.2026.102572}.
+\bibitem{hotz}
+T. Hotz et al. Sticky central limit theorems on open books.
+\textit{Annals of Applied Probability} 23 (2013), 2238--2258.
+\href{https://doi.org/10.1214/12-AAP899}{doi:10.1214/12-AAP899}.
+\end{thebibliography}
+\end{document}

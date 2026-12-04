@@ -1,0 +1,26 @@
+{
+  "id": "answer--monod2026.2-star-stickiness",
+  "title": "An exact star Fréchet test and stickiness in tropical tree space",
+  "statement": "For squared tropical Fréchet loss on rooted equidistant tree space, one flow decides star optimality and a polynomial pair closure decides uniqueness of an optimal star for finite weighted samples. For every label-exchangeable ultrametric law of nonzero mean radius and finite second moment, the star has a strict quantitative population margin and is eventually the unique empirical mean almost surely.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/monod2026.2-star-stickiness",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anthea Monod, Bo Lin, Ruriko Yoshida and Qiwen Kang posed the question. The manuscript credits research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1007/s10013-026-00795-w",
+    "https://doi.org/10.1016/j.jsc.2026.102572",
+    "https://doi.org/10.1214/12-AAP899"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "monod2026.2--answer--monod2026.2-star-stickiness",
+  "question_id": "monod2026.2",
+  "answer_id": "answer--monod2026.2-star-stickiness",
+  "type": "partial_answer",
+  "scope": "Adapts directional statistics to the equidistant star under the ordinary squared tropical loss. Gives exact finite tests and population and empirical stickiness. Other mean strata and the broader transfer of statistical methods remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

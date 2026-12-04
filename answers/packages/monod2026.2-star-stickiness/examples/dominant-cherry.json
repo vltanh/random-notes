@@ -1,0 +1,8 @@
+{
+  "leaves": 3,
+  "observations": [
+    {"coordinates": [-3, 0, 0]},
+    {"coordinates": [0, -1, 0]},
+    {"coordinates": [0, 0, -1]}
+  ]
+}

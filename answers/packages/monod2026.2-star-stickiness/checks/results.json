@@ -1,0 +1,8 @@
+{
+  "descending_certificates": 198,
+  "exact_quadratic_ray_checks": 1741,
+  "exchangeable_margin_checks": 864,
+  "flat_certificates": 2,
+  "optimality_checks": 228,
+  "uniqueness_checks": 30
+}

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "StarStickiness.Challenge",
+  "solution_module": "StarStickiness.Solution",
+  "theorem_names": [
+    "StarStickinessDraft.completing_pairs_reduces_slope",
+    "StarStickinessDraft.rooted_star_cut_criterion",
+    "StarStickinessDraft.optimal_star_iff_balanced_allocation",
+    "StarStickinessDraft.nonunique_star_iff_closed_partition",
+    "StarStickinessDraft.positive_star_atom_implies_uniqueness",
+    "StarStickinessDraft.exchangeable_ambient_star_margin",
+    "StarStickinessDraft.eventual_empirical_star"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "lean--monod2026.2-star-stickiness--lean",
+  "target_type": "answer",
+  "target_id": "answer--monod2026.2-star-stickiness",
+  "package": "answers/packages/monod2026.2-star-stickiness/lean",
+  "declarations": [
+    "StarStickinessDraft.completing_pairs_reduces_slope",
+    "StarStickinessDraft.rooted_star_cut_criterion",
+    "StarStickinessDraft.optimal_star_iff_balanced_allocation",
+    "StarStickinessDraft.nonunique_star_iff_closed_partition",
+    "StarStickinessDraft.positive_star_atom_implies_uniqueness",
+    "StarStickinessDraft.exchangeable_ambient_star_margin",
+    "StarStickinessDraft.eventual_empirical_star"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Seven draft statements cover the partition and flow criterion, uniqueness, exchangeability, and eventual empirical positivity. Proofs and elaboration are deferred."
+}
