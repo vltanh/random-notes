@@ -1,0 +1,28 @@
+{
+  "id": "answer--splitaligner.2-unmapped-conflict",
+  "title": "Alternative internode support from unmapped gene-tree splits",
+  "statement": "The gene-keyed unmapped split set preserves every quartet supporting either alternative around a reference edge. A compressed four-color dynamic program counts the local quartets, including three-taxon conflict with an outgroup. Two five-taxon, three-locus ensembles have identical pooled split margins and per-locus mapped splits but different alternative quartet support. The implementation consumes the native SplitAligner Fast ledgers.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/splitaligner.2-unmapped-conflict",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Jiaqi Wu posed the question and developed SplitAligner. The manuscript describes research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.02.24.707838",
+    "https://doi.org/10.1093/molbev/msaa106",
+    "https://doi.org/10.1093/molbev/msu061",
+    "https://doi.org/10.1093/molbev/msw079",
+    "https://github.com/wujiaqi06/SplitAligner/blob/8f2a3f2c0d42b6eac960f83ce877a1f5f3754a5d/fast/docs/OUTPUT.md"
+  ]
+}

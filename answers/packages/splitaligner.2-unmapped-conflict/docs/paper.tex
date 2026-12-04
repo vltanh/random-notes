@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Alternative internode support from unmapped gene-tree splits}
+\author{The-Anh Vu-Le}
+\date{December 2026 \\ Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+SplitAligner proposes using unmapped gene-tree splits to study support
+for alternatives to a reference internode. We prove that per-gene
+unmapped splits suffice to count all local quartets supporting either
+alternative. A contracted split tree and a four-color dynamic program
+make this count without listing quartets. Pooled split frequencies
+lose information: two three-gene ensembles on five taxa with
+identical split margins and identical mapped splits per gene give
+different quartet support around the same branch. A standalone
+consumer of the native SplitAligner Fast ledgers computes whole-split
+and quartet profiles without rereading the original gene trees.
+\end{abstract}
+
+\section{Reference coordinates and prior measures}
+SplitAligner~\cite[Sections 4.4--4.5 and 6, p.~23]{split} projects a
+reference branch to each gene's taxon set. Under a fixed taxon set,
+missing projected splits can be counted against unmapped gene
+splits. The Discussion asks whether these unmapped splits can
+characterize alternatives around discordant internodes.
+We give exact formulas for this use of the data and identify the
+difference between a split histogram and a gene-keyed export.
+
+Let $R$ be an unrooted binary reference tree and $e$ an internal
+edge. Let $A,B,C,D$ be the four incident leaf blocks, with
+$A\cup B\mid C\cup D$ the split of $e$. At gene $g$,
+intersect all four blocks with its observed taxon set $X_g$.
+It is decisive for the local profile exactly when the four intersections
+are nonempty. Denote them again by $A,B,C,D$ while working with
+a single decisive gene. Write $P_g$ for the set of distinct
+nontrivial splits of $R|X_g$, and $G_g$ for the nontrivial splits of
+its gene tree, which may be multifurcating. Projection suppresses
+degree-two vertices. Define
+\[
+       H_g=P_g\setminus G_g,\qquad U_g=G_g\setminus P_g .
+\]
+Then $|U_g|-|H_g|=|G_g|-|P_g|$. In particular both sets have the
+same cardinality for binary trees on the same taxon set. We count
+distinct projected internal splits here. A fused projection can
+have several primitive reference-axis labels.
+
+Two full alternatives are the nearest-neighbor-interchange splits
+$A\cup C\mid B\cup D$ and $A\cup D\mid B\cup C$.
+Their exact frequencies among decisive genes are the two gene
+discordance factors of Minh, Hahn and Lanfear~\cite[Gene Concordance
+Factor]{gcf}. The profile has additionally the reference match and
+the residual frequency of decisive genes displaying none of those
+three splits. The incompatible split histogram around $e$ is the
+input to split-frequency certainty measures such as IC and
+ICA~\cite[Methods]{ic}. A second profile counts the three local quartet
+topologies among choices of one leaf per block, as in the local
+quartet scoring framework of Sayyari and Mirarab~\cite[Methods]{local}.
+Here we retain unresolved quartets as a fourth category.
+
+\section{What the unmapped splits retain}
+For binary or multifurcating gene trees, an induced quartet is
+resolved as $ac\mid bd$ precisely when a gene edge separates the
+two pairs. Several edges may witness the same quartet. Projecting
+a split to a quartet keeps its two sides intersected with that
+quartet.
+
+\begin{theorem}[Alternative quartet sufficiency]\label{thm:sufficient}
+For each decisive gene and each $(a,b,c,d)\in A\times B\times C\times D$,
+the gene tree displays $ac\mid bd$ if and only if a split in $U_g$
+projects to $ac\mid bd$. The same holds for $ad\mid bc$.
+Consequently contracting all matched internal gene edges preserves
+exactly the individual quartets of both alternative resolutions.
+\end{theorem}
+\begin{proof}
+Every witness for a resolved quartet of the gene tree is an
+edge split in $G_g$. Any split in $P_g$ restricting to a
+two-versus-two split on the quartet must restrict to $ab\mid cd$,
+since $R$ displays that quartet. Hence the alternative has a
+witness in $U_g$. Conversely any such witness is an edge of the
+gene tree, so its restriction displays the indicated topology.
+After contracting matched internal gene edges, the remaining
+nontrivial splits are exactly $U_g$ and the same equivalence holds.
+\end{proof}
+
+The likelihood or branch support of a gene split is irrelevant
+for this calculation. A pooled histogram can say how many times an
+individual incompatible split occurred. The two quartet profiles
+count each gene--quartet combination once, irrespective of how many
+unmapped edges witness that resolution.
+For a binary gene, the remaining $|A||B||C||D|$ minus the two
+alternative counts is its reference quartet count. For a
+multifurcating gene this difference combines reference and unresolved
+quartets. If $H_g$ is also available, the full split set
+$(P_g\setminus H_g)\cup U_g$ recovers both categories exactly.
+
+\begin{proposition}[Full-split support]\label{prop:whole}
+For a decisive gene, a proposed whole split between paired blocks
+occurs exactly when all its local quartets display the corresponding
+resolution. In particular each full alternative is present
+precisely when its quartet profile is full.
+The two events are disjoint.
+\end{proposition}
+\begin{proof}
+An edge displaying the full split witnesses every quartet of the
+proposed resolution. Conversely, consider for example $AC\mid BD$.
+Each path from a leaf of $A$ to a leaf of $C$ is vertex-disjoint
+from each path joining $B$ to $D$, by the displayed-quartet
+condition. The union of the first family of paths is exactly
+the minimal subtree spanning $A\cup C$ because both blocks are
+nonempty. Likewise the second family spans $B\cup D$. The two
+spanning subtrees are disjoint, and any edge between them separates
+the two paired blocks. Distinct whole alternatives have incompatible
+splits and cannot both occur.
+\end{proof}
+
+If the four blocks are singletons, each decisive gene contributes
+one observation. With the fourth leaf used as the outgroup, this
+is exactly the classical three-taxon rooted conflict among the
+other leaves, with unresolved trees recorded separately. For larger
+blocks, the whole-split and quartet profiles retain different
+information. A gene can lack both exact alternative splits and
+still support an alternative on some local quartets.
+
+\section{A minimal pooled-histogram obstruction}
+On five taxa $0,1,2,3,4$, each row below gives the cherries of one
+unrooted binary gene tree. The reference has cherries $01$ and $34$.
+Use the edge separating block $34$ from the rest, with
+$(A,B,C,D)=(\{0,1\},\{2\},\{3\},\{4\})$.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+\text{Locus} & \text{Ensemble I} & \text{Ensemble II}\\
+\midrule
+1 & (01,23) & (01,24)\\
+2 & (02,14) & (02,13)\\
+3 & (13,24) & (14,23)\\
+\bottomrule
+\end{array}
+\]
+Both ensembles contain the six cherry splits
+$01,02,13,14,23,24$ once each. The only mapped internal split is
+$01$ at locus 1 in both ensembles. Thus both have the same pooled
+unmapped split histogram and the same locus-by-locus presence or
+absence for either reference split. Both also have the same numbers
+of unmapped splits at each locus. Direct quartet restriction gives
+\[
+  (\#AB|CD,\ \#AC|BD,\ \#AD|BC)
+  = (1,2,3)\quad\text{and}\quad (1,3,2),
+\]
+respectively. A pooled histogram and the original matched split
+flags therefore cannot reconstruct local quartet support.
+
+This obstruction is minimal in taxa and, independently, in
+number of binary loci with common coverage given complete split
+marginals. With four leaves, a binary gene has a single nontrivial
+split corresponding to its one quartet. With one or two binary
+genes, the complete split marginals determine which topologies occur
+at a fixed quartet: test whether any positively observed split
+witnesses each topology. The number of observed topologies then
+determines their counts with one or two genes. The same reasoning
+applies to all four-block choices. Fixed taxon sets with fewer
+than four leaves have no comparable internal conflict.
+
+\section{Counting from the native split ledger}
+One may build a rooted skeleton of the tree with internal split
+set $U_g$ by orienting every split away from a fixed pivot leaf.
+The resulting sides form a laminar family. Insert the whole
+taxon set as the skeleton root and connect each side to its smallest
+strict superset in the family. For each skeleton node retain four
+numbers, the counts of leaves of each color attached directly to
+it. Include the pivot among the leaves at the root as appropriate.
+These data determine the tree obtained by suppressing the matched
+internal edges. Rooting this representation is an accounting
+choice for the dynamic program.
+
+For a node, count choices of at most one leaf of each color in
+its subtree, keeping the set of used colors and its rooted
+restricted shape. Start with its direct leaves, giving a product of
+the direct multiplicities for every chosen color subset.
+Process child subtrees one by one. Combine partial states with
+disjoint colors, multiply their counts, and accumulate the
+resulting forest. A nonempty child contributes its restricted shape
+as one component; an empty child contributes none.
+When all children have been processed, join forest components at
+the node and suppress the node if there is only one component.
+Induction on processed children and nodes counts each choice
+exactly once. Root states with all four colors give the unrooted
+quartet by checking for a two-versus-two split. There is a fixed
+finite state bound at every merge, since at most four distinct
+colors occur, even with polytomies.
+
+There are $|U_g|+1$ skeleton nodes, so after building the skeleton
+the dynamic program takes $O(1+|U_g|)$ arithmetic operations and
+space. Starting from explicit split-side incidence lists, orient and
+sort sides by decreasing size, and store for every leaf its
+deepest already processed side. For each newly processed side
+all its leaves have the same previous owner, which is its parent.
+Update their owners. The incidence construction costs
+$O(|X_g|+|U_g|\log(1+|U_g|)+\sum_{S\in U_g}|S|)$ operations,
+where $S$ is the oriented side. Bitset decoder and
+integer arithmetic costs depend on representation.
+If original gene trees are available, contraction and leaf counting
+give the skeleton by traversing a gene tree once.
+
+The accompanying program reads the native SplitAligner Fast
+coverage ledger and gene-keyed unmatched rows. Intermediate
+branch lengths and original gene Newick files are unnecessary.
+It uses the split dictionary to recover the four leaf blocks.
+For binary loci it computes both alternative counts on the
+compressed skeleton and obtains the reference count by subtraction.
+For other loci it additionally computes the full profile from
+$(P_g\setminus H_g)\cup U_g$. The program reports the full-split
+gene counts, the three quartet resolutions and the unresolved category,
+with both pooled counts and equal-locus averaging under incomplete
+coverage. It also reports the incompatible split histogram
+stratified by observed taxon set. The result measures support
+from the given gene topologies. Inferring a cause for discordance
+would require further assumptions on how those topologies arise.
+
+\paragraph{Credits.}
+Jiaqi Wu posed the question and developed SplitAligner.
+The-Anh Vu-Le directed the work. OpenAI Codex helped develop
+the proofs and drafted the manuscript, code, checks and Lean targets.
+
+\begin{thebibliography}{9}
+\bibitem{split}
+J. Wu. SplitAligner: A Gene-Species Tree Reconciliation Framework
+Using Split-Based Branch Mapping. March 3, 2026 version.
+\href{https://doi.org/10.64898/2026.02.24.707838}{doi:10.64898/2026.02.24.707838}.
+
+\bibitem{gcf}
+B. Q. Minh, M. W. Hahn and R. Lanfear.
+New Methods to Calculate Concordance Factors for Phylogenomic Datasets.
+\emph{Mol. Biol. Evol.} 37, 2727--2733, 2020.
+\href{https://doi.org/10.1093/molbev/msaa106}{doi:10.1093/molbev/msaa106}.
+
+\bibitem{ic}
+L. Salichos, A. Stamatakis and A. Rokas.
+Novel Information Theory-Based Measures for Quantifying Incongruence
+among Phylogenetic Trees.
+\emph{Mol. Biol. Evol.} 31, 1261--1271, 2014.
+\href{https://doi.org/10.1093/molbev/msu061}{doi:10.1093/molbev/msu061}.
+
+\bibitem{local}
+E. Sayyari and S. Mirarab.
+Fast Coalescent-Based Computation of Local Branch Support from Quartet Frequencies.
+\emph{Mol. Biol. Evol.} 33, 1654--1668, 2016.
+\href{https://doi.org/10.1093/molbev/msw079}{doi:10.1093/molbev/msw079}.
+\end{thebibliography}
+\end{document}

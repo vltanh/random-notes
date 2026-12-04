@@ -1,0 +1,13 @@
+{
+  "id": "splitaligner.2--answer--splitaligner.2-unmapped-conflict",
+  "question_id": "splitaligner.2",
+  "answer_id": "answer--splitaligner.2-unmapped-conflict",
+  "type": "resolution",
+  "scope": "Characterizes exact split and quartet support for the two alternatives at an internal reference axis, including the singleton-block three-taxon case. Distinguishes gene-keyed unmapped records from pooled frequencies and implements the computation on the shipped native export.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

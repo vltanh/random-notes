@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Alternative internode support from unmapped gene-tree splits"
+  description: >-
+    Preservation of alternative quartet witnesses under edge contraction
+    and a minimal pooled-histogram counterexample.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "92D15"]
+
+sources:
+  - title: "Alternative internode support from unmapped gene-tree splits"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 1–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "SplitAligner: A Gene-Species Tree Reconciliation Framework Using Split-Based Branch Mapping"
+    authors: ["Jiaqi Wu"]
+    id: "doi:10.64898/2026.02.24.707838"
+    type: preprint
+    location: "Sections 4.4–4.5 and 6"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 9
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "UnmappedConflictDraft.unmapped_absent_balance"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.alternate_quartet_witness"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.alternate_profile_preserved"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.split_recovered_from_ledger"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.whole_split_witnesses_all_quartets"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.path_unions_disjoint"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.pooled_margins_match"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.pooled_quartet_profiles_differ"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+    - declaration: "UnmappedConflictDraft.two_locus_profiles_from_occurrence"
+      file: "palomar/UnmappedConflict/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/UnmappedConflict/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, combinatorial proofs, exact enumeration, pinned native ledger replay and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. Jiaqi Wu posed the question and developed SplitAligner."
+
+fidelity:
+  divergences: >-
+    The draft models split witnesses, profile preservation, bookkeeping,
+    path disjointness and the obstruction. Graph separation, compressed
+    dynamic programming and the native file contract are in the manuscript
+    and executable reference code.
+
+review:
+  status: "source audit and executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and external peer review are pending."
+
+alignment:
+  namespace: "UnmappedConflictDraft"
+  target_count: 9
+  status: "source text matched; elaboration pending"

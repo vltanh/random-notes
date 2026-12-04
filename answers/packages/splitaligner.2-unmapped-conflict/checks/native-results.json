@@ -1,0 +1,32 @@
+{
+  "native_commit": "8f2a3f2c0d42b6eac960f83ce877a1f5f3754a5d",
+  "pinned_native_diagnostics": 4,
+  "scopes": ["free support", "free full"],
+  "axis_coverage": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      0,
+      2,
+      3,
+      4
+    ]
+  ],
+  "ensemble_I_quartet_counts": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "ensemble_II_quartet_counts": [
+    1,
+    3,
+    2,
+    3
+  ]
+}

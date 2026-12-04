@@ -9,6 +9,7 @@
   "statement": "Use the distribution of unmapped gene-tree splits (complements of NA_topo under fixed taxon sets) to characterize alternative split support around highly discordant internodes, including classical three-taxon conflicts.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub computes both alternatives from gene-keyed unmapped splits and verifies its reader on native SplitAligner output. A five-taxon example shows that pooled split frequencies can give the same histogram for different quartet support.",
   "credits": [
     {
       "contributor": "vltanh",

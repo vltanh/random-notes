@@ -1,0 +1,22 @@
+{
+  "challenge_module": "UnmappedConflict.Challenge",
+  "solution_module": "UnmappedConflict.Solution",
+  "theorem_names": [
+    "UnmappedConflictDraft.unmapped_absent_balance",
+    "UnmappedConflictDraft.alternate_quartet_witness",
+    "UnmappedConflictDraft.alternate_profile_preserved",
+    "UnmappedConflictDraft.split_recovered_from_ledger",
+    "UnmappedConflictDraft.whole_split_witnesses_all_quartets",
+    "UnmappedConflictDraft.path_unions_disjoint",
+    "UnmappedConflictDraft.pooled_margins_match",
+    "UnmappedConflictDraft.pooled_quartet_profiles_differ",
+    "UnmappedConflictDraft.two_locus_profiles_from_occurrence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
