@@ -1,0 +1,25 @@
+{
+  "id": "answer--lindeberg2026.8-minimum-closure",
+  "title": "Minimum closure representatives of LCA constraints are NP-complete",
+  "statement": "Deciding whether a realizable relation has a same-closure subset of a given size is NP-complete, even for pairs with a common anchor and a supplied rooted binary caterpillar realization. Full closure preservation on common-anchor relations is equivalent to directed reachability preservation, giving exact optimum decomposition by strongly connected components and the transitive reduction of their quotient.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lindeberg2026.8-minimum-closure",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E. Scholz and Marc Hellmuth posed the question. The manuscript documents research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2026.116114",
+    "https://doi.org/10.1137/S0097539793256685"
+  ]
+}

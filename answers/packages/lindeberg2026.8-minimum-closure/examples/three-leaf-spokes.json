@@ -1,0 +1,5 @@
+{
+  "anchor_leaf": "z",
+  "non_anchor_leaves": ["a","b","c"],
+  "arcs": [["a","b"],["b","a"],["a","c"],["c","a"]]
+}

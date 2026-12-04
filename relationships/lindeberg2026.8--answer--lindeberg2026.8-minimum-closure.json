@@ -1,0 +1,13 @@
+{
+  "id": "lindeberg2026.8--answer--lindeberg2026.8-minimum-closure",
+  "question_id": "lindeberg2026.8",
+  "answer_id": "answer--lindeberg2026.8-minimum-closure",
+  "type": "resolution",
+  "scope": "Classifies the decision complexity under the source definition of realizable arbitrary partial relations, even with a supplied binary caterpillar. Also gives exact sparse algorithms for common-anchor instances with small strongly connected components. The full-information restriction is separate.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

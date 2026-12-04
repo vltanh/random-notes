@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Minimum closure representatives of LCA constraints are NP-complete}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lindeberg et al.\ ask how hard it is to find a smallest subset of a
+realizable LCA relation with the same closure. The decision version is
+NP-complete even when all nontrivial pair labels share one leaf and the
+given relation is realized by a rooted binary caterpillar.
+The full closure on this subclass can be read off from directed
+reachability, including comparisons with singleton leaves. This
+identifies the minimum representative on the subclass exactly with
+Minimum Equivalent Digraph, giving a polynomial algorithm for acyclic
+inputs and an exact algorithm parameterized by maximum strongly
+connected component size.
+\end{abstract}
+
+\section{The problem and its realizability promise}
+
+Lindeberg, Alfonsson, Moulton, Scholz and
+Hellmuth~\cite[Section 9, Matroids, p.~23]{lindeberg}
+ask for a smallest subset \(R'\subseteq R\) of a realizable relation
+such that \(\operatorname{cl}(R')=\operatorname{cl}(R)\).
+Their input is a relation on \(\mathcal P_2(X)\), the unordered
+distinct leaf pairs together with the singletons, written \(ab\)
+and \(aa\), respectively. The relations can be partial.
+The source separately asks about inputs containing the complete
+LCA comparison relation of a network. Here we study arbitrary
+realizable inputs.
+
+Under the source Definition 4, an input arc \((p,q)\in R\) requires
+both pair LCAs to exist. It asks for equality when there is a
+reverse directed path from \(q\) to \(p\) in \(R\), and strict
+descendant order otherwise. Thus arcs in a strongly connected
+component are equality evidence.
+
+Write \(R^+\) for the source's closure (Definitions 12--13).
+It adds reflexive comparisons for supported pairs and all
+singletons, transitive comparisons, and cross-consistency:
+if comparisons to \(q\) already witness both leaves of a
+supported pair \(ab\), add \((ab,q)\). Theorem 44 identifies
+\(R^+\) with \(\operatorname{cl}(R)\) when \(R\) is realizable.
+Theorem 38 gives a polynomial realizability test and
+Theorem 17 provides a polynomial closure computation.
+
+The decision version asks whether a given realizable \(R\)
+has a realizable subset \(R'\) with at most \(k\) constraints
+and the same classical closure. After confirming realizability,
+one can equivalently compare the two \(+\)-closures.
+The reduction also works if the decision compares \(+\)-closures
+without separately checking realizability of the candidate subset.
+
+\section{A common anchor encodes reachability}
+
+Let \(D=(V,E)\) be a finite loop-free digraph. Put
+\(X=\{z\}\cup\{x_i:i\in V\}\) with all labels distinct,
+and give each vertex the pair symbol \(p_i=zx_i\). Encode the edges by
+\[
+ R_D=\{(p_i,p_j):(i,j)\in E\}.
+\]
+Let \(I\subseteq V\) be the vertices incident to some edge, so the
+distinct pair support is \(\{p_i:i\in I\}\). Use
+\(i\rightsquigarrow j\) for reachability, including length zero
+for supported vertices.
+
+\begin{lemma}[Exact closure]\label{lem:closure}
+The full closure \(R_D^+\) is the union of
+\begin{enumerate}
+\item all singleton reflexive comparisons \((aa,aa)\);
+\item \((p_i,p_j)\) for \(i,j\in I\) with \(i\rightsquigarrow j\);
+\item \((x_ix_i,p_j)\) for \(i,j\in I\) with \(i\rightsquigarrow j\),
+and \((zz,p_j)\) for every \(j\in I\).
+\end{enumerate}
+A subset of the original arcs preserves this full closure
+if and only if it preserves directed reachability on \(V\).
+\end{lemma}
+\begin{proof}
+The first two families follow from reflexivity and transitivity.
+For the third, the comparison \((p_i,p_j)\) witnesses both
+\(z\) and \(x_i\) below \(p_j\). Use it for both antecedents
+in cross-consistency with supported singleton sources
+\(x_ix_i\) and \(zz\). For \(zz\) below any \(p_j\),
+use \((p_j,p_j)\).
+
+Conversely let \(J\) be the listed union. It contains the
+input, is reflexive on the required support, and is transitive
+by transitivity of reachability. For a singleton target \(aa\)
+only \(aa\) is a predecessor, so cross-consistency adds
+nothing. For target \(p_j\), the leaves witnessed among its
+predecessors are exactly \(z\) and the \(x_i\) with
+\(i\rightsquigarrow j\). The supported symbols whose leaves both
+belong to that set are already predecessors in \(J\).
+Thus \(J\) is cross-consistent and contains the least closure.
+
+If a subset of arcs preserves reachability, it retains each
+originally incident vertex in the support, since some path
+from or to a different vertex must still use it. Isolated
+vertices impose no nontrivial reachability.
+Equal closures give equal reachability by the second family.
+\end{proof}
+
+\begin{lemma}[Binary-tree realizability]\label{lem:realize}
+Every common-anchor relation \(R_D\) is realized by a rooted binary
+phylogenetic tree. If \(D\) is strongly connected, the same rooted
+binary caterpillar can be used for all digraphs on its vertex set.
+\end{lemma}
+\begin{proof}
+Take a linear extension of the order of the strongly
+connected components of \(D\). Starting at \(z\), build an
+ancestral chain with one spine vertex per component, ordered
+so that a constraint between different components points
+from a descendant to an ancestor. At each spine vertex
+attach a side clade containing the leaves \(x_i\) of its
+component. Use any binary shape for that clade. Then all pairs
+\(p_i\) of a component have its spine vertex as their LCA.
+A reverse path implies the same component and equal LCAs.
+Other input arcs compare different components with strictly
+ordered LCAs, as required by Definition 4.
+
+For a strongly connected digraph put \(z\) on one side of
+the root and all other leaves in a caterpillar on the other
+side. Every anchored pair has the root as its LCA.
+\end{proof}
+
+\section{Complexity}
+
+\begin{theorem}[NP-completeness]\label{thm:np}
+Minimum closure representation is NP-complete in decision
+form, even for inputs with a common anchor and a given
+rooted binary caterpillar witnessing realizability.
+On the common-anchor subclass, the optimum equals the
+Minimum Equivalent Digraph optimum of its encoded digraph.
+\end{theorem}
+\begin{proof}
+A subset of at most \(k\) comparisons is a certificate.
+Check realizability and compute both \(+\)-closures with the
+source algorithms. Theorem 44 gives the required equality
+of classical closures. This places the problem in NP.
+
+Lemmas~\ref{lem:closure} and~\ref{lem:realize} give an
+objective-preserving reduction from Minimum Equivalent
+Digraph~\cite{khuller}. They apply to any subset of the input
+arcs, since it still has a common anchor. For the restricted
+claim take a strongly connected digraph on \(n\ge2\) vertices
+and use budget \(n\). A reachability-preserving subgraph
+has indegree and outdegree at least one at each vertex.
+With at most \(n\) arcs, all those degrees are exactly one.
+Strong connectivity requires one directed cycle through
+every vertex. Conversely any directed Hamiltonian cycle works.
+
+The directed Hamiltonian cycle problem remains NP-complete
+on strongly connected input. A non-strong graph has no
+Hamiltonian cycle and can be replaced by a fixed strongly
+connected no-instance, such as a bidirected three-vertex
+path. Strong connectivity is testable in polynomial time.
+Lemma~\ref{lem:realize} supplies the promised binary
+caterpillar independently of whether the representative exists.
+\end{proof}
+
+This uses the source's realizability convention, where
+cycles imply equality. It does not establish hardness under
+strict realizability or under the separate restriction that
+the input contains the full comparison relation of a network.
+
+\section{Exact decomposition on the common-anchor subclass}
+
+Let the strongly connected components of \(D\) have quotient
+DAG \(Q\). A reachability-preserving subgraph must retain
+strong connectivity inside each component: a path cannot
+leave it and return across the acyclic quotient. In the
+quotient, a reachability cover \(A\to B\) requires an original arc
+from \(A\) to \(B\), since using an intermediate component
+contradicts the cover. Such an arc exists by the same argument
+on an original path. Conversely, choose an optimum strongly
+connected spanning subgraph within each nonsingleton
+component and one original arc per edge of the transitive
+reduction of \(Q\). The components connect these chosen arcs
+along every quotient path. Thus
+\[
+ \operatorname{opt}(R_D)=
+ \bigl|E(\operatorname{trred}(Q))\bigr|
+ +\sum_{A\in V(Q):|A|>1} \operatorname{opt}_{\rm strong}(D[A]).
+\]
+An acyclic digraph therefore has a unique minimum set of
+input arcs, its transitive reduction. For general digraphs
+one gets an exact fixed-parameter algorithm in the maximum
+component size \(b\): enumerate at most \(2^{b(b-1)}\) subsets per
+component and test forward and reverse reachability. This is
+the classical condensation principle for Minimum Equivalent
+Digraph~\cite[Section 1]{khuller}, transported to the LCA
+closure problem by Lemma~\ref{lem:closure}.
+
+The verifier compares the full closure with literal saturation
+on 4,165 digraphs through four vertices. It checks a binary
+tree realization for each, compares 3,705 subrelations with
+exact reachability preservation, and verifies 117 minimum
+generators against exhaustive search. It also tests the
+bidirected three-vertex path at budget three.
+
+\paragraph{Credits.}
+Anna Lindeberg, Anton Alfonsson, Vincent Moulton,
+Guillaume E. Scholz and Marc Hellmuth posed the question.
+The-Anh Vu-Le directed the research with OpenAI Codex assistance
+in source review, proofs, implementation and formal drafting.
+
+\begin{thebibliography}{9}
+\bibitem{lindeberg}
+A. Lindeberg, A. Alfonsson, V. Moulton, G. E. Scholz, and M. Hellmuth.
+Inferring DAGs and phylogenetic networks from least common ancestors.
+\emph{Theoretical Computer Science}, 1082:116114, 2026.
+\href{https://doi.org/10.1016/j.tcs.2026.116114}{Primary article}.
+\bibitem{khuller}
+S. Khuller, B. Raghavachari, and N. E. Young.
+Approximating the minimum equivalent digraph.
+\emph{SIAM Journal on Computing}, 24(4):859--872, 1995.
+\href{https://doi.org/10.1137/S0097539793256685}{Primary article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "MinimumClosure.Challenge",
+  "solution_module": "MinimumClosure.Solution",
+  "theorem_names": [
+    "MinimumClosureDraft.canonical_contains_input",
+    "MinimumClosureDraft.anchored_path_in_every_candidate",
+    "MinimumClosureDraft.common_anchor_full_closure",
+    "MinimumClosureDraft.reachability_preserves_pair_support",
+    "MinimumClosureDraft.closure_preservation_iff_reachability",
+    "MinimumClosureDraft.sccs_admit_binary_spine_ranks",
+    "MinimumClosureDraft.strong_budget_equivalent_to_cycle",
+    "MinimumClosureDraft.strong_component_path_cannot_leave",
+    "MinimumClosureDraft.quotient_cover_requires_arc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

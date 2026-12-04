@@ -9,6 +9,7 @@
   "statement": "How difficult is it to find a minimum-sized subset $R' \\subseteq R$ of a realizable relation $R$ with $\\mathrm{cl}(R') = \\mathrm{cl}(R)$?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves NP-completeness for realizable inputs using common-anchor pairs on a fixed rooted binary caterpillar. In this subclass the exact minimum is the Minimum Equivalent Digraph optimum.",
   "credits": [
     {
       "contributor": "vltanh",
