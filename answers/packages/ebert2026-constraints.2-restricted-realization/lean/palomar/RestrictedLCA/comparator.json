@@ -1,0 +1,13 @@
+{
+  "challenge_module": "RestrictedLCA.Challenge",
+  "solution_module": "RestrictedLCA.Solution",
+  "theorem_names": [
+    "RestrictedLCAChallenge.root_rules_iff",
+    "RestrictedLCAChallenge.anchor_sides",
+    "RestrictedLCAChallenge.exact_one_gadget",
+    "RestrictedLCAChallenge.selector_forced"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -9,6 +9,7 @@
   "statement": "Determine when a pair (R, F) of required and forbidden LCA-constraints can be realized by restricted, biologically motivated network classes, in particular normal networks, level-1 networks and galled trees, with structural characterizations, efficient recognition and construction algorithms, and class-specific closure rules.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives an exact polynomial root-partition construction and closure for multifurcating rooted trees. It proves NP-completeness for binary trees, normal networks, level-1 networks and galled trees even with equality-only required rows, and coNP-completeness of forced comparisons on promised realizable instances. Broader multifurcating network classes remain open.",
   "credits": [
     {
       "contributor": "vltanh",

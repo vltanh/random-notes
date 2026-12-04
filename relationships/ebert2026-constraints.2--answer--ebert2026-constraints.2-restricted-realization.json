@@ -1,0 +1,13 @@
+{
+  "id": "ebert2026-constraints.2--answer--ebert2026-constraints.2-restricted-realization",
+  "question_id": "ebert2026-constraints.2",
+  "answer_id": "answer--ebert2026-constraints.2-restricted-realization",
+  "type": "partial_answer",
+  "scope": "Settles realization and forced-comparison complexity in the binary variants of the three named network classes and gives a constructive polynomial characterization for multifurcating rooted trees, plus an exact structural lemma for the anchored equality subclass. The proof does not decide the named broader multifurcating network classes or binary instances restricted to the strict-required-only convention.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

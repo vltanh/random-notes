@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lca}{\operatorname{lca}}
+\title{A branching boundary for restricted LCA-constraint realization}
+\author{The-Anh Vu-Le}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give exact recognition, construction and comparison closure for
+Ebert and Hellmuth's required and forbidden least-common-ancestor
+constraints on rooted phylogenetic trees allowing multifurcations.
+The root partition is determined by a monotone merge closure and
+recursive restriction. In contrast, realization in each of the
+binary tree, binary normal, binary level-one and binary galled-tree
+classes is NP-complete even with equality-only required constraints
+and an empty forbidden set. The reduction also gives coNP-complete
+forced weak and strict LCA comparisons on promised realizable
+instances. A single finite anchored equality family explains both
+binary hardness results.
+\end{abstract}
+
+\section{Problem and conventions}
+Write $p=ab$ for a nonempty set of one or two labels, allowing
+$a=b$. In a directed acyclic graph $N$, $\lca_N(p)$ is defined
+when there is a unique minimal common ancestor. Write $u\preceq v$
+when $u$ is below $v$ or equal to it and $u\prec v$ when it is
+properly below. A unique minimal common ancestor of $p$ lies below
+every common ancestor: in the finite common-ancestor order, each
+common ancestor is above some minimal element.
+
+We use Ebert and Hellmuth's required relation $R$
+\cite[Definition 3.2]{EH}. For each edge $(p,q)\in R$, both
+LCAs must exist. Their relationship is equality if $p$ and $q$
+lie in the same strongly connected component of $R$, and strict
+order otherwise. Definition 4.1 forbids strict order for
+$(p,q)\in F$ when both LCAs exist. Definition 5.1 contains two
+other modes. One forbids weak order when both LCAs exist and
+the other forbids strict order and also requires both LCAs to exist.
+The separate strict-required convention in Definition 3.1
+requires strict order on every edge of $R$. The paper asks for
+realizations and class-specific closure in restricted classes
+\cite[Section 7, p.~20]{EH}.
+
+A rooted phylogenetic tree here can have multifurcations, with no
+out-degree-one vertex. In the binary network classes both the
+branching rule of out-degree at most two and the usual binary
+in-degree convention apply. The term galled tree in our binary
+result refers to a binary network with vertex-disjoint reticulation
+cycles. Normal networks are tree-child and shortcut-free, and
+level one permits at most one reticulation per underlying
+biconnected component.
+
+\section{Exact closure on multifurcating trees}
+\begin{theorem}\label{thm:tree}
+For rooted trees allowing multifurcations, realization on $n$ labels
+can be decided and a witness constructed in
+$O((n^2+nm)\log(2n))$ time, where $m=|R|+|F|$. The result applies to
+all three source forbidden modes, also when both kinds of forbidden
+comparison occur in the same input. It permits the separate
+strict-required convention. For a realizable input, all forced
+weak and strict pairwise LCA comparisons are computable in
+polynomial time.
+\end{theorem}
+\begin{proof}
+First split required constraints into $p<q$ and $p=q$ by the
+strongly connected component rule, or retain only strict required
+comparisons if required by the convention. Every LCA exists in
+every rooted tree, so the two strict-forbidden modes coalesce.
+We can now work directly with required $p<q$, required $p=q$,
+forbidden $p<q$, and forbidden $p\le q$ comparisons between
+LCAs.
+
+Let $S$ be the labels at a recursive call and retain only those
+comparisons all of whose endpoints lie in $S$. At a candidate
+root split, call a pair internal if both of its endpoints are
+in one child block. Its LCA is then in that block. Every other
+pair has the root as its LCA. A singleton is always internal.
+Starting from the discrete partition, apply the following
+merges until stable.
+\begin{center}
+\begin{tabular}{lp{0.67\linewidth}}
+\toprule
+Comparison & Merge rule for the child blocks\\
+\midrule
+Require $p<q$ & Join the endpoints of $p$. If $q$ is internal, join all endpoints of $p,q$ into one block.\\
+Require $p=q$ & If either pair is internal, join all endpoints of $p,q$ into one block.\\
+Forbid $p<q$ & If $p$ is internal, join the endpoints of $q$.\\
+Forbid $p\le q$ & Join the endpoints of $q$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every witness root partition is stable for these rules. For
+example, a forbidden strict comparison fails at the root
+if $p$ is internal and $q$ crosses the child blocks. A forbidden
+weak comparison always fails if $q$ crosses. Stable partitions
+are ordered by refinement. Starting from the discrete partition
+and merging forced blocks gives the least stable partition:
+if a rule fires on a finer partition it must also hold on any
+coarser stable partition, by monotonicity of endpoint membership.
+
+If $|S|\ge2$ and only one block remains, there can be no root
+split, and we reject. For two or more blocks, create one child
+per block. Recurse inside each child with precisely the rows
+wholly supported on that block. Every other row is already
+satisfied. In particular two internal pairs in different blocks
+have incomparable LCAs; a crossing pair has the root as its
+LCA. The only local comparisons involving this root that would
+violate a row are excluded by the displayed rules. For a
+single label all pairs have the same LCA, so reject exactly
+when a required strict or forbidden weak row remains.
+
+For completeness, let a realizing tree on $S$ be given. The
+new least stable partition refines its root partition. Restrict
+that witness to a new child block by pruning and suppressing
+unary nodes. The LCA of any pair retained in the block survives.
+For distinct endpoints the two original child lineages that
+made their LCA lowest still have retained terminals, and for a
+singleton its LCA is the retained leaf. Their relative order
+is unchanged by removing other vertices. Consequently the
+restricted witness satisfies the rows passed into each block.
+This proves correctness by induction.
+
+For the time bound, compute strongly connected components in
+the required relation once. At a recursive call keep the
+members of each component and the incident rules waiting for
+two endpoints to be joined. Singleton antecedents trigger
+immediately. Move the smaller component on each merge and
+check waiting comparisons only for its moved members.
+Each label moves at most $O(\log(2|S|))$ times, and a waiting
+rule activates once. Thus the local work is
+$O((|S|+m_S)\log(2|S|))$ for $m_S$ retained comparisons.
+The blocks at one recursion depth are disjoint and each row
+is passed to at most one block. Summing over at most $n$
+depths gives the bound.
+
+For a forced-comparison query, append the prohibition of the
+queried weak or strict order, leaving $R$ unchanged. The
+requested comparison is forced in a realizable input exactly
+when the augmented input has no tree witness. The merge
+algorithm permits both prohibited orders together, so this
+test applies to each original mode. There are only $O(n^4)$
+ordered pairs of leaf pairs to test.
+\end{proof}
+
+\section{An anchored binary equality family}
+Fix a set of Boolean variables with constants $0,1$. Every
+variable or constant $x$ is represented by three leaves
+$x_0,x_1,\bar x$. Let $u$ be the unique LCA of $0_0,1_0$.
+Require both $\lca(x_0\bar x)$ and $\lca(x_1\bar x)$ to equal
+$u$ for every $x$. Record each required equality with both
+directions in $R$. Define a Boolean relation
+\[
+ E(a,b,c,d) \iff
+ (a\ne b\ \wedge\ c\ne d)\ \vee\ (a=b=c=d).
+\]
+An instance of $E$ is represented by the required equality
+of the LCAs of $a_0b_1$ and $c_0d_1$. Put $F=\varnothing$.
+
+\begin{lemma}\label{lem:anchored}
+The resulting LCA input is realizable in a binary network if
+and only if the Boolean $E$ input is satisfiable with its
+constants. Every satisfiable Boolean input has a binary tree
+realization of the LCA input.
+\end{lemma}
+\begin{proof}
+A vertex that is an LCA of two distinct leaves cannot have
+out-degree zero or one. Hence $u$ has two children. If the
+unique LCA of two leaves is $u$, their nonempty sets of child
+branches below $u$ which reach them must be disjoint, since
+a common child would contradict minimality. Each leaf of such
+a pair thus belongs exclusively to one of the two child
+branches below $u$, even if it has ancestors elsewhere in
+the network. This applies to each $x_0,\bar x$ and
+$x_1,\bar x$. It puts $x_0,x_1$ in the same branch, and the
+constants on opposite branches.
+
+A pair crossing the branches has $u$ as a minimal common
+ancestor and therefore as its LCA if unique. An internal pair,
+when its LCA exists, has that LCA at or below its shared
+child. Internal pairs of opposite colors cannot share an
+LCA, since that would place some leaf below the wrong child.
+Thus requiring equality of the LCAs of $a_0b_1$ and $c_0d_1$
+allows both pairs to cross, or all four to have the same
+color. This is exactly the Boolean condition $E$ in the
+necessary direction.
+
+Conversely split a binary tree at its root into the two
+color groups. Within each group split at its root into two
+lane subtrees. Put $x_0$ in lane zero and $x_1$ in lane one
+of its color, and put the complement marker $\bar x$ in
+lane zero of the other color. Each color has both lanes
+nonempty because of its constant variable. Arbitrarily
+resolve each lane as a binary tree. Every anchored pair
+has the required LCA, and a pair $a_0b_1$ has LCA either
+the global root if it crosses, or the root of its color
+subtree if it stays together. So all $E$ relations yield
+the required equalities.
+\end{proof}
+
+\begin{theorem}\label{thm:hardness}
+For the source required semantics, realization is NP-complete
+within each of the binary rooted tree, binary normal, binary
+level-one, and binary galled-tree classes. Hardness holds for
+symmetric $R$ consisting of equality constraints and $F=\varnothing$,
+simultaneously for all three forbidden modes.
+\end{theorem}
+\begin{proof}
+Reduce from positive one-in-three satisfiability \cite{Schaefer}.
+For each clause $(a,b,c)$ introduce $z$ and require $E(a,b,z,0)$
+and $E(z,c,1,0)$. The first equation means $z=a+b$ over the
+integers on binary values. If $z=0$ both $a,b$ must be zero;
+if $z=1$ exactly one must be one. The second relation means
+$z+c=1$. Thus there is such a $z$ precisely when $a+b+c=1$.
+Apply Lemma~\ref{lem:anchored} to obtain symmetric required
+edges and no forbidden rows. The number of introduced labels
+and edges is linear. Every positive instance has a binary
+tree witness and every realizing binary network gives a
+satisfying assignment. This shows hardness for any binary
+network class containing all rooted binary trees.
+
+For membership in NP, a binary tree-child network on $n$
+leaves has at most $n-1$ reticulations. Deleting all incoming
+reticulation arcs leaves one component per reticulation
+and one for the original root, each of which reaches a
+leaf by tree-childness. Binary normal networks are already
+tree-child. In binary level-one and binary galled networks,
+each reticulation lies on a cycle containing both incoming
+arcs, by using the two paths down from a last shared ancestor
+of its two parents. Two distinct reticulation cycles through
+a vertex of total degree at most three must share an edge,
+which places their reticulations in the same biconnected
+component. This rules out a vertex with two reticulation
+children or a reticulation whose child is a reticulation.
+These binary classes are tree-child as well. Therefore the
+candidate graph has linear size by degree balance. Checking
+the class, reachability and which minimal LCAs exist takes
+polynomial time, as does checking the input comparisons.
+\end{proof}
+
+\begin{theorem}\label{thm:closure}
+Within each of the four binary classes of
+Theorem~\ref{thm:hardness}, deciding if a weak LCA order is
+forced is coNP-complete on promised realizable inputs.
+The same holds for a strict LCA order. Both results already
+hold for equality-only required constraints and empty $F$.
+The two queried LCAs can be required to exist in every witness.
+\end{theorem}
+\begin{proof}
+Given a positive one-in-three formula, add a single global
+selector $d$. Replace each clause by $a+b+c+d=1$. Encode this
+comparison by $E(a,b,z,0)$, $E(c,d,w,0)$ and $E(z,w,1,0)$
+with two fresh auxiliary variables per clause. This input
+has a binary tree witness for $d=1$ and all original bits
+zero. It has a $d=0$ witness if and only if the original
+formula is satisfiable.
+
+Use the anchored construction and require the LCAs of
+$p_0=d_0 0_1$ and $p_1=d_0 1_1$ to exist by adding their
+reflexive required edges. The weak query is
+$u\preceq\lca(p_0)$, and the strict query is
+$\lca(p_1)\prec u$. Each holds in a binary realization
+exactly when $d=1$ by exclusivity at $u$. Thus each is forced
+by the feasible input exactly when the original formula is
+unsatisfiable. The complement of a forced-comparison
+query has a polynomially verifiable binary counterexample
+by the witness size argument above.
+\end{proof}
+
+\section{Relation to prior work and checks}
+The required-order part of the tree test specializes to the
+type of comparisons studied by Aho et al.\ \cite{ASSU}.
+Bodirsky, Jonsson and Van Pham \cite[Section 2 and Theorem 1]{BJP}
+classify CSPs on binary trees definable over a binary branching
+relation. The anchored argument here works in binary
+networks, allows several paths to a leaf, and uses only the
+existence and equality of the requested hardwired LCAs.
+Theorem 4.18 of \cite{EH} gives general DAG realization and
+does not enforce binary branching. In fact every input in
+the reduction has a multifurcating star witness, including
+instances with no binary witness. Results encoding binary
+normal networks by their full LCA relations \cite{HLM}
+presuppose much more information than the partial equalities
+used here. The anchored-triple realization results of
+\cite{ELH} use models and rows different from arbitrary
+equality comparisons between disjoint pairs.
+
+We checked 800 mixed and source-mode instances and 316
+closure queries against all 268 labelled rooted trees on
+one to five leaves. We also checked 368 lane-tree assignments
+for the binary reduction and five witness assignments for
+the feasible-input closure reduction. The general
+nonbinary network classes and the binary strict-required-only
+case are outside the hardness claim. The tree result
+establishes full closure there, and the binary hardness
+results require the input's permitted equality comparisons.
+
+\paragraph{Credits.}
+Patricia A. Ebert and Marc Hellmuth formulated the problem
+and gave the unrestricted realization theorems. The-Anh Vu-Le
+directed this work. OpenAI Codex assisted with the reduction,
+algorithm, checks and draft Lean. Four proofs in the
+standalone draft are unfinished. Lean and Comparator
+compilation were deferred.
+
+\begin{thebibliography}{9}
+\bibitem{EH} P. A. Ebert and M. Hellmuth.
+Inferring phylogenetic networks from required and forbidden
+LCA-constraints. \href{https://arxiv.org/abs/2605.03827v3}{arXiv:2605.03827v3}, 2026.
+\bibitem{Schaefer} T. J. Schaefer. The complexity of satisfiability
+problems. \emph{STOC}, pp.~216--226, 1978.
+\href{https://doi.org/10.1145/800133.804350}{doi:10.1145/800133.804350}.
+\bibitem{ASSU} A. V. Aho, Y. Sagiv, T. G. Szymanski and J. D. Ullman.
+Inferring a tree from lowest common ancestors with an application to
+the optimization of relational expressions. \emph{SIAM J. Comput.}
+10:405--421, 1981.
+\href{https://doi.org/10.1137/0210030}{doi:10.1137/0210030}.
+\bibitem{BJP} M. Bodirsky, P. Jonsson and T. Van Pham.
+The complexity of phylogeny constraint satisfaction problems.
+\href{https://arxiv.org/abs/1503.07310}{arXiv:1503.07310}.
+\bibitem{HLM} M. Hellmuth, A. Lindeberg and V. Moulton.
+Encoding phylogenetic networks with least common ancestor constraints.
+\href{https://arxiv.org/abs/2606.16963}{arXiv:2606.16963}, 2026.
+\bibitem{ELH} P. A. Ebert, A. Lindeberg and M. Hellmuth.
+Novel triple-based problems for the construction of phylogenetic
+networks via least common ancestors.
+\href{https://arxiv.org/abs/2606.24415}{arXiv:2606.24415}, 2026.
+\end{thebibliography}
+\end{document}
