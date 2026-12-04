@@ -9,6 +9,7 @@
   "statement": "Find the semi-algebraic conditions (polynomial inequalities defining the image of stochastic parameters) needed for a complete understanding of identifiability from quintet concordance factors.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives exact stochastic image tests and explicit unique fixed-root parameter recovery for all nine rooted five-cycle models under the source’s strict parameter domain. Other network types and boundary cases remain open.",
   "credits": [
     {
       "contributor": "vltanh",

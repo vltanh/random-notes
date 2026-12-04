@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\title{Exact stochastic images for all nine rooted quintet five-cycles}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\maketitle
+
+\begin{abstract}
+We give necessary and sufficient semialgebraic conditions for the quintet concordance-factor image of every rooted five-cycle in Cummings et al. Table 4. The test covers the complete stated stochastic domain of positive finite edge lengths and interior inheritance probabilities. Each test uses rational operations and comparisons on the observed probabilities. Its reconstruction determines every one of the five parameters appearing in that rooted model's polynomial map. The conditions encompass all nine roots using five direct coordinate templates and a taxon reflection.
+\end{abstract}
+
+\section{Setting and exact scope}
+
+Cummings et al. \cite[\S5, p.\ 22]{original} ask for semialgebraic conditions defining the stochastic quintet concordance-factor images. Their algebraic analysis identifies the roots of the five-cycle networks generically \cite[Theorem 4.9 and Table 4]{original}. They use the independent-inheritance network multispecies coalescent with one lineage per taxon, all finite edge lengths $\ell>0$, and inheritance probabilities strictly between $0$ and $1$ \cite[\S2.2--2.4]{original}. The edge probability $x=e^{-\ell}$ is in $(0,1)$. We use the fifteen gene tree coordinates of their Table 1 and the nine rooted maps from their pinned archive \cite{archive}, written $\phi_j$ for archive index $j$.
+
+The underlying labeled cycle has order $A,B,C,D,E$ and its hybrid node is ancestral to $A$. Figure 11 and the archive label the roots differently.
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{Archive }j&0&1&2&3&4&5&6&7&8\\
+\text{Figure 11}&v_6&v_7&v_8&v_9&v_1&v_2&v_3&v_4&v_5
+\end{array}
+\]
+Allman et al. \cite[Proposition 24]{quartet} identify the inheritance parameter and certain cycle lengths from quartet CFs for semidirected networks. The fixed rooted model has an extra observable edge parameter. We give the entire stochastic image and recover every parameter appearing in the archived map for that known root. Ignored edge lengths, including pendant lengths, remain arbitrary. The companion result \cite{ideals} gives full complex affine ideals for the six cases with incomplete ideals in Table 4. Here the domain restrictions are added explicitly.
+
+\section{Membership and reconstruction}
+
+Test the affine equations for the archive index, then express the input in the corresponding linear coordinates. The Appendix specifies them explicitly, reusing the three coordinate templates from \cite{ideals}. In each case the affine equations together with the coordinate forms have full rank fifteen, so matching those values recovers the original fifteen-vector. The list of visible parameters and their ordering is determined by the archive.
+
+\begin{theorem}\label{thm:physical}
+The conditions below for the five direct cases are necessary and sufficient for the input to belong to $\phi_j(\Theta_j)$, where $\Theta_j$ is the full open stochastic parameter domain of the source. For each input passing the test the formulas recover exactly one choice of the five visible parameters. The remaining four root locations are obtained by the taxon reflection specified below.
+\end{theorem}
+
+In every direct case first check $0<b<1$. The abbreviations in the formulas are rational functions of the observed coordinates. In each case also require
+\[
+             0<t<1, \qquad 0<y<1-t.
+\]
+The inequality for $y$ enforces interior membership of the edge probability recovered as $y/(1-t)$.
+
+\subsection*{Indices 0 and 4}
+
+Write the nine coordinates as $(a,b,c,d,e,f,g,h,k)$ and set
+\[
+   y=\frac{d-a}{b-1},\quad n=a-y,\quad t=c+n,\quad r=f+n,\quad x=r/t .
+\]
+Require $0<r<t$ in addition to the common conditions. The common equalities are
+\[
+          e=bt-n,\quad g=br-n,\quad h=n+b^3y .
+\]
+For index 0, use
+\[
+ n=btx^3,\quad z=\frac{k}{x^3 b(t+x^3 b^2 y)},\qquad 0<z<1 .
+\]
+For index 4, use
+\[
+ z=\frac{5n+2y x^6 b^3}{3t x^3 b},\quad 0<z<1,\qquad
+ k=btx^3-\frac{2n}{3}+\frac{y b^3 x^6}{3}.
+\]
+In both cases $x_3=x$, $x_4=b$, $x_5=y/(1-t)$ and $t_1=t$. The remaining recovered edge probability is $x_1=z^{1/6}$ for index 0 or $x_2=z^{1/6}$ for index 4.
+
+\subsection*{Index 5}
+
+Use $(a,b,c,d,e,f,g,h,k)$ and set
+\[
+ p=\frac{d-ba}{b-1},\quad y=a+p,\quad t=c-p,\quad v=f-p,\quad w=k-p.
+\]
+Require $v>0$ and put $Q=w/(bv)$. Check
+\[
+ \begin{gathered}
+ 0<Q<1,\qquad v^2<t^2Q,\qquad p=y b^3 Q^3,\\
+ e=bt+p,\qquad g=b^3y-p,\qquad h=bv+p .
+ \end{gathered}
+\]
+Then $x_2=\sqrt Q$, $x_1=v/(t\sqrt Q)$, $x_4=b$, $x_5=y/(1-t)$ and $t_1=t$.
+
+\subsection*{Index 1}
+
+Use $(a,b,c,d,e,f,g,k)$ and set
+\[
+ y=\frac{a}{1-b^3},\quad t=c-yb^3,\quad w=f-yb^3 .
+\]
+Check
+\[
+ \begin{gathered}
+   0<w<t,\qquad 0<k<g,\\
+   d=b y(1-b^2),\qquad e=bt+yb^3,\qquad g=bw+yb^3.
+ \end{gathered}
+\]
+The parameters are $x_1=(k/g)^{1/6}$, $x_2=w/t$, $x_3=b$, $x_5=y/(1-t)$ and $t_1=t$.
+
+\subsection*{Index 6}
+
+Use $(a,b,c,d,e,f,g,k)$ and set
+\[
+ y=\frac{e-a}{b-1},\quad n=a-y,\quad t=c+n,\quad r=d+n .
+\]
+Require $0<r<t$ and put $Q=n/(br)$. Check
+\[
+ b^2<Q<1,\qquad f=bt-n,\qquad g=br-n,\qquad
+ k=n+\frac{b^3y}{Q}.
+\]
+Then $x_1=\sqrt Q$, $x_2=b/\sqrt Q$, $x_3=r/t$, $x_4=y/(1-t)$ and $t_1=t$.
+
+\subsection*{Reflected cases}
+
+Reflect the labels by interchanging $B,E$ and $C,D$ and keeping $A$. The permutation in observed coordinates is found by applying this reflection to the two cherries of each unrooted gene tree from Table 1. Use the following direct test on the reflected probability vector, then rename the recovered parameters to the target archive's names.
+\[
+\begin{array}{ccll}
+\text{Target}&\text{Direct}&\text{Edge variable renaming}&\text{Inheritance}\\
+2&1&\text{identity}&t_1\mapsto1-t_1\\
+3&0&x_3\mapsto x_2&t_1\mapsto1-t_1\\
+7&5&\text{identity}&t_1\mapsto1-t_1\\
+8&4&x_2\mapsto x_1&t_1\mapsto t_1
+\end{array}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:physical}]
+The affine coordinates of indices 0, 4 and 5 are exactly those of \cite{ideals}. In cases 0 and 4 their values in the forward polynomial models are
+\[
+ (n+y,b,t-n,n+by,bt-n,tx-n,btx-n,n+b^3 y,k),
+\]
+where $x=x_3$, $b=x_4$, $t=t_1$ and $y=(1-t)x_5$. In case 0, $n=btx^3$ and $k=x_1^6x^3 b(t+x^3 b^2y)$. In case 4,
+$n=(3t x_2^6 x^3 b-2y x^6 b^3)/5$ and $k=btx^3-2n/3+yb^3x^6/3$.
+Solving for $y,n,t,tx$ uses only $b-1\ne0$. The displayed formulas for $z$ invert the remaining linear-in-$z$ expression. Every denominator is nonzero in the stated domain, and the chosen positive sixth root is unique. The tests ensure the reconstructed parameters lie in $(0,1)$ and give the entire compressed vector.
+
+For case 5, the forward values use $p=yb^3x^6$, $x=x_2$, $v=t x_1 x$ and the same $y,b,t$ as above. The nine coordinates are
+\[
+   (y-p,b,t+p,by-p,bt+p,v+p,b^3y-p,bv+p,bx^2v+p).
+\]
+The first, third and fourth coordinates give the formulas for $p,y,t$. The last and sixth recover $x^2=w/(bv)$ with nonzero denominator. Under the positivity checks, $v^2<t^2Q$ is exactly the strict upper bound on $x_1$. The remaining equalities verify the unused forward coordinates and $p=yb^3x^6$.
+
+For case 1, substitution of the archive map into the Appendix forms gives
+\[
+ (y(1-b^3),b,t+yb^3,by(1-b^2),bt+yb^3,w+yb^3,bw+yb^3,
+              x_1^6(bw+yb^3))
+\]
+with $b=x_3$, $w=t x_2$, and $y=(1-t)x_5$. Solve for $y$ using $b<1$, read off $t,w$, and recover $x_1^6=k/g$ with $g>0$ on the physical domain. The displayed tests are exactly the strict bounds and the unused forward identities.
+
+For case 6, the Appendix substitution gives
+\[
+ (n+y,b,t-n,r-n,n+by,bt-n,br-n,n+b x_2^2 y),
+\]
+where $b=x_1x_2$, $y=(1-t)x_4$, $r=t x_3$ and $n=b r x_1^2$. Solve for $y,t,r$ and $Q=x_1^2$. Since $x_2^2=b^2/Q$, positivity and the strict upper bounds of both $x_1,x_2$ are equivalent to $b^2<Q<1$. The last test verifies the forward value with this substitution. The affine equations and all the compressed coordinates therefore determine the entire forward vector in each case. Reflection with the parameter renamings is an equality of the archived polynomial maps, and preserves the open interval. This proves necessity, sufficiency and uniqueness of each recovery.
+\end{proof}
+
+\section{Consequence and checks}
+
+The test itself has a fixed number of rational operations and comparisons for each root. Every denominator is explicitly shown nonzero at the stage where it is used. After combining any rational condition as $A/B$ with $B\ne0$, the condition $A/B>0$ is equivalent to $AB>0$. An equality is equivalent to $A=0$. The recipe therefore gives quantifier-free polynomial signs in the fifteen observed probabilities. Positive radicals occur only in recovery.
+
+One can test all nine roots on any exact probability vector and return its full set of compatible roots in this five-cycle family, with the unique five visible parameters for each successful fixed-root test. The tests apply also when several roots are compatible. Open scope includes the nonemptiness of pairwise strict-image intersections, other network types, boundary parameter models and calibration for estimated probabilities.
+
+The image restrictions cut into the algebraic variety even inside the probability simplex. For each archive model take its first visible edge probability in index order to be $101/100$ and set the other visible variables, including inheritance, to $1/2$. Each evaluated vector has strictly positive entries summing to one, as verified by rational arithmetic in the checker. It is an actual value of the polynomial map extended to real parameters, so it satisfies all vanishing equations of the model. Each fails the stochastic membership test. These examples give one explicit point per model where polynomial equalities alone admit a nonstochastic explanation.
+
+The symbolic checks extract the source maps from the pinned files, verify the new affine changes and reduced formulas coefficient by coefficient, and check all four reflected models. Exact rational input tests comprise 108 positive-parameter recoveries and 108 corrupted inputs. They also check 90 selected boundary points and 81 model membership comparisons at nine interior fixtures. The boundary checks establish exclusion for the listed fixtures.
+
+\paragraph{Attribution.}
+Joseph Cummings, Maize Curiel, Bryan Currie, Bryson Kagy, Udani Ranasinghe and John A. Rhodes posed the stochastic image question and supplied the exact polynomial parameters and topology enumeration. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with derivations, checks, implementation and draft Lean statements.
+
+\appendix
+\section{Affine forms and observation coordinates}
+The affine forms in each group below must vanish. Their coefficient rows together with the stated observation coordinates form an invertible matrix. The observed $u_i$ are indexed by Cummings et al. Table 1. The coordinates for indices 0, 4 and 5 reuse \cite{ideals}.
+\begingroup\small
+\subsection*{Common affine equations for 0, 4 and 5}
+\begin{align*}
+\ell_{1}&=- u_{2} + u_{3} \\
+\ell_{2}&=- u_{5} + u_{6} \\
+\ell_{3}&=- u_{10} + u_{11} + u_{7} - u_{8} \\
+\ell_{4}&=u_{1} + 2 u_{10} + u_{12} + 3 u_{13} + 2 u_{2} - u_{4} + 4 u_{5} + 2 u_{7} + 2 u_{8} - u_{9} - 1 \\
+\ell_{5}&=u_{1} + 2 u_{10} + u_{12} + 3 u_{14} + 2 u_{2} + 2 u_{4} + u_{5} - u_{7} + 2 u_{8} + 2 u_{9} - 1 \\
+\ell_{6}&=- u_{14} + u_{15}
+\end{align*}
+\subsection*{Archive index 0}
+\begin{align*}
+a&=3 u_{10} - 3 u_{11} - 3 u_{15} + 9 u_{6} + 6 u_{8} + 3 u_{9} \\
+b&=3 u_{10} + 3 u_{15} + 3 u_{3} + 3 u_{6} + 3 u_{8} \\
+c&=u_{1} + 2 u_{13} + 4 u_{15} + 2 u_{3} - 6 u_{6} - u_{8} - 2 u_{9} \\
+d&=3 u_{10} - 3 u_{11} - 3 u_{15} + 12 u_{6} + 6 u_{8} \\
+e&=6 u_{15} + 3 u_{3} - 9 u_{6} \\
+f&=3 u_{13} + 3 u_{15} - 3 u_{6} - 3 u_{9} \\
+g&=6 u_{15} - 6 u_{6} \\
+h&=3 u_{10} - 3 u_{11} - 3 u_{15} + 18 u_{6} \\
+k&=- 15 u_{10} + 15 u_{11} + 15 u_{15}
+\end{align*}
+\subsection*{Archive index 1}
+\begin{align*}
+\ell_{1}&=- u_{2} + u_{3} \\
+\ell_{2}&=- u_{5} + u_{6} \\
+\ell_{3}&=- u_{10} + u_{11} + u_{7} - u_{8} \\
+\ell_{4}&=u_{1} + 2 u_{10} + u_{12} + 2 u_{2} + 2 u_{4} + 4 u_{5} - u_{7} + 2 u_{8} + 2 u_{9} - 1 \\
+\ell_{5}&=u_{13} - u_{4} + u_{7} - u_{9} \\
+\ell_{6}&=u_{14} - u_{5} \\
+\ell_{7}&=u_{15} - u_{5}
+\end{align*}
+\begin{align*}
+a&=6 u_{10} - 6 u_{11} - 9 u_{15} + 6 u_{8} + 3 u_{9} \\
+b&=3 u_{10} + 6 u_{15} + 3 u_{3} + 3 u_{8} \\
+c&=u_{1} - 3 u_{10} + 3 u_{11} + 2 u_{13} + 13 u_{15} + 2 u_{3} - u_{8} - 2 u_{9} \\
+d&=6 u_{10} - 6 u_{11} - 6 u_{15} + 6 u_{8} \\
+e&=- 3 u_{10} + 3 u_{11} + 12 u_{15} + 3 u_{3} \\
+f&=- 3 u_{10} + 3 u_{11} + 3 u_{13} + 15 u_{15} - 3 u_{9} \\
+g&=- 3 u_{10} + 3 u_{11} + 15 u_{15} \\
+k&=15 u_{10} - 15 u_{11} + 15 u_{15}
+\end{align*}
+\subsection*{Archive index 4}
+\begin{align*}
+a&=9 u_{10} - 9 u_{11} - 9 u_{15} + 9 u_{6} + 6 u_{8} + 3 u_{9} \\
+b&=3 u_{10} + 3 u_{15} + 3 u_{3} + 3 u_{6} + 3 u_{8} \\
+c&=u_{1} - 6 u_{10} + 6 u_{11} + 2 u_{13} + 10 u_{15} + 2 u_{3} - 6 u_{6} - u_{8} - 2 u_{9} \\
+d&=9 u_{10} - 9 u_{11} - 9 u_{15} + 12 u_{6} + 6 u_{8} \\
+e&=- 6 u_{10} + 6 u_{11} + 12 u_{15} + 3 u_{3} - 9 u_{6} \\
+f&=- 6 u_{10} + 6 u_{11} + 3 u_{13} + 9 u_{15} - 3 u_{6} - 3 u_{9} \\
+g&=- 6 u_{10} + 6 u_{11} + 12 u_{15} - 6 u_{6} \\
+h&=9 u_{10} - 9 u_{11} - 9 u_{15} + 18 u_{6} \\
+k&=- 9 u_{10} + 9 u_{11} + 9 u_{15}
+\end{align*}
+\subsection*{Archive index 5}
+\begin{align*}
+a&=18 u_{10} - 18 u_{11} - 18 u_{15} + 9 u_{6} + 6 u_{8} + 3 u_{9} \\
+b&=3 u_{10} + 3 u_{15} + 3 u_{3} + 3 u_{6} + 3 u_{8} \\
+c&=u_{1} - 15 u_{10} + 15 u_{11} + 2 u_{13} + 19 u_{15} + 2 u_{3} - 6 u_{6} - u_{8} - 2 u_{9} \\
+d&=18 u_{10} - 18 u_{11} - 18 u_{15} + 12 u_{6} + 6 u_{8} \\
+e&=- 15 u_{10} + 15 u_{11} + 21 u_{15} + 3 u_{3} - 9 u_{6} \\
+f&=- 15 u_{10} + 15 u_{11} + 3 u_{13} + 18 u_{15} - 3 u_{6} - 3 u_{9} \\
+g&=18 u_{10} - 18 u_{11} - 18 u_{15} + 18 u_{6} \\
+h&=- 15 u_{10} + 15 u_{11} + 21 u_{15} - 6 u_{6} \\
+k&=- 15 u_{10} + 15 u_{11} + 15 u_{15}
+\end{align*}
+\subsection*{Archive index 6}
+\begin{align*}
+\ell_{1}&=- u_{2} + u_{3} \\
+\ell_{2}&=- u_{5} + u_{6} \\
+\ell_{3}&=- u_{7} + u_{8} \\
+\ell_{4}&=- u_{10} + u_{11} \\
+\ell_{5}&=u_{1} + 2 u_{10} + u_{12} + 3 u_{13} + 2 u_{2} - u_{4} + 4 u_{5} + 4 u_{7} - u_{9} - 1 \\
+\ell_{6}&=u_{1} + 2 u_{10} + u_{12} + 3 u_{14} + 2 u_{2} + 2 u_{4} + u_{5} + u_{7} + 2 u_{9} - 1 \\
+\ell_{7}&=- u_{14} + u_{15}
+\end{align*}
+\begin{align*}
+a&=9 u_{15} - 3 u_{6} + 6 u_{8} + 3 u_{9} \\
+b&=3 u_{11} + 3 u_{15} + 3 u_{3} + 3 u_{6} + 3 u_{8} \\
+c&=u_{1} + 2 u_{13} - 8 u_{15} + 2 u_{3} + 6 u_{6} - u_{8} - 2 u_{9} \\
+d&=3 u_{13} - 9 u_{15} + 9 u_{6} - 3 u_{9} \\
+e&=9 u_{15} + 6 u_{8} \\
+f&=- 6 u_{15} + 3 u_{3} + 3 u_{6} \\
+g&=- 6 u_{15} + 6 u_{6} \\
+k&=15 u_{15}
+\end{align*}
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{original} J. Cummings, M. Curiel, B. Currie, B. Kagy, U. Ranasinghe, and J. A. Rhodes. Identifiability of phylogenetic networks and quintet concordance factors. arXiv:2608.03544 (2026). \url{https://arxiv.org/abs/2608.03544}.
+\bibitem{archive} J. Cummings et al. \emph{SymbolicCoalescentModel}, maps in \texttt{params/fiveCycleParams.m2} and graphs in \texttt{graphs/fiveCycleGraphs.m2}, commit \texttt{a502e3a447e6}. \url{https://github.com/jcu237/SymbolicCoalescentModel/tree/a502e3a447e6a05d59a39bd81c20f484ee40cde3}.
+\bibitem{quartet} E. S. Allman, H. Ba\~nos, M. Garrote-Lopez and J. A. Rhodes. Identifiability of level-1 species networks from gene tree quartets. \emph{Bull. Math. Biol.} 86 (2024), 110. \url{https://doi.org/10.1007/s11538-024-01339-4}.
+\bibitem{ideals} Formal Phylogenetics. Full quintet concordance-factor ideals for the remaining five-cycle roots. Research draft (2026), pinned commit \texttt{a5292337e773}. \url{https://github.com/vltanh/phylogenetics-open-questions/pull/1915}.
+\end{thebibliography}
+\end{document}

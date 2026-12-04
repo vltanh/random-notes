@@ -1,0 +1,18 @@
+{
+  "challenge_module": "FiveCycleImages.Challenge",
+  "solution_module": "FiveCycleImages.Solution",
+  "theorem_names": [
+    "FiveCycleImagesChallenge.pendant_B_image",
+    "FiveCycleImagesChallenge.hybrid_arc_image",
+    "FiveCycleImagesChallenge.next_arc_image",
+    "FiveCycleImagesChallenge.pendant_C_image",
+    "FiveCycleImagesChallenge.central_arc_image"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

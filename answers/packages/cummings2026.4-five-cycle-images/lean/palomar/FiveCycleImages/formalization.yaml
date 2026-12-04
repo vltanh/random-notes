@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Exact stochastic images for all nine rooted quintet five-cycles
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft image membership and recovery statements for the five direct reduced maps.
+classification:
+  arxiv: ["math.AG", "q-bio.PE"]
+sources:
+  - title: Exact stochastic images for all nine rooted quintet five-cycles
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorem 1
+    type: original-proof
+    relationship: other
+  - title: Identifiability of phylogenetic networks and quintet concordance factors
+    authors: ["Joseph Cummings", "Maize Curiel", "Bryan Currie", "Bryson Kagy", "Udani Ranasinghe", "John A. Rhodes"]
+    id: "2608.03544"
+    location: https://arxiv.org/abs/2608.03544
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Exact source compression, construction of rational tests, synthetic checking and draft Lean statements.
+status:
+  scope: Membership and uniqueness for the five direct images using reduced observation and effective parameter coordinates.
+  sorry_count: 5
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The raw affine reductions, archive coordinate recovery, denominator clearing, and taxon reflections remain in the manuscript and checks.

@@ -1,0 +1,27 @@
+{
+  "id": "answer--cummings2026.4-five-cycle-images",
+  "title": "Exact stochastic images for all nine rooted quintet five-cycles",
+  "statement": "Gives quantifier-free semialgebraic membership tests for the full open stochastic quintet concordance-factor images of all nine rooted five-cycle models in Cummings et al. Table 4. Each passing test recovers the unique five visible parameters for its fixed root. Each model has a strictly positive probability vector on its algebraic variety that fails its stochastic inequalities.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/cummings2026.4-five-cycle-images",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Joseph Cummings, Maize Curiel, Bryan Currie, Bryson Kagy, Udani Ranasinghe and John A. Rhodes posed the stochastic image question and supplied the model maps and topology enumeration. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the image analysis, checks, prototype and Lean statements.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.03544",
+    "https://github.com/jcu237/SymbolicCoalescentModel/tree/a502e3a447e6a05d59a39bd81c20f484ee40cde3",
+    "https://doi.org/10.1007/s11538-024-01339-4",
+    "https://github.com/vltanh/phylogenetics-open-questions/tree/a5292337e7732a8789a155437e70c6f6c3b1f291/answers/packages/cummings2026.3-five-cycle-ideals"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cummings2026.4--answer--cummings2026.4-five-cycle-images",
+  "question_id": "cummings2026.4",
+  "answer_id": "answer--cummings2026.4-five-cycle-images",
+  "type": "partial_answer",
+  "scope": "Gives necessary and sufficient polynomial conditions and unique fixed-root recovery for every five-cycle model in source Table 4 over its entire strictly positive finite-length stochastic domain. Other network classes, parameter boundary images and the nonemptiness of cross-root image intersections remain open here.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}
