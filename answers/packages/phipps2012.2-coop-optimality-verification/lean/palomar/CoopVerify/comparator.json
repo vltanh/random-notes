@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CoopVerify.Challenge",
+  "solution_module": "CoopVerify.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CoopVerify.singleton_bound",
+    "CoopVerify.kernel_size_bound",
+    "CoopVerify.bridge_order",
+    "CoopVerify.repelling_paths_disjoint",
+    "CoopVerify.three_face_upper",
+    "CoopVerify.no_low_face_selection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

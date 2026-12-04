@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Verifying minimum-face realizations with small plane cores}
+\author{The-Anh Vu-Le with OpenAI Codex}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rational circular split metric on \(n\) taxa, the existence
+of a fixed-order planar realization with at most \(F\) bounded
+faces is decidable in \((n+F+h)^{O(F+h)}\operatorname{poly}(L)\)
+time, where \(h\) is the number of positive singleton split
+weights and \(L\) is input bit length. The algorithm enumerates
+small plane multigraphs and distributes taxa over their exterior
+walks. A monotonicity rule places taxa on a bridge even when they
+use both occurrences of that bridge in the walk. Verification
+of a supplied realization is in coNP. As an example, exact
+repelling-path certificates establish that a nine-taxon metric
+has optimum three bounded faces.
+\end{abstract}
+
+\section{Problem and model}
+
+Phipps and Bereg~\cite[\S6, p.~546]{phipps} ask how to
+verify that a given circularly ordered outer-planar
+(COOP) realization minimizes the number of faces.
+A COOP realization is a connected planar graph with the taxa
+on its exterior face in the given circular order and shortest
+terminal distances equal to the input \(d=d_S\). We count
+bounded faces, so the objective is the cycle rank
+\(f=|E|-|V|+1\). Use nonnegative edge lengths. A terminal
+at a boundary vertex can be represented by a zero-length leaf
+attached in the chosen exterior corner. This convention covers
+the polygon vertices in their Algorithm A1 and the leaf-labeled
+version of the disk model.
+
+The split system has rational weights and all input taxa are
+distinct in the metric. Delete zero-weight splits and aggregate
+duplicates. Write \(h\) for the number of remaining trivial
+splits. For \(n\leq 2\) optimality is immediate. For \(n\ge 3\)
+with the fixed taxon order \(x_0,\ldots,x_{n-1}\), the input
+coefficient of the singleton \(x_i\) is
+\begin{equation}\label{eq:limb}
+ \lambda_i=\frac{d(x_{i-1},x_i)+d(x_i,x_{i+1})
+                 -d(x_{i-1},x_{i+1})}{2}.
+\end{equation}
+Indeed a circular split separates \(x_i\) from both neighbors
+only if it isolates \(x_i\), and each other split cancels in the
+combination. Thus \(h\) can also be read from the given
+terminal metric. Standard four-point recognition decides the
+tree case~\cite{buneman}. Below assume the face optimum is
+positive.
+
+\section{Core enumeration}
+
+\begin{lemma}\label{lem:size}
+If \(d\) admits a realization with at most \(F\) faces, there
+is one from which suppressing all degree-two vertices, including
+labeled ones, gives either a cycle or a plane multigraph with
+at most \(2F-2+2h\) vertices and \(3F-3+2h\) edges.
+The original terminal positions are recorded during suppression.
+\end{lemma}
+\begin{proof}
+Contract zero-length edges and remove unlabeled leaves. Remove
+unused loops and any components without terminals. These operations
+preserve the metric and the inherited terminal order and do not
+increase \(f\). No two distinct terminal labels are identified,
+because their distances are positive. If a terminal \(x_i\) is
+a leaf attached to vertex \(v\) by an edge of weight \(w>0\), then
+\(d(x_i,x_{i\pm1})=w+d(v,x_{i\pm1})\).
+The triangle inequality for the neighbors through \(v\) gives
+\(\lambda_i\ge w\) in \eqref{eq:limb}. There are consequently
+at most \(h\) positive-length leaves. Let their number be \(l\).
+Degree sum gives
+\[
+   \sum_{\deg(v)\ge3}(\deg(v)-2)=2f-2+l.
+\]
+Thus after suppression at most \(l+2f-2+l\) vertices remain
+and the edge bound follows by Euler's identity. If all vertices
+have degree two, the graph instead is a single cycle. Suppression
+may produce loops and parallel edges, which still form a plane
+multigraph, and preserves the count \(f\).
+\end{proof}
+
+\begin{lemma}\label{lem:bridge}
+Fix a normalized core, its exterior facial walk, and an assignment
+of consecutive taxon blocks to the vertex occurrences and directed
+edge occurrences of that walk. If an edge appears twice in the walk,
+the order of terminals along its underlying path is fixed up to
+reversal by their distances to any one terminal outside that path.
+\end{lemma}
+\begin{proof}
+An edge appearing twice on one facial boundary is a bridge.
+After restoring the suppressed positions, removing the interior of
+its path leaves two endpoint components. Each shortest path from
+an outside terminal to an interior terminal of the bridge path
+enters via the endpoint on its component's side. Distances along
+that path strictly increase away from the entry endpoint, since
+the normalized edge lengths are positive. Sort the assigned
+interior terminals by distance from the outside terminal.
+The two possible orientations are easily tested against
+the partial orders on both directed occurrences. An endpoint
+terminal can serve as the outside terminal. If all labels are in
+the bridge path interior, the original metric is a path metric,
+already included in the tree case.
+\end{proof}
+
+\begin{theorem}\label{thm:xp}
+For rational \(d\) of input bit length \(L\), existence of a COOP
+realization with at most \(F\) bounded faces is decidable in
+\[
+          (n+F+h)^{O(F+h)}\operatorname{poly}(L)
+\]
+time. Thus for a verified realization with \(f_R>0\) faces,
+this test with \(F=f_R-1\) decides whether it is optimal.
+\end{theorem}
+\begin{proof}
+After handling the tree case and rejecting \(F=0\), enumerate
+connected plane multigraphs with the bounds in
+Lemma~\ref{lem:size}. With \(O(F+h)\) darts, choosing
+their edge pairings and permutations around vertices, then
+choosing a distinguished exterior face of a genus-zero rotation
+system, takes \(2^{O((F+h)\log(F+h+1))}\) trials.
+Include the special degree-two case by a cycle with the terminals
+in the prescribed order.
+
+For each core, record the vertices and directed edges of the
+exterior facial walk as a cyclic list of slots. A true realization
+admits a choice of a slot for each taxon, using at most one
+taxon per physical vertex and a consecutive block of the given
+taxon order per slot. The list has \(O(F+h)\) slots.
+Enumerate it by a rotation of the terminal order and a weak
+composition of \(n\) into these slots; reject repeated uses of
+the same physical vertex. Restore subdivisions on edges that occur
+once in the exterior walk directly from the slot assignments.
+For edges that occur twice, use Lemma~\ref{lem:bridge},
+trying both orientations and retaining only orders that agree
+with both endpoint walks. Interior edges need no taxon subdivisions.
+If a loop or repeated edge needs conversion into a simple
+graph, subdivide it with fresh unlabeled vertices, without
+changing \(f\). Place terminal leaves if necessary in the
+chosen exterior corner. These transformations preserve the
+possibility of the given disk embedding and cost \(O(n+F+h)\)
+vertices and edges.
+
+For a fixed embedded graph use Chen, Pylyavskyy and Tan's
+Theorems~1 and~23~\cite[version~2]{chen}. The input terminal
+metric is Kalmanson in the fixed order since it is a nonnegative
+sum of circular splits. The graph with its exterior terminals
+is an Okamura--Seymour instance in their sense. The constructive
+algorithm in their Theorem~23 generates a good shortest-path
+structure when it exists. It can be checked by verifying
+its prescribed paths, their pairwise intersections, and
+disjointness for repelling pairs. If a construction step
+cannot produce its designated paths, reject the candidate.
+Theorem~1 then gives nonnegative lengths for the accepted graph.
+One can compute the lengths by the linear system given below.
+The tests run in polynomial time on each expanded candidate;
+they preserve the given order. All valid realizations are
+represented by the bounded core, slots, and bridge orientations
+by Lemmas~\ref{lem:size} and~\ref{lem:bridge}.
+The total number of placements and kernel choices has the
+stated bound.
+\end{proof}
+
+\begin{proposition}\label{prop:conp}
+Verification of face-optimality for a supplied rational COOP
+realization belongs to coNP in the usual encoding with the
+candidate graph as part of the input.
+\end{proposition}
+\begin{proof}
+Verifying the supplied embedded graph and its rational
+terminal distances is polynomial. For a valid candidate with
+\(f_R\) faces, nonoptimality has a smaller realization as a
+certificate. Lemma~\ref{lem:size} guarantees a graph of
+\(O(n+f_R)\) vertices and edges after restoring terminal labels
+and adding optional zero pendant edges. Given a topology that
+admits any real weights, choose one simple shortest path
+\(P_{ij}\) for each terminal pair. For each terminal \(i\)
+introduce vertex potentials \(p_i\), requiring \(p_i(i)=0\),
+\(p_i(j)=d(i,j)\), and
+\[
+   |p_i(u)-p_i(v)|\leq \ell_{uv},\qquad
+   \ell_{uv}\geq0,\qquad
+   \sum_{uv\in P_{ij}}\ell_{uv}=d(i,j).
+\]
+The potential bounds every \(i\)-to-\(j\) path below by
+\(d(i,j)\), and the displayed path achieves equality.
+The system is feasible for the original real realization.
+A feasible rational linear system of polynomial dimension
+and coefficient bit length has a rational solution of
+polynomial bit length. The graph and these lengths are
+a polynomial-size certificate. If face-optimality were
+NP-hard under polynomial many-one reductions in this
+model, that would imply NP equals coNP.
+\end{proof}
+
+\section{An exact three-face optimum}
+
+Consider the following metric, given by the upper triangle.
+\[
+\begin{array}{c|rrrrrrrrr}
+ &0&1&2&3&4&5&6&7&8\\\hline
+0&0&14&32&44&44&38&30&24&6\\
+1&&0&18&30&30&24&22&16&20\\
+2&&&0&12&34&30&40&34&38\\
+3&&&&0&22&28&50&46&50\\
+4&&&&&0&6&28&34&50\\
+5&&&&&&0&22&28&44\\
+6&&&&&&&0&6&24\\
+7&&&&&&&&0&18\\
+8&&&&&&&&&0
+\end{array}
+\]
+It is the input for the separate A2 face-count counterexample
+in \cite{facegap}. The supplied replay checks its circular
+split coordinates from the adjacent-gap coefficients
+\[
+  w_{a,b}=\tfrac12\big(d(x_a,x_b)+d(x_{a+1},x_{b+1})
+      -d(x_a,x_{b+1})-d(x_{a+1},x_b)\big).
+\]
+For a single circular split this mixed difference is twice its
+weight at its own endpoint gaps and zero at other pairs,
+which gives the formula by linearity. The replay also checks
+a three-face realization directly. The graph is the
+10-cycle \(y_0,\ldots,y_9\) with successive lengths
+\(14,6,12,12,22,6,22,6,18,6\), plus chords \(y_1y_8\)
+of length 16 and \(y_2y_6\) of length 18. Its terminals
+are the \(y_i\) in increasing order, with \(y_2\) unlabeled.
+
+All singleton coefficients are zero. The positive split
+incompatibility graph is connected with twelve vertices; the
+split and connectivity checks are in the replay. There is no
+bridge in a positively weighted normalized realization.
+To see this, any bridge separating two nonempty terminal blocks
+induces a circular split \(A\mid B\) (its two sides each occupy
+a contiguous portion of the exterior walk). Cross distances
+factor through its two attachment vertices with a positive
+bridge length \(w\). The adjacent mixed difference at its
+two endpoint gaps is at least \(2w\) by the triangle
+inequality on each side. Thus the coefficient of that split
+is positive. A circular split incompatible with it has endpoints
+in distinct interior gaps of the two blocks. Its mixed adjacent
+difference uses four cross distances and vanishes by their
+additive factorization. A bridge with a terminal-free side can
+be removed without altering distances. So a positively weighted
+realization with a bridge would have an isolated split in its
+incompatibility graph.
+
+A tree is excluded by the four-point condition. The only
+positive-face kernels to check up to two faces are a cycle,
+a theta graph, and two loops meeting at a vertex. Indeed at
+two faces degree excess is two and degree-one vertices are
+absent. One vertex of degree four gives two loops. Two degree-three
+vertices give three parallel edges, since the alternative
+has a bridge. A theta realization has all taxa on its exterior
+cycle with one further edge joining two distinct vertices
+of that cycle; the two join points can be terminal vertices or
+unlabeled vertices in gaps. For a figure-eight realization
+the exterior consists of two consecutive loop blocks meeting
+at the shared vertex, which may be labeled. A loop block
+with no terminal away from its shared vertex can be excised.
+
+For each enumerated topology, list the vertex sets of its
+simple paths for each terminal pair. Include a terminal paired
+with itself with the one-vertex path. Pairs \((s,t),(u,v)\)
+are repelling when
+\[
+  d(s,t)+d(u,v)<
+  \max\{d(s,u)+d(t,v),d(s,v)+d(t,u)\}.
+\]
+Shortest paths for repelling pairs cannot intersect, since
+switching paths at an intersection would violate the displayed
+inequality. The replay searches the finite path domains
+by eliminating a path if it has no disjoint path for some
+repelling partner, then branching over any remaining choice.
+This certifies that all 298 enumerated topologies (one cycle,
+162 theta placements and 135 figure-eight placements, with
+rotational repetitions) are impossible. The upper bound
+of three is therefore attained and optimal.
+
+\section{Related work and remaining complexity}
+
+Phipps and Bereg's Theorem~1 gives direct recognition for
+zero or one face. Their Section~6 asks about arbitrary
+face counts. Theorems~1 and~23 of Chen, Pylyavskyy and
+Tan provide the fixed-embedding subroutine. Their Theorem~36
+minimizes the number of edges. Their objective does not fix
+the bounded face count, which is the edge count minus the
+vertex count plus one. The optimal metric realization results
+of Huber, Moulton and Spillner~\cite{blocks} concern the sum
+of lengths. Here the kernel bound uses the given candidate's
+face count and the number of positive singleton weights.
+Polynomial-time verification without these bounds and
+coNP-hardness remain open.
+
+The accompanying Lean statements are drafts, with explicit
+unfinished proofs. The-Anh Vu-Le directed the work with
+OpenAI Codex assistance in research, checking, and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{phipps} P. Phipps and S. Bereg.
+Optimizing phylogenetic networks for circular split systems.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.} 9(2), 535--547, 2012.
+\href{https://doi.org/10.1109/TCBB.2011.109}{doi:10.1109/TCBB.2011.109}.
+\bibitem{buneman} P. Buneman.
+The recovery of trees from measures of dissimilarity.
+\emph{Mathematics in the Archaeological and Historical Sciences}, 387--395, 1971.
+\bibitem{chen} Y. Chen, P. Pylyavskyy, and Z. Tan.
+Paths and intersections: repelling pairs.
+\href{https://arxiv.org/abs/2607.02883v2}{arXiv:2607.02883v2}, 2026.
+\bibitem{facegap} The-Anh Vu-Le with OpenAI Codex.
+Algorithm A2 can realize a circular split metric with excess faces.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1908}
+{Draft, catalogue question phipps2012.3}, 2026.
+\bibitem{blocks} K. T. Huber, V. Moulton, and A. Spillner.
+Optimal realizations and the block decomposition of a finite metric space.
+\emph{Discrete Appl.\ Math.} 302, 103--113, 2021.
+\href{https://ueaeprints.uea.ac.uk/id/eprint/80306/1/optimal_block_on_pure_2021_06_21.pdf}
+{Author manuscript}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,118 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Verifying minimum-face realizations with small plane cores",
+    "description": "Plane-core size and bridge ordering, with an exact low-face certificate.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C10",
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Verifying minimum-face realizations with small plane cores",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Optimizing Phylogenetic Networks for Circular Split Systems",
+      "authors": [
+        "Paul Phipps",
+        "Sergey Bereg"
+      ],
+      "type": "paper",
+      "id": "doi:10.1109/TCBB.2011.109",
+      "location": "Section 6, p. 546",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Finite graph statements for the kernel, bridge order and example certificate.",
+    "sorry_count": 6,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source and exact repelling-path checks, plus TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean models the finite graph degree and distance lemmas, the bridge monotonicity claim, and the upper and lower finite certificates. Embedded core enumeration, the polynomial fixed-embedding subroutine, bit complexity and the coNP proof are in the paper. Six proof bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "CoopVerify",
+    "statements": [
+      {
+        "source": "Lemma 1, singleton split weight bounds a pendant edge",
+        "lean": "CoopVerify.singleton_bound",
+        "module": "CoopVerify.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 1, core bounds from Euler and terminal leaves",
+        "lean": "CoopVerify.kernel_size_bound",
+        "module": "CoopVerify.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 2, ordering bridge subdivisions by metric distance",
+        "lean": "CoopVerify.bridge_order",
+        "module": "CoopVerify.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 4, vertex disjointness of repelling geodesics",
+        "lean": "CoopVerify.repelling_paths_disjoint",
+        "module": "CoopVerify.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 4, exact metric and three-face graph",
+        "lean": "CoopVerify.three_face_upper",
+        "module": "CoopVerify.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 4, exclusion of all one- and two-face placements",
+        "lean": "CoopVerify.no_low_face_selection",
+        "module": "CoopVerify.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

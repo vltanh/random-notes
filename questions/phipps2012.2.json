@@ -9,6 +9,7 @@
   "statement": "How can one verify that a particular network realization minimizes the number of faces, a problem that may itself be NP-hard?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives exact verification by plane-core enumeration, polynomial for fixed face cap and number of positive singleton splits. It places verification in coNP for a supplied rational graph and certifies a nine-taxon three-face optimum. Unrestricted polynomial solvability and coNP-hardness remain open.",
   "credits": [
     {
       "contributor": "vltanh",

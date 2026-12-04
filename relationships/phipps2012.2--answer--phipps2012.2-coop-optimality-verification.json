@@ -1,0 +1,17 @@
+{
+  "id": "phipps2012.2--answer--phipps2012.2-coop-optimality-verification",
+  "question_id": "phipps2012.2",
+  "answer_id": "answer--phipps2012.2-coop-optimality-verification",
+  "type": "partial_answer",
+  "scope": "Gives an exact bounded-core verifier, polynomial when the face cap and positive singleton count are fixed, and a general coNP upper bound. It independently certifies a concrete three-face optimum. The unrestricted complexity classification remains open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

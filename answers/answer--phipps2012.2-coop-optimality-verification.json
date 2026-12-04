@@ -1,0 +1,61 @@
+{
+  "id": "answer--phipps2012.2-coop-optimality-verification",
+  "title": "Verifying minimum-face realizations with small plane cores",
+  "statement": "For a rational circular split metric with $n$ taxa and input bit length $L$, COOP realization with a face cap $F$ is decidable in $(n+F+h)^{O(F+h)}\\operatorname{poly}(L)$ time, where $h$ counts positive singleton splits. The algorithm enumerates small plane cores and uses a distance ordering for bridge paths. Optimality verification for a supplied rational graph is in coNP. A nine-taxon metric has an exact three-face optimum, certified by repelling paths over all 298 smaller topologies.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/phipps2012.2-coop-optimality-verification",
+  "sources": [
+    {
+      "paper": "phipps2012",
+      "location": "Theorem 1 and Section 6, p. 546",
+      "shows": "Defines the fixed-order face objective, treats the one-face case, and asks about optimum verification."
+    },
+    {
+      "citation": {
+        "title": "Paths and Intersections: Repelling Pairs",
+        "authors": "Yu Chen, Pavlo Pylyavskyy, Zihan Tan",
+        "year": 2026,
+        "venue": "arXiv v2",
+        "url": "https://arxiv.org/abs/2607.02883v2"
+      },
+      "location": "Theorems 1 and 23; Theorem 36",
+      "shows": "Gives the fixed-embedding feasibility method and a separate minimum-edge algorithm."
+    },
+    {
+      "citation": {
+        "title": "Algorithm A2 can realize a circular split metric with excess faces",
+        "authors": "The-Anh Vu-Le, OpenAI Codex",
+        "year": 2026,
+        "venue": "Draft catalogue answer",
+        "url": "https://github.com/vltanh/phylogenetics-open-questions/pull/1908"
+      },
+      "location": "Theorem 1",
+      "shows": "Supplies the nine-taxon input and its three-face realizing graph."
+    },
+    {
+      "citation": {
+        "title": "Optimal realizations and the block decomposition of a finite metric space",
+        "authors": "Katharina T. Huber, Vincent Moulton, Andreas Spillner",
+        "year": 2021,
+        "venue": "Discrete Applied Mathematics",
+        "url": "https://ueaeprints.uea.ac.uk/id/eprint/80306/1/optimal_block_on_pure_2021_06_21.pdf"
+      },
+      "location": "Introduction, Theorem 1",
+      "shows": "Studies block structure for the total-length objective."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Paul Phipps and Sergey Bereg posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}
