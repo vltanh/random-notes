@@ -1,0 +1,28 @@
+{
+  "id": "literature--kjer2009.12-uncertainty-guided-filtering",
+  "title": "Published alignment software with uncertainty-guided data exclusion",
+  "statement": "GUIDANCE2 estimates local alignment reliability from guide-tree, gap-opening and co-optimal alignment perturbations. The same implementation builds or receives an alignment and can use reliability to mask residues or remove columns or sequences before downstream analysis.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "penn2010",
+      "location": "Methods, GUIDANCE algorithm, pp. 1760–1761",
+      "shows": "Defines alignment confidence by recurrence of homology assertions across realignments on perturbed guide trees."
+    },
+    {
+      "paper": "guidance2",
+      "location": "Materials and Methods, The GUIDANCE2 algorithm, pp. W8–W9; Results, Web-server, p. W11; Discussion, p. W12",
+      "shows": "Varies guide tree, gap-opening and co-optimal choices, summarizes reliability of positions, and implements residue masking and column or sequence exclusion in the same pipeline. Filtered alignments can be exported for downstream analysis."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "The alignment-confidence method is due to Penn and coauthors. Sela, Ashkenazy, Katoh and Pupko implemented the expanded uncertainty and filtering workflow.",
+  "dependencies": [],
+  "references": []
+}

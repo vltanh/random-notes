@@ -1,0 +1,13 @@
+{
+  "id": "kjer2009.12--literature--kjer2009.12-uncertainty-guided-filtering",
+  "question_id": "kjer2009.12",
+  "answer_id": "literature--kjer2009.12-uncertainty-guided-filtering",
+  "type": "resolution",
+  "scope": "The chapter proposes a program that uses alignment uncertainty to decide which alignment data to exclude. GUIDANCE2 couples an explicit alternative-alignment procedure to residue, column and sequence masking or removal. Its scores are perturbation-based reliability, and the source does not prescribe a single posterior model or require filtering to improve every downstream task.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    }
+  ]
+}

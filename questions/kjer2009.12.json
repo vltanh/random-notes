@@ -9,6 +9,7 @@
   "statement": "An alignment program could combine a data-exclusion criterion with an assessment of alignment uncertainty.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "GUIDANCE2 implements alignment and uncertainty assessment together with a data-exclusion rule. It scores a base alignment from alternative alignments that vary guide trees, gap opening and co-optimal choices. Its interface can mask low-confidence residues, remove columns or sequences, and export the filtered alignment.",
   "credits": [
     {
       "contributor": "vltanh",
