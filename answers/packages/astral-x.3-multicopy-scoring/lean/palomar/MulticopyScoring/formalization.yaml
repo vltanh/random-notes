@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Compact tagged multicopy quartet scoring for ASTRAL-X"
+  description: >-
+    Static exact ASTRAL-Pro scoring with signed descendant occurrences
+    and disjoint exterior sets.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "92D15"]
+
+sources:
+  - title: "Compact tagged multicopy quartet scoring for ASTRAL-X"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–3"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "ASTRAL-X: Scaling Coalescent-Based Species Tree Inference to 300,000 Taxa"
+    authors: ["Anik Saha", "Md. Shamsuzzoha Bayzid"]
+    id: "doi:10.64898/2026.07.31.742122"
+    type: preprint
+    location: "Discussion; Sections 2.4 and 2.10.6"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "ASTRAL-Pro: Quartet-Based Species-Tree Inference despite Paralogy"
+    authors: ["Chao Zhang", "Céline Scornavacca", "Erin K. Molloy", "Siavash Mirarab"]
+    id: "doi:10.1093/molbev/msaa139"
+    type: article
+    location: "Definitions 1–5, Lemmas 2 and 4, Proposition 3"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 9
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "MulticopyScoringDraft.interior_adjacent_occurrences"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.descendant_signed_coefficient"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.descendant_colored_sum"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.exterior_pairwise_disjoint"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.exterior_color_pass"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.tag_cardinality_test"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.unbalanced_weight_equivalence"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.transfer_optimality"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+    - declaration: "MulticopyScoringDraft.seed_success_bound"
+      file: "palomar/MulticopyScoring/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MulticopyScoring/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source and ASTER audit, proof, exact combinatorial checks and Lean statement draft."
+  notes: "The-Anh Vu-Le directed the work. Anik Saha and Md. Shamsuzzoha Bayzid posed the question. Chao Zhang and colleagues supplied the ASTRAL-Pro objective."
+
+fidelity:
+  divergences: >-
+    The draft isolates signed occurrence and disjoint exterior identities,
+    score algebra and optimality transfer. The graph LCA construction,
+    asymptotic bounds and gene-tree probability arguments are given
+    in the manuscript.
+
+review:
+  status: "source audit and executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and external peer review are pending."
+
+alignment:
+  namespace: "MulticopyScoringDraft"
+  target_count: 9
+  status: "source text matched; elaboration pending"

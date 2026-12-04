@@ -1,0 +1,22 @@
+{
+  "challenge_module": "MulticopyScoring.Challenge",
+  "solution_module": "MulticopyScoring.Solution",
+  "theorem_names": [
+    "MulticopyScoringDraft.interior_adjacent_occurrences",
+    "MulticopyScoringDraft.descendant_signed_coefficient",
+    "MulticopyScoringDraft.descendant_colored_sum",
+    "MulticopyScoringDraft.exterior_pairwise_disjoint",
+    "MulticopyScoringDraft.exterior_color_pass",
+    "MulticopyScoringDraft.tag_cardinality_test",
+    "MulticopyScoringDraft.unbalanced_weight_equivalence",
+    "MulticopyScoringDraft.transfer_optimality",
+    "MulticopyScoringDraft.seed_success_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

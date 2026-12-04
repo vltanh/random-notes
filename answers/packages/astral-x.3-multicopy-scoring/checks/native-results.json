@@ -1,0 +1,10 @@
+{
+  "native_aster_commit": "ddc3dc6b28b20cecfec18cede8c6247decc82b77",
+  "complete_seed_cases": 1,
+  "intersection_rows": 6648,
+  "invalid_tag_rejections": 1,
+  "native_tagged_families": 2,
+  "optimization_cases": 240,
+  "restricted_cases": 240,
+  "score_comparisons": 3615
+}

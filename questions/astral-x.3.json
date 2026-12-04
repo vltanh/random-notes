@@ -9,6 +9,7 @@
   "statement": "Extend ASTRAL-X to multi-copy gene family trees, so that it accounts for paralogous sequences and gene duplication and loss.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub scores tagged multicopy families in linear time per candidate tripartition and optimizes the exact objective over given species-cluster transitions. It reads tagged ASTER output. Native ASTRAL-X integration and large-scale performance remain open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,28 @@
+{
+  "id": "answer--astral-x.3-multicopy-scoring",
+  "title": "Compact tagged multicopy quartet scoring for ASTRAL-X",
+  "statement": "Signed events at adjacent-copy LCAs recover distinct descendant species counts, and the eligible exterior is an additive union along speciation ancestors. These give exact ASTRAL-Pro tripartition weights in $O(L)$ time and space after $O(L\\alpha(L))$ preprocessing, and support exact optimization over supplied ASTRAL-X species-cluster transitions.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/astral-x.3-multicopy-scoring",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anik Saha and Md. Shamsuzzoha Bayzid posed the question. Chao Zhang and colleagues developed the ASTRAL-Pro objective. The manuscript describes research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.07.31.742122",
+    "https://doi.org/10.1093/molbev/msaa139",
+    "https://doi.org/10.1093/bioinformatics/btac620",
+    "https://doi.org/10.1145/322154.322161",
+    "https://github.com/chaoszhang/ASTER/blob/ddc3dc6b28b20cecfec18cede8c6247decc82b77/src/multitree.hpp"
+  ]
+}

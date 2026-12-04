@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Compact tagged multicopy quartet scoring for ASTRAL-X}
+\author{The-Anh Vu-Le}
+\date{December 2026 \\ Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+ASTRAL-X proposes extending its compact quartet framework to
+multicopy gene families. For fixed roots and valid speciation and
+duplication tags, we give an input-linear representation of the
+ASTRAL-Pro per-locus quartet objective. Consecutive occurrences
+of each species produce a sparse list of least-common-ancestor
+correction events. A second tree pass computes the eligible
+exterior intersections, using disjointness at speciation
+nodes. Each candidate species tripartition can then be scored
+independently in linear time and supplied to the ASTRAL-X
+candidate-transition dynamic program. A reference implementation
+uses tagged gene trees, including a native ASTER export.
+\end{abstract}
+
+\section{Objective and scope}
+ASTRAL-X~\cite[Discussion, p.~40]{astralx} asks to accept
+multicopy gene families while accounting for paralogs and gene
+duplication and loss. Its single-copy tripartition weights admit
+compact integer ranges and bottom-up accumulation~\cite[Sections
+2.4 and 2.10.6]{astralx}. A species with multiple gene copies can
+appear repeatedly in such a range. Also, the relevant exterior
+species for a tagged gene node depend on the intervening tags.
+
+We use the per-locus quartet objective of ASTRAL-Pro~\cite[
+Definitions 1--5, Lemmas 2 and 4]{pro}. A gene family is a
+rooted binary tree $G$ whose leaves are mapped to species in
+a finite set $X$. Each internal node is labeled speciation or
+duplication. Write $D(v)$ for the \emph{set} of species
+below node $v$. As in Definition 1, a speciation $v$ with
+children $l,r$ satisfies $D(l)\cap D(r)=\varnothing$.
+A duplication may have disjoint child species sets. We take the
+tags as inputs, so this condition verifies structural validity
+and leaves the biological estimation of the tags separate.
+
+For a speciation $w$ with children $l,r$, let the three
+ASTRAL-Pro species sets be
+\[
+ M_1(w)=D(l),\qquad M_2(w)=D(r),\qquad
+ M_3(w)=\{s(z):z\text{ a leaf outside }w,\quad
+               \operatorname{lca}(w,z)\text{ a speciation}\}.
+\]
+Weights depend only on $I_{ij}=|M_i(w)\cap P_j|$, where
+$P=(P_1,P_2,P_3)$ is a candidate species tripartition.
+The ASTRAL-Pro objective counts equivalence classes of resolved
+quartets with four distinct species and speciation at each
+three-leaf LCA. Each class is indexed by its species quartet
+and the LCA of its two anchor vertices. This prevents
+multiplication of support by additional copies with the same
+anchor and species set. ASTRAL-Pro2~\cite{pro2} and the current
+ASTER implementation already score this objective efficiently
+using incremental updates for placement and local search. Here
+we derive a static representation for independent ASTRAL-X
+weight computations.
+
+\section{Sparse descendant and exterior counts}
+Fix a gene tree, and list its leaves in planar depth-first order
+with any fixed order for the children. For each species $s$ with
+leaves $u_1,\ldots,u_m$ in that order, attach a positive $s$ event
+to every occurrence and a negative $s$ event to
+$\operatorname{lca}(u_i,u_{i+1})$ for $1\le i<m$.
+The event list does not depend on $P$.
+
+\begin{lemma}[Distinct descendant species]\label{lem:inside}
+The signed number of $s$ events in the subtree of $v$ is
+$\mathbf 1_{s\in D(v)}$. Thus coloring events by a candidate
+species tripartition and summing bottom-up gives
+$(|D(v)\cap P_j|)_{j=1}^3$ at every node.
+\end{lemma}
+\begin{proof}
+The leaves in the subtree of $v$ are consecutive in depth-first
+order. If $v$ has $m_v$ copies of $s$, those occurrences form
+one consecutive sublist of its global occurrence list. The LCA
+of a consecutive pair lies in the subtree exactly when both
+members of the pair are there. Thus there are $m_v$ positive
+and $\max(m_v-1,0)$ negative events of this species below $v$.
+Subtract and sum by color.
+\end{proof}
+
+The same signed events support ASTRAL-X's sum-and-XOR signatures
+for the actual species sets. Apply the proof to modular addition
+with a signed taxon hash and to XOR, in which a negative event
+toggles the same hash as a positive one. Each present species
+then contributes once, including when the tree has many copies.
+These are fingerprints of the sets; exact equality checks can
+still be required for collision-free deduplication.
+
+\begin{lemma}[Disjoint eligible exterior]\label{lem:outside}
+The eligible exterior of $v$ is the union of the species sets
+of sibling subtrees encountered at speciation ancestors of $v$.
+Those sibling sets are pairwise disjoint and disjoint from $D(v)$.
+If $v$ is a speciation with children $l,r$, then
+\[
+ M_3(l)=M_3(v)\sqcup D(r),\qquad
+ M_3(r)=M_3(v)\sqcup D(l),
+\]
+where the exterior notation also applies to duplication nodes
+and leaves. At a duplication, both children inherit the exterior
+of their parent.
+\end{lemma}
+\begin{proof}
+For a leaf outside $v$, its first encounter with the upward
+path from $v$ is its LCA with $v$. Its containing sibling
+subtree is eligible precisely when that ancestor is a
+speciation. At such an ancestor, the child toward $v$ and the
+other child contain disjoint species by the tag condition. Thus
+any lower eligible sibling and any descendant of $v$ are disjoint
+from that higher sibling. The two update rules follow by
+adding the immediate sibling only at a speciation.
+\end{proof}
+
+\begin{theorem}[Static scoring complexity]\label{thm:linear}
+Let $L$ be the total number of leaves in a collection of rooted
+binary tagged gene trees. In $O(L\alpha(L))$ preprocessing time
+and $O(L)$ space, build event lists and verify the tag
+disjointness condition. A given tripartition, supplied as a
+color lookup on species, then yields all needed intersections
+and the exact ASTRAL-Pro candidate weight in $O(L)$ time and
+$O(L)$ scratch space. No materialized distinct-species set
+per node is required.
+\end{theorem}
+\begin{proof}
+The positive event count is $L$ and the negative count is at
+most $L$. The consecutive pairs come from one scan of each
+leaf order. Offline LCA using the disjoint-set algorithm of
+Tarjan~\cite[Section 4]{tarjan} computes all correction locations
+within the stated preprocessing bounds. A preliminary
+one-color pass validates a speciation tag by the equality
+$|D(v)|=|D(l)|+|D(r)|$, via Lemma~\ref{lem:inside}.
+For a candidate tripartition, the bottom-up signed pass gives
+the first two rows of intersections and the top-down disjoint
+exterior pass gives the third. The two passes visit each node
+and each event at most a constant number of times. There are
+$2L-k$ nodes for $k$ nonempty families. The scoring formula
+below uses a constant number of arithmetic operations per
+speciation. The operation count assumes word arithmetic adequate
+for the scores, or counts exact arithmetic operations separately
+from bit costs.
+\end{proof}
+
+\section{Weights and constrained inference}
+Let $a_i,b_i,c_i$ be the three rows of intersections at a
+speciation node and let $(i,j,k)$ range over permutations of
+$(1,2,3)$. Its weight is
+\[
+ \sum_{(i,j,k):\,j<k}\binom{a_i}{2} b_jb_k
+  +\sum_{(i,j,k)}
+     \left(\binom{a_i}{2}b_j+\binom{b_i}{2}a_j\right)c_k .
+ \tag{1}
+\]
+This is ASTRAL-Pro Lemma 2, Eq. (3), with the second term
+expanded. For a balanced class at its anchor LCA, both child
+clades contribute two species. Assign it to the unique species
+anchor where the pair from the designated gene child occurs
+together on one side and the other pair occurs on two different
+sides. The $j<k$ condition counts that pair once. For an unbalanced
+class, the leaf pairs and singleton choices use either child
+as the source of the pair, the other child as source of one
+singleton and the eligible exterior as source of the other.
+Again assign it to the unique species anchor separating the
+singletons with the pair together. The three gene species sets
+are disjoint, so all selected species are different. Every
+equivalence class contributes at its one gene anchor LCA.
+Hence summing over all gene speciations and species tripartitions
+gives the per-locus agreement score exactly, as in ASTRAL-Pro
+Lemma 4. With all species single-copy and all tags speciation,
+this is the usual raw shared-quartet count.
+
+For any supplied ASTRAL-X species-cluster transition graph,
+replace the single-copy tripartition weight by the sum of (1).
+A transition $C\to P\mid Q$ has weight for
+$(P,Q,X\setminus C)$, and the rest of the dynamic program
+adds the two optimal child values. Thus the same cluster
+recurrence maximizes the per-locus score over the given
+representable species trees, with $O(L)$ work per distinct
+candidate tripartition. The empty exterior of the full
+cluster yields zero transition weight. The companion program
+uses a supplied species cluster family and enumerates valid
+child pairs; a native transition graph can provide those
+pairs directly. The implementation also permits adding
+all clusters from observed complete, single-copy, all-speciation
+gene trees.
+
+\paragraph{Correct-tag GDL candidate coverage.}
+Suppose genes are independently sampled under the pure
+duplication-loss (GDL) model of ASTRAL-Pro, with correct roots
+and tags and probability $p>0$ of observing a family with no
+duplication or loss on the finite species tree. Such a family
+has the true species topology and supplies all its clusters.
+Every counted class in every correctly tagged gene has the
+true quartet topology by ASTRAL-Pro Proposition 3.
+The observed complete family supports every true quartet, so the
+true species topology uniquely attains the maximal possible
+score among binary species trees. The candidate-seeding rule
+therefore gives the true topology with probability at least
+$1-(1-p)^k$ for $k$ independent families. This argument uses
+the correctly tagged pure GDL model, corresponding to the scope
+in ASTRAL-Pro Theorem 2.
+
+The reference adapter consumes binary tagged Newick, including
+trees from ASTER's tag-only export. It implements exactly the
+specified cluster-constrained search and compact scoring.
+Native ASTRAL-X CPU/GPU integration, the performance of the
+multicopy candidate construction at genome scale, and the
+effects of tag errors are open.
+
+\paragraph{Credits.}
+Anik Saha and Md. Shamsuzzoha Bayzid posed the ASTRAL-X question.
+Chao Zhang and colleagues developed ASTRAL-Pro.
+The-Anh Vu-Le directed the work. OpenAI Codex helped
+develop the proof and drafted the manuscript, code, checks
+and Lean targets.
+
+\begin{thebibliography}{9}
+\bibitem{astralx}
+A. Saha and M. S. Bayzid. ASTRAL-X: Scaling Coalescent-Based
+Species Tree Inference to 300,000 Taxa. September 20, 2026 version.
+\href{https://doi.org/10.64898/2026.07.31.742122}{doi:10.64898/2026.07.31.742122}.
+
+\bibitem{pro}
+C. Zhang, C. Scornavacca, E. K. Molloy and S. Mirarab.
+ASTRAL-Pro: Quartet-Based Species-Tree Inference despite Paralogy.
+\emph{Mol. Biol. Evol.} 37, 3292--3307, 2020.
+\href{https://doi.org/10.1093/molbev/msaa139}{doi:10.1093/molbev/msaa139}.
+
+\bibitem{pro2}
+C. Zhang and S. Mirarab.
+ASTRAL-Pro 2: ultrafast species tree reconstruction from multi-copy gene family trees.
+\emph{Bioinformatics} 38, 4949--4950, 2022.
+\href{https://doi.org/10.1093/bioinformatics/btac620}{doi:10.1093/bioinformatics/btac620}.
+
+\bibitem{tarjan}
+R. E. Tarjan. Applications of path compression on balanced trees.
+\emph{J. ACM} 26, 690--715, 1979.
+\href{https://doi.org/10.1145/322154.322161}{doi:10.1145/322154.322161}.
+\end{thebibliography}
+\end{document}

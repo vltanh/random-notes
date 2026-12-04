@@ -1,0 +1,13 @@
+{
+  "id": "astral-x.3--answer--astral-x.3-multicopy-scoring",
+  "question_id": "astral-x.3",
+  "answer_id": "answer--astral-x.3-multicopy-scoring",
+  "type": "partial_answer",
+  "scope": "Provides static exact tagged multicopy scoring and a reference candidate-constrained optimizer with ASTER tag-only input. Native ASTRAL-X integration, genome-scale performance and tag-error behavior remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}
