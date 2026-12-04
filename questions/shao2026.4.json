@@ -9,6 +9,7 @@
   "statement": "Enable Hamiltonian Monte Carlo inference for structured coalescent approximations through efficient analytic gradients of the log-likelihood with respect to effective population sizes and migration rates.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "BEAST X 10.6.0 provides reverse-mode analytic gradients for both continuous migration rates and effective population sizes in the BASTA/SISCO likelihood. Its gradient providers connect to the HMC operator.",
   "credits": [
     {
       "contributor": "vltanh",
