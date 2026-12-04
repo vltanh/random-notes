@@ -1,0 +1,19 @@
+{
+  "challenge_module": "SideMarkers.Challenge",
+  "solution_module": "SideMarkers.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "SideMarkers.rooted_edge_cannot_be_reversed",
+    "SideMarkers.one_reticulation_free_component",
+    "SideMarkers.two_markers_fix_direction",
+    "SideMarkers.marker_budget",
+    "SideMarkers.word_decoded_from_extensions",
+    "SideMarkers.decoration_decoded_from_extensions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

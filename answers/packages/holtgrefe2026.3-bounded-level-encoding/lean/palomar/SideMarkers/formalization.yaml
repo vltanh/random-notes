@@ -1,0 +1,118 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Linear encoding arity for semi-directed networks of arbitrary bounded level",
+    "description": "Marker restriction widths for arbitrary bounded-level semi-directed networks.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Linear encoding arity for semi-directed networks of arbitrary bounded level",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Encoding level-3 semi-directed networks by quarnets and quinnets",
+      "authors": [
+        "Niels Holtgrefe",
+        "Katharina T. Huber",
+        "Leo van Iersel",
+        "Vincent Moulton"
+      ],
+      "type": "preprint",
+      "id": "arXiv:2610.07855v1",
+      "location": "Section 5 (p. 15)",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Source-component count, orientation, marker budget, and ordered edge-side decoding.",
+    "sorry_count": 6,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source review, generator decoding checks, realized path restrictions and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "The draft uses aligned generator side words. The graph classification and transfer to whole networks are in the manuscript. Six theorem bodies are unfinished."
+  },
+  "alignment": {
+    "namespace": "SideMarkers",
+    "statements": [
+      {
+        "source": "Lemma 2, reticulation-rooted undirected components",
+        "lean": "SideMarkers.rooted_edge_cannot_be_reversed",
+        "module": "SideMarkers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 2, unique undirected source component",
+        "lean": "SideMarkers.one_reticulation_free_component",
+        "module": "SideMarkers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 3, orientation of the center edge",
+        "lean": "SideMarkers.two_markers_fix_direction",
+        "module": "SideMarkers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 3, arity bound",
+        "lean": "SideMarkers.marker_budget",
+        "module": "SideMarkers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 3, reconstruction of one ordered side",
+        "lean": "SideMarkers.word_decoded_from_extensions",
+        "module": "SideMarkers.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 3, reconstruction of all side words after alignment",
+        "lean": "SideMarkers.decoration_decoded_from_extensions",
+        "module": "SideMarkers.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

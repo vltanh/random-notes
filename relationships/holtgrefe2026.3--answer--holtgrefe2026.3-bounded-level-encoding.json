@@ -1,0 +1,17 @@
+{
+  "id": "holtgrefe2026.3--answer--holtgrefe2026.3-bounded-level-encoding",
+  "question_id": "holtgrefe2026.3",
+  "answer_id": "answer--holtgrefe2026.3-bounded-level-encoding",
+  "type": "resolution",
+  "scope": "Gives a uniform encoding for each level, with explicit linear arity $5k$, in the source's binary 2-blob-suppressed convention and against arbitrary binary competitors. The original question asks whether higher-level encodings exist; determining the minimum arity remains open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

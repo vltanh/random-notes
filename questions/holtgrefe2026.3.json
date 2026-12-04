@@ -9,6 +9,7 @@
   "statement": "Do encoding results of the kind proved here (semi-directed networks encoded by their k-nets) extend beyond level 3, presumably requiring an approach other than a case analysis over generators?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves that for every $k\\ge2$, binary semi-directed networks of level at most $k$ are encoded by their $5k$-nets, including against unrestricted-level competitors. The minimum arity at higher levels remains open.",
   "credits": [
     {
       "contributor": "vltanh",

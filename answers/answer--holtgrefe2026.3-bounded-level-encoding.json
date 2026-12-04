@@ -1,0 +1,72 @@
+{
+  "id": "answer--holtgrefe2026.3-bounded-level-encoding",
+  "title": "Linear encoding arity for semi-directed networks of arbitrary bounded level",
+  "statement": "For every integer $k\\ge2$, the $5k$-nets encode all binary semi-directed networks of level at most $k$, against binary competitors of any level. In a blob with $r$ reticulations there is at most one reversible undirected generator side, so at most $5r-2$ marker leaves and two additional labels suffice to recover edge-side occupancy and order. For fixed $k$, a reconstruction algorithm uses $O(n^k+n^3)$ adaptive queries.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/holtgrefe2026.3-bounded-level-encoding",
+  "sources": [
+    {
+      "paper": "holtgrefe2026",
+      "location": "Definition 2.3, Corollary 2.6, Observation 2.7, Lemma 3.2, Proposition 3.11, Theorem 4.5, Section 5 (p. 15)",
+      "shows": "Poses the problem. Defines normalized restrictions and generators, bounds generator size and cruciality, detects higher level, and describes representative restrictions of individual blobs."
+    },
+    {
+      "citation": {
+        "title": "Characterizing semi-directed phylogenetic networks and their multi-rootable variants",
+        "authors": "Niels Holtgrefe, Katharina T. Huber, Leo van Iersel, Mark Jones, Vincent Moulton",
+        "year": 2026,
+        "venue": "Theory in Biosciences 145, 4",
+        "url": "https://doi.org/10.1007/s12064-025-00453-8"
+      },
+      "location": "Theorem 2",
+      "shows": "Excludes undirected cycles and undirected paths between distinct reticulations."
+    },
+    {
+      "citation": {
+        "title": "When are Quarnets Sufficient to Reconstruct Semi-directed Phylogenetic Networks?",
+        "authors": "Katharina T. Huber, Leo van Iersel, Mark Jones, Vincent Moulton, Leonie Veenema-Nipius",
+        "year": 2025,
+        "venue": "Bulletin of Mathematical Biology 87, 136",
+        "url": "https://doi.org/10.1007/s11538-025-01510-5"
+      },
+      "location": "Corollary 5.6 and Theorem 6.2",
+      "shows": "Encodes the tree of blobs at any level and the whole network at level two by quarnets."
+    },
+    {
+      "citation": {
+        "title": "Reconstructing semi-directed level-1 networks using few quarnets",
+        "authors": "Martin Frohn, Niels Holtgrefe, Leo van Iersel, Mark Jones, Steven Kelk",
+        "year": 2025,
+        "venue": "Journal of Computer and System Sciences 152, 103655",
+        "url": "https://doi.org/10.1016/j.jcss.2025.103655"
+      },
+      "location": "Observation 1, Algorithm 1, and Theorem 5",
+      "shows": "Gives restriction nesting for quarnets and a cubic tree-of-blobs oracle algorithm."
+    },
+    {
+      "citation": {
+        "title": "The structure of level-k phylogenetic networks",
+        "authors": "Philippe Gambette, Vincent Berry, Christophe Paul",
+        "year": 2009,
+        "venue": "Combinatorial Pattern Matching, 289–300",
+        "url": "https://doi.org/10.1007/978-3-642-02441-2_26"
+      },
+      "location": "Proposition 2.3 and Theorem 3.1",
+      "shows": "Develops generator bounds and decomposition for rooted networks."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Niels Holtgrefe, Katharina T. Huber, Leo van Iersel, and Vincent Moulton posed the question. The-Anh Vu-Le directed this draft with assistance from OpenAI Codex.",
+  "dependencies": [],
+  "references": []
+}

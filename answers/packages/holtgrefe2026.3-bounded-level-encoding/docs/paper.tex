@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Linear encoding arity for semi-directed networks of arbitrary bounded level}
+\author{The-Anh Vu-Le (project direction)\\OpenAI Codex (AI-assisted research and drafting)}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer \(k\ge 2\), the \(5k\)-leaf induced subnetworks
+encode binary semi-directed networks of level at most \(k\), even
+against competitors of unrestricted level. The proof chooses at
+most one representative leaf per occupied generator side and at most
+one additional leaf. Adding at most two leaves to that set recovers
+the full side assignments and orders. Only one undirected generator
+edge can be reversed by an automorphism stabilizing that edge, so a
+single additional marker suffices to fix every relevant direction.
+\end{abstract}
+
+\section{Problem and setting}
+Holtgrefe, Huber, van Iersel and Moulton
+\cite[Section~5, p.~15]{source} ask whether bounded-arity encodings
+extend beyond level three without enumerating generators. Their
+Theorem~4.5(b) gives five-leaf encoding at level three.
+Huber et al. \cite[Theorem~6.2]{huber} establish four-leaf encoding at
+level two, and their Corollary~5.6 encodes the tree of blobs at every level.
+Earlier rooted generator structure is developed by Gambette et al.
+\cite[Proposition~2.3 and Theorem~3.1]{gambette}. That work
+decomposes networks into generators but does not give the encoding
+statement proved here.
+
+We use the source's binary semi-directed networks with 2-blobs
+suppressed. The restriction to a leaf set \(Y\) is the reduced
+union of up-down paths between its leaves, as in Definition~2.3 of
+\cite{source}. Restrictions can be nested, so equality of the
+\(q\)-nets gives equality of every smaller induced net on its
+specified leaf set by padding. This is the path-restriction
+observation of Frohn et al. \cite[Observation~1]{frohn} for quarnets
+and the corresponding restriction used in the proof of
+Theorem~4.5(b) of \cite{source} for quinnets. In general, the
+relevant paths form the subunion for pairs of retained leaves,
+with degree-two segments shortened, parallel edges identified,
+and 2-blobs suppressed. We take isomorphisms to fix leaf labels.
+When the total number of leaves is below the requested arity,
+the sole input net is the full network, following the source.
+
+\begin{theorem}\label{thm:main}
+For every integer \(k\ge 2\), the class of binary semi-directed
+networks of level at most \(k\) is encoded by its \(5k\)-nets.
+Thus a binary semi-directed network of any level with the same
+\(5k\)-nets as one in the class is isomorphic to it.
+\end{theorem}
+
+\section{The undirected source tree of a generator}
+Let \(P\) be a simple network with strictly \(r\ge 2\) reticulations.
+Its generator \(G\) is obtained by deleting the leaves and suppressing
+the resulting degree-two subdivision vertices. Each edge of \(G\)
+is an edge side, with an ordered word of pendant leaves in \(P\).
+Each degree-two reticulation of \(G\) is a reticulation side, with
+exactly one pendant leaf in \(P\). Keep the two distinct edge
+occurrences in each parallel pair. Call an edge side occupied if its
+word is nonempty.
+
+\begin{lemma}\label{lem:reverse}
+There is at most one undirected edge side of \(G\) whose endpoints
+can be swapped by an automorphism fixing that side setwise.
+\end{lemma}
+
+\begin{proof}
+Let \(V\) be the vertex set of \(G\) and \(E_u\) its undirected
+edges. The graph \((V,E_u)\) is a forest, and each of its components
+contains at most one reticulation. Indeed, an undirected cycle or
+an undirected path between distinct reticulations would lift along
+the subdivided sides to the original network. Both are excluded
+by the semi-directed characterization of Holtgrefe et al.
+\cite[Theorem~2]{source-tree}.
+
+The underlying connected generator has cycle rank \(r\), as seen by
+counting vertices and arcs of a rooted realization and observing
+that suppression and deletion of pendant leaves preserve cycle
+rank. It has \(2r\) directed arcs, since both incoming arcs of each
+reticulation are retained as distinct occurrences in the generator.
+Thus \(|E_u|=|V|+r-1-2r=|V|-r-1\). The forest has exactly
+\(r+1\) components. Exactly one contains no reticulation, since
+the \(r\) reticulations are in different components.
+
+An automorphism fixing an edge setwise preserves its undirected
+component. If that component has a reticulation, it must fix
+that vertex, so it cannot swap two adjacent vertices of different
+distance from it. In the component without a reticulation, an
+automorphism can invert an edge only when it is the center edge
+of the entire tree. For example, iteratively deleting the leaves
+preserves the center, and an edge inversion would fix its midpoint
+while exchanging the two halves. The midpoint thus has equal
+maximum distance into both halves and is the center. There
+is at most one such edge.
+\end{proof}
+
+\section{Decoding a simple piece}
+\begin{lemma}\label{lem:marked}
+Let \(P,P'\) be simple binary semi-directed networks on the same
+leaf set of size at least three, and let \(r\) be the larger of
+their reticulation counts. If \(r\ge 2\), then equality of their
+induced nets through arity \(5r\) implies \(P\cong P'\).
+\end{lemma}
+
+\begin{proof}
+Exchange \(P,P'\) if necessary so that \(P\) has \(r\) reticulations.
+Select one leaf on every occupied edge side of its generator and
+the leaf on every reticulation side. If the source tree's center edge
+has at least two leaves on its side, select a second leaf there.
+Pad the set \(A\) of selected leaves to at least three if needed.
+Corollary~2.6 of \cite{source} gives at most \(4r-3\) edge sides
+and there are at most \(r\) reticulation sides. Thus
+\[
+ |A|\le\max\{3,(4r-3)+r+1\}=5r-2.
+\]
+
+The set \(A\) contains a crucial set in the sense of
+\cite[Observation~2.7 and Lemma~3.2]{source}: it hits every
+reticulation side and at least one side of each parallel pair.
+Indeed, a pair of parallel generator edges cannot both have
+empty words in the normalized network \(P\).
+Consequently \(P|_A\) and each restriction containing \(A\) has
+the same generator as \(P\), and its side words are obtained by
+deleting the omitted labels. Because \(P|_A\cong P'|_A\), the latter
+has \(r\) reticulations. By the maximal choice of \(P\), the
+network \(P'\) has exactly \(r\) as well. The converse argument of
+Lemma~3.2 implies that \(A\) is crucial for \(P'\) too. Fix any
+isomorphism \(\phi:P|_A\to P'|_A\) and the generator alignment
+induced by it.
+
+Any automorphism of \(P|_A\) fixes each of its occupied sides
+setwise in the generator, as witnessed by the marker labels.
+This also distinguishes different occupied occurrences of a
+parallel edge. The automorphism cannot reverse a directed side.
+By Lemma~\ref{lem:reverse}, an undirected side may reverse only
+at the unique possible center edge. There the two markers rule
+out reversal whenever the original side has at least two leaves.
+If it has zero or one leaves, there is no order to resolve.
+
+For any leaf \(x\notin A\), the isomorphism between the two
+restrictions on \(A\cup\{x\}\) restricts to an isomorphism of the
+anchor restrictions. It therefore agrees with \(\phi\) on the
+identity of every occupied side, and sends the side containing \(x\)
+to that side in \(P'\). All side assignments match, including
+absence of leaves on empty sides. For two leaves outside \(A\)
+on the same side, compare the two restrictions on \(A\cup\{x,y\}\).
+Their isomorphism likewise induces the same alignment and direction
+as \(\phi\) on that occupied side. It recovers their relative order.
+For a pair with a marker, use just the additional leaf if any.
+All side words therefore match under one generator alignment.
+Expanding the aligned generators yields \(P\cong P'\).
+\end{proof}
+
+\section{Arbitrary networks and query reconstruction}
+Let \(N\) have level at most \(k\), and let \(N'\) have the same
+\(5k\)-nets. When \(N'\) has greater level, Proposition~3.11
+of \cite{source} gives a restriction of arity at most \(k+1\)
+that has a blob with at least \(k+1\) reticulations.
+Restrictions never increase the level of a network. This
+contradicts the matching restriction of \(N\).
+
+The two networks have the same tree of blobs by their common
+quarnets. At each internal vertex of this tree, choose one
+representative leaf from each incident branch. As in the beginning
+of the proof of Theorem~4.5 of \cite{source}, restricting either
+network to those representatives gives its corresponding simple
+piece with the correct attachments. These two pieces have the same
+restrictions through arity \(5k\). If their reticulation counts
+are both at most one, apply the published quarnet theorem.
+Otherwise apply Lemma~\ref{lem:marked}, since their larger count
+is at most \(k\). The simple pieces match along their attachment
+labels, so gluing along the common tree gives \(N\cong N'\).
+This proves Theorem~\ref{thm:main}.
+
+\begin{corollary}
+For fixed \(k\ge 2\), a binary semi-directed network promised to
+have level at most \(k\) can be reconstructed in polynomial time
+with \(O(n^k+n^3)\) adaptive \(5k\)-net queries.
+\end{corollary}
+
+\begin{proof}
+Recover the tree of blobs by Frohn et al.
+\cite[Algorithm~1 and Theorem~5]{frohn}, using padding and restriction
+to supply the quarnet-split queries. For a simple piece with
+\(d\) leaves and \(d>5k\), find a restriction on
+\(\max\{3,k\}\) of its leaves maximizing the number of retained
+reticulations. A crucial set exists by Observation~2.7 of
+\cite{source}; padding it and using the proof of Lemma~3.2
+shows that any maximum is crucial. This costs at most
+\(\binom{d}{\max\{3,k\}}\) queries. A piece smaller than the query
+arity is read directly by padding.
+
+Insert the missing leaves one at a time. In the presence of
+a crucial set, the true next graph is obtained by attaching
+the new leaf on a subdivision of one of the current edges, by
+the proof of Lemma~3.2. Compare candidates by simulating
+the bounded-arity restrictions. Two nonisomorphic candidates
+must have a distinguishing query by Theorem~\ref{thm:main}.
+One such query discards a wrong candidate. Candidates agreeing
+on all restrictions are isomorphic and can be identified
+without a query. There are \(O(d)\) candidates per insertion
+and \(O(d^2)\) total elimination queries per piece. Restrictions
+and isomorphism comparisons take polynomial time for fixed \(k\):
+the piece's cycle rank is bounded, hence only constantly many
+simple paths join any fixed pair of vertices, and the compared
+\(5k\)-nets have bounded order. The sum of all internal degrees
+in the tree of blobs is \(O(n)\), so the seed cost sums to
+\(O(n^k+n^3)\). Glue the recovered pieces along the tree.
+\end{proof}
+
+The bound \(5k\) addresses existence uniformly in \(k\).
+Determining the minimum arity at higher levels, including whether
+\(k+2\) always suffices, is a separate open question.
+
+\begin{thebibliography}{9}
+\bibitem{source-tree}
+N.~Holtgrefe, K.~T.~Huber, L.~van Iersel, M.~Jones and V.~Moulton.
+Characterizing semi-directed phylogenetic networks and their multi-rootable variants.
+\emph{Theory in Biosciences} 145:4, 2026.
+\href{https://doi.org/10.1007/s12064-025-00453-8}{doi:10.1007/s12064-025-00453-8}.
+
+\bibitem{source}
+N.~Holtgrefe, K.~T.~Huber, L.~van Iersel and V.~Moulton.
+Encoding level-3 semi-directed networks by quarnets and quinnets.
+\href{https://arxiv.org/abs/2610.07855v1}{arXiv:2610.07855v1}, 2026.
+
+\bibitem{huber}
+K.~T.~Huber, L.~van Iersel, M.~Jones, V.~Moulton and L.~Veenema-Nipius.
+When are quarnets sufficient to reconstruct semi-directed phylogenetic networks?
+\emph{Bulletin of Mathematical Biology} 87:136, 2025.
+\href{https://doi.org/10.1007/s11538-025-01510-5}{doi:10.1007/s11538-025-01510-5}.
+
+\bibitem{frohn}
+M.~Frohn, N.~Holtgrefe, L.~van Iersel, M.~Jones and S.~Kelk.
+Reconstructing semi-directed level-1 networks using few quarnets.
+\emph{Journal of Computer and System Sciences} 152:103655, 2025.
+\href{https://doi.org/10.1016/j.jcss.2025.103655}{doi:10.1016/j.jcss.2025.103655}.
+
+\bibitem{gambette}
+P.~Gambette, V.~Berry, and C.~Paul.
+The structure of level-\(k\) phylogenetic networks.
+\emph{Combinatorial Pattern Matching}, 289--300, 2009.
+\href{https://doi.org/10.1007/978-3-642-02441-2_26}{doi:10.1007/978-3-642-02441-2\_26}.
+\end{thebibliography}
+\end{document}
