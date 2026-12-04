@@ -1,0 +1,22 @@
+{
+  "challenge_module": "NetworkLedger.Challenge",
+  "solution_module": "NetworkLedger.Solution",
+  "theorem_names": [
+    "NetworkLedgerDraft.cross_blob_cut_is_bridge",
+    "NetworkLedgerDraft.optional_vocabularies_disjoint",
+    "NetworkLedgerDraft.occupancy_zero",
+    "NetworkLedgerDraft.unique_iff_other_blobs_absent",
+    "NetworkLedgerDraft.occupancy_pgf_product",
+    "NetworkLedgerDraft.rf_local_sum",
+    "NetworkLedgerDraft.exact_display_iff_local_matches",
+    "NetworkLedgerDraft.product_probability_local_matches",
+    "NetworkLedgerDraft.two_gall_multiplicity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

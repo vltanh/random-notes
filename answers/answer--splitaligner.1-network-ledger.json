@@ -1,0 +1,27 @@
+{
+  "id": "answer--splitaligner.1-network-ledger",
+  "title": "Projected split accounting on rooted phylogenetic networks",
+  "statement": "Permanent full bridge splits and stable nonbridge arcs provide projected branch coordinates on a known rooted binary network. A projected split witnessed on two distinct blobs is a fixed bridge split. Per-blob switching computes exact coordinate fusion, split occupancy, RF and display probability for every taxon mask under independent parental choices; optional split marginals and expected RF extend to correlated choices.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/splitaligner.1-network-ledger",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Jiaqi Wu posed the question and developed the projected split framework. The manuscript documents the research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.02.24.707838",
+    "https://github.com/wujiaqi06/SplitAligner/blob/8f2a3f2c0d42b6eac960f83ce877a1f5f3754a5d/fast/docs/OUTPUT.md",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062380/",
+    "https://doi.org/10.1137/140959948"
+  ]
+}

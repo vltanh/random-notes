@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Projected split accounting on rooted phylogenetic networks"
+  description: >-
+    Stable projected coordinates, single-blob optional splits, exact
+    fusion and distance laws under parental switching.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "92D15"]
+
+sources:
+  - title: "Projected split accounting on rooted phylogenetic networks"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "SplitAligner: A Gene-Species Tree Reconciliation Framework Using Split-Based Branch Mapping"
+    authors: ["Jiaqi Wu"]
+    id: "doi:10.64898/2026.02.24.707838"
+    type: preprint
+    location: "Sections 4.4–4.5 and 6"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 9
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "NetworkLedgerDraft.cross_blob_cut_is_bridge"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.optional_vocabularies_disjoint"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.occupancy_zero"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.unique_iff_other_blobs_absent"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.occupancy_pgf_product"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.rf_local_sum"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.exact_display_iff_local_matches"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.product_probability_local_matches"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+    - declaration: "NetworkLedgerDraft.two_gall_multiplicity"
+      file: "palomar/NetworkLedger/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/NetworkLedger/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, proof development, exhaustive switching, pinned native replay and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. Jiaqi Wu posed the question and developed SplitAligner."
+
+fidelity:
+  divergences: >-
+    The draft encodes the bridge-separation proof on finite cuts and the
+    resulting ledger algebra. The graph-level construction of local
+    switching trees and attachment masks is proved in the manuscript and
+    implemented in the reference code.
+
+review:
+  status: "source and executable checks completed; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and independent peer review are pending."
+
+alignment:
+  namespace: "NetworkLedgerDraft"
+  target_count: 9
+  status: "source text matched; elaboration pending"

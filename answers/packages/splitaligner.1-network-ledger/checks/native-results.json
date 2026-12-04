@@ -1,0 +1,8 @@
+{
+  "coordinate_state_profiles": 35964,
+  "distinct_split_marginals": 5581,
+  "explicit_cross_blob_fusions": 1,
+  "global_assignments_compared": 20412,
+  "mask_profiles": 1944,
+  "pinned_native_tree_examples": 2
+}

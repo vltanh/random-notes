@@ -9,6 +9,7 @@
   "statement": "Extend the projected-split branch coordinate system and its missingness accounting to alternative reconciliation rules, additional diagnostics, or explicit network representations, while keeping branch identity comparable under missing taxa and discordance.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives persistent projected coordinates for an explicit binary network. Each optional split belongs to one blob, so independent local parental switches give exact fusion and display probabilities for any observed taxon set.",
   "credits": [
     {
       "contributor": "vltanh",

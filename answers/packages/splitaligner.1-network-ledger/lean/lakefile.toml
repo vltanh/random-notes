@@ -1,0 +1,22 @@
+name = "NetworkLedger"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+defaultTargets = ["NetworkLedger", "Palomar"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "NetworkLedger"
+globs = ["NetworkLedger.+"]
+
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["NetworkLedger.Challenge", "NetworkLedger.Solution"]

@@ -1,0 +1,13 @@
+{
+  "id": "splitaligner.1--answer--splitaligner.1-network-ledger",
+  "question_id": "splitaligner.1",
+  "answer_id": "answer--splitaligner.1-network-ledger",
+  "type": "resolution",
+  "scope": "Answers the explicit-network direction by preserving stable branch identity on a supplied rooted binary network, including missingness, fusion, and discordance. It provides an exact switching-based ledger and recovers the native tree case on internal projected groups. Fitting the network and its parental law remains separate.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Projected split accounting on rooted phylogenetic networks}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+SplitAligner records whether the projection of a reference tree edge is
+absent, merged with another edge, or matched by a gene split. We extend that
+accounting to a fixed rooted binary phylogenetic network with a specified law
+on parental switchings. Original network arcs supply persistent identities.
+Bridge splits are fixed, and each other restricted split can be witnessed in
+only one blob. This separates the computation of split support, fusion
+probabilities, the Robinson--Foulds distribution, and the probability of an
+exact displayed topology into local switching problems. We give an exact
+rational implementation and test it against exhaustive switching and against
+native SplitAligner on trees.
+\end{abstract}
+
+\section{The question and the coordinates}
+
+Wu's SplitAligner~\cite[Sections 4.4, 4.5 and 6, p.~23]{wu} projects a reference
+branch split onto the taxa observed in each gene tree. Distinct reference splits
+can project to the same gene split. Section 6 asks for extensions that keep
+reference identity comparable under missingness and discordance, with explicit
+network representations listed as one direction. We construct such a
+representation for a known rooted binary network. Our input is a reference
+network, a parental switching law, and a gene split set on its observed taxa.
+
+The network is a finite simple directed acyclic graph with every vertex reachable
+from its root. The root has indegree zero and outdegree two. Each tip has
+indegree one, outdegree zero and a distinct label in the full taxon set \(X\).
+Every other vertex is a tree vertex of degree pair \((1,2)\) or a reticulation of
+degree pair \((2,1)\). A switching \(\sigma\) retains exactly one incoming arc
+at each reticulation and all other arcs. Every non-root vertex then has one
+parent, and acyclicity implies that following parents always reaches the root.
+The switched graph is a spanning rooted tree on the network vertices. Remove
+branches without labeled tips, forget the root, and suppress degree-two
+vertices to obtain the usual unrooted displayed tree. Restriction to the gene's
+coverage \(Y\subseteq X\) prunes all other labels and suppresses degree-two
+vertices again.
+
+An arc of the switched tree cuts its label set into two sides, either of which may
+be empty. A cut defined by a subset \(A\subseteq X\) projects to the unordered
+pair \( (A\cap Y)\mid (Y\setminus A)\). The projection is structural if one
+side is empty, trivial if its smaller side has one taxon, and nontrivial
+otherwise. The projected displayed split set consists of the distinct
+nontrivial cuts. The observed gene split set \(G\) uses this same convention.
+
+We call an arc a bridge when its underlying undirected edge is a bridge.
+For a bridge, removing it divides the full taxon set in the same way in every
+switching (proved below). Its permanent coordinate is its unordered full cut
+on \(X\). If several bridges have the same full cut, they form one coordinate
+with the original arcs stored as provenance. This handles, for instance, the
+two arcs at an ordinary binary display root. Every nonbridge arc has its own
+coordinate, even when two arcs produce the same cut in a particular switching.
+A nonbridge coordinate is inactive when its arc is removed. The remaining
+coordinate outcomes for a given gene and switching are structural, trivial,
+mapped, discordant, fused mapped, and fused discordant. A nontrivial projected
+coordinate is mapped when the cut belongs to \(G\), discordant otherwise.
+It is fused when its cut has at least two coordinate witnesses, and both
+the multiplicity and all coordinate identities are retained. A mismatch is a
+statement about a split in a gene tree, with no interpretation as a specific
+historical event.
+
+In the tree limit all arcs are bridges. The distinct full cuts give the ordinary
+unrooted reference coordinates and the classification recovers the native
+projected internal-edge groups. In particular the native Fast export distinguishes
+a recovered fused group, with status \texttt{Mapped}, from an unrecovered
+fused group, with status \texttt{NA\_fuse\_topo}~\cite{fast}. The adapter also
+reports structural and trivial projections separately.
+
+\section{Local displayed cuts}
+
+Use the components after deleting all undirected bridges as blobs, including
+singleton components when describing the quotient tree. The usual nontrivial
+undirected blobs agree with these components in a binary network. A separating
+vertex between two cyclic edge regions would have degree at least four.
+The tree obtained by contracting all the components is the bridge quotient,
+as in the standard tree of blobs~\cite[Section 2]{allman}.
+
+\begin{lemma}[Local switching cuts]\label{lem:local}
+All bridges survive every switching. Every blob's retained local graph is a tree.
+The full cut of any retained nonbridge arc is determined by the choices at
+reticulations in its blob and the label sets attached to that blob through
+bridges. The full cut of each bridge is independent of the switching.
+\end{lemma}
+\begin{proof}
+Combine root-to-parent paths at a reticulation with its two incoming arcs.
+The parts of the paths after their last common vertex, together with the
+incoming arcs, form an undirected cycle. Thus both selectable arcs belong to
+the same blob as the reticulation, and no bridge is removed.
+
+The complete switched graph is a spanning tree. A path in it between vertices
+of one blob stays inside the blob. Leaving the blob and returning would require
+using a bridge twice because the bridge quotient is a tree. The retained local
+graph therefore is connected and acyclic. For each bridge incident to the blob,
+place all labels on its outside side at its inside endpoint. The outside sides
+are disjoint and, together with labels inside the blob, partition \(X\).
+Deleting a locally retained arc partitions these attachment labels according
+to the two sides of the resulting local tree. This equals the cut in the
+complete switched tree. Deletion of a bridge separates the same two sides of
+the bridge quotient in every switching.
+\end{proof}
+
+\begin{theorem}[Unique ownership]\label{thm:own}
+If a nontrivial split on \(Y\) is witnessed by nonbridge arcs from distinct
+blobs, possibly in different switchings, it is also the fixed projected split
+of a bridge. Any split that is absent from the fixed projected bridge split
+set can be witnessed in at most one blob. Optional splits from distinct blobs
+can be realized simultaneously.
+\end{theorem}
+\begin{proof}
+Take a bridge on the quotient path between the two blobs. Write its two taxon
+sets after restriction as \(Y_1,Y_2\). A retained arc on the first side cannot
+separate taxa in \(Y_2\), since the paths between those taxa stay on the second
+side. A retained arc on the second side cannot separate taxa in \(Y_1\).
+A shared split therefore puts all of each \(Y_i\) on one side. Neither
+\(Y_i\) can be empty because the other would then equal \(Y\), contrary to
+a nontrivial split witnessed by the arc across the bridge. Their union is all
+of \(Y\), so their respective split sides must be distinct and the shared split
+is precisely \(Y_1\mid Y_2\). For the final claim, combine the relevant local
+choices at each distinct blob. By Lemma~\ref{lem:local}, the chosen witnesses
+persist in the resulting full switching. Under a correlated parental law that
+switching may have zero probability.
+\end{proof}
+
+\section{Exact probabilities and diagnostic scores}
+
+Let \(B\) be the set of distinct nontrivial projected bridge splits and
+\(m_s\) the number of permanent bridge coordinates projecting to \(s\).
+For a local switching \(\sigma_b\) of blob \(b\), let \(M_{b,s}(\sigma_b)\)
+count its retained nonbridge coordinates projecting to \(s\), and let
+\[
+ O_b(\sigma_b)=\{s\notin B:M_{b,s}(\sigma_b)>0\}.
+\]
+All \(O_b\) have disjoint vocabularies by Theorem~\ref{thm:own}, even across
+different local switchings. The displayed split set for a full switching is
+the disjoint union
+\begin{equation}
+ D(\sigma)=B\;\sqcup\;\bigsqcup_b O_b(\sigma_b).\label{eq:union}
+\end{equation}
+
+\paragraph{Occupancy and fusion.}
+The number \(M_s\) of coordinate witnesses of split \(s\) is
+\(m_s+\sum_b M_{b,s}\). For independent blob laws the probability generating
+function is
+\begin{equation}
+ \mathbb E[z^{M_s}]=z^{m_s}\prod_b\mathbb E[z^{M_{b,s}}].\label{eq:pgf}
+\end{equation}
+The presence probability is one minus the coefficient of \(z^0\).
+For a retained arc of blob \(b\) whose projection in the local state is
+\(s\), its conditional probability of being unique is
+\begin{equation}
+ \mathbf 1_{m_s+M_{b,s}=1}\prod_{c\ne b}\Pr(M_{c,s}=0).\label{eq:unique}
+\end{equation}
+For a bridge coordinate it is
+\(\mathbf 1_{m_s=1}\prod_c\Pr(M_{c,s}=0)\).
+The remaining mass is fused in the corresponding mapped or discordant state.
+Averaging over local states gives each coordinate's outcome distribution.
+A bridge split is always present. An optional split has at most one owning
+blob, so its presence probability and multiplicity law use that blob's marginal
+law even if the blob laws are correlated. The same marginal suffices for the
+outcomes of a nonbridge coordinate projecting to an optional split.
+
+\paragraph{Robinson--Foulds and exact display.}
+Using unweighted symmetric difference, write \(w_s=1-2\mathbf 1_{s\in G}\).
+Equation~\eqref{eq:union} yields
+\begin{equation}
+ |D(\sigma)\triangle G|
+ = |G|+\sum_{s\in B}w_s+\sum_b\sum_{s\in O_b(\sigma_b)}w_s.\label{eq:rf}
+\end{equation}
+Consequently expected RF is the sum of a constant and local expectations,
+even under dependence. Under independence its whole histogram is the
+convolution of local signed-integer score histograms, shifted by the constant.
+The final RF values are nonnegative. Let \(U_b\) denote the vocabulary of
+optional splits with positive local support. A gene is displayed with positive
+probability only if \(B\subseteq G\subseteq B\cup\bigcup_b U_b\). If this
+condition holds, exact equality of displayed and gene split sets requires
+\(O_b(\sigma_b)=G\cap U_b\) for every blob. Its probability under independence is
+the product of local equality probabilities. This is equality of complete
+nontrivial split sets, also when the supplied gene tree is unresolved.
+These probabilities concern random parental switchings. The network multispecies
+coalescent generates different gene tree observables~\cite{allman}.
+
+\paragraph{Algorithm.}
+Find bridges and the quotient tree by depth-first search. In a quotient
+postorder union the taxon masks across bridges and cache each blob's attachment
+masks. A postorder traversal of each retained local tree computes its arc split
+sides. If blob \(b\) has \(r_b\) reticulations and \(e_b\) nonbridge arcs,
+enumeration takes \(O(\sum_b 2^{r_b}e_b)\) arc visits in addition to linear
+bridge processing. Full split masks can be cached across genes; the bound
+counts a bit-mask operation separately from its word cost. The reference code
+projects these masks on each gene, accumulates local exact rational counts, and
+uses exclusion products to evaluate Equation~\eqref{eq:unique}.
+It records the product of all nonzero absences and the number of zeros for each
+split, to obtain any product with one blob excluded. Multiplying the small
+histograms computes Equations~\eqref{eq:pgf} and~\eqref{eq:rf}; dense coefficient
+lengths are at most linear in the number of coordinates, and elementary
+convolution is polynomial additional work. Exact bit complexity also includes
+arithmetic on the supplied rational weights. Local enumeration depends on the
+largest blob, through \(\max_b r_b\), even if there are many reticulations in the
+network. Blob decomposition is used previously for softwired parsimony
+optimization~\cite[Theorem 5.7]{fischer}; here it preserves projected identities
+and enables exact occupancy, fusion and distance distributions.
+
+\section{Cross-blob fusion with a fixed quartet}
+
+Take two successive galls. At gall \(i\), its top \(t_i\) has children
+\(u_i,v_i\); these have tip children \(l_i,r_i\), respectively, and both
+have reticulation child \(h_i\). The root has children \(b,t_1\), vertex
+\(h_1\) has child \(t_2\), and \(h_2\) has tip child \(a\).
+Take \(Y=\{a,b,l_1,l_2\}\) and let both reticulations use fair independent
+choices. The bridge \(h_1t_2\) always gives
+\(\{b,l_1\}\mid\{a,l_2\}\). In the upstream gall, the retained incoming
+arc into \(h_1\) witnesses that split. The arc \(t_1v_1\) also witnesses it
+if \(v_1\) is chosen, since \(r_1\) is unobserved. In the downstream gall
+\(t_2u_2\) witnesses the same split if \(u_2\) is chosen. There are two, three or
+four witnesses with probabilities \(1/4,1/2,1/4\). Each switching displays the
+same quartet, so the corresponding gene has exact display probability one
+and RF zero. The fusion ledger retains a distinction between switchings even
+when the ordinary unrooted split set is constant.
+
+The accompanying code constructs the ledger from rational inheritance weights
+at individual reticulations. Independent global enumeration checked 1,944 taxon
+masks over 108 networks, including nested reticulations and inheritance values
+zero and one. All coordinate laws, split marginals, RF histograms and exact
+display probabilities agreed. Two additional tests compared relevant native
+tree statuses to the corresponding fixed bridge projections. These tests
+exercise synthetic data and the tree limit.
+
+\paragraph{Credits.}
+Jiaqi Wu proposed the network direction and developed SplitAligner.
+The-Anh Vu-Le directed the research. OpenAI Codex assisted with literature
+review, proofs, code, testing and the draft Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{wu}
+J. Wu. SplitAligner: A Gene-Species Tree Reconciliation Framework Using
+Split-Based Branch Mapping. bioRxiv, version of March 3, 2026.
+\href{https://doi.org/10.64898/2026.02.24.707838}{doi:10.64898/2026.02.24.707838}.
+
+\bibitem{fast}
+J. Wu. SplitAligner Fast output format, revision
+\texttt{8f2a3f2}.
+\href{https://github.com/wujiaqi06/SplitAligner/blob/8f2a3f2c0d42b6eac960f83ce877a1f5f3754a5d/fast/docs/OUTPUT.md}{Source and documentation}.
+
+\bibitem{allman}
+E. S. Allman, H. Ba\~nos, J. D. Mitchell, and J. A. Rhodes.
+The tree of blobs of a species network: identifiability under the coalescent.
+\emph{Journal of Mathematical Biology}, 86, 10, 2023.
+\href{https://pubmed.ncbi.nlm.nih.gov/36472708/}{PMID:36472708}.
+
+\bibitem{fischer}
+M. Fischer, L. van Iersel, S. Kelk, and C. Scornavacca.
+On computing the maximum parsimony score of a phylogenetic network.
+\emph{SIAM Journal on Discrete Mathematics}, 29(1):559--585, 2015.
+\href{https://doi.org/10.1137/140959948}{doi:10.1137/140959948}.
+\end{thebibliography}
+\end{document}
