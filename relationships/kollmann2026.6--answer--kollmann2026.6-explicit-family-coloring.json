@@ -1,0 +1,17 @@
+{
+  "id": "kollmann2026.6--answer--kollmann2026.6-explicit-family-coloring",
+  "question_id": "kollmann2026.6",
+  "answer_id": "answer--kollmann2026.6-explicit-family-coloring",
+  "type": "partial_answer",
+  "scope": "Classifies every fixed budget for a rooted binary tree with an explicit family of leaf restrictions and proves general explicit-family hardness even for small targets. Cases with different network classes or implicit target families remain separate.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

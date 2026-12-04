@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: The complexity of cherry-picking covers for an explicit family of subtrees
+  description: Exact graph-coloring equivalence and value-preserving reductions for binary reference trees.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - cs.CC
+  msc2020:
+  - '05C15'
+  - 92D15
+sources:
+- title: The complexity of cherry-picking covers for an explicit family of subtrees
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Manuscript and exact finite checks accompany the theorem statements.
+- title: How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree?
+  authors:
+  - Bálint Kollmann
+  - Yukihiro Murakami
+  - Takatora Suzuki
+  type: preprint
+  location: arXiv 2608.19916v2, section 7
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Seven theorem statements have unfinished proofs. Lean and Comparator are deferred.
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, exact finite verification, and Lean drafting.
+fidelity:
+  divergences: The Lean model numbers leaves and addresses forks by paths. It states the exact reductions underlying the complexity classification without formalizing polynomial time or importing the source NP-completeness theorem.
+review:
+  status: unreviewed
+theorems:
+- id: canonical_profile
+  lean: ExplicitCoverChallenge.canonical_profile
+- id: minimal_profile
+  lean: ExplicitCoverChallenge.minimal_profile
+- id: coverable_iff_colorable
+  lean: ExplicitCoverChallenge.coverable_iff_colorable
+- id: two_coloring_sparsification
+  lean: ExplicitCoverChallenge.two_coloring_sparsification
+- id: comb_target_size
+  lean: ExplicitCoverChallenge.comb_target_size
+- id: comb_graph_reduction
+  lean: ExplicitCoverChallenge.comb_graph_reduction
+- id: perfect_graph_reduction
+  lean: ExplicitCoverChallenge.perfect_graph_reduction

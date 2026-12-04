@@ -9,6 +9,7 @@
   "statement": "For general combinations of an input network class and a family of subnetworks, does CoveringNumber remain tractable or become intractable?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub identifies the optimum with a graph chromatic number for binary reference trees and explicitly listed targets. Budgets one and two are polynomial-time, and each fixed budget at least three is NP-complete. The result for three sequences holds with at most five leaves per target.",
   "credits": [
     {
       "contributor": "vltanh",

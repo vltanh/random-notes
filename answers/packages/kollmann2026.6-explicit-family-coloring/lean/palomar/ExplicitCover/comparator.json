@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ExplicitCover.Challenge",
+  "solution_module": "ExplicitCover.Solution",
+  "theorem_names": [
+    "ExplicitCoverChallenge.canonical_profile",
+    "ExplicitCoverChallenge.minimal_profile",
+    "ExplicitCoverChallenge.coverable_iff_colorable",
+    "ExplicitCoverChallenge.two_coloring_sparsification",
+    "ExplicitCoverChallenge.comb_target_size",
+    "ExplicitCoverChallenge.comb_graph_reduction",
+    "ExplicitCoverChallenge.perfect_graph_reduction"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

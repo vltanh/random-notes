@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cov}{\operatorname{cov}}
+\title{The complexity of cherry-picking covers for an explicit family of subtrees}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rooted binary tree and an explicitly listed family of its induced subtrees, the minimum number of shortest cherry-picking sequences covering the family equals the chromatic number of a conflict graph. Each target induces a partial assignment of the winning child at certain forks. The conflicts are precisely opposite requirements at the same fork. The budgets one and two are polynomial-time decidable, whereas every fixed budget at least three is NP-complete. The reduction for three sequences uses a binary caterpillar backbone with one cherry per side position and targets on at most five leaves, and all targets share an anchor. A separate reduction proves hardness on perfectly balanced reference trees. Both reductions preserve the optimum.
+\end{abstract}
+
+\section{Covering an explicitly supplied family}
+Kollmann, Murakami and Suzuki ask how the complexity of \textsc{CoveringNumber} depends on the reference network class and the family of targets \cite[\S7 and Appendix A]{kms}. We take a rooted binary reference tree $T$ and a list $\mathcal F$ of nonempty subsets of its leaf set. The target for $A\in\mathcal F$ is the induced subtree $T|A$ formed by keeping leaves in $A$ and suppressing unary vertices. Targets can equivalently be given as rooted leaf-labelled trees promised to be these induced subtrees. All restrictions here are explicit. The original problem in \cite[\S3]{kms} takes all nonempty leaf subsets implicitly and has a polynomial-time recurrence for a binary reference tree.
+
+A legal pick $(x,y)$ deletes $x$ when the two leaves are siblings. Suppressing unary vertices gives the next tree. Each sequence in a cover must be a shortest sequence reducing $T$ to a singleton. Such a sequence has $|L(T)|-1$ effective picks. In a target it skips any inapplicable pick. Write $\cov(T,\mathcal F)$ for the least number of these sequences that reduce every requested target to a singleton, with the empty family requiring zero sequences. A sequence survivably reduces $T|A$ if both trees reduce to the same leaf \cite[\S3]{kms}. On a tree each first coordinate is deleted from the reference immediately, so these sequences also meet the tree-child condition of \cite[Appendix A]{kms}.
+
+The earlier hardness of a common cherry-picking order for two independently supplied trees on the same label set \cite{dilk} concerns a different input and a different move convention. Here the targets are all restrictions of a single reference, the ordered pairs can have no effect on a target, and a single sequence's existence is tractable. The repository's earlier ordinary cover draft \cite{prior} includes polynomial-time recognition for budget one on arbitrary reference trees. We use a binary-tree representation to handle budget two and prove hardness starting at budget three.
+
+\section{Partial orientations and the conflict graph}
+For a full sequence of a binary tree, every internal vertex corresponds to the pick between the final representatives of its two child subtrees. That pick suppresses the vertex. Its direction specifies the winning child. Every choice of winning children is realized by a postorder sequence. Different interleavings may realize the same choices.
+
+\begin{lemma}[Requested orientations]\label{lem:profile}
+For a target $T|A$ the following procedure gives a partial assignment of winning children. Begin at the root in ordinary mode, or in survival mode if agreement with the reference survivor is required. At a fork with target leaves in both children, recurse in survival mode in both children and impose no requirement at the fork. At a fork with target leaves in just one child, recurse on that child in the current mode. In survival mode also require that the occupied child wins the fork. A leaf adds no requirement. A shortest sequence reduces the target in the designated mode exactly when its winning children extend the resulting partial assignment.
+\end{lemma}
+\begin{proof}
+For a full sequence $S$, the undirected pairs are the edges of a tree on the reference labels. In reverse order every deleted label is attached to one later surviving label. By Kollmann, Murakami and Suzuki's Lemma 3.3 \cite{kms}, $S$ reduces $T|A$ if and only if exactly $|A|-1$ pairs have both endpoints in $A$, equivalently the pair tree induced on $A$ is connected. At a fork, the pair tree has one cross-child edge between the two full child survivors. If both traces are nonempty, connectivity requires connectivity of both child traces and presence of each child survivor. Such presence is equivalent to agreement of the survivors because a full survivor is never a first coordinate of its local sequence. The parent survivor is one of these two included labels, in either orientation. If one child alone is occupied, connectivity requires only connectivity there. Agreement then requires both agreement within that child and choosing that child as the winner at this fork. Applying these statements through the tree gives the procedure, simultaneously for both modes.
+\end{proof}
+
+Define the conflict graph $C(T,\mathcal F)$ on the request indices. Join two indices if their ordinary partial assignments prescribe different winning children at the same fork. Repeated requests have identical neighborhoods and no mutual edge, so either a list or a set of targets has the same minimum.
+\begin{theorem}[Exact coloring equivalence]\label{thm:color}
+Let $T$ be a rooted binary tree and $\mathcal F$ a listed family of nonempty leaf subsets. Then
+\[
+\cov(T,\mathcal F)=\chi(C(T,\mathcal F)).
+\]
+A proper coloring gives an optimal cover when the coloring is optimal, and any feasible cover gives a proper coloring using at most its number of sequences.
+\end{theorem}
+\begin{proof}
+Assign each target to one sequence in a feasible cover. By Lemma~\ref{lem:profile}, every target assigned to a sequence agrees with its winning orientations, so a color class is independent. Conversely, in an independent set the partial assignments agree at every common fork. Unite them, orient unspecified forks arbitrarily and generate the postorder sequence. It covers all members of the class. Apply this construction to every nonempty color class. The same equivalence holds when the family is empty.
+\end{proof}
+
+Compute each partial assignment in $O(|V(T)|)$ time by an occupancy pass followed by the recursion above, with constant-time membership available for target labels. The budget-one decision tests whether any fork has opposing requests. For budget two it suffices to look for a bipartition of the conflict graph. One need not materialize all conflict edges. At a fork with both opposing buckets nonempty, select one request in each bucket and connect each member of either bucket to the selected member of the opposite bucket. This is a connected bipartite subgraph spanning both buckets. Its two-colorings force every pair of opposite-bucket requests to have opposite colors. The union of these sparse subgraphs is therefore bipartite precisely when the whole conflict graph is bipartite. The time and space for this test, after constructing partial assignments, are linear in their total size plus the number of requests. If successful, the coloring construction returns one or two explicit sequences.
+
+\section{Embedding arbitrary graphs}
+\begin{theorem}[Cherry attachments]\label{thm:comb}
+For every simple graph $G=(V,E)$ one can construct a binary reference tree and one request per vertex such that their conflict graph is $G$. The reference has $2|E|+1$ leaves and is a rooted caterpillar backbone with a cherry at each side position and an anchor leaf at the bottom. The request for vertex $v$ has $1+\deg_G(v)$ leaves and contains the anchor.
+\end{theorem}
+\begin{proof}
+Take distinct labels $e^0,e^1$ for each edge and one anchor $a$. Choose any order of the edges and attach their cherries in that order down the backbone. For $e=uv$, choose a designation of endpoints. Give the request of the first endpoint leaf $e^0$ and the second endpoint leaf $e^1$. Each request also contains $a$ and excludes all edge labels of nonincident edges.
+
+In Lemma~\ref{lem:profile}, the occupied edge cherry of a request is entered in survival mode because the continuation branch contains $a$. Its forced orientation chooses its requested bit. On the backbone every requirement, whenever imposed, is continuation toward $a$: at a fork with an occupied side cherry and the continuation both present, there is no requirement on that fork. Thus the only opposite assignments between two requests occur at the cherry for their common edge, and they occur exactly when the two graph vertices are adjacent. The construction permits isolated vertices, whose requests contain just $a$ and have no conflicts.
+\end{proof}
+
+Equivalently an independent set is covered by orienting each edge cherry towards the selected leaf if anyone requests it, then always retaining the anchor when collapsing the backbone. Any full sequence covering adjacent-vertex requests would have to choose both leaves as the single survivor of their common edge cherry.
+
+\begin{corollary}[Sharp budget boundary]\label{cor:hard}
+For explicit target families on rooted binary trees, deciding whether the cover has size at most $k$ is polynomial-time for $k\le2$ and NP-complete for each fixed $k\ge3$. For $k=3$ hardness holds when every target has at most five leaves and all targets share the anchor. It also holds under the promise that the optimum is finite. A polynomial-time approximation algorithm returning a feasible cover within any fixed factor below $4/3$ on this last class would imply $\mathrm{P}=\mathrm{NP}$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:color} for membership in NP and the cases $k\le2$, and Theorem~\ref{thm:comb} for hardness. Garey, Johnson and Stockmeyer prove NP-completeness for planar graphs of maximum degree four \cite[Theorems 2.2 and 2.3]{gjs}. This restricts the target size in the $k=3$ construction to five. For fixed $k>3$, join the input graph to a clique on $k-3$ new vertices, increasing its chromatic number by exactly $k-3$, and apply the same construction. Every binary tree restriction admits a covering sequence, or simply use a distinct color per request. Finally, for $k=3$ the exact equality of optima separates YES instances of value at most three from NO instances of value at least four. A feasible output of approximation factor below $4/3$ distinguishes them by its integer cardinality.
+\end{proof}
+
+\begin{theorem}[Perfectly balanced reference]\label{thm:balanced}
+The exact coloring reduction also holds for perfectly balanced reference trees with $O(\max\{1,|E|\})$ leaves. In this construction the target size is allowed to grow with the graph.
+\end{theorem}
+\begin{proof}
+Pad the edge list to a power of two, at least one. Take a complete binary backbone on that many positions, and replace each position by a balanced four-leaf tree with a bit cherry and an anchor cherry. Fix one label in each anchor cherry and include every one of these fixed labels in every request. For a genuine edge incident to a request's vertex also include its endpoint bit, as in Theorem~\ref{thm:comb}; padding bits are never selected. Each upper backbone fork has both children occupied in every target. The anchor requirements at a position agree in all requests: they choose the fixed anchor label and, when needed, the anchor side. An occupied bit cherry demands its prescribed bit. Thus the conflicting pairs of requests again correspond exactly to graph edges. The complete tree has four times the padded edge count in leaves.
+\end{proof}
+
+These results characterize the fixed-budget complexity on binary trees with arbitrary explicit restrictions. They leave open the complexities for other reference network classes and for implicitly specified target families. In particular the hardness reduction does not apply to the implicit problem of covering all leaf subsets of a binary tree.
+
+\begin{thebibliography}{9}
+\bibitem{kms} B. Kollmann, Y. Murakami and T. Suzuki. How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree? \href{https://arxiv.org/abs/2608.19916v2}{arXiv:2608.19916v2}, Lemma 3.3, \S7 and Appendix A.
+\bibitem{dilk} J. D\"ocker, L. van Iersel, S. Kelk and S. Linz. Deciding the existence of a cherry-picking sequence is hard on two trees. \href{https://arxiv.org/abs/1712.02965}{arXiv:1712.02965}.
+\bibitem{gjs} M. R. Garey, D. S. Johnson and L. Stockmeyer. Some simplified NP-complete graph problems. \emph{Theoretical Computer Science} 1 (1976), 237--267. \href{https://doi.org/10.1016/0304-3975(76)90059-1}{DOI:10.1016/0304-3975(76)90059-1}.
+\bibitem{prior} Formal Phylogenetics research draft. Covering induced phylogenies by shortest cherry-picking sequences. \href{https://github.com/vltanh/phylogenetics-open-questions/tree/37f7ec1d80e98f50350d70a71a29e598acad6172/answers/packages/kollmann2026.1-cherry-picking-covers}{Question \texttt{kollmann2026.1}}.
+\end{thebibliography}
+\end{document}

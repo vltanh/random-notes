@@ -1,0 +1,28 @@
+{
+  "id": "answer--kollmann2026.6-explicit-family-coloring",
+  "title": "The complexity of cherry-picking covers for an explicit family of subtrees",
+  "statement": "For any rooted binary reference tree and explicitly listed family of induced targets, the shortest cherry-picking cover size equals the chromatic number of a graph of conflicting winner-side assignments. Budgets one and two are tractable and every fixed budget at least three is NP-complete. The case of three sequences is hard with at most five leaves per target and is separately hard on perfectly balanced references. Both reductions preserve the exact minimum.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/kollmann2026.6-explicit-family-coloring",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Bálint Kollmann, Yukihiro Murakami and Takatora Suzuki posed the question. OpenAI Codex derived the exact coloring correspondence and the reductions, implemented executable checks, and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.19916v2",
+    "https://arxiv.org/abs/1712.02965",
+    "https://doi.org/10.1016/0304-3975(76)90059-1",
+    "answers/packages/kollmann2026.1-cherry-picking-covers",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1941"
+  ]
+}
