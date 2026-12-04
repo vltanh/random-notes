@@ -1,0 +1,123 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Rooted covarion likelihood with lineage-specific variable-site proportions",
+    "description": "A directed covarion likelihood allows both lineage-specific variable-site membership and rate-switching changes, including character-preserving pulses and shared per-site flags. Factored reversible-symbol spectral blocks give exact pruning and recover the original stationary model. Explicit formulas calibrate hidden endpoint proportions and expected substitution counts.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "math.PR"
+    ],
+    "msc2020": [
+      "92D15",
+      "60J27"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Rooted covarion likelihood with lineage-specific variable-site proportions",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "PROCOV: maximum likelihood estimation of protein phylogeny under covarion models and site-specific covarion pattern analysis",
+      "authors": [
+        "Huai-Chun Wang",
+        "Edward Susko",
+        "Andrew J. Roger"
+      ],
+      "type": "paper",
+      "id": "doi:10.1186/1471-2148-9-225",
+      "location": "Discussion, p. 11",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Provides a rooted likelihood extension of the original PROCOV covarion models, with both changing structural eligibility and continued switching among hidden rate classes. Includes an executable implementation, native source correspondence and the stationary special case. Joint parameter inference and integration with the released topology-search program are separate development tasks.",
+    "sorry_count": 7,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source and native source audit, dense matrix and likelihood regression comparisons."
+      }
+    ],
+    "notes": "Huai-Chun Wang, Edward Susko and Andrew J. Roger posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Seven proof bodies, Lean compilation, and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states the local hidden and symbol kernel identities and the single-flag elimination identity. The tree induction and runtime and numerical scaling analysis are given in the paper. Seven proofs remain open."
+  },
+  "alignment": {
+    "namespace": "VariableCovarion",
+    "statements": [
+      {
+        "source": "Section 2, hidden branch marginal",
+        "lean": "VariableCovarion.hidden_marginal",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, eligibility transition under activation and deactivation",
+        "lean": "VariableCovarion.membership_change",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, exact hidden arrival calibration",
+        "lean": "VariableCovarion.calibrated_arrival",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 1, integrated substitution scale",
+        "lean": "VariableCovarion.count_block",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, full edge and spectral block equivalence",
+        "lean": "VariableCovarion.spectral_edge",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, factored conditional likelihood action",
+        "lean": "VariableCovarion.likelihood_pullback",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, local elimination of independent shared flags",
+        "lean": "VariableCovarion.integrate_disjoint_flags",
+        "module": "VariableCovarion.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

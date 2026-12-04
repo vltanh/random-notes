@@ -1,0 +1,57 @@
+{
+  "id": "answer--procov.2-variable-lineages",
+  "title": "Rooted covarion likelihood with lineage-specific variable-site proportions",
+  "statement": "A directed covarion likelihood allows both lineage-specific variable-site membership and rate-switching changes, including character-preserving pulses and shared per-site flags. Factored reversible-symbol spectral blocks give exact pruning and recover the original stationary model. Explicit formulas calibrate hidden endpoint proportions and expected substitution counts.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/procov.2-variable-lineages",
+  "sources": [
+    {
+      "paper": "procov",
+      "location": "Discussion, p. 11 and Implementation",
+      "shows": "Requests changes in variable-site membership alongside covarion switches."
+    },
+    {
+      "paper": "wang2007",
+      "location": "Figure 1C and Equations (1)–(5)",
+      "shows": "Specifies the original general joint generator, intensity rescaling, and rooted likelihood."
+    },
+    {
+      "citation": {
+        "title": "LineageSpecificSeqgen: generating sequence data with lineage-specific variation in the proportion of variable sites",
+        "authors": "Limor Shavit Grievink, David Penny, Michael D. Hendy, Barbara R. Holland",
+        "year": 2008,
+        "venue": "BMC Evolutionary Biology 8, 317",
+        "url": "https://doi.org/10.1186/1471-2148-8-317"
+      },
+      "location": "Implementation and Examples 1–2",
+      "shows": "Simulates changes in membership and switching, including correlated membership events."
+    },
+    {
+      "citation": {
+        "title": "Difficulties in testing for covarion-like properties of sequences under the confounding influence of changing proportions of variable sites",
+        "authors": "Nicole Gruenheit, Peter J. Lockhart, Mike Steel, William Martin",
+        "year": 2008,
+        "venue": "Molecular Biology and Evolution 25(7), 1512–1520",
+        "url": "https://doi.org/10.1093/molbev/msn098"
+      },
+      "location": "Methods and Results",
+      "shows": "Distinguishes lineage-specific variable membership from covarion switching."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Huai-Chun Wang, Edward Susko and Andrew J. Roger posed the question. The-Anh Vu-Le directed this work with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": [
+    "https://www.mathstat.dal.ca/~hcwang/Procov/v2.0src/procov_2.0.tar.gz"
+  ]
+}

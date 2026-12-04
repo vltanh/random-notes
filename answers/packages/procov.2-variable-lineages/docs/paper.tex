@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{Rooted covarion likelihood with lineage-specific variable-site proportions}
+\author{The-Anh Vu-Le (research direction) and OpenAI Codex (analysis and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend PROCOV's rooted likelihood to allow both lineage-specific
+variable-site membership and changing covarion switching rates.
+The model separates process eligibility from the instantaneous
+ON state. Edge segments, character-preserving membership pulses,
+and shared site indicators can all be integrated exactly.
+The same spectral blocks used by stationary PROCOV can be applied
+without expanding to full amino-acid-by-rate-class matrices.
+We give exact marginal calibration, a substitution-count scale
+for nonstationary branches, and a flag-width algorithm for
+correlated membership changes.
+\end{abstract}
+
+\section{Original question and prior models}
+
+Wang, Susko and Roger~\cite[Discussion, p.~11]{procov} ask
+to allow both covarion switching and lineage-specific changes
+in the proportion of variable sites. They state that all four
+PROCOV covarion models are stationary time reversible and
+have the same expected proportion of variable sites across
+lineages. Their general model permits an ON class to switch
+to and from a corresponding OFF class and to switch among
+positive-rate classes. It also includes a separate class of
+non-covarion sites with fixed site-specific rates. Wang et
+al.~\cite[Fig.~1C, Eqs.~(1)--(5)]{wang} specify the joint
+rate-by-residue generator and its stationary normalization.
+Galtier~\cite{galtier} varies rates within a fixed proportion
+of participating sites. Gruenheit et
+al.~\cite[Methods and Results]{gruenheit} distinguish changing
+variable-site proportions from covarion switching and show how
+ignoring the former can confound tests of the latter.
+
+Shavit Grievink et al.~\cite[Implementation and Examples
+1--2]{shavit} simulate branchwise changes in the proportion
+of eligible sites and covarion switch rates. At a named
+event, their simulator changes variable or invariable
+membership and retains the sequence at that point. It also
+allows two events to affect the same sites. Our likelihood
+takes those rules as a starting point. We use independent
+sites with per-site membership probabilities and, for
+specified correlated events, shared per-site flags. This
+defines the model below at the observation level. It does
+not require an assumption about conditioning a simulator
+on exactly fixed class counts over a finite alignment.
+
+\section{Segments and pulses}
+
+Let \(R\) be a common reversible character generator on
+\(a\) observable states, with strictly positive equilibrium
+row \(\pi\). Let \(k\) be the number of hidden classes and
+let \(h_0\) be their root probability row, independent of
+the root character. Distinguish a subset \(C\) of classes
+eligible to participate in a covarion process. This subset
+can contain zero-rate temporary OFF classes. Classes outside
+\(C\) can be structurally invariable, or participate in
+a static rate mixture as in PROCOV. We refer to the
+membership fraction \(h(C)\) and the instantaneous fraction
+of positive substitution multipliers separately.
+
+Give each directed segment a duration \(\tau\ge0\),
+a hidden row generator \(S\), and a diagonal matrix \(D\)
+of nonnegative substitution multipliers. The joint row
+generator is
+\[
+          Q=S\otimes I_a+D\otimes R .
+\]
+At a named event we may give a stochastic matrix \(K\)
+of hidden-class transitions independently of the current
+character. Its joint transition is \(K\otimes I_a\).
+A branch consists of a chronological product of these
+operators. The segment generator may change at every edge
+or named event. The root hidden distribution need not
+be equilibrium for any segment.
+
+For example, a pulse can move a fraction \(f\) of
+structurally invariable sites into covarion classes with
+a chosen replacement distribution within \(C\), and move
+a fraction \(g\) of eligible sites into the inactive class.
+If \(p=h(C)\) immediately before the event, afterwards
+it is \((1-g)p+f(1-p)\). This equation is about membership
+even when some eligible sites are currently OFF. For
+the Fig.~2 parameters in \cite{shavit}, \(p=.2\), \(f=.2\)
+and \(g=0\) give the reported \(.36\).
+
+\begin{proposition}[Marginal and substitution calibration]
+On a single segment the unconditional hidden row is
+\(h(u)=h(0)e^{uS}\). Let \(d\) be the vector of diagonal
+entries of \(D\) and \(\nu=-\sum_j\pi_jR_{jj}\).
+The expected number of visible substitutions along this
+segment is
+\[
+           \nu h(0)\left(\int_0^{\tau}e^{uS}\,du\right)d .
+\]
+A pulse updates \(h\) by \(hK\) and contributes zero
+visible substitutions. When the occupation integral in
+this display is positive, rescaling \(D\) by a single
+positive constant recovers any specified positive expected
+substitution length at fixed duration and switch generator.
+\end{proposition}
+\begin{proof}
+The hidden process has generator \(S\) because the
+character generator has zero row sums. Conditional on
+any hidden path the character marginal remains \(\pi\),
+since all character processes are scalar multiples of
+\(R\) and pulses keep the character unchanged. Thus the
+visible jump intensity at hidden class \(i\), averaged over
+characters, is \(\nu d_i\). Integrating the jump intensity
+gives the formula. Hidden occupation does not depend
+on \(D\), so the rescaling is linear. The integral action
+can be computed without inverting \(S\) by using the
+upper-right block of
+\[
+   \exp\left(\tau\begin{bmatrix}S&d\\0&0\end{bmatrix}\right).
+\]
+\end{proof}
+
+There is a constructive way to set actual endpoint
+proportions. With rows \(h_0,h_1\) at the endpoints,
+take a redraw generator
+\(S=\kappa(\mathbf1\rho-I_k)\). Writing \(u=e^{-\kappa\tau}\)
+gives \(h_1=uh_0+(1-u)\rho\). At a fixed \(u\in(0,1)\),
+the formula
+\[
+              \rho=\frac{h_1-uh_0}{1-u}
+\]
+gives exactly the allowable arrival law when the right
+side is nonnegative. If \(h_1\) is strictly positive,
+a sufficiently large finite \(\kappa\) always works for
+\(\tau>0\), because one can choose \(u\) below all positive
+ratios \(h_{1i}/h_{0i}\). Allowing negative entries in the
+right side would fail to define a switching generator.
+An endpoint distribution with zero mass at a previously
+present class cannot be reached by any finite-rate
+segment. The no-switch event has positive probability.
+A pulse can instead reach such a boundary exactly.
+
+\section{Likelihood in factored spectral blocks}
+
+Let \(R=V\Lambda V^{-1}\) with the real reversible basis
+obtained from \(\operatorname{diag}(\sqrt\pi)R
+\operatorname{diag}(1/\sqrt\pi)\).
+Conjugation by \(I_k\otimes V\) and regrouping by symbol
+eigenmode give the block diagonal generator with blocks
+\[
+            B_j=S+\lambda_jD,\qquad j=1,\ldots,a.
+\]
+The corresponding segment blocks are \(e^{\tau B_j}\).
+The pulse uses block \(K\) in every mode. Consequently
+every chronological edge product stays block diagonal
+in this single basis even if its individual blocks are
+noncommuting. Hidden generators need not share a stationary
+measure or be diagonalizable, since their small blocks
+can be evaluated by a general matrix exponential.
+
+\begin{theorem}[Exact factored pruning]
+For independent site pulses, integrating hidden classes
+and unknown ancestral characters gives the usual rooted
+pruning likelihood with these factored edge operators.
+A cached edge consisting of one product block per mode
+has \(O(ak^2)\) storage and costs
+\(O(a^2k+ak^2)\) arithmetic operations per partial-vector
+application. Preparing one factored transition requires
+a matrix exponential of order \(k\) per mode. For an edge
+with many pieces the small product can be prepared before
+applying it to the site partials.
+\end{theorem}
+\begin{proof}
+For each mode, conjugation pushes the common eigenvalue
+through the substitution term and leaves the hidden
+switch and pulse terms unchanged. Consecutive pieces
+therefore compose in order on each mode. Pruning first
+pulls each child's likelihood vector back by the edge
+transition, multiplies the resulting vectors by node
+evidence entrywise, and then averages over the root row
+\(h_0\otimes\pi\). These operations respectively sum over
+child states, use conditional independence of descendants,
+and sum over the root state. The two changes of symbol
+basis take \(O(a^2k)\) and the \(a\) hidden matrix-vector
+products take \(O(ak^2)\). The prototype can apply the
+small factors sequentially in reverse order to a column
+partial when a conditional pulse changes the product.
+\end{proof}
+
+This is a direct extension of a source implementation
+detail. In PROCOV 2.0, \texttt{diagonalize\allowbreak{}Matrix} constructs
+the small spectral blocks, then expands the eigenvectors
+into full square matrices. The \texttt{rtop} routine
+assembles a full edge transition and \texttt{likenode.c}
+applies it to site partials. Retaining the blocks allows
+different segments to share the character basis and removes
+the need for a common eigenvector matrix for all hidden
+transitions. The stationary formula is recovered with
+the same switch generator and multipliers on every edge,
+equilibrium root hidden weights, and identity pulses.
+In the general PROCOV instance, append the static gamma
+classes, use the stipulated mixture mass for their root
+weights, and rescale the ON multipliers by the inverse
+of the equilibrium ON fraction of the covarion component.
+This matches Wang et al.'s separate mixture calculations,
+since the two classes never communicate in that special case.
+
+\section{Shared site indicators}
+
+For correlated membership events, give a group of
+pulses a common Bernoulli flag \(Z_g\), sampled once
+per site and shared across the tree. Distinct groups
+are independent. Each occurrence has a pair of stochastic
+kernels \(K_0,K_1\), and uses \(K_{Z_g}\) conditional on
+the flag. A learned or user-specified table can distinguish
+activation and deactivation groups. This covers, for
+example, the common flag selecting the same eligible
+activation opportunities in the two subtrees in
+Shavit Grievink et al.'s Example 1. A local independent
+pulse is simply integrated beforehand. Marginally,
+the same flag can alter the joint sequence law even when
+every subtree has the same one-lineage eligibility as
+under independent pulses.
+
+\begin{theorem}[Local integration of shared flags]
+Attach flag occurrences in branch pieces to the immediate
+parent vertex for scheduling. For a node retain the
+values of flags with occurrences below or at that node
+and also outside its subtree. After multiplying the
+conditioned child messages and local edge operators,
+sum with Bernoulli weights over flags whose remaining
+occurrences are all contained there. The resulting root
+likelihood integrates all global flags exactly. If the
+largest local set of flags needed by a joint update has
+size \(w\), the tree likelihood uses a factor at most
+\(2^w\) times the corresponding cost of factored pruning,
+rather than enumeration over all global flag groups.
+\end{theorem}
+\begin{proof}
+An inside message fixes every boundary flag and sums
+over flags wholly contained in its subtree. Conditional
+on its parameters and flags, the Markov likelihood
+factors across child edges. When all uses of a flag
+are in a child's subtree, it is summed once there,
+and can be removed before combining it with siblings.
+When uses cross siblings or occur on one of the local
+edges, the parent still needs a common assignment to
+form the product before summing. Independence across
+groups justifies applying the relevant Bernoulli
+weight once, at the first node containing all uses.
+This induction gives the full global mixture at the
+root. At every node its local bag fixes at most \(w\)
+Bernoulli values, so there are at most \(2^w\) cases.
+\end{proof}
+
+\section{Checks and scope}
+
+The accompanying implementation uses a directed input
+tree and independent sites, with optional shared flags
+per site. It calculates log likelihoods with local scaling,
+checks model dimensions, and treats zero-probability flags
+without evaluating their branch. A dense independent
+calculation with full matrix exponentials and complete
+flag enumeration checks 96 tree-pattern probabilities.
+Another 225 comparisons check the stationary mixture
+against the separate gamma and covarion components.
+Ninety calibrations independently check the occupation
+integral and its rate conversion. A two-branch example
+checks that correlated and independent membership pulses
+can have different observed likelihoods at the same
+marginals. A 1,600-tip synthetic calculation checks
+log-scale scaling. The test symbol models are synthetic.
+
+This supplies an executable likelihood and a native
+source correspondence for the extension asked for in
+PROCOV. Jointly learning change locations and unrestricted
+branch-specific rates can introduce confounding. As
+one elementary example, multiplying every segment
+duration by a common factor and dividing its hidden
+and character rates by that factor leaves every
+transition and its likelihood fixed. Model selection,
+identifiability under more specific constraints,
+and integration into PROCOV's original tree-search
+interface remain open here. Huai-Chun Wang, Edward
+Susko and Andrew J. Roger posed the question.
+
+\begin{thebibliography}{9}
+\bibitem{procov}
+H.-C. Wang, E. Susko, and A. J. Roger.
+PROCOV: maximum likelihood estimation of protein phylogeny
+under covarion models and site-specific covarion pattern analysis.
+\emph{BMC Evolutionary Biology}, 9:225, 2009.
+\url{https://doi.org/10.1186/1471-2148-9-225}.
+\bibitem{wang}
+H.-C. Wang, M. Spencer, E. Susko, and A. J. Roger.
+Testing for covarion-like evolution in protein sequences.
+\emph{Molecular Biology and Evolution}, 24(1):294--305, 2007.
+\url{https://doi.org/10.1093/molbev/msl155}.
+\bibitem{galtier}
+N. Galtier. Maximum-likelihood phylogenetic analysis under
+a covarion-like model.
+\emph{Molecular Biology and Evolution}, 18(5):866--873, 2001.
+\url{https://doi.org/10.1093/oxfordjournals.molbev.a003868}.
+\bibitem{gruenheit}
+N. Gruenheit, P. J. Lockhart, M. Steel, and W. Martin.
+Difficulties in testing for covarion-like properties of sequences
+under the confounding influence of changing proportions of variable sites.
+\emph{Molecular Biology and Evolution}, 25(7):1512--1520, 2008.
+\url{https://doi.org/10.1093/molbev/msn098}.
+\bibitem{shavit}
+L. Shavit Grievink, D. Penny, M. D. Hendy, and B. R. Holland.
+LineageSpecificSeqgen: generating sequence data with lineage-specific
+variation in the proportion of variable sites.
+\emph{BMC Evolutionary Biology}, 8:317, 2008.
+\url{https://doi.org/10.1186/1471-2148-8-317}.
+\end{thebibliography}
+\end{document}

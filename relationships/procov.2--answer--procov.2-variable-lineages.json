@@ -1,0 +1,17 @@
+{
+  "id": "procov.2--answer--procov.2-variable-lineages",
+  "question_id": "procov.2",
+  "answer_id": "answer--procov.2-variable-lineages",
+  "type": "resolution",
+  "scope": "Provides a rooted likelihood extension of the original PROCOV covarion models, with both changing structural eligibility and continued switching among hidden rate classes. Includes an executable implementation, native source correspondence and the stationary special case. Joint parameter inference and integration with the released topology-search program are separate development tasks.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

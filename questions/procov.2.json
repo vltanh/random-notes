@@ -9,6 +9,7 @@
   "statement": "Extend the covarion models of PROCOV, which assume the same proportion of variable sites in all lineages, to model both lineage-specific changes in the proportion of variable sites and covarion-based rate changes and switches.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a rooted nonstationary extension with separate variable membership and covarion switching, character-preserving pulses, correlated site flags and an exact factored likelihood. It recovers the original stationary model, with parameter learning and native software integration left open.",
   "credits": [
     {
       "contributor": "vltanh",

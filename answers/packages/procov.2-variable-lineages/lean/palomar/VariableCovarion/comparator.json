@@ -1,0 +1,20 @@
+{
+  "challenge_module": "VariableCovarion.Challenge",
+  "solution_module": "VariableCovarion.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "VariableCovarion.hidden_marginal",
+    "VariableCovarion.membership_change",
+    "VariableCovarion.calibrated_arrival",
+    "VariableCovarion.count_block",
+    "VariableCovarion.spectral_edge",
+    "VariableCovarion.likelihood_pullback",
+    "VariableCovarion.integrate_disjoint_flags"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
