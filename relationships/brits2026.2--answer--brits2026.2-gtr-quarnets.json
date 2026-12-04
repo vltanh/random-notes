@@ -1,0 +1,13 @@
+{
+  "id": "brits2026.2--answer--brits2026.2-gtr-quarnets",
+  "question_id": "brits2026.2",
+  "answer_id": "answer--brits2026.2-gtr-quarnets",
+  "type": "partial_answer",
+  "scope": "Gives complete tree-versus-network distinction and generic level-one topology identification under the common-generator GTR displayed-tree model, with full identification for single-cycle, hybrid-terminal and F81 networks. Exceptional common-GTR double triangles outside the confirmed cases remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

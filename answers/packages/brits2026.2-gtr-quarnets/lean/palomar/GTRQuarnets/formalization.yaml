@@ -1,0 +1,42 @@
+version: v0.4
+project:
+  name: Exact trinet tests and generic level-one identifiability under GTR
+  description: Local spectral statements in a partial answer to brits2026.2
+  authors:
+  - The-Anh Vu-Le
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv: [math.ST, q-bio.PE]
+  msc2020: ['62B10', '92D15']
+sources:
+- title: Exact trinet tests and generic level-one identifiability under GTR
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Accompanying original research draft
+- title: On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks
+  authors: [Jari Brits, Niels Holtgrefe, Leo van Iersel, Samuel Martin]
+  id: arxiv:2607.12919v3
+  type: preprint
+  location: https://arxiv.org/abs/2607.12919v3
+  relationship: background
+  note: Section 6, pp. 24–25, with Section 2.2 and Theorem 4.9
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Primary literature and repository audit, exact ordinary-state synthetic checks
+status:
+  scope: Four draft spectral statements. Network marginalization, global reconstruction and the F81 argument remain at manuscript level.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The Lean draft encodes local commuting spectral coefficients and a single selected bridge mode. The manuscript proves the reduction to those coefficients and the generic theorem on the network class.

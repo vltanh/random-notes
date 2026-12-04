@@ -1,0 +1,28 @@
+{
+  "id": "answer--brits2026.2-gtr-quarnets",
+  "title": "Exact trinet tests and generic level-one identifiability under GTR",
+  "statement": "In the stationary displayed-tree model with one irreducible reversible generator and positive branch lengths, all binary level-one networks with a cycle are distinguished from all trees. The trinet and quartet tests identify level-one topology generically and identify every parameter point for single-cycle, hybrid-terminal, and F81 networks, modulo reticulation directions within triangles.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/brits2026.2-gtr-quarnets",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Jari Brits, Niels Holtgrefe, Leo van Iersel and Samuel Martin posed the question. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with proofs, exact synthetic checks and draft Lean statements.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2607.12919v3",
+    "https://doi.org/10.1016/j.jcss.2025.103655",
+    "https://doi.org/10.1007/s00285-016-1055-8",
+    "https://doi.org/10.1007/s00285-021-01653-8",
+    "https://doi.org/10.1007/s00285-022-01734-2"
+  ]
+}

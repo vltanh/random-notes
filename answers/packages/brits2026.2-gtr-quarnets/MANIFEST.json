@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "GTRQuarnets-source.tar.gz",
+      "bytes": 95485,
+      "sha256": "18254a1faf1026eb8ddde75fa82cf3d69d0bf37fdd1e448b7ddfb7e4c6ac7a74"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1167,
+      "sha256": "8210555161248cd98586578ee727fd4b707a5e07dbb9ab2e83d470624cd61b9d"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 856,
+      "sha256": "570d080325d85b5a69286d00fddb45c494ca25314297c0350c98e87fdf55bfc7"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 4127,
+      "sha256": "309ffcf8a921844a5cec0ee6f5e387c0e37fbac87b7be0dfdd18a4d6934dce0b"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 6641,
+      "sha256": "0ea8262c67fcc9a9ce566ddee5684aea8e762792855bea987c34e4803d85a332"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 3186,
+      "sha256": "605ed386b369d2eae98c0d2335a973c2222518cb487aa905fbbe3cdb29423b32"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 81860,
+      "sha256": "6a0a1262a4a1831e824ae66aaf711f5ee197dccf18f66abde35b04888ce68155"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 19278,
+      "sha256": "7ecbcbf8442335a6fb361fcd796c5e1a7b27adde5502a397c9fc4d428cf1a0ef"
+    },
+    {
+      "path": "lean/GTRQuarnets/Defs.lean",
+      "bytes": 1709,
+      "sha256": "d775dafe4d87905f22002ef910e624eb41edf8a590fbf6a253c776b335e718fb"
+    },
+    {
+      "path": "lean/GTRQuarnets.lean",
+      "bytes": 24,
+      "sha256": "8a0ffe6ea8cc45184de19b613a6aa5f37d8cbf0820fa953b4d34fbc39e9cf07a"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 594,
+      "sha256": "4b8ced836d2035b3f257939343d2b5461acd7839c25c5900bab7b09ee327b793"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 603,
+      "sha256": "f5a0f6bfffe2aca41dc85cdb4f213baaf2a5933880cfcc7a2a3c17570f9b29fe"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/GTRQuarnets/Challenge.lean",
+      "bytes": 1474,
+      "sha256": "b330db28bd48e33b27d3da42a0c4ca40ae4fc0cf87591667162154a1177b7ee8"
+    },
+    {
+      "path": "lean/palomar/GTRQuarnets/Solution.lean",
+      "bytes": 1474,
+      "sha256": "b330db28bd48e33b27d3da42a0c4ca40ae4fc0cf87591667162154a1177b7ee8"
+    },
+    {
+      "path": "lean/palomar/GTRQuarnets/comparator.json",
+      "bytes": 469,
+      "sha256": "f8f4a55b2243342544198e8331a7dbda7a8d86a745ac80a7644779c676a17ea9"
+    },
+    {
+      "path": "lean/palomar/GTRQuarnets/formalization.yaml",
+      "bytes": 1626,
+      "sha256": "d1453b6b446a59a7d4c6e41ba6b83d8e7ec8d387bde28a084bfdb659ce70d29d"
+    },
+    {
+      "path": "src/gtr_quarnets.py",
+      "bytes": 4313,
+      "sha256": "58039c1d44fed1537667b7230e7c19dbba8a4c6949477e6cdff457347da8e0fd"
+    }
+  ]
+}

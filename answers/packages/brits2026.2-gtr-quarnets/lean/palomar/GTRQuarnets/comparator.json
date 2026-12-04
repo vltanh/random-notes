@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GTRQuarnets.Challenge",
+  "solution_module": "GTRQuarnets.Solution",
+  "theorem_names": [
+    "GTRQuarnetsChallenge.nonconstant_structure_coefficient",
+    "GTRQuarnetsChallenge.active_trinet_fails_star",
+    "GTRQuarnetsChallenge.four_cycle_middle_strict",
+    "GTRQuarnetsChallenge.double_triangle_exception_unique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

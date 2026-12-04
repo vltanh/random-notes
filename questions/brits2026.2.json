@@ -9,6 +9,7 @@
   "statement": "Do different phylogenetic networks have different leaf-pattern probability distributions under more complex substitution models such as GTR?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft proves generic level-one topology identification under the common-generator GTR displayed-tree model and full results for trees versus networks and for selected network classes. All-parameter GTR topology identification beyond those classes remains open.",
   "credits": [
     {
       "contributor": "vltanh",
