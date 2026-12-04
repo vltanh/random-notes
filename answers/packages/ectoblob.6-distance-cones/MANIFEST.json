@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "DistanceBlobTests-source.tar.gz",
+      "bytes": 7157,
+      "sha256": "79eca450556a90248231ddadb81ee0aa6cd472aee5b93e692cec7b17522fc12a"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1181,
+      "sha256": "9096fe56fc65a4982430991b1ce7c97297fe16a19f4ef75e8a78609212a17f40"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 430,
+      "sha256": "8b6fd9933642b3b53501ebbae61dd4522ca72de3be92c0619d6dbd882165d6e2"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 3979,
+      "sha256": "a6376e26d6bafbfd46b0b541991a9d7f58a36a2a360f4c52c5b3aaf4b9bbbd42"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 3240,
+      "sha256": "7988ddc6cc57f511165c15c332754ef7e920cd64a505767a099eaf59c139b2d3"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 1715,
+      "sha256": "83ecfe775523e9efb9b4986172654bdb4d35ccd699e4547dffd3e7d54cd717e4"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 72357,
+      "sha256": "3129cfb210b69c73c74725c3b522f5a58d854bb876e00e7bfd57f09b2c6c74d5"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 14393,
+      "sha256": "118b3ef09c0a2cf6d5e1f8a968df8eca8ad9042475be3e29cc9db2f86325480b"
+    },
+    {
+      "path": "lean/DistanceBlobTests/Defs.lean",
+      "bytes": 336,
+      "sha256": "89f795835aaadb05eb39e56b9a346c060b0c252bc5be4f80104971e640aabb74"
+    },
+    {
+      "path": "lean/DistanceBlobTests.lean",
+      "bytes": 30,
+      "sha256": "bf83d160bd28589832e6deedf2a07f457ccb6b1b4fa0084d61799493d94d67c4"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 521,
+      "sha256": "2ab4d006a33a74254a57474d3966bfa6f4c98ac0e1a2843aad59e4320d03da20"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 645,
+      "sha256": "7603a52fad4fde134e1c2c816ee6bafeb06b093030ffeb06367b1c5a58a8272b"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/DistanceBlobTests/Challenge.lean",
+      "bytes": 1162,
+      "sha256": "2ac673d109a5cd6e4d593fcbb670d653c1aae60058026848dc178764c0f52001"
+    },
+    {
+      "path": "lean/palomar/DistanceBlobTests/Solution.lean",
+      "bytes": 1160,
+      "sha256": "7c25ffa0b5259235cb17683be349b8ef9d9c6405d6766f56122cbbebf64ed74c"
+    },
+    {
+      "path": "lean/palomar/DistanceBlobTests/comparator.json",
+      "bytes": 501,
+      "sha256": "054189ec409f75c7ed8d0bbb75effee0cb90a14814f232e9474a1aa3514f68e7"
+    },
+    {
+      "path": "lean/palomar/DistanceBlobTests/formalization.yaml",
+      "bytes": 1560,
+      "sha256": "b606ee44b601dbaa1c23fc6293101736ee4b7ae34611f95bf95b65eeb9254442"
+    },
+    {
+      "path": "src/distance_tests.py",
+      "bytes": 5489,
+      "sha256": "5d3c3cf95c1264df516cabd829098f28f7c273c7ab5a6aeb81e906da00e2ffbb"
+    }
+  ]
+}

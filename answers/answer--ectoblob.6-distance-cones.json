@@ -1,0 +1,29 @@
+{
+  "id": "answer--ectoblob.6-distance-cones",
+  "title": "Calibrated distance tests for edge contraction in trees of blobs",
+  "statement": "Finite-valid tests for star and positive-gap four-point cut contrasts extend ECToBlob to bounded average distances, finite-variance distance contrasts and weighted log-det tables. Bonferroni contraction is consistent from a valid guide under explicit population geometry. An ultrametric level-1 counterexample reverses the true log-det cut ordering, and a second parameter choice matches all pairwise pattern tables of an unresolved tree.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/ectoblob.6-distance-cones",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "John A. Rhodes, Elizabeth S. Allman, Cécile Ané and Hector Baños proposed the extension. The cited distance papers supply the population geometry and the log-det triple examples. The-Anh Vu-Le directed the draft. OpenAI Codex assisted with proofs, implementation, synthetic checks and draft Lean.",
+  "dependencies": [
+    "literature--ectoblob.6--distance-geometry"
+  ],
+  "references": [
+    "https://doi.org/10.64898/2026.05.28.728501",
+    "https://doi.org/10.1016/j.aam.2024.102804",
+    "https://doi.org/10.1007/s00285-022-01734-2",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1926"
+  ]
+}

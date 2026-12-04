@@ -1,0 +1,13 @@
+{
+  "id": "ectoblob.6--answer--ectoblob.6-distance-cones",
+  "question_id": "ectoblob.6",
+  "answer_id": "answer--ectoblob.6-distance-cones",
+  "type": "resolution",
+  "scope": "Constructs the requested star and cut tests and a consistent Bonferroni ECToBlob distance method when the source’s proposed population conditions are met. The supplied log-det counterexamples delimit the four-point extension and its pairwise data requirements.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

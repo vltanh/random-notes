@@ -1,0 +1,17 @@
+{
+  "challenge_module": "DistanceBlobTests.Challenge",
+  "solution_module": "DistanceBlobTests.Solution",
+  "theorem_names": [
+    "DistanceBlobTestsChallenge.gap_cone_ball",
+    "DistanceBlobTestsChallenge.discrepancy_under_cut",
+    "DistanceBlobTestsChallenge.cutoff_radius_of_log_bound",
+    "DistanceBlobTestsChallenge.outgroup_preserves_reversed_order"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -9,6 +9,7 @@
   "statement": "Extend the ECToBlob framework to other data types and tests, for example pairwise distances from a concatenated alignment (sum-of-pairs values under the 4-point condition) or the Log-det distance, by designing adequate star and cut-edge-split tests for them.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives finite star and cut tests for distance data and a consistent contraction procedure under the proposed population geometry. It gives both a reversed log-det cut and a pairwise indistinguishability example.",
   "credits": [
     {
       "contributor": "vltanh",

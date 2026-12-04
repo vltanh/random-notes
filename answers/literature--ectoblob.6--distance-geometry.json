@@ -1,0 +1,28 @@
+{
+  "id": "literature--ectoblob.6--distance-geometry",
+  "title": "Published population geometry for distance-based blob inference",
+  "statement": "Rhodes et al. establish the required population average-distance quartet patterns and tree-of-blobs identifiability for outer-labeled planar binary networks in their stated models. Allman, Baños and Rhodes identify features of ultrametric level-1 networks from log-det rooted triples, including examples where the smallest distance is not the paired taxa of a reduced triple.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "rhodes2025",
+      "location": "Section 6.1, Propositions 6.1 and 6.2",
+      "shows": "Exact population quartet sum geometry and tree-of-blobs identifiability from expected genetic distances, with their non-anomaly qualification for independent inheritance."
+    },
+    {
+      "paper": "allman2022",
+      "location": "Theorem 1 and Proposition 8",
+      "shows": "Generic level-1 ultrametric log-det rooted-triple identifiability and the range of a $3_2$-cycle log-det triple under the stated coalescent mixture model."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "John A. Rhodes, Hector Baños, Jingcheng Xu and Cécile Ané establish the average-distance geometry. Elizabeth S. Allman, Hector Baños and John A. Rhodes establish the log-det results.",
+  "dependencies": [],
+  "references": []
+}

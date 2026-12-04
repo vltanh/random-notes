@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\title{Calibrated distance tests for edge contraction in trees of blobs}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\maketitle
+
+\begin{abstract}
+We give finite-valid star and cut tests for four-point distance contrasts and a consistency result for their use in ECToBlob. The tests handle independent locus blocks with bounded distances or finite contrast variances, and weighted log-det estimates through an observed conditioning bound. A positive-gap cut null lets a trivial star serve as a witness against a spurious split. For concatenated log-det, an ultrametric level-1 example reverses the expected cut ordering, and another exactly matches all pairwise pattern tables of an unresolved species tree.
+\end{abstract}
+
+\section{Distance contrasts and population hypotheses}
+
+Rhodes et al. \cite[\S10, pp.\ 25--26]{ecto} propose feeding star and T1 p-values from pairwise distances into ECToBlob. Write the sum-of-pairs vector
+\[
+    (S_1,S_2,S_3)=(D_{ab}+D_{cd},D_{ac}+D_{bd},D_{ad}+D_{bc}).
+\]
+For a specified split use its entry as $S_1$ by relabeling and let $\mu=(S_2-S_1,S_3-S_1)$ for the population mean or log-det distances. Use the nulls
+\[
+    C_\star=\{(0,0)\},\qquad C_\eta=\{(t,t):t\ge\eta\},\qquad \eta>0.
+\]
+The parameter $\eta$ is a minimum cut gap and can decrease with sample size. Including zero in the cut null prevents a genuine star from serving as evidence against a resolved split.
+
+The population condition for reconstruction is as follows. A trivial 4-blob has zero contrast in every orientation. If a quarnet contains the tested cut, its contrast is on the strictly positive diagonal. In all other cases the contrast is nonzero and lies outside the closed nonnegative diagonal for that orientation. In particular, the condition is about the population geometry of the chosen distance, not simply about existence of a distance estimator.
+
+\begin{lemma}[Null projection]\label{lem:cone}
+For $z=(x,y)$,
+\[
+ \operatorname{dist}_\infty(z,C_\star)=\max(|x|,|y|),\qquad
+ \operatorname{dist}_\infty(z,C_\eta)=\max\{|x-y|/2,\eta-\min(x,y),0\}.
+\]
+Both discrepancies are 1-Lipschitz in the max norm.
+\end{lemma}
+\begin{proof}
+A radius $r$ is feasible for the cut when $[x-r,x+r]$, $[y-r,y+r]$ and $[\eta,\infty)$ have a common point. This is equivalent to $2r\ge |x-y|$ and $r\ge\eta-\min(x,y)$. The star is one point. The triangle inequality gives the Lipschitz bound.
+\end{proof}
+
+\section{Finite-valid scores}
+
+\paragraph{Bounded mean distances.}
+Suppose $n$ independent observations each give six distances in $[0,M]$ with common expected distances. The two contrasts on each observation lie in $[-2M,2M]$. Hoeffding's inequality and a union bound give
+\[
+       \Pr(\|\widehat\mu-\mu\|_\infty\ge r)\le 4e^{-nr^2/(8M^2)}
+\]
+for the contrasts of the mean distances. Set $r=\operatorname{dist}_\infty(\widehat\mu,C)$ for the appropriate null. The displayed bound capped at one is a valid p-value, as $r\le \|\widehat\mu-\mu\|_\infty$ under the null. Distances within one observation may be dependent.
+
+\paragraph{Finite-variance mean distances.}
+Let the two contrast variances be bounded by $\sigma_j^2$. Split the independent observations into $g$ equal disjoint groups of size $m$, with $g$ odd, and let $\widehat\mu$ be the coordinatewise median of the group means. At null discrepancy $r>0$ use
+\[
+ p=\min\!\left(1,\sum_{j=1}^2
+        \Pr\{\operatorname{Bin}(g,q_j)\ge (g+1)/2\}\right),
+ \qquad q_j=\min(1,\sigma_j^2/(mr^2)).
+\]
+Set $p=1$ when $r=0$. Chebyshev bounds an individual group's failure probability by $q_j$. A failure of the median requires at least $(g+1)/2$ independent failures. Binomial domination and the union bound prove validity. This also applies to unbounded gene-tree distances with a variance bound.
+
+\paragraph{Weighted log-det.}
+Let $k$ be alphabet size and $F_{ij}$ the population pair pattern matrix. Treat independent loci as blocks, using deterministic nonnegative weights $w_s$ summing to one and block frequency entries in $[0,1]$. The population table is the weighted expectation of the empirical weighted table $\widehat F_{ij}$. Weights proportional to known locus lengths implement a concatenated frequency summary. Sites inside loci may be dependent. With $N=(\sum_s w_s^2)^{-1}$, weighted Hoeffding gives
+\[
+ \Pr\!\left(\max_{ij}\|\widehat F_{ij}-F_{ij}\|_{\max}\ge r\right)
+       \le12k^2 e^{-2Nr^2}.
+\]
+Here the maximum covers the six pairs. Assume population determinants are positive. The marginal log-det corrections cancel in each contrast because both sums count each taxon once. Therefore compute the contrasts using $-k^{-1}\log\det\widehat F_{ij}$. Return $p=1$ if a sample determinant is nonpositive.
+
+Let $\widehat s$ be a positive lower bound on the minimum singular value of all the observed matrices. The prototype computes the following one by rational elimination:
+\[
+ \widehat s=\min_{ij}
+  \left(\max\{\|\widehat F_{ij}^{-1}\|_1,\|\widehat F_{ij}^{-1}\|_\infty\}\right)^{-1}.
+\]
+If the table error is at most $r<\widehat s/k$, then $\|\widehat F_{ij}^{-1}(F_{ij}-\widehat F_{ij})\|_2\le kr/\widehat s$. The singular values of the corresponding identity perturbation lie in $[1-kr/\widehat s,1+kr/\widehat s]$. The normalized log-determinant difference is bounded by $-\log(1-kr/\widehat s)$. Each contrast uses four distances. For $d=\operatorname{dist}_\infty(\widehat\mu,C)$ set
+\[
+     r_*=\frac{\widehat s}{k}(1-e^{-d/4}),\qquad
+     p=\min(1,12k^2 e^{-2Nr_*^2}).
+\]
+Under the null, when $d>0$ the true table error cannot be strictly less than $r_*$, as this would make the contrast error strictly less than $d$. Thus $\{p\le u\}$ for $0<u<1$ implies table error at least $\sqrt{\log(12k^2/u)/(2N)}$. The score is finite-valid despite using the observed conditioning estimate. This is a contrast hypothesis test. A topological interpretation still requires the population condition.
+
+\section{Contraction with a shrinking cut gap}
+
+\begin{theorem}\label{thm:contract}
+Fix a finite taxon set and the population geometry of Section 1. Begin with a resolution $T_0$ of the true tree of blobs. Run the post-star ECToBlob path, with Bonferroni combination and any of its bi, quad or mul panels, using the scores above. Take cut gap $\eta=n^{-1/4}$ and levels $\alpha=\beta=n^{-1}$, where weighted log-det uses the effective size $N$ in place of $n$ and positive population determinants. In the finite-variance scheme use an odd number of groups of order $\log n$ and group sizes of order $n/\log n$. Either paper selection rule converges in probability to the true tree of blobs.
+\end{theorem}
+\begin{proof}
+Every true cut enters its truncated null for sufficiently large sample sizes, since its population gap is fixed and positive. Exact null calibration and a union bound over all quartets and all three orientations give, with probability tending to one, true elementary p-values above their respective thresholds.
+
+The contrast estimates have error $o_p(\eta)$. For bounded and log-det estimates this follows from the Hoeffding bounds with the observed conditioning bounded away from zero with high probability in the log-det case. For finite-variance estimates the group failure probabilities at a radius proportional to $\eta$ are $O(\log n/\sqrt n)$, so the median tail tends to zero. Every fixed separated alternative has a positive discrepancy from the limiting cone. A trivial star as a witness against a spurious cut has discrepancy $\eta$. For the bounded and log-det scores these discrepancies give p-values decreasing faster than any inverse polynomial since $\sqrt n=n\eta^2$ (or $\sqrt N$) grows faster than $\log n$. In the median scheme the binomial tail is bounded by $2^g q^{g/2}$, again faster than any inverse polynomial. Hence all false-null elementary tests, simultaneously, have p-values below their thresholds divided by $\binom{|X|}{4}$ with probability tending to one.
+
+On these events, every true edge survives the star step, since its defining quartet panel has positive cut contrasts. For each spurious split in any current contraction of the guide, Corollaries 4.2 and 4.3 of \cite{ecto} give a witness quartet in the corresponding panel without that cut. A trivial star is a false-null witness for the truncated cone. Bonferroni places false-edge scores strictly below the threshold and true-edge scores above it, so spurious edges are contracted first. The overall T1 test rejects a tree still containing a spurious edge because it includes a witness quartet that the tree resolves. Once only true edges remain, all displayed resolved quartets are genuine and the test accepts this tree and every later contraction. Both selection rules return that first correct tree. If the guide is data-dependent, the error bound also contains the probability that it does not resolve the true tree, because the simultaneous event already covers every quartet orientation.
+\end{proof}
+
+\section{Population examples and a log-det obstruction}
+
+Rhodes et al. \cite[Propositions 6.1 and 6.2]{distance} give the resolved-cut and nontrivial-blob geometry for outer-labeled planar binary networks under displayed-tree distances, common-inheritance NMSC, and independent-inheritance NMSC subject to their no-average-distance-anomaly condition. The displayed-tree and common-inheritance cases use weighted sums of tree sum vectors. Two supported displayed quartets leave a uniquely largest third sum, outside each cut cone. For a trivial 4-blob the displayed-tree sums are equal. Under common inheritance at least three single lineages from separate retained arms are exchangeable at the central vertex. Their pendant contributions cancel in the contrasts, giving the star geometry. The inference theorem treats the stated population conditions directly, so it can also use other models where they are verified.
+
+The log-det identifiability theorem in \cite[Theorem 1]{logdet} uses rooted triples and generic ultrametric level-1 parameters. It does not give the four-point condition used by Theorem~\ref{thm:contract}. Indeed, Proposition 8 of \cite{logdet} constructs an ultrametric $3_2$ triple with hybrid descendants $a,b$, under one Jukes--Cantor process, with $\ell_{ac}=\ell_{bc}$ and either $\ell_{ab}>\ell_{ac}$ or equality, where $\ell$ denotes log-det distance. Its strict inequalities persist when the limiting zero hybrid edge is made positive. Its two ends lie on opposite sides of equality, so the equal-distance case also occurs on the connected strict positive parameter domain.
+
+Graft an outgroup $d$ above the triple, with the new stem and ancestral population using the same population size and rates as the original ancestral population. Marginalization leaves the ingroup distances unchanged. With contemporaneous taxa and the single clock, the three pairs with $d$ have the same table and distance $K$. The true cut is $ab|cd$. In the strict case its four-point sum is uniquely largest. In the equal case the three ingroup pair distances are all $L$ and the four-point sums are all $L+K$.
+
+Moreover, choose the outgroup stem so that $K>L>0$. A pure ultrametric species tree with a common coalescent rate $\lambda$ and one Jukes--Cantor mutation rate $\mu$ has log-det distance $2\mu h+C$ for a divergence at time $h$, where $C=\frac34\log(1+8\mu/(3\lambda))$. This follows by averaging the Jukes--Cantor attenuation over $h+\operatorname{Exp}(\lambda)$. Pick $\lambda$ so that $C<L$ and place an ingroup trifurcation at $(L-C)/(2\mu)$ and its divergence from $d$ at $(K-C)/(2\mu)$. The unrooted tree quartet is a star with exactly the same six log-det distances as the network with a true cut. With a single stationary Jukes--Cantor process the pair table itself is determined by its one attenuation eigenvalue, so all six pair tables agree. This is a pairwise-information obstruction on that parameter set. The direction reversal holds on an open parameter set and rules out the proposed sign rule generically over the full model.
+
+\section{Checks and scope}
+
+The prototype computes the cone distances, mean and grouped scores, and the observed-conditioning log-det scores. It certifies invertibility and the inverse-norm lower bound by rational elimination. Logarithms and p-values use floating-point arithmetic. The checker replays 400 exact cone projections, 11 determinant perturbation bounds and synthetic score fixtures. Use the post-star selector of the paper when supplying these scores to ECToBlob. The released pre-star diagnostic-row behavior is audited separately in \cite{levels}. The results give finite calibration of the contrast tests and conditional consistency of contraction. Population geometry for broader concatenated models and empirical comparisons remain open.
+
+\paragraph{Attribution.}
+John A. Rhodes, Elizabeth S. Allman, C\'ecile An\'e and Hector Ba\~nos proposed the ECToBlob distance extension. John A. Rhodes, Hector Ba\~nos, Jingcheng Xu and C\'ecile An\'e supplied the average-distance geometry. Elizabeth S. Allman, Hector Ba\~nos and John A. Rhodes supplied the log-det triple result. The-Anh Vu-Le directed this draft. OpenAI Codex assisted with the proofs, implementation, synthetic checks and Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{ecto} J. A. Rhodes, E. S. Allman, C. An\'e, and H. Ba\~nos. Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors. bioRxiv (2026). \url{https://doi.org/10.64898/2026.05.28.728501}.
+\bibitem{distance} J. A. Rhodes, H. Ba\~nos, J. Xu, and C. An\'e. Identifying circular orders for blobs in phylogenetic networks. \emph{Adv. Appl. Math.} 163 (2025), 102804. \url{https://doi.org/10.1016/j.aam.2024.102804}.
+\bibitem{logdet} E. S. Allman, H. Ba\~nos, and J. A. Rhodes. Identifiability of species network topologies from genomic sequences using the logDet distance. \emph{J. Math. Biol.} 84 (2022), 35. \url{https://doi.org/10.1007/s00285-022-01734-2}.
+\bibitem{levels} Formal Phylogenetics. Cost-optimal finite threshold schedules for ECToBlob. Research draft (2026). \url{https://github.com/vltanh/phylogenetics-open-questions/pull/1926}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "id": "lean--ectoblob.6-distance-cones",
+  "target_type": "answer",
+  "target_id": "answer--ectoblob.6-distance-cones",
+  "package": "answers/packages/ectoblob.6-distance-cones/lean",
+  "declarations": [
+    "DistanceBlobTestsChallenge.gap_cone_ball",
+    "DistanceBlobTestsChallenge.discrepancy_under_cut",
+    "DistanceBlobTestsChallenge.cutoff_radius_of_log_bound",
+    "DistanceBlobTestsChallenge.outgroup_preserves_reversed_order"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four draft statements cover the gap cone, deterministic radius inversion and the outgroup contrast. Four proofs are unfinished. Probability calibration, matrix perturbation and population geometry remain at manuscript level. Lean and Comparator were not compiled."
+}

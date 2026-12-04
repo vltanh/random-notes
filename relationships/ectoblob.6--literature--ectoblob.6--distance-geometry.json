@@ -1,0 +1,13 @@
+{
+  "id": "ectoblob.6--literature--ectoblob.6--distance-geometry",
+  "question_id": "ectoblob.6",
+  "answer_id": "literature--ectoblob.6--distance-geometry",
+  "type": "partial_answer",
+  "scope": "These papers provide the population geometry used to design and assess distance tests. They do not supply the ECToBlob star and cut calibration or its post-star contraction theorem.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Calibrated distance tests for edge contraction in trees of blobs
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft statements for the gap cone and deterministic log-det calibration steps.
+classification:
+  arxiv: ["math.ST", "q-bio.PE"]
+sources:
+  - title: Calibrated distance tests for edge contraction in trees of blobs
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript Lemma 1 and score and outgroup arguments
+    type: original-proof
+    relationship: other
+  - title: Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors
+    authors: ["John A. Rhodes", "Elizabeth S. Allman", "Cécile Ané", "Hector Baños"]
+    id: "10.64898/2026.05.28.728501"
+    location: https://doi.org/10.64898/2026.05.28.728501
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Population model audit, statistical proofs, synthetic arithmetic checks and draft Lean statements.
+status:
+  scope: Truncated cut-ray projection, log-det radius inversion and grafted four-point sign.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Probability inequalities, the determinant norm bound, the ECToBlob procedure and the population network examples remain at manuscript level.
