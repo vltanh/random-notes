@@ -9,6 +9,7 @@
   "statement": "Extend alignment models based on explicit events (such as Sammeth and Stoye's substitutions + indels + duplications + excisions) to the other evolutionary processes and from pairwise to multiple alignment.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "Published gene-order and history-graph methods treat additional events such as dispersed duplications and inversions. Progressive Cactus plus HAL reconstructs multiple genomes and annotates branch-local substitutions, indels and rearrangements. A unified de novo optimizer for the full residue-level event model remains open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,80 @@
+{
+  "id": "literature--morrison2009.4--multiple-event-alignment",
+  "title": "Published explicit evolutionary events in multiple-genome alignment and reconstruction",
+  "statement": "Published work extends explicit event models beyond the pairwise tandem-repeat setting. Gene-order reconstruction models allow dispersed duplication, loss and selected inversions. Genome history graphs score sequence substitutions and double-cut-and-join rearrangements in the presence of duplication. Progressive Cactus reconstructs an ancestral multiple-genome alignment, and HAL finds branch-local substitutions, insertions, deletions, inversions, transpositions and duplications from the alignment.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "morrison2009",
+      "location": "Developing a new algorithm, p. 142",
+      "shows": "Starts from Sammeth and Stoye’s event-based pairwise tandem-repeat alignment and asks for additional processes and multiple alignments capable of proposing histories from an ancestor."
+    },
+    {
+      "citation": {
+        "title": "Comparing tandem repeats with duplications and excisions of variable degree",
+        "authors": "Michael Sammeth, Jens Stoye",
+        "year": 2006,
+        "venue": "IEEE/ACM Transactions on Computational Biology and Bioinformatics 3, 395–407",
+        "url": "https://doi.org/10.1109/TCBB.2006.46"
+      },
+      "location": "Abstract and Section 3",
+      "shows": "Defines the pairwise base model with single-position substitutions and indels and duplicated/excised groups of one or more tandem repeat copies."
+    },
+    {
+      "citation": {
+        "title": "Ancestral genome organization: an alignment approach",
+        "authors": "Patrick Holloway, Krister Swenson, David Ardell, Nadia El-Mabrouk",
+        "year": 2013,
+        "venue": "Journal of Computational Biology 20, 280–295",
+        "url": "https://doi.org/10.1089/cmb.2012.0292"
+      },
+      "location": "Sections 2–3, 5.2, 6.1 and 7",
+      "shows": "Works on ordered gene-family strings. Permits non-tandem duplication and loss; adds inversion blocks under specified constraints. Its multi-genome application uses the duplication–loss algorithm successively along a supplied species tree, without the Section 5 extensions."
+    },
+    {
+      "citation": {
+        "title": "A unifying model of genome evolution under parsimony",
+        "authors": "Benedict Paten, Daniel R. Zerbino, Glenn Hickey, David Haussler",
+        "year": 2014,
+        "venue": "BMC Bioinformatics 15, 206",
+        "url": "https://doi.org/10.1186/1471-2105-15-206"
+      },
+      "location": "Results, Theorems 1–2; Discussion",
+      "shows": "History graphs represent substitutions and double-cut-and-join rearrangements with replication/duplication ancestry. Theorem 1 bounds the optimum substitution/rearrangement cost and gives matching bounds for ancestral variation graphs. The input already encodes alignment information."
+    },
+    {
+      "citation": {
+        "title": "Progressive Cactus: a multiple-genome aligner for the thousand-genome era",
+        "authors": "Joel Armstrong et al.",
+        "year": 2020,
+        "venue": "Nature 587, 246–251",
+        "url": "https://doi.org/10.1038/s41586-020-2871-y"
+      },
+      "location": "Figure 1 and Methods, Progressive Cactus and Paralogy resolution",
+      "shows": "Takes assembled genomes and a guide tree to reconstruct a multiple-genome alignment and ancestors. Outgroups inform indel polarity and duplication placement. Parent-to-child multicopy homology represents duplications, while exact order of multiple duplications within a branch and histories discordant with the supplied guide tree are outside this representation."
+    },
+    {
+      "citation": {
+        "title": "HAL: a hierarchical format for storing and analyzing multiple genome alignments",
+        "authors": "Glenn Hickey, Benedict Paten, Dent Earl, Daniel Zerbino, David Haussler",
+        "year": 2013,
+        "venue": "Bioinformatics 29, 1341–1342",
+        "url": "https://doi.org/10.1093/bioinformatics/btt128"
+      },
+      "location": "Sections 1–2, mutation-identification tools; halBranchMutations.cpp at the referenced commit",
+      "shows": "Stores parent/child and paralogy links in a rooted multiple-genome alignment. BranchMutations reads a supplied HAL alignment and emits parent/child coordinates and the applicable rearrangement, indel or nucleotide-substitution tags."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "The cited authors establish the algorithms, empirical results and representations. Formal Phylogenetics checked their event models and input hypotheses against the question.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/ComparativeGenomicsToolkit/hal/blob/227ff0751fd1008c21ef0533cb1a2d4fd9367efd/mutations/impl/halBranchMutations.cpp#L16-L34"
+  ]
+}

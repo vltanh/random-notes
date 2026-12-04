@@ -1,0 +1,13 @@
+{
+  "id": "morrison2009.4--literature--morrison2009.4--multiple-event-alignment",
+  "question_id": "morrison2009.4",
+  "answer_id": "literature--morrison2009.4--multiple-event-alignment",
+  "type": "partial_answer",
+  "scope": "The published methods extend explicit event models and support multi-genome reconstructions with substitutions, indels, duplications and selected rearrangements. They operate under different genome encodings or alignment/guide assumptions, and branch mutation extraction is conditional on the alignment. A single de novo residue-level optimizer for the full range of historical events in Morrison’s framework remains open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}
