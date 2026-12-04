@@ -1,0 +1,52 @@
+{
+  "id": "answer--kelk2012.3-cass-three-trees",
+  "title": "A three-tree counterexample to level optimality of CASS",
+  "statement": "Three explicit rooted binary trees on eight taxa yield a separating and incompatibility-connected softwired cluster family of optimum level three. CASS produces no candidate with budget at most three and has a simple level-four output. The same gap holds for CASS-DC.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/kelk2012.3-cass-three-trees",
+  "sources": [
+    {
+      "paper": "kelk2012",
+      "location": "Lemma 1, Section 7.2 and Figure 10(a), Section 8",
+      "shows": "Gives the separating-family reduction, the four-tree counterexample, its level-three network, and the three-tree question."
+    },
+    {
+      "citation": {
+        "title": "On the Elusiveness of Clusters",
+        "authors": "Steven Kelk, Celine Scornavacca, Leo van Iersel",
+        "year": 2011,
+        "venue": "Author manuscript",
+        "url": "https://arxiv.org/abs/1103.1834"
+      },
+      "location": "Appendix A.2, Observation 10 and the three attachment cases",
+      "shows": "Exhausts the viable CASS sequences for the published four-tree input and explains its failure."
+    },
+    {
+      "citation": {
+        "title": "Phylogenetic networks do not need to be complex: using fewer reticulations to represent conflicting clusters",
+        "authors": "Leo van Iersel, Steven Kelk, Regula Rupp, Daniel H. Huson",
+        "year": 2010,
+        "venue": "Bioinformatics 26, i124–i131",
+        "url": "https://doi.org/10.1093/bioinformatics/btq202"
+      },
+      "location": "Sections 3–4 and Algorithm 1",
+      "shows": "Defines the decomposition, original CASS transitions, dummy conventions and final cleanup."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Kelk, Scornavacca and van Iersel posed the question and gave the earlier four-tree example and level-three network. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/leovaniersel/PhyloCass/tree/9adde9de121d663c02e5ed1e55811bcd60789ed0"
+  ]
+}

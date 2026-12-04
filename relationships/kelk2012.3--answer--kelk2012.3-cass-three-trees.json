@@ -1,0 +1,17 @@
+{
+  "id": "kelk2012.3--answer--kelk2012.3-cass-three-trees",
+  "question_id": "kelk2012.3",
+  "answer_id": "answer--kelk2012.3-cass-three-trees",
+  "type": "resolution",
+  "scope": "Refutes level optimality for both CASS and CASS-DC on the union of exactly three distinct rooted binary input trees under the original softwired cluster criterion.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

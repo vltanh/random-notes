@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,array,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A three-tree counterexample to level optimality of CASS}
+\author{The-Anh Vu-Le with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kelk, Scornavacca and van Iersel asked whether CASS
+minimizes level for the softwired cluster set of exactly
+three rooted binary trees. We give three trees on eight
+taxa whose cluster set has level three and for which
+CASS first succeeds at level four. The same gap holds
+for the decomposed algorithm CASS\textsubscript{DC}.
+The three-tree union differs from the authors' four-tree
+counterexample by just one cluster.
+\end{abstract}
+
+\section{The instance}
+Kelk, Scornavacca and van Iersel~\cite{elusive}, Sections 7.2,
+7.3 and 8, exhibit a counterexample from four binary trees,
+prove optimality for two trees, and ask about three binary
+trees on a common taxon set. We use their softwired
+criterion: different clusters of one input tree may be
+witnessed by different switchings. A switching retains one
+incoming edge at every reticulation. The level is the
+maximum reticulation number of a biconnected component,
+where a node of indegree \(d\) contributes \(d-1\).
+
+The three distinct rooted binary trees have the following Newick forms.
+\begin{verbatim}
+(((1,2),(3,4)),((5,8),(6,7)));
+((2,(5,(4,(1,3)))),(8,(6,7)));
+((8,(1,(7,(5,6)))),(2,(3,4)));
+\end{verbatim}
+The six nontrivial proper clusters of each tree are
+shown below, with \(135\) denoting \(\{1,3,5\}\), for example.
+\[
+\begin{array}{c|llllll}
+ &\multicolumn{6}{c}{\text{nontrivial proper clusters}}\\ \hline
+ T_1&12&1234&34&5678&58&67\\
+ T_2&12345&13&134&1345&67&678\\
+ T_3&1567&15678&234&34&56&567
+\end{array}
+\]
+Let \(C\) be their union. It has 16 nontrivial clusters.
+Compared with the published four-tree input, the cluster
+\(15\) is absent and every other nontrivial cluster is
+retained. In the proofs and code we omit singleton
+and full-taxon clusters from the input list. These are
+automatically represented under the source conventions.
+
+\section{The optimum level}
+\begin{theorem}\label{thm:opt}
+The minimum network level representing \(C\) is three.
+\end{theorem}
+\begin{proof}
+Use the level-three network in Figure 10(a) of
+Kelk et al.~\cite{elusive}. It represents their four-tree
+union and hence \(C\). The finite witness in the package
+transcribes its edge set and checks every switching.
+The outgoing sets below specify the network. Its
+reticulations are \(H,P_1,P_5\).
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ r&A,B&A&P,L_1\\
+ B&Q,U_1&P&8,P_5\\
+ Q&2,P_1&L_1&7,L_2\\
+ L_2&6,H&U_1&4,U_2\\
+ U_2&3,H&H&F\\
+ F&P_5,P_1&P_5&5\\
+ P_1&1&&
+\end{array}
+\]
+
+The family \(C\) is separating: every proper taxon subset
+of size at least two is incompatible with a member.
+This is a finite check over \(2^8-8-2=246\) subsets.
+Lemma 1 of Kelk et al. allows any representing network
+for a separating family to be replaced by a simple one
+of no greater level. For this family, all minimal
+simple witnesses of positive level have a deepest
+reticulation with a singleton descendant set.
+Indeed, below a deepest reticulation there is a strict
+tree, whose descendant set cannot be separated by any
+represented cluster. If it contains all leaves, the
+strict tree accounts for all nontrivial represented
+clusters and they are compatible. Thus only a singleton
+is possible here. Deleting that leaf lowers the
+reticulation number by at least one after tidying. In a
+simple network the reticulation number equals its level.
+
+A network of reticulation number at most one has at most
+two switchings and cannot represent three pairwise
+incompatible clusters. After deletion of any one
+taxon \(x\), the restricted family \(C\setminus x\)
+contains such a triple:
+\[
+\begin{array}{c|lll}
+ x&\multicolumn{3}{c}{\text{incompatible clusters in } C\setminus x}\\ \hline
+ 1&345&56&58\\
+ 2&1345&56&58\\
+ 3&12&14&24\\
+ 4&12&13&23\\
+ 5,6,7,8&12&13&234
+\end{array}
+\]
+Deletion and tidying preserve representation of the
+restricted clusters, because each original switching
+can be restricted to the retained taxa. These triples
+contradict every possible simple level-two witness.
+Level zero and one are also excluded by three mutually
+incompatible clusters already present in \(C\).
+\end{proof}
+
+\section{What CASS returns}
+\begin{theorem}\label{thm:cass}
+The first successful budget for CASS on \(C\) is four.
+CASS\textsubscript{DC} has the same first successful
+level on \(C\).
+\end{theorem}
+\begin{proof}
+We follow Algorithm 1 of van Iersel et al.~\cite{cass},
+including its stated dummy-root modification and the
+rule that a dummy deletion skips collapse. A maximal
+ST-set is an inclusion-maximal unseparated set with
+laminar restricted clusters. At each inward step we
+remove an active leaf or the dummy and collapse the
+maximal ST-sets of the remaining family. At budget zero,
+the unique tree is built if the family is laminar and a
+dummy root edge is added. In the outward pass we
+expand each collapsed atom into its unique strict
+subtree, try every edge pair for the new reticulation,
+and retain precisely those candidates that represent
+the current cluster family. We include both attachment
+positions on a single edge, so the negative result holds
+even with this choice.
+
+Three pairwise incompatible clusters rule out a recursive
+state with remaining budget one. The deletion table in
+Theorem~\ref{thm:opt} also shows that one cannot succeed
+at budget two. With budget three, there are six
+potential inward sequences after testing laminarity
+at the bottom and the three-cluster obstruction at
+remaining budget one:
+\[
+ (1,5,\varnothing),\ (1,8,5),\ (2,5,1),
+ (5,1,\varnothing),\ (5,2,1),\ (8,1,5).
+\]
+The package enumerates every set of active atoms directly
+to find maximal ST-sets. This gives the same surviving
+sequences as Appendix A.2 of Kelk et al.~\cite{elusive}
+for the four-tree family. On these sequences the
+published attachment obstruction also survives:
+the reconstruction demands attachment at the sides
+of the edges into taxa \(2\) and \(3\), yet these two
+choices cannot generate the cluster \(1567\).
+The dropped cluster \(15\) does not occur in that
+attachment argument. For the three cases starting
+with \(5\) or \(2\) the original reflection still
+applies because it preserves the dropped cluster.
+
+The independent executable checks the outward obstruction
+directly, with no graph cleanup or level test in the
+negative enumeration. The states and attachment counts,
+with identical subproblems memoized, are:
+\[
+\begin{array}{r|r|r|r|r}
+ \text{budget}&\text{states}&\text{triple prunes}
+    &\text{edge pairs}&\text{accepted}\\ \hline
+ 0&18&0&0&\text{base trees}\\
+ 1&39&35&57&3\\
+ 2&9&0&576&24\\
+ 3&1&0&4560&0
+\end{array}
+\]
+Every switch independently picks one parent per
+reticulation and computes descendant masks bottom up.
+Thus there is no candidate even before the source's
+final cleanup and simplicity checks.
+
+For budget four, a trace removes \((1,2,8,5)\) from
+outside to inside. The zero-based attachment indices
+in the verifier's edge-list order are
+\[
+  (17,20),\ (0,2),\ (0,8),\ (1,2).
+\]
+The trace replays each
+required cluster acceptance and yields a simple
+level-four network after tidying. The package also
+replays the pinned PhyloCass implementation in
+softwired mode, with neither a time limit nor a
+candidate cap. It independently returns level four.
+
+Finally the incompatibility graph of \(C\) is connected
+and its component spans all eight taxa, as checked
+on the explicit cluster list. Since \(C\) is separating,
+the decomposition of CASS\textsubscript{DC} leaves
+exactly this one nontrivial problem for CASS.
+\end{proof}
+
+\section{Scope and verification}
+The upper witness is the published level-three network.
+The contribution is the three-tree expression of the
+smaller cluster family and its exact failure certificate.
+The assertion concerns minimizing level for softwired
+clusters. Displaying each whole tree in a single
+switching imposes a different condition.
+
+The executable uses integer masks, set partitions and
+exact reachability only in the independent certificate.
+The pinned native replay is a separate check. The Lean
+draft records the source-level definitions and finite
+theorem statements. Its unfinished proofs are listed
+in the package, and Lean and Comparator compilation
+are deferred.
+
+\paragraph{Credit}
+Steven Kelk, Celine Scornavacca, and Leo van Iersel
+posed the question and supplied the four-tree example
+and level-three witness. Leo van Iersel, Steven Kelk,
+Regula Rupp, and Daniel H. Huson developed CASS.
+The-Anh Vu-Le directed the contribution. OpenAI Codex
+assisted with finding the three-tree input, verification,
+and the manuscript and Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{elusive} S. Kelk, C. Scornavacca, and L. van Iersel.
+On the Elusiveness of Clusters. IEEE/ACM TCBB 9,
+pp.~517--534, 2012.
+\href{https://doi.org/10.1109/TCBB.2011.128}{doi:10.1109/TCBB.2011.128}.
+\href{https://arxiv.org/abs/1103.1834}{Author version with Appendix A.2}.
+\bibitem{cass} L. van Iersel, S. Kelk, R. Rupp, and D. H. Huson.
+Phylogenetic networks do not need to be complex.
+Bioinformatics 26, pp.~i124--i131, 2010.
+\href{https://doi.org/10.1093/bioinformatics/btq202}{doi:10.1093/bioinformatics/btq202}.
+\end{thebibliography}
+\end{document}

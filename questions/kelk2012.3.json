@@ -9,6 +9,7 @@
   "statement": "Is CASS (or CASS_DC) optimal, that is, does it minimize level, for clusters obtained from exactly three binary trees on X?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives three binary trees on eight taxa. Their softwired cluster family has optimum level three, and both CASS and CASS-DC first succeed at level four.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,118 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A three-tree counterexample to level optimality of CASS",
+    "description": "Exact eight-taxon failure certificate for CASS optimality.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C05",
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A three-tree counterexample to level optimality of CASS",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "On the Elusiveness of Clusters",
+      "authors": [
+        "Steven Kelk",
+        "Celine Scornavacca",
+        "Leo van Iersel"
+      ],
+      "type": "paper",
+      "id": "doi:10.1109/TCBB.2011.128",
+      "location": "Sections 7–8",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Binary input profiles, level and separation, and CASS recursion.",
+    "sorry_count": 6,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary formulation, independent exact search, native replay, and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Independent Python and native replay ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean models the raw CASS transitions and level witness. CASS-DC reduces to the single component by the published decomposition. Six theorem bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "CassThreeTrees",
+    "statements": [
+      {
+        "source": "Section 1, the three binary input profiles",
+        "lean": "CassThreeTrees.three_binary_inputs",
+        "module": "CassThreeTrees.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorems 1 and 2, separating and connected instance",
+        "lean": "CassThreeTrees.single_tangled_component",
+        "module": "CassThreeTrees.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, leaf deletion obstructions",
+        "lean": "CassThreeTrees.leaf_deletion_triple",
+        "module": "CassThreeTrees.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, exact optimum level",
+        "lean": "CassThreeTrees.optimal_level_is_three",
+        "module": "CassThreeTrees.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, exact raw CASS failure",
+        "lean": "CassThreeTrees.cass_has_no_raw_candidate_through_three",
+        "module": "CassThreeTrees.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, constructive level-four return",
+        "lean": "CassThreeTrees.cass_can_return_level_four",
+        "module": "CassThreeTrees.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

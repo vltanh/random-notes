@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CassThreeTrees.Challenge",
+  "solution_module": "CassThreeTrees.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CassThreeTrees.three_binary_inputs",
+    "CassThreeTrees.single_tangled_component",
+    "CassThreeTrees.leaf_deletion_triple",
+    "CassThreeTrees.optimal_level_is_three",
+    "CassThreeTrees.cass_has_no_raw_candidate_through_three",
+    "CassThreeTrees.cass_can_return_level_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
