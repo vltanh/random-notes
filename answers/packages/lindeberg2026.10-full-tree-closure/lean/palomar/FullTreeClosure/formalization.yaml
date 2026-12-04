@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Smallest generators of the full LCA order of a rooted tree"
+  description: "Exact minimum generator size for the full LCA order of every rooted tree and one reticulate family."
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["cs.DM", "math.CO"]
+  msc2020: ["05C85", "92D15"]
+sources:
+  - title: "Smallest generators of the full LCA order of a rooted tree"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "Inferring DAGs and phylogenetic networks from least common ancestors"
+    authors: ["Anna Lindeberg", "Anton Alfonsson", "Vincent Moulton", "Guillaume E. Scholz", "Marc Hellmuth"]
+    id: "doi:10.1016/j.tcs.2026.116114"
+    type: paper
+    location: "Definitions 4 and 12–13, Theorem 16, Proposition 21, Theorem 44, and Section 9"
+    relationship: background
+    author_endorsement: not-contacted
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 6
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "FullTreeClosureDraft.wide_label_requires_nontrivial_incoming"
+      file: "palomar/FullTreeClosure/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/FullTreeClosure/comparator.json"
+    - declaration: "FullTreeClosureDraft.closure_from_full_masks"
+      file: "palomar/FullTreeClosure/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/FullTreeClosure/comparator.json"
+    - declaration: "FullTreeClosureDraft.full_tree_generator_lower_bound"
+      file: "palomar/FullTreeClosure/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/FullTreeClosure/comparator.json"
+    - declaration: "FullTreeClosureDraft.full_tree_generator_exists"
+      file: "palomar/FullTreeClosure/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/FullTreeClosure/comparator.json"
+    - declaration: "FullTreeClosureDraft.pair_cluster_generator_lower_bound"
+      file: "palomar/FullTreeClosure/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/FullTreeClosure/comparator.json"
+    - declaration: "FullTreeClosureDraft.pair_cluster_generator_exists"
+      file: "palomar/FullTreeClosure/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/FullTreeClosure/comparator.json"
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Primary source audit, combinatorial proof, exact saturation checks and Lean draft."
+  notes: "The-Anh Vu-Le directed the project. Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E. Scholz and Marc Hellmuth posed the question."
+fidelity:
+  divergences: >-
+    Rooted trees are represented by finite leaf-cluster hierarchies. The
+    formal targets use the plus operator, which equals classical closure
+    on realizable relations by the cited source theorem. Algorithm time
+    bounds and the Hasse network representation are proved in the draft.
+review:
+  status: "source and executable checks complete; formal and independent review pending"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean and Comparator deferred."
+alignment:
+  namespace: "FullTreeClosureDraft"
+  target_count: 6
+  status: "source text matched; elaboration pending"

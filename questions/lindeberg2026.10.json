@@ -9,6 +9,7 @@
   "statement": "If $R = \\trianglelefteq_N$ contains full information about a network $N$ in a class $\\mathcal{N}$, is it easier to determine minimum-sized subsets $R' \\subseteq R$ with $\\mathrm{cl}(R') = \\trianglelefteq_N$?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "An exact smallest full-order generator is known for every rooted tree, with size equal to the number of leaf pairs minus the number of cherries for at least three leaves. The complexity for arbitrary full network orders remains open.",
   "credits": [
     {
       "contributor": "vltanh",

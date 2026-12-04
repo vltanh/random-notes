@@ -1,0 +1,13 @@
+{
+  "id": "lindeberg2026.10--answer--lindeberg2026.10-full-tree-closure",
+  "question_id": "lindeberg2026.10",
+  "answer_id": "answer--lindeberg2026.10-full-tree-closure",
+  "type": "partial_answer",
+  "scope": "Exact full-closure minimization for all rooted trees, including multifurcations, and for one reticulate family. General full network orders remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

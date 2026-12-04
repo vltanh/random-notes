@@ -1,0 +1,19 @@
+{
+  "challenge_module": "FullTreeClosure.Challenge",
+  "solution_module": "FullTreeClosure.Solution",
+  "theorem_names": [
+    "FullTreeClosureDraft.wide_label_requires_nontrivial_incoming",
+    "FullTreeClosureDraft.closure_from_full_masks",
+    "FullTreeClosureDraft.full_tree_generator_lower_bound",
+    "FullTreeClosureDraft.full_tree_generator_exists",
+    "FullTreeClosureDraft.pair_cluster_generator_lower_bound",
+    "FullTreeClosureDraft.pair_cluster_generator_exists"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

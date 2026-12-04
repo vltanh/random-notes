@@ -1,0 +1,26 @@
+{
+  "id": "answer--lindeberg2026.10-full-tree-closure",
+  "title": "Smallest generators of the full LCA order of a rooted tree",
+  "statement": "A minimum realizable subset preserving the full LCA order of any rooted tree with at least three leaves has size binom(n,2) minus the number of cherries. The exact boundary values are zero and one for one and two leaves. A quadratic-time construction works for supplied multifurcating trees. A reticulate pair-cluster network family has optimum binom(n,2) minus one despite having only one pair whose LCA cluster contains three or more leaves.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lindeberg2026.10-full-tree-closure",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E. Scholz and Marc Hellmuth posed the question. The manuscript credits research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2026.116114",
+    "https://doi.org/10.1016/j.ejc.2018.02.013",
+    "https://arxiv.org/abs/2606.16963"
+  ]
+}
