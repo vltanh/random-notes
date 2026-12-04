@@ -1,0 +1,23 @@
+{
+  "challenge_module": "CherryReuse.Challenge",
+  "solution_module": "CherryReuse.Solution",
+  "theorem_names": [
+    "CherryReuseDraft.lift_preserves_quadratic_nonnegativity",
+    "CherryReuseDraft.shifted_native_row_moment",
+    "CherryReuseDraft.exact_sibling_score",
+    "CherryReuseDraft.lifted_cut_trace",
+    "CherryReuseDraft.inherited_bound",
+    "CherryReuseDraft.certified_stopping",
+    "CherryReuseDraft.diagonal_repair_has_zero_rows",
+    "CherryReuseDraft.diagonal_repair_entry_bound",
+    "CherryReuseDraft.warm_start_psd_bound",
+    "CherryReuseDraft.warm_start_nesting"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

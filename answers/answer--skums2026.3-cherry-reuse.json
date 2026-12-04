@@ -1,0 +1,27 @@
+{
+  "id": "answer--skums2026.3-cherry-reuse",
+  "title": "Reusing SDP certificates after BME cherry contractions",
+  "statement": "An affine lift expands prescribed cherry batches in the native BME SDP with exact objective averaging and a known additive constant. It transports cuts and lower bound certificates, giving an objective-based stopping test. A balanced full pairing batch also admits an explicit feasible primal warm start from a fractional native point.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/skums2026.3-cherry-reuse",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Pavel Skums posed the question and developed the native SDP. The manuscript and metadata specify direction, authorship and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1093/bioinformatics/btag591",
+    "https://doi.org/10.1016/j.disopt.2020.100570",
+    "https://docs.mosek.com/latest/faq/faq.html#can-the-mosek-interior-point-optimizers-be-hot-started",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1885"
+  ]
+}

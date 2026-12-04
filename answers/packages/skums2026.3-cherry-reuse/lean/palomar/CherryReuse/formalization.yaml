@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Reusing SDP certificates after BME cherry contractions"
+  description: >-
+    Affine cherry lifts, model certificate transport and
+    feasible balanced-cap primal warm starts.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.OC", "math.CO", "q-bio.PE"]
+  msc2020: ["90C22", "90C51", "92D15"]
+
+sources:
+  - title: "Reusing SDP certificates after BME cherry contractions"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "Phylogenetic inference under the balanced minimum evolution criterion via semidefinite programming"
+    authors: ["Pavel Skums"]
+    id: "doi:10.1093/bioinformatics/btag591"
+    type: article
+    location: "Sections 2.2, 2.4 and 4(ii)"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Binary-level cuts for the balanced minimum evolution SDP"
+    authors: ["The-Anh Vu-Le"]
+    id: "https://github.com/vltanh/phylogenetics-open-questions/pull/1885"
+    type: original-proof
+    relationship: background
+    author_endorsement: n/a
+
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 10
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "CherryReuseDraft.lift_preserves_quadratic_nonnegativity"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.shifted_native_row_moment"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.exact_sibling_score"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.lifted_cut_trace"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.inherited_bound"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.certified_stopping"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.diagonal_repair_has_zero_rows"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.diagonal_repair_entry_bound"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.warm_start_psd_bound"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+    - declaration: "CherryReuseDraft.warm_start_nesting"
+      file: "palomar/CherryReuse/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/CherryReuse/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Native SDP constraint audit, exact affine proof, rational verification, and Lean statement alignment."
+  notes: "The-Anh Vu-Le directed the work. Pavel Skums posed the question and developed the native model."
+
+fidelity:
+  divergences: >-
+    The Lean draft encodes the affine lift, moment and coefficient
+    algebra, inherited lower bounds and balanced repair. Full
+    feasibility in the Skums SDP and cut transport are proved
+    in the manuscript.
+
+review:
+  status: "source audit and executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "No Lean or Comparator build, peer review or external Palomar submission."
+
+alignment:
+  namespace: "CherryReuseDraft"
+  target_count: 10
+  status: "source text matched; elaboration pending"

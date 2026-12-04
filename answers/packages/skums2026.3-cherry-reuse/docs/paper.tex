@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\title{Reusing SDP certificates after BME cherry contractions}
+\author{The-Anh Vu-Le}
+\date{December 2026 \\ Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Skums proposes reusing solves in the agglomerative
+balanced minimum evolution SDP. We give an affine
+lift that expands any feasible reduced SDP point
+along prescribed disjoint cherries and reproduces
+the exact BME objective update, including its
+constant. It transfers certified lower bounds and
+cuts between model dimensions. On a balanced cap
+we also construct an explicit feasible primal start
+for a full batch of proposed cherries. Its retained
+fraction of the previous iterate depends on a
+computable diagonal deficit. These are
+solver-independent guarantees for model reuse and
+objective-based stopping.
+\end{abstract}
+
+\section{Native agglomerative step}
+Skums~\cite[Sections 2.2, 2.4, and 4]{skums}
+solves the depth-lifted BME SDP, chooses disjoint
+cherries by rounding and replaces each chosen pair
+by a leaf representing its parent. The new
+dissimilarity entries are the averages of the
+corresponding old entries. The question concerns
+warm starts, model reuse and adaptive termination
+of these repeated solves. The dissimilarity
+update itself follows from ordinary BME path
+weights. Here we lift the full relaxed constraints.
+
+Use the journal equations (9)--(32), with root at
+depth zero and all leaves at depths $1,\ldots,K$.
+A reduced taxon $p$ has one or two old taxa above
+it, with parent map $\pi$. A size-two group is
+a committed cherry. Set $a_i=1$ for an unchanged
+taxon and $a_i=1/2$ for a cherry child, and
+$E_{ip}=a_i\mathbf1_{\pi(i)=p}$. In particular
+$E^\mathsf T\one=\one$.
+Use primes for the reduced model and let
+$K'\le K$ be its depth cap, with at least two reduced
+taxa. For each cherry parent $p$ require
+$P'_{p,d}=0$ for $d\ge K$. If $K'<K$ this
+already follows from the cap. If $K'=K$,
+also add the pairwise McCormick envelopes using
+the tightened lower bound $z'_p\ge2^{-(K-1)}$
+for each such parent. Use the native lower bound
+$2^{-K'}$ for other leaves and upper bound
+$1/2$ for all leaves. The tightened envelopes
+are valid for each allowed exact tree and are
+necessary for the argument with a common cap.
+
+\section{Affine cherry expansion}
+Extend all reduced level matrices and
+truncated moments by zero above $K'$, and
+put $s'^{(-1)}=s'^{(0)}=s'$.
+Define $P_{i,d}=P'_{\pi(i),d}$ for unchanged taxa,
+and $P_{i,d}=P'_{\pi(i),d-1}$ for a cherry child
+(with no mass at reduced depth zero). Define
+$Z=E Z'E^\mathsf T$ and
+\begin{equation}\label{eq:lift}
+ Y_k=E Y'_k E^\mathsf T+
+ \Diag\left(\frac14\left(s_{\pi(i)}'^{(k-1)}
+        -s_{\pi(i)}'^{(k)}\right)
+       \mathbf1_{a_i=1/2}\right)_{i=1}^n.
+\end{equation}
+The diagonal addition is zero at $k=0$.
+
+\begin{theorem}[Feasibility and exact objective transfer]\label{thm:lift}
+Equations~\eqref{eq:lift} and the stated depth shift
+take every feasible reduced SDP point to a
+feasible original SDP point of height cap $K$.
+For symmetric dissimilarity $D$ with zero
+diagonal, put
+\[
+ D'_{pq}=\sum_{\pi(i)=p,\pi(j)=q}a_i a_j D_{ij}
+ \quad(p\ne q),\qquad D'_{pp}=0,qquad
+ c=\tfrac12\sum_{\{i,j\}\text{ committed}}D_{ij}.
+\]
+For each of the journal's rooted and unrooted
+objectives, the lifted value satisfies
+$F_K(D,Y)=c+F_{K'}(D',Y')$.
+On exact trees the map is ordinary cherry expansion,
+bijective onto the trees with these committed
+cherries, height cap $K$, and height at most
+$K'$ after contraction.
+\end{theorem}
+\begin{proof}
+The depth shifts preserve the probabilities,
+and scale ordinary moments by $a_i$ and
+$a_i^2$, respectively. The truncated moments
+of a child at level $k\ge1$ are the reduced
+parent's moments at level $k-1$ scaled in
+the same way (the $q$ moment has scale one).
+In particular the Kraft equality is preserved
+since the two child weights add to their
+parent weight. Equation (16) for $Z$ and the
+Shor constraint (23) follow by congruence
+because $E^\mathsf T\one=\one$. Truncated
+two-by-two moment PSD constraints (24)
+follow by congruence with $\diag(1,a_i)$
+after the appropriate level shift.
+
+The lift of $Y_k$ is a congruence followed
+by a nonnegative diagonal addition, so it is
+PSD and entrywise nonnegative. Its diagonal
+equals the shifted $s_i^{(k)}$.
+The off-diagonals preserve nesting and the
+domination by $Z$. The diagonals do the same
+from the truncated moments. For a child
+of parent $p$, the discrepancy between the
+target row sum and the congruence row sum is
+\[
+ \tfrac12 2^{-k}\left(z_p'^{(k-1)}-z_p'^{(k)}\right)
+ =\tfrac14\left(s_p'^{(k-1)}-s_p'^{(k)}\right),
+\]
+since only the depth atom $k-1$ is involved.
+This is exactly the added diagonal. For $k=0$
+there is no discrepancy, and unchanged rows
+use the original reduced row sums. Thus (17)
+and the coupling (29)--(31) hold, with
+$Z_{ij}\le z_i,z_j$ following from the scaling
+factors at most one and $s'_p\le z'_p$.
+
+A McCormick envelope is the convex hull of
+the product of two scalar variables on their
+box. For two different parents the
+coordinatewise rescaling of that reduced
+envelope lies inside the original envelope.
+Indeed the reduced bounds for cherry parents,
+including the tightened bounds at equal cap,
+ensure that each rescaled interval lies
+within $[2^{-K},1/2]$. Two children of the
+same parent have identical depth distributions
+and product moment $s'_p/4$, itself a convex
+combination of valid equal-factor products.
+This verifies (25)--(28) and completes
+feasibility.
+
+For distinct groups every off-diagonal
+lifted entry is $a_i a_jY'_k(\pi(i),\pi(j))$,
+which gives exactly the averaged reduced objective.
+For a cherry pair the off-diagonal entry is
+$s'_p{}^{(k)}/4$. The weighted sum over levels
+is $1/4$ because each parent depth $d\ge1$
+has $\sum_{k=0}^d\beta_k=4^d$ in either
+objective and its depth probabilities sum to one.
+Accounting for both orientations of each
+ordered pair yields $c$. The exact tree statement
+follows by contracting the specified cherries and
+reversing the depth shifts.
+\end{proof}
+
+The affine lift uses $O(Kn^2)$ arithmetic
+and no optimization. An existing linear cut
+$\langle A,Y_k\rangle\ge b$ can be pulled back
+by replacing $A$ in its matrix term by
+$E^\mathsf TAE$ and retaining the explicit
+diagonal contribution. The same substitution
+applies to an affine dual certificate.
+It adds no slack to the certificate's value.
+
+The binary-child cuts of~\cite{cuts} are also
+preserved by expansion. If
+$H_k=2Y_{k+1}-Y_k+\Diag(\diag Y_k-\diag Y_{k+1})$,
+then
+\[
+ H_k=E H'_k E^\mathsf T+
+ \sum_{p\text{ expanded}}
+ \frac{s_p'^{(k)}-s_p'^{(k+1)}}4
+ (e_i-e_j)(e_i-e_j)^\mathsf T
+\]
+where $i,j$ are the children of $p$.
+The deepest matching structure is preserved with
+a compatible retained cap. The scaled deepest
+matrix on unchanged taxa is the reduced matching
+at level $K$ if $K'=K$, or zero if $K'<K$.
+Each expanded pair gives an isolated matching
+edge of weight $P'_{p,K-1}$. No cross edge
+connects such a pair to others: at level $K-1$
+the parent capped at $K-1$ has equal row sum and
+diagonal and therefore no off-diagonal entry.
+The matching inequalities thus hold after lifting
+whenever the applicable reduced matching
+inequalities hold.
+
+\section{Lower bounds, reuse, and certified termination}
+Every certified lower bound $L$ for the
+old relaxation gives $L-c$ for the reduced
+relaxation under the hypotheses of
+Theorem~\ref{thm:lift}. This follows by evaluating
+the old bound on every lifted feasible point.
+When the certificate uses additional cuts,
+use their pullbacks or cuts preserved by
+the lift. For several agglomerative rounds one
+subtracts the cumulative sum of the constants
+and keeps the greatest available lower bound
+from this transfer and any newer certified solve.
+
+If a feasible rounded tree in the current reduced
+instance has value $U$, and its certified bound
+is $L_{
+m current}$, then $U-L_{
+m current}$
+bounds its objective error within the currently
+committed capped branch. A solver call can be
+skipped when this gap is already within the
+desired tolerance. The expanded feasible tree
+and the original lower bound also give a
+certificate against the initial capped problem.
+If several candidate merges are compared with
+certified feasible upper bounds and lower bounds,
+choose one with upper bound within $\epsilon$
+of the smallest competing lower bound to certify
+near-optimality among those candidates.
+These stopping tests quantify the score quality of
+the returned topology even when several rounding
+decisions tie.
+
+\section{An explicit balanced-cap primal start}
+Suppose an old model has $n=2^K$ and a full
+batch of $m=n/2$ proposed cherries is chosen.
+Solve next at the reduced balanced cap $K-1$.
+All old depths equal $K$ at every feasible SDP
+point by the Kraft equality, and all new depths
+must equal $K-1$. Normalize old matrices to
+$B_k=n^2Y_k$. These have diagonal one, constant
+row sum $n/2^k$, are PSD and nonnegative,
+and nest entrywise. Together with $B_0=J$ and
+$B_K=I$, these conditions describe the fixed-depth
+native matrix constraints. The other native
+constraints are automatic for the fixed moments
+and $Z=J/n^2$.
+
+Let $V_k$ be block averages of $B_k$ on the
+proposed pairs: all four entries are averaged for
+each pair of groups including equal groups. For
+$0\le k\le K-1$ these matrices are PSD, nonnegative
+and nested, with row sum $d_k=m/2^k$. But their
+diagonal entries can be below one. We correct only
+the intermediate levels $1\le k\le K-2$.
+When there is no intermediate level, use the
+fixed endpoints $J,I$ below.
+
+For each intermediate level define
+$a_i=1-V_k(i,i)$, $A=\sum_i a_i$ and
+$\eta=\max_{k,i}a_i$ over the intermediate levels.
+Since the two old vertices have diagonal one
+and co-membership in $[0,1]$,
+$0\le\eta\le1/2$. Write $Q_k$ for the symmetric
+matrix with entries
+\[
+ Q_k(i,i)=a_i,\qquad
+ Q_k(i,j)=-\frac{a_i+a_j}{m-2}
+          +\frac{A}{(m-1)(m-2)}\quad(i\ne j).
+\]
+Its row sums are zero. Let $C_k$ have diagonal one
+and uniform off-diagonal $(d_k-1)/(m-1)$.
+With $0\le\lambda\le 1/(1+8\eta)$, define
+\begin{equation}\label{eq:warm}
+ B'_0=J,\qquad B'_{K-1}=I,\qquad
+ B'_k=\lambda(V_k+Q_k)+(1-\lambda)C_k
+ \quad(1\le k\le K-2).
+\end{equation}
+
+\begin{theorem}[Feasible balanced warm start]\label{thm:warm}
+The matrices~\eqref{eq:warm}, rescaled by $m^{-2}$
+with deterministic depth $K-1$, form a feasible
+native reduced SDP point. The construction needs
+$O(Kn^2)$ arithmetic and retains at least one fifth
+of the repaired block averages when the maximum
+admitted $\lambda$ is used. If all chosen pairs
+are coincident at the old penultimate level,
+contraction is exact with $\lambda=1$.
+\end{theorem}
+\begin{proof}
+Block averages are a nonnegative congruence
+with the $1/2$-weighted pair indicators, proving
+their PSD, nonnegativity and nesting properties.
+Every $Q_k$ repairs the diagonal to one without
+changing row sums. It has off-diagonal entries
+bounded in absolute value by $2\eta/(m-2)$ and
+operator norm at most $4\eta$ by its maximum
+absolute row sum ($m\ge4$ at intermediate levels).
+On each such level $C_k$ has minimum eigenvalue
+$1-(d_k-1)/(m-1)\ge1/2$. Thus
+$\lambda4\eta\le(1-\lambda)/2$ ensures
+positive semidefiniteness. A nonzero baseline
+off-diagonal and a difference of two consecutive
+intermediate baseline off-diagonals are both at
+least $1/(m-1)$. The largest loss due to the
+repair in an adjacent difference is at most
+$4\lambda\eta/(m-2)$. For $m\ge4$ it is at most
+$(1-\lambda)/(m-1)$. By nesting and nonnegativity
+of the $V_k$, the repaired matrices are therefore
+nonnegative and nested. At the top, PSD with
+unit diagonal implies the entries are bounded by
+one; at the bottom the comparison to $I$ uses
+nonnegativity and the exact diagonal.
+
+If a pair is coincident at the penultimate level,
+its co-membership is one at every earlier level
+by nesting. Two Gram vectors with diagonal one
+and inner product one coincide, so paired rows
+are equal at every retained level. Thus the
+deficits and repairs vanish. On the old
+penultimate level each pair already uses its full
+row sum of two, so its block average gives the
+new identity. Consequently plain block averaging
+gives the exact reduced matrices and is inverted
+by Theorem~\ref{thm:lift}.
+\end{proof}
+
+The warm start is a feasible primal point for
+a solver that accepts one. Skums uses
+MOSEK 11.1 for the conic solves. MOSEK
+documents cold starts for its standard
+interior-point workflow~\cite{mosek}.
+The certificate and stopping rules above can
+be used outside that solver. A wall-clock speedup
+for SDPTree remains to be measured. Solver iteration counts are left to a computational study.
+
+\paragraph{Credits.}
+Pavel Skums posed the warm-start and model-reuse
+question and developed the SDP. The-Anh Vu-Le
+directed this work. OpenAI Codex helped develop
+the proofs and drafted the manuscript, checks
+and Lean targets.
+
+\begin{thebibliography}{9}
+\bibitem{skums}
+P. Skums. Phylogenetic inference under the balanced minimum
+evolution criterion via semidefinite programming.
+\emph{Bioinformatics} 42(8), btag591, 2026.
+\href{https://doi.org/10.1093/bioinformatics/btag591}{doi:10.1093/bioinformatics/btag591}.
+
+\bibitem{cuts}
+T.-A. Vu-Le. Binary-level cuts for the balanced minimum
+evolution SDP. Draft, 2026.
+\href{https://github.com/vltanh/phylogenetics-open-questions/pull/1885}{GitHub PR 1885}.
+
+\bibitem{mosek}
+MOSEK ApS. MOSEK documentation, technical FAQ, section 3.7,
+and version 11.1 conic optimizer documentation.
+\href{https://docs.mosek.com/latest/faq/faq.html}{Technical FAQ}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "id": "skums2026.3--answer--skums2026.3-cherry-reuse",
+  "question_id": "skums2026.3",
+  "answer_id": "answer--skums2026.3-cherry-reuse",
+  "type": "partial_answer",
+  "scope": "Provides exact model reuse, transferred objective bounds and a balanced-cap feasible shrinking warm start. Native solver integration, general shrinking starts, rounding stability and actual runtime gains remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

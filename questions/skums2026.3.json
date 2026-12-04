@@ -9,6 +9,7 @@
   "statement": "Accelerate the repeated SDP solves of the agglomerative steps with warm starts and model reuse, including adaptive stop tolerances tuned to rounding quality, so that SDPTree scales to larger inputs.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub lifts capped SDP points through cherry batches, transfers objective certificates and gives a feasible balanced-cap warm start. Runtime gains in the native solver remain unmeasured.",
   "credits": [
     {
       "contributor": "vltanh",

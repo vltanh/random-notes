@@ -1,0 +1,10 @@
+{
+  "cross_level_cut_transfers": 12,
+  "direct_tree_expansions": 600,
+  "exact_locked_round_trips": 45,
+  "exact_objective_transfers": 400,
+  "exact_pulled_back_cuts": 986,
+  "feasible_fractional_warm_starts": 45,
+  "fractional_native_lifts": 3,
+  "matching_cut_transfers": 3
+}
