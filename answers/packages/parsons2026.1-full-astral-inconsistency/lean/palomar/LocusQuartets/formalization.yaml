@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Inconsistency of the ASTRAL-Pro per-locus objective under DLCoal
+  description: Exact anchor-LCA class counts and strict expectation reversal for a positive-rate resolved example.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.ST
+  - q-bio.PE
+  msc2020:
+  - 60J28
+  - 92D15
+sources:
+- title: Inconsistency of the ASTRAL-Pro per-locus objective under DLCoal
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript and exact checks are bundled.
+- title: On the correctness of gene tree tagging under a unified model of gene duplication, loss, and coalescence
+  authors:
+  - Rachel A. Parsons
+  - Yunzhuo Liu
+  - Parth Dua
+  - Alexey Markin
+  - Erin K. Molloy
+  type: preprint
+  location: Version 2, Conjecture 1, pp. 9–10
+  relationship: background
+  author_endorsement: not-contacted
+- title: "ASTRAL-Pro: Quartet-Based Species-Tree Inference despite Paralogy"
+  authors:
+  - Chao Zhang
+  - Celine Scornavacca
+  - Erin K. Molloy
+  - Siavash Mirarab
+  type: article
+  location: Definitions 2–6, Fig. 7 and Lemma 2
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Six statement targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, exact class counts, native library harness, probability proof and Lean drafting.
+fidelity:
+  divergences: The expectation statement uses the model-coupling inequalities as hypotheses. The manuscript derives the couplings from the DLCoal generative law and applies the strong law.
+review:
+  status: unreviewed
+theorems:
+- id: disjoint_exterior_anchor_score
+  lean: LocusQuartetsChallenge.disjoint_exterior_anchor_score
+- id: six_lineage_class_totals
+  lean: LocusQuartetsChallenge.six_lineage_class_totals
+- id: group_advantage
+  lean: LocusQuartetsChallenge.group_advantage
+- id: reference_class_lower
+  lean: LocusQuartetsChallenge.reference_class_lower
+- id: positive_loss_class_gap
+  lean: LocusQuartetsChallenge.positive_loss_class_gap
+- id: eventual_discordant_preference
+  lean: LocusQuartetsChallenge.eventual_discordant_preference

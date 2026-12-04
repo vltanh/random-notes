@@ -1,0 +1,28 @@
+{
+  "id": "answer--parsons2026.1-full-astral-inconsistency",
+  "title": "Inconsistency of the ASTRAL-Pro per-locus objective under DLCoal",
+  "statement": "Under the source's correct tags and branch-specific widths, the ordinary ASTRAL-Pro objective with anchor-LCA class agglomeration is inconsistent. On a resolved ultrametric AB|CD model with positive duplication and loss rates, six-lineage class counts and all-history bounds give a strictly larger expected score for AC|BD.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/parsons2026.1-full-astral-inconsistency",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin and Erin K. Molloy posed the question. OpenAI Codex developed the exact agglomerated counterexample, independent enumerators, native harness and Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://www.biorxiv.org/content/10.64898/2026.01.20.700722v2",
+    "https://doi.org/10.1093/molbev/msaa139",
+    "https://doi.org/10.1101/gr.123901.111",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1903",
+    "https://github.com/chaoszhang/ASTER/tree/6f987990e276c059598ee5ad037dda577bcef02c"
+  ]
+}

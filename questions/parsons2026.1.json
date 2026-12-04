@@ -9,6 +9,7 @@
   "statement": "Is an optimal solution under ASTRAL-pro's objective function a statistically consistent estimator of the unrooted species tree topology under the DLCoal model, when the input gene trees are correctly tagged (no estimation or rooting error) (Conjecture 1)?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft refutes consistency of the ordinary ASTRAL-Pro per-locus optimum under correct rooting and tagging. It uses an exact anchor-class count, independently reproduced by the pinned ASTER scorer, and a resolved positive-rate DLCoal model with branch-specific population widths.",
   "credits": [
     {
       "contributor": "vltanh",

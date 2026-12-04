@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LocusQuartets.Challenge",
+  "solution_module": "LocusQuartets.Solution",
+  "theorem_names": [
+    "LocusQuartetsChallenge.disjoint_exterior_anchor_score",
+    "LocusQuartetsChallenge.six_lineage_class_totals",
+    "LocusQuartetsChallenge.group_advantage",
+    "LocusQuartetsChallenge.reference_class_lower",
+    "LocusQuartetsChallenge.positive_loss_class_gap",
+    "LocusQuartetsChallenge.eventual_discordant_preference"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

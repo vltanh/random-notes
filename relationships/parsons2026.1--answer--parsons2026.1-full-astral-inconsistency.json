@@ -1,0 +1,17 @@
+{
+  "id": "parsons2026.1--answer--parsons2026.1-full-astral-inconsistency",
+  "question_id": "parsons2026.1",
+  "answer_id": "answer--parsons2026.1-full-astral-inconsistency",
+  "type": "resolution",
+  "scope": "A full negative answer to Conjecture 1 under the permitted branch-specific widths using the agglomerating per-locus objective, correct rooting and tagging, and a binary ultrametric positive-rate DLCoal example.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "lean--parsons2026.1-full-astral-inconsistency--lean",
+  "target_type": "answer",
+  "target_id": "answer--parsons2026.1-full-astral-inconsistency",
+  "package": "answers/packages/parsons2026.1-full-astral-inconsistency/lean",
+  "declarations": [
+    "LocusQuartetsChallenge.disjoint_exterior_anchor_score",
+    "LocusQuartetsChallenge.six_lineage_class_totals",
+    "LocusQuartetsChallenge.group_advantage",
+    "LocusQuartetsChallenge.reference_class_lower",
+    "LocusQuartetsChallenge.positive_loss_class_gap",
+    "LocusQuartetsChallenge.eventual_discordant_preference"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Six unfinished targets. Anchor identities, two equivalent counting definitions, and the quantitative contrast assuming the DLCoal coupling bounds are explicit. Lean and Comparator are deferred."
+}
