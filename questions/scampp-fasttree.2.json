@@ -9,6 +9,7 @@
   "statement": "Leverage the uncertainty of query placements (for instance when the most likely edge has very low probability), using the edge probabilities that pplacer-FastTree and pplacer-SCAMPP-FastTree output.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives an exact uncertainty-aware attachment point and sharp loss and regional-weight bounds for reported pplacer or SCAMPP-FastTree weights. The worst case and sensitivity path account for an explicitly specified missing-weight fraction. A working jplace adapter includes a replay on the authors’ example.",
   "credits": [
     {
       "contributor": "vltanh",

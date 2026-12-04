@@ -1,0 +1,17 @@
+{
+  "id": "scampp-fasttree.2--answer--scampp-fasttree.2-robust-placement",
+  "question_id": "scampp-fasttree.2",
+  "answer_id": "answer--scampp-fasttree.2-robust-placement",
+  "type": "resolution",
+  "scope": "Resolves the request for an uncertainty-aware use of pplacer and SCAMPP-FastTree edge weights through path-distance decisions and regional weight intervals. The results and executable adapter are conditional on the reported weight scale and a supplied scenario for mass outside the evaluated model.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

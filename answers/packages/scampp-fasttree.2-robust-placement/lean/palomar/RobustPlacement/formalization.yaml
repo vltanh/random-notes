@@ -1,0 +1,138 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Robust phylogenetic placement from incomplete edge weights",
+    "description": "A fixed-backbone placement with original-scale reported weights and a specified omitted mass has a sharp expected-distance risk interval and an exact minimax representative, obtained as a weighted median with the residual mass at a possible-support diameter midpoint. An explicit threshold path describes sensitivity. Per-candidate caps yield a greedy worst-case allocation, an exact continuous-tree optimizer and sharp regional weight certificates.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.OC",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "90B85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Robust phylogenetic placement from incomplete edge weights",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "SCAMPP+FastTree: improving scalability for likelihood-based phylogenetic placement",
+      "authors": [
+        "Gillian Chu",
+        "Tandy Warnow"
+      ],
+      "type": "paper",
+      "id": "doi:10.1093/bioadv/vbad008",
+      "location": "Section 4, p. 8",
+      "relationship": "background"
+    },
+    {
+      "title": "The location of a center-median convex combination on an undirected tree",
+      "authors": [
+        "Jonathan Halpern"
+      ],
+      "type": "paper",
+      "id": "doi:10.1111/j.1467-9787.1976.tb00966.x",
+      "location": "pp. 237–245",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Resolves the request for an uncertainty-aware use of pplacer and SCAMPP-FastTree edge weights through path-distance decisions and regional weight intervals. The results and executable adapter are conditional on the reported weight scale and a supplied scenario for mass outside the evaluated model.",
+    "sorry_count": 8,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source and pinned code audit, rational tree/greedy independent checks, jplace example replay, deferred Lean."
+      }
+    ],
+    "notes": "Gillian Chu and Tandy Warnow posed the question. The-Anh Vu-Le directed the research, with OpenAI Codex assistance. Halpern and Hakimi establish the underlying tree location results."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Eight theorem bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean models the geometric tree through the path projection and finite edge identities. Completions are finite atomic laws, sufficient for all sharp extremal results by Dirac witnesses. The ordered threshold traversal and jplace software appear in the manuscript and checks. Eight proofs are unfinished."
+  },
+  "alignment": {
+    "namespace": "RobustPlacement",
+    "statements": [
+      {
+        "source": "Lemma 1, diameter midpoint eccentricity",
+        "lean": "RobustPlacement.diameter_midpoint",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, exact expected-distance interval",
+        "lean": "RobustPlacement.sharp_risk_interval",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, minimax attachment and weighted median",
+        "lean": "RobustPlacement.minimax_is_weighted_median",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 3, omitted-mass crossing threshold",
+        "lean": "RobustPlacement.edge_sensitivity_threshold",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 4, greedy optimum for capped masses",
+        "lean": "RobustPlacement.capped_greedy_score",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 4, sharp pointwise capped radius",
+        "lean": "RobustPlacement.capped_radius_formula",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 4, optimum among vertices and midpoints",
+        "lean": "RobustPlacement.capped_minimum_at_candidate",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 5, exact region weight endpoints",
+        "lean": "RobustPlacement.sharp_region_weights",
+        "module": "RobustPlacement.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

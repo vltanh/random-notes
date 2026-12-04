@@ -1,0 +1,21 @@
+{
+  "challenge_module": "RobustPlacement.Challenge",
+  "solution_module": "RobustPlacement.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "RobustPlacement.diameter_midpoint",
+    "RobustPlacement.sharp_risk_interval",
+    "RobustPlacement.minimax_is_weighted_median",
+    "RobustPlacement.edge_sensitivity_threshold",
+    "RobustPlacement.capped_greedy_score",
+    "RobustPlacement.capped_radius_formula",
+    "RobustPlacement.capped_minimum_at_candidate",
+    "RobustPlacement.sharp_region_weights"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

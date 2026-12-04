@@ -1,0 +1,69 @@
+{
+  "id": "answer--scampp-fasttree.2-robust-placement",
+  "title": "Robust phylogenetic placement from incomplete edge weights",
+  "statement": "A fixed-backbone placement with original-scale reported weights and a specified omitted mass has a sharp expected-distance risk interval and an exact minimax representative, obtained as a weighted median with the residual mass at a possible-support diameter midpoint. An explicit threshold path describes sensitivity. Per-candidate caps yield a greedy worst-case allocation, an exact continuous-tree optimizer and sharp regional weight certificates.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/scampp-fasttree.2-robust-placement",
+  "sources": [
+    {
+      "paper": "scampp-fasttree",
+      "location": "Section 4, p. 8",
+      "shows": "Requests an uncertainty-aware use of reported placement-edge weights in the pplacer and SCAMPP FastTree modes."
+    },
+    {
+      "paper": "pplacer",
+      "location": "Quantifying uncertainty in placement location, Equation (4), Figure 4",
+      "shows": "Defines point EDPL from normalized likelihood weights or posterior edge probabilities and explains local and dispersed uncertainty."
+    },
+    {
+      "citation": {
+        "title": "A format for phylogenetic placements",
+        "authors": "Frederick A. Matsen, Noah G. Hoffman, Aaron Gallagher, Alexandros Stamatakis",
+        "year": 2012,
+        "venue": "PLoS ONE 7, e31009",
+        "url": "https://doi.org/10.1371/journal.pone.0031009"
+      },
+      "location": "Fields and placements; Figure 1",
+      "shows": "Defines numbered branches, distal coordinates and placement rows in jplace."
+    },
+    {
+      "citation": {
+        "title": "The location of a center-median convex combination on an undirected tree",
+        "authors": "Jonathan Halpern",
+        "year": 1976,
+        "venue": "Journal of Regional Science 16, 237–245",
+        "url": "https://doi.org/10.1111/j.1467-9787.1976.tb00966.x"
+      },
+      "location": "Tree center–median model and parametric solution",
+      "shows": "Solves the classical combined tree location objective and gives its parameter dependence."
+    },
+    {
+      "citation": {
+        "title": "k-eccentricity and absolute k-centrum of a probabilistic tree",
+        "authors": "G. Andreatta, F. Mason",
+        "year": 1985,
+        "venue": "European Journal of Operational Research 19, 114–117",
+        "url": "https://doi.org/10.1016/0377-2217(85)90315-7"
+      },
+      "location": "Definition of k-eccentricity and absolute k-centrum",
+      "shows": "Studies minimizing sums of farthest site distances. The equal-cap, single-site case is an instance."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Gillian Chu and Tandy Warnow posed the question. The-Anh Vu-Le directed the research, with OpenAI Codex assistance. Halpern and Hakimi establish the underlying tree location results.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/gillichu/PLUSplacer-taxtastic/blob/8163169c824690affc3ad8e99f92d328c5ad4dcb/pplacer-tax-SCAMPP.py#L146-L200",
+    "https://github.com/gillichu/PLUSplacer-taxtastic/blob/8163169c824690affc3ad8e99f92d328c5ad4dcb/examples/output.jplace.jplace"
+  ]
+}

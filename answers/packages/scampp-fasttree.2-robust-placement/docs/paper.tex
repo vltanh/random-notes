@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Robust phylogenetic placement from incomplete edge weights}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Phylogenetic placement often returns weights for only an evaluated subtree or a
+short list of candidates. We give sharp expected-distance guarantees under an
+explicit budget for unreported weight. For one unstructured remainder, the
+minimax estimate is a tree median after adding the missing mass at the midpoint
+of a possible-support diameter. A single traversal gives the sensitivity of the
+chosen point to the omitted mass. With per-group caps, the pointwise worst case
+allocates mass by farthest distance and the optimum is reached at a vertex or
+one of finitely many midpoints. These summaries use the native placement output,
+conditional on the weight scale and stated support assumptions.
+\end{abstract}
+
+\section{Observed placement weights}
+Chu and Warnow\cite[Section~4, p.~8]{chu} ask how to use uncertainty when the
+most likely pplacer-FastTree or pplacer-SCAMPP-FastTree edge has a small weight.
+We consider point estimates under path-distance loss and certificates for a
+proposed taxonomic region. Let $T$ be the geometric realization of a finite
+edge-weighted tree, with distance $d$. Zero-length edges can be contracted.
+The observed signal is a subprobability $\nu=\sum_i w_i\delta_{x_i}$, carrying
+absolute weights $w_i\ge0$ at attachment points on $T$. Write
+$\rho=1-\sum_i w_i\in[0,1]$. A complete placement law has the form
+\[
+ \mu=\nu+\rho\xi, \qquad \xi\text{ a probability law supported on }S\subseteq T,
+\]
+where $S$ is nonempty and compact. The whole backbone is an admissible
+conservative choice of $S$. Restricting $S$ uses additional information about
+where the omitted weight could lie. A returned row locates a candidate by its
+edge number and distance from the distal endpoint. We treat its weight as a
+point mass there, as in the original point EDPL of Matsen et al.~\cite[Eq.~4]{pplacer}.
+A likelihood weight ratio is a normalized relative score in the evaluated
+model and may lack calibration as true placement probability.
+
+Let $A(x)=\sum_i w_i d(x,x_i)$ be the known part of the expected distance
+at a point $x$. We seek the minimizer of the worst compatible expected
+distance and the range at that point. The decision problem is meaningful
+also if only one candidate's original-scale weight is retained.
+
+\section{One unrestricted omitted mass}
+\begin{lemma}[Eccentricity about a diameter midpoint]\label{lem:diameter}
+Choose $a,b\in S$ with $D=d(a,b)=\mathrm{diam}(S)$ and let $c$ be their
+midpoint. For every $x\in T$,
+\[
+ \max_{y\in S}d(x,y)=\max\{d(x,a),d(x,b)\}=d(x,c)+D/2.
+\]
+\end{lemma}
+\begin{proof}
+Let $z$ be the projection of $y$ onto the path from $a$ to $b$. The paths
+from $y$ to $a$ and $b$ go through $z$. Since both distances are at most
+$D$, $d(y,z)+|d(a,z)-D/2|\le D/2$. It follows that $d(y,c)\le D/2$.
+Triangle inequality gives the upper bound from $x$. Projection of $x$ to
+the same path gives $\max\{d(x,a),d(x,b)\}=d(x,c)+D/2$, attaining it.
+The case $D=0$ has $S=\{c\}$ and obeys the same formula.
+\end{proof}
+
+\begin{theorem}[Sharp risk and minimax point]\label{thm:main}
+For every $x\in T$ the exact smallest and largest compatible mean losses are
+\[
+ A(x)+\rho\min_{y\in S}d(x,y),\qquad
+ A(x)+\rho\bigl(d(x,c)+D/2\bigr).
+\]
+A point is minimax if and only if it minimizes the weighted tree distance
+sum for the unit law $\nu+\rho\delta_c$. In particular a minimax point
+can be obtained by a weighted median on $T$ with one extra atom.
+\end{theorem}
+\begin{proof}
+The omitted portion of the expected loss lies between the minimum and
+maximum distance from $x$ to $S$, scaled by $\rho$. A point mass at an
+extremizer attains the corresponding bound. Substitute Lemma~\ref{lem:diameter}
+into the upper bound. Its constant $\rho D/2$ has no effect on minimization.
+\end{proof}
+
+For a finite $S$ or a union of closed intervals, diameter endpoints may be
+found among the support vertices or interval endpoints. Starting at any
+such point, find a farthest point $a$, then a farthest point $b$ from $a$.
+To see that $a$ is a diameter endpoint, use the true midpoint $c$. The
+attainment $d(s,a)=d(s,c)+D/2$ forces $d(a,c)=D/2$ by triangle inequality,
+so the farthest distance from $a$ equals $D$. Thus two tree traversals
+find a diameter. Subdivide at the observed points and $c$. With the
+subdivided tree rooted at $c$, compute the subtree masses of
+$\nu+\rho\delta_c$. Moving along an edge away from $c$ changes the
+weighted sum by its length times $1-2M_e$, where $M_e$ is the mass on the
+far side. Follow the unique child edge with $M_e>1/2$ wherever it exists.
+All other directions have nonnegative directional derivative. The closest
+median to $c$ is the last vertex reached. This uses linear work in the
+size of the subdivided tree, after sorting attachment points on edges.
+
+\begin{corollary}[Sensitivity to the unknown fraction]\label{cor:sensitivity}
+Fix the conditional report law $\nu_0$ of mass one and the same support $S$.
+Use $(1-\rho)\nu_0$ as the reported part. For an edge $e$ oriented away
+from $c$, let $q_e$ be the mass of its far side under $\nu_0$. The
+minimax point nearest $c$ crosses $e$ into its far endpoint precisely if
+$\rho < 1-1/(2q_e)$ along the unique path of edges with $q_e>1/2$.
+At equality, all edges of the tied run are flat minimizers. Its
+rootward endpoint is the minimax point nearest $c$. The thresholds are nonincreasing along
+that path, and the point is $c$ for $\rho\ge1/2$.
+\end{corollary}
+\begin{proof}
+On the far side of an edge rooted at $c$ the mass equals $(1-\rho)q_e$.
+An edge with this mass greater than one half has negative outward slope.
+The far-side sets are nested on each branch and disjoint in distinct
+branches. All edges with $q_e>1/2$ therefore form a single initial path;
+$q_e$ is nonincreasing along it. A zero slope is handled by selecting the
+endpoint toward $c$. This gives the thresholds directly.
+\end{proof}
+
+These location statements use the classical tree center--median problem.
+Halpern~\cite{halpern,halperngraph} studies this combined objective and its
+parameter path. The interpretation here derives its coefficient and sharp
+loss interval from an omitted probability mass, and permits distinct
+reported and missing support sets. For complete reported mass the estimate
+reduces to a weighted tree median, as in the location framework of Hakimi~\cite{hakimi}.
+
+\section{Per-group caps on omitted candidates}
+In some reports one also knows a valid upper bound $b_j$ for the
+unreported weight in each of $J$ possible groups. For a best-edge-only
+report with original-scale weights and all candidate identities known,
+each unreported edge's weight can be bounded by the reported maximum.
+The cap must be in the same weight scale as the remainder. Distinct
+original candidates mapped to the same physical edge can instead be
+represented as separate groups. Let $S_j$ be the nonempty compact
+support set of group $j$, and assume $b_j\ge0$ and $\sum_j b_j\ge\rho$.
+The completion law joins independent point distributions on the $S_j$
+with group amounts $0\le t_j\le b_j$ and $\sum_j t_j=\rho$.
+
+\begin{theorem}[Capped minimax placement]\label{thm:caps}
+For a fixed $x$, set $r_j(x)=\max_{y\in S_j}d(x,y)$. The exact worst
+mean loss is $A(x)+\sum_j t_j r_j(x)$, with the $t_j$ obtained by filling
+caps in nonincreasing order of $r_j(x)$ until the remainder is exhausted.
+For each $S_j$ retain its diameter endpoints. After subdividing at all
+reported points and retained endpoints, a minimizer is among the vertices
+of the tree and the midpoints of pairs of retained endpoints.
+\end{theorem}
+\begin{proof}
+For any fixed group amounts, a point mass at a farthest point of each
+occupied group attains its worst expectation. The resulting linear
+objective is maximized by the greedy fill rule: if a farther group has
+unused capacity and a nearer one has positive assigned mass, moving an
+admissible amount from the latter to the former increases or preserves
+the objective. Repeating this exchange realizes the sorted fill.
+
+By Lemma~\ref{lem:diameter}, each group's radius is the maximum of the
+two distances to its diameter endpoints. Between two consecutive vertices
+of the subdivided tree, every distance to a retained endpoint is affine
+of slope $+1$ or $-1$. Two such functions can cross at an isolated point
+only when their endpoint sites lie on opposite sides of that edge. The
+crossing is then their path midpoint. Two functions with the same slope
+can be ordered throughout the edge, with ties resolved consistently.
+Between vertices and these midpoints, neither the selected endpoint in
+a group nor the order of radii changes. The greedy masses are fixed on
+that interval, and $A(x)$ is also affine. The minimum on its closure is
+attained at an endpoint. Taking the minimum over all intervals proves
+the candidate characterization.
+\end{proof}
+
+If $m$ endpoint sites remain after deduplication and $n$ vertices after
+subdivision, at most $n+\binom m2$ candidate positions need be checked.
+One implementation caches endpoint-to-vertex and observed-site-to-vertex
+distances by tree traversal. A candidate on an edge gets its distance to
+a vertex by interpolation along the two routes from edge endpoints. It
+then sorts the $J$ radii and fills the caps. The reference implementation
+uses direct path traversal to find each midpoint. With uniform caps and
+singleton groups, filling an integer number of caps reduces to a sum of
+the farthest distances as in the $k$-centrum problem~\cite{kcentrum}.
+Theorem~\ref{thm:caps} allows unequal bounds, a fixed partially reported
+weighted measure and extended support for each omitted candidate group.
+
+\begin{corollary}[Region support]\label{cor:region}
+Let $H\subseteq T$ be a measurable taxonomic region. Under caps, the sharp
+interval for its weight is
+\[
+ \left[\nu(H)+\max\left\{0,\rho-\sum_{j:S_j\setminus H\ne\varnothing} b_j\right\},\quad
+       \nu(H)+\min\left\{\rho,\sum_{j:S_j\cap H\ne\varnothing} b_j\right\}\right].
+\]
+\end{corollary}
+\begin{proof}
+For the lower endpoint assign as much mass as possible to groups with
+an outside point, placing it at such points. Feasibility of the total
+caps ensures the remaining capacity suffices to put all remaining mass
+inside. For the upper endpoint allocate first to groups with an inside
+point, concentrating there. Each amount in the formula is forced by the
+respective capacity and attained by the described construction.
+\end{proof}
+
+\section{Reading placement files and choosing the weight scale}
+The placement format specifies an ordered tree with numbered edges,
+point offsets measured from the distal end, and a list of scored candidate
+rows~\cite[Figure~1 and Placement fields]{jplace}. In the authors'
+pinned SCAMPP-FastTree wrapper~\cite{wrap}, the loop through each returned
+\texttt{p} row moves its edge number and offset onto the full backbone.
+It leaves the likelihood weight ratio as returned by the pplacer
+subtree run. The repository's example contains seven candidate rows per
+query. A total near one in this file is consistent with normalization
+inside the evaluated model and gives no bound on weight outside it.
+The adapter validates attachment offsets and reads the requested field
+by name. It ignores pendant lengths for distances between attachment
+points.
+
+If the evaluated model is assumed to account for fraction $1-a$, and
+its original-scale reported rows have total weight $s$, the adapter uses
+weights $(1-a)w_i$ at those locations. The remainder is
+$\rho=1-(1-a)s$. In particular the workflow retains the missing part
+of a top-row list when the retained rows preserve their original scores.
+The $a$ parameter is supplied as a sensitivity scenario. A list that has
+already been renormalized after censoring gives no value of $s$ without
+other information. The placement probabilities and possible support
+assumptions govern the risk certificates. Finite-tree geometry alone
+cannot determine how much signal lies outside the evaluated subtree.
+
+For the checked software example, the first query's highest returned
+likelihood weight is approximately $0.1428823$. Retaining that row only
+and taking $a=0.1$ gives omitted weight $0.8714060$. The conservative
+whole-backbone representative is the diameter midpoint, with worst
+expected distance about $1.256016$ in the file's branch-length units.
+The new calculation is a location decision and a loss certificate for
+truncated output. Pplacer's EDPL and the phylogenetic placement analysis
+of Czech et al.~\cite[Section~3.3]{czech} use all available placements to
+describe uncertainty and taxonomic assignment. The uncertainty reported
+here depends on the supplied tail budget even when EDPL on returned rows
+looks small. Gillian Chu and Tandy Warnow posed the question. The-Anh
+Vu-Le directed the work, with OpenAI Codex assistance.
+
+\begin{thebibliography}{9}
+\bibitem{chu} G. Chu and T. Warnow. SCAMPP+FastTree: improving scalability for
+likelihood-based phylogenetic placement. \emph{Bioinformatics Advances} 3 (2023), vbad008.
+\href{https://doi.org/10.1093/bioadv/vbad008}{Published article}.
+\bibitem{pplacer} F. A. Matsen, R. B. Kodner and E. V. Armbrust. pplacer: linear time
+maximum-likelihood and Bayesian phylogenetic placement of sequences onto a fixed
+reference tree. \emph{BMC Bioinformatics} 11 (2010), 538.
+\href{https://doi.org/10.1186/1471-2105-11-538}{Published article}.
+\bibitem{hakimi} S. L. Hakimi. Optimum locations of switching centers and the absolute
+centers and medians of a graph. \emph{Operations Research} 12 (1964), 450--459.
+\href{https://doi.org/10.1287/opre.12.3.450}{Published article}.
+\bibitem{halpern} J. Halpern. The location of a center-median convex combination on an
+undirected tree. \emph{J. Regional Sci.} 16 (1976), 237--245.
+\href{https://doi.org/10.1111/j.1467-9787.1976.tb00966.x}{Published article}.
+\bibitem{halperngraph} J. Halpern. Finding minimal center-median convex combination
+(cent-dian) of a graph. \emph{Management Science} 24 (1978), 535--544.
+\href{https://doi.org/10.1287/mnsc.24.5.535}{Published article}.
+\bibitem{kcentrum} G. Andreatta and F. Mason. $k$-eccentricity and absolute $k$-centrum
+of a probabilistic tree. \emph{European J. Operational Research} 19 (1985), 114--117.
+\href{https://doi.org/10.1016/0377-2217(85)90315-7}{Published article}.
+\bibitem{jplace} F. A. Matsen, N. G. Hoffman, A. Gallagher and A. Stamatakis.
+A format for phylogenetic placements. \emph{PLoS ONE} 7 (2012), e31009.
+\href{https://doi.org/10.1371/journal.pone.0031009}{Published article}.
+\bibitem{wrap} G. Chu. PLUSplacer-taxtastic, commit
+\texttt{8163169c824690affc3ad8e99f92d328c5ad4dcb}.
+\href{https://github.com/gillichu/PLUSplacer-taxtastic/blob/8163169c824690affc3ad8e99f92d328c5ad4dcb/pplacer-tax-SCAMPP.py#L146-L200}{Placement loop} and
+\href{https://github.com/gillichu/PLUSplacer-taxtastic/blob/8163169c824690affc3ad8e99f92d328c5ad4dcb/examples/output.jplace.jplace}{example output}.
+\bibitem{czech} L. Czech, A. Stamatakis, M. Dunthorn and P. Barbera. Metagenomic analysis using
+phylogenetic placement---a review of the first decade. \emph{Front. Bioinform.} 2 (2022), 871393.
+\href{https://doi.org/10.3389/fbinf.2022.871393}{Published article}.
+\end{thebibliography}
+\end{document}
