@@ -1,0 +1,28 @@
+{
+  "id": "answer--kollmann2026.5-level-one-optimization",
+  "title": "Computing minimum cherry-picking covers on short-cycle networks",
+  "statement": "A bottom-up survival recurrence and incompatible target families give exact orchard covering numbers for binary level-one networks built of forks, shortcut triangles, shortcut four-cycles and diamonds satisfying the stated interior weight condition. A rooted binary level-one network has finite tree-child covering number exactly when it is a tree or has a sole root gall which is a triangle, a shortcut four-cycle or a diamond. In these cases its tree-child minimum equals its orchard minimum.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/kollmann2026.5-level-one-optimization",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Bálint Kollmann, Yukihiro Murakami and Takatora Suzuki posed the question. OpenAI Codex derived the recurrence and tree-child classification, implemented and checked the algorithm and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2608.19916v2",
+    "https://arxiv.org/abs/2305.00033",
+    "https://doi.org/10.1007/s11538-024-01374-1",
+    "https://doi.org/10.1016/j.tcs.2020.12.031",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1934"
+  ]
+}

@@ -9,6 +9,7 @@
   "statement": "When the covering number of a network input is known to be finite, can it be computed in polynomial time?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives an exact polynomial-time orchard recurrence for short-block binary level-one networks under an interior diamond weight condition. It computes the tree-child covering number, including infinity, on all rooted binary level-one networks. The general orchard optimization question remains open.",
   "credits": [
     {
       "contributor": "vltanh",

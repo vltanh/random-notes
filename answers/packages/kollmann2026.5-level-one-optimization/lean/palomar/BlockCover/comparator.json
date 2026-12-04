@@ -1,0 +1,20 @@
+{
+  "challenge_module": "BlockCover.Challenge",
+  "solution_module": "BlockCover.Solution",
+  "theorem_names": [
+    "BlockCoverChallenge.factor_at_ports",
+    "BlockCoverChallenge.exact_survival_short_blocks",
+    "BlockCoverChallenge.incompatible_short_block_family",
+    "BlockCoverChallenge.exact_orchard_short_blocks",
+    "BlockCoverChallenge.binary_level_one_finite_tcs",
+    "BlockCoverChallenge.binary_level_one_tcs_obstruction",
+    "BlockCoverChallenge.binary_level_one_equal_finite_optima"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

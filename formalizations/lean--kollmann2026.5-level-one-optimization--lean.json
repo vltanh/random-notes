@@ -1,0 +1,28 @@
+{
+  "id": "lean--kollmann2026.5-level-one-optimization--lean",
+  "target_type": "answer",
+  "target_id": "answer--kollmann2026.5-level-one-optimization",
+  "package": "answers/packages/kollmann2026.5-level-one-optimization/lean",
+  "declarations": [
+    "BlockCoverChallenge.factor_at_ports",
+    "BlockCoverChallenge.exact_survival_short_blocks",
+    "BlockCoverChallenge.incompatible_short_block_family",
+    "BlockCoverChallenge.exact_orchard_short_blocks",
+    "BlockCoverChallenge.binary_level_one_finite_tcs",
+    "BlockCoverChallenge.binary_level_one_tcs_obstruction",
+    "BlockCoverChallenge.binary_level_one_equal_finite_optima"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Seven unfinished theorem targets use explicit network arcs, switchings, and cardinality-minimal covers. Lean and Comparator are deferred."
+}

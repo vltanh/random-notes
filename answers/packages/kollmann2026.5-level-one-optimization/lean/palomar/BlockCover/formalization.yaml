@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: Computing minimum cherry-picking covers on short-cycle networks
+  description: Short-block minimum covering recurrence and complete level-one tree-child covering classification.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - '05C20'
+  - 92D15
+sources:
+- title: Computing minimum cherry-picking covers on short-cycle networks
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Manuscript, explicit proof and exact executable verification are bundled.
+- title: How many cherry-picking sequences are needed to reduce all subtrees of a phylogenetic tree?
+  authors:
+  - Bálint Kollmann
+  - Yukihiro Murakami
+  - Takatora Suzuki
+  type: preprint
+  location: arXiv 2608.19916v2, section 7 and Appendix A
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Seven draft theorem targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary source audit, structural proofs, exact computation, and Lean drafting.
+fidelity:
+  divergences: The Lean model uses directed arc sets and switchings, with a distinct rooted block syntax for the short-block recurrence. Algorithmic runtime and the portfolio generator are documented in the manuscript and Python source.
+review:
+  status: unreviewed
+theorems:
+- id: factor_at_ports
+  lean: BlockCoverChallenge.factor_at_ports
+- id: exact_survival_short_blocks
+  lean: BlockCoverChallenge.exact_survival_short_blocks
+- id: incompatible_short_block_family
+  lean: BlockCoverChallenge.incompatible_short_block_family
+- id: exact_orchard_short_blocks
+  lean: BlockCoverChallenge.exact_orchard_short_blocks
+- id: binary_level_one_finite_tcs
+  lean: BlockCoverChallenge.binary_level_one_finite_tcs
+- id: binary_level_one_tcs_obstruction
+  lean: BlockCoverChallenge.binary_level_one_tcs_obstruction
+- id: binary_level_one_equal_finite_optima
+  lean: BlockCoverChallenge.binary_level_one_equal_finite_optima
