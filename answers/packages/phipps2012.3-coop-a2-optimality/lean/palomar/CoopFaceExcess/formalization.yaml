@@ -1,0 +1,118 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Algorithm A2 can realize a circular split metric with excess faces",
+    "description": "Greedy A2 witness with a correct but face-suboptimal output.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C10",
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Algorithm A2 can realize a circular split metric with excess faces",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Optimizing Phylogenetic Networks for Circular Split Systems",
+      "authors": [
+        "Paul Phipps",
+        "Sergey Bereg"
+      ],
+      "type": "paper",
+      "id": "doi:10.1109/TCBB.2011.109",
+      "location": "Algorithm A2, Sections 4 and 6",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Concrete partition, graph and pruning certificates, and face excess under vertex sums.",
+    "sorry_count": 6,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source audit, exact graph replay, and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean models the finite core drawings, circular split metric, concrete minimum and greedy scan, exact graph distances, edge essentiality, and vertex-sum counts and distances. The positive pendant leaf variant and the geometric vertex-sum embedding are written arguments. Six theorem proof bodies remain unfinished."
+  },
+  "alignment": {
+    "namespace": "CoopFaceExcess",
+    "statements": [
+      {
+        "source": "Theorem 1, admissibility, minimality and clockwise greedy scan",
+        "lean": "CoopFaceExcess.minimum_greedy_partition",
+        "module": "CoopFaceExcess.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, boundary and restricted recursive tree",
+        "lean": "CoopFaceExcess.source_construction",
+        "module": "CoopFaceExcess.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, explicit disk embeddings and face counts",
+        "lean": "CoopFaceExcess.planar_face_counts",
+        "module": "CoopFaceExcess.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, exact target terminal metric on both graphs",
+        "lean": "CoopFaceExcess.realize_same_metric",
+        "module": "CoopFaceExcess.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, essential outer edges, with an additional check of inner edges",
+        "lean": "CoopFaceExcess.no_edge_pruning",
+        "module": "CoopFaceExcess.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 1, arbitrarily large additive excess",
+        "lean": "CoopFaceExcess.vertex_sum_faces",
+        "module": "CoopFaceExcess.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "phipps2012.3--answer--phipps2012.3-coop-a2-optimality",
+  "question_id": "phipps2012.3",
+  "answer_id": "answer--phipps2012.3-coop-a2-optimality",
+  "type": "resolution",
+  "scope": "Refutes the universal minimum-face claim for the published A2 procedure. The run selects a globally minimum incident-clique partition through an allowed greedy scan, realizes all original distances and retains four faces after the specified pruning. The legacy Java release's tie-breaking remains untested.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

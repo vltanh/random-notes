@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CoopFaceExcess.Challenge",
+  "solution_module": "CoopFaceExcess.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CoopFaceExcess.minimum_greedy_partition",
+    "CoopFaceExcess.source_construction",
+    "CoopFaceExcess.planar_face_counts",
+    "CoopFaceExcess.realize_same_metric",
+    "CoopFaceExcess.no_edge_pruning",
+    "CoopFaceExcess.vertex_sum_faces"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

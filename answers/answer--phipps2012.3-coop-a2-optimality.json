@@ -1,0 +1,61 @@
+{
+  "id": "answer--phipps2012.3-coop-a2-optimality",
+  "title": "Algorithm A2 can realize a circular split metric with excess faces",
+  "statement": "A permitted clockwise greedy run of Algorithm A2 on nine taxa realizes the input split metric with four bounded faces after pruning. A cycle with two noncrossing chords realizes the identical metric with three bounded faces. For every positive integer t, vertex sums give an input with a permitted four-t-face run and a three-t-face realization.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/phipps2012.3-coop-a2-optimality",
+  "sources": [
+    {
+      "paper": "phipps2012",
+      "location": "Equation (1), A2 Steps 1–5, Sections 4.1–4.5 and 6",
+      "shows": "Defines the metric, partition rule, recursive restriction, permissible pruning and minimum-face question."
+    },
+    {
+      "citation": {
+        "title": "PhippsNetwork",
+        "authors": "Paul Phipps, Sergey Bereg",
+        "year": 2019,
+        "venue": "University of Texas at Dallas, archived project page",
+        "url": "https://web.archive.org/web/20190724091910/http://www.utdallas.edu/~sxb027100/PhippsNetwork/"
+      },
+      "location": "Instructions, July 2019 capture",
+      "shows": "Identifies the Java release whose executable remains unavailable."
+    },
+    {
+      "citation": {
+        "title": "Counting Faces in Split Networks",
+        "authors": "Lichen Bao, Sergey Bereg",
+        "year": 2009,
+        "venue": "ISBRA, LNCS 5542, pp. 112–123",
+        "url": "https://doi.org/10.1007/978-3-642-01551-9_12"
+      },
+      "location": "Theorem 1",
+      "shows": "Gives the exact number of incompatible split-pair faces for split networks."
+    },
+    {
+      "citation": {
+        "title": "Paths and Intersections: Repelling Pairs",
+        "authors": "Yu Chen, Pavlo Pylyavskyy, Zihan Tan",
+        "year": 2026,
+        "venue": "arXiv v2",
+        "url": "https://arxiv.org/abs/2607.02883v2"
+      },
+      "location": "Theorem 36",
+      "shows": "Gives exact minimum-edge Okamura–Seymour realizations. The face objective here is counted directly."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Paul Phipps and Sergey Bereg posed the question. The-Anh Vu-Le directed this contribution with OpenAI Codex assistance.",
+  "dependencies": [],
+  "references": []
+}

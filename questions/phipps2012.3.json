@@ -9,6 +9,7 @@
   "statement": "Does heuristic Algorithm A2 always find a COOP network with the minimum number of faces?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a nine-taxon positive weighted split metric for which a permitted clockwise greedy run returns a correct four-face realization after pruning, while an explicit COOP network realizes the same metric with three faces. Vertex sums give an unbounded additive excess for permitted runs. The original executable's tie-breaking remains untested.",
   "credits": [
     {
       "contributor": "vltanh",

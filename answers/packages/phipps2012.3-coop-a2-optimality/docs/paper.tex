@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Algorithm A2 can realize a circular split metric with excess faces}
+\author{The-Anh Vu-Le with OpenAI Codex}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Phipps and Bereg ask whether Algorithm A2 always gives a
+circularly ordered realization with the minimum number of bounded
+faces. We give a nine-taxon circular split metric for which a legal
+minimum partition is produced by a clockwise greedy scan. The
+result realizes all original distances and has four faces after
+pruning. A second explicit realization of the same weighted
+metric has three faces. One-point sums give an arbitrarily large
+additive excess for permitted runs.
+\end{abstract}
+
+\section{Question and conventions}
+
+Phipps and Bereg~\cite[\S6, p.~546]{phipps} ask whether a
+circularly ordered outer-planar (COOP) network produced by
+Algorithm A2 has the minimum number of faces. Their input consists of
+a fixed circular taxon order and positively weighted circular splits.
+Their metric \(d_S\) is the sum of the weights of splits separating
+a pair, as in Equation~(1). The original taxon order is prescribed on
+the outer boundary of the planar embedding. We count bounded faces
+only. In particular a connected realization with \(E\) edges and
+\(V\) vertices has \(E-V+1\) faces.
+
+We use Algorithm A2 Steps 2--5 and \S\S4.2--4.5. For a connected
+incompatibility graph with a nonclique incident graph, the procedure
+chooses a minimum partition of the circular sequence of endpoints
+into incident cliques. It implements the endpoint perturbation in
+Figure~20(b): joint endpoints in the same original gap are separated
+in the order that keeps the corresponding chords noncrossing.
+A partition point can be an original taxon or a pseudotaxon.
+The boundary edge between successive boundary points is weighted
+by the sum of the split endpoints that lie between the points, as
+in A1 Step 4a. The inner metric is the split metric restricted to
+the partition points. Constant restricted splits are discarded
+and coincident restricted splits are aggregated. The divided
+compatible case assembles a tree by Step 1 of A2 and \S4.1.
+
+\section{A nine-taxon witness}
+
+\begin{theorem}\label{thm:gap}
+For a circular weighted split system on nine taxa, a minimum
+partition obtained by a permitted clockwise greedy scan makes
+Algorithm A2 return a realization with four bounded faces.
+There is a COOP realization of the same metric with three bounded
+faces.
+\end{theorem}
+
+\begin{proof}
+Let the original order be \(x_0,\dots,x_8\), with \(g_i\) the gap
+after \(x_i\). Splits are specified by their endpoint gaps.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+\text{split}&a&b&c&d&e&f&g&h&i&j&k&l\\\hline
+\text{first gap}&0&0&1&1&1&2&2&2&3&3&5&5\\
+\text{second gap}&5&7&3&4&5&4&5&6&6&7&7&8\\
+\text{weight}&3&11&11&1&6&5&6&1&5&6&1&6
+\end{array}
+\]
+The incompatibility graph is connected. The edges
+\(ah,ai,aj,hc,hd,he,hk,hl,if,ig,lb\) are a spanning tree.
+The distinct splits \(b\) and \(e\) are nested and share no gap,
+so the incident graph is not a clique.
+
+Number the perturbed split endpoints \(0,\ldots,23\), starting
+just after \(x_0\). Their label sequence is
+\[
+    b\,a\,e\,d\,c\,h\,g\,f\,c\,j\,i\,f\,d\,g\,e\,a\,
+    l\,k\,i\,h\,k\,j\,b\,l.
+\]
+Use partition points \(x_1,q,r,s\), where \(q,r,s\) are pseudotaxa:
+\[
+\begin{array}{c|c|l}
+\text{point}&\text{position immediately after endpoint}&
+ \text{labels up to next point}\\\hline
+x_1&1&c,d,e,h\\
+q&5&c,d,f,g,i,j\\
+r&13&a,e,h,i,j,k,l\\
+s&21&a,b,l
+\end{array}
+\]
+Here \(q\) is in \(g_2\) between the endpoints of \(h\) and \(g\),
+\(r\) is in \(g_5\) between \(g\) and \(e\), and \(s\) is in
+\(g_7\) between \(j\) and \(b\). Each displayed set is pairwise
+incident by the input gap pairs. Four disjoint open endpoint arcs
+force different partition points: the arcs with respective pairs
+\((0,2),(2,7),(11,14),(19,22)\). Their endpoint labels are
+\((b,e),(e,f),(f,e),(h,b)\). Each pair is nonincident, so each
+open arc contains a partition point. This proves minimality.
+Starting clockwise at \(q\), a greedy pass first encounters
+a conflict on trying to include endpoint 14, then on trying to
+include 22, then on trying to include 2 after wrapping.
+It cuts at \(r,s,x_1\), and the remaining endpoints up to \(q\)
+are a clique.
+
+On the ordered set \(x_1,q,r,s\), the surviving restriction
+of \(e,h\) is \(x_1s\mid qr\) with weight 7.
+The split isolating \(q\) comes from \(c,d\) with total weight 12.
+Those isolating \(r\) and \(s\) come respectively from \(i,j\) and
+\(a,l\), with weights 11 and 9. The other splits are constant.
+The recursion therefore produces a tree with a center \(z\)
+connected to \(x_1,q,r\) by weights \(7,12,11\) and one more
+edge \(x_1s\) of weight 9. This tree admits an embedding in the
+polygon with its prescribed partition order.
+
+For the boundary cycle of the A2 run and the comparison graph use
+the following edge lists. Each weight is for the edge from the
+corresponding vertex to the next, returning to the first at the
+end of a row.
+\[
+\begin{array}{c|l}
+\text{cycle vertices}&\text{successive edge weights}\\\hline
+x_0,x_1,x_2,q,x_3,x_4,x_5,r,x_6,x_7,s,x_8
+  &14,18,1,11,22,6,6,16,6,7,11,6\\
+y_0,y_1,y_2,y_3,y_4,y_5,y_6,y_7,y_8,y_9
+  &14,6,12,12,22,6,22,6,18,6
+\end{array}
+\]
+In the second graph add chords \(y_1y_8\) of weight 16 and
+\(y_2y_6\) of weight 18. They are noncrossing. Its original
+taxa \(x_0,\dots,x_8\) are respectively
+\(y_0,y_1,y_3,y_4,y_5,y_6,y_7,y_8,y_9\).
+
+Here is the common distance table (upper triangle). To check
+the split metric, sum a weight from the input table when exactly
+one taxon belongs to the circular block after the first gap
+and through the second gap. For each graph, initialize a matrix
+with the displayed edge lengths, zero on the diagonal and
+infinity at missing edges. For each vertex \(v\), replace each
+entry \(D_{ij}\) by
+\(\min(D_{ij},D_{iv}+D_{vj})\). Induction on the allowed internal
+vertices gives the shortest-path matrix. The terminal values are
+\[
+\begin{array}{c|rrrrrrrrr}
+&i=0&1&2&3&4&5&6&7&8\\\hline
+0&0&14&32&44&44&38&30&24&6\\
+1&&0&18&30&30&24&22&16&20\\
+2&&&0&12&34&30&40&34&38\\
+3&&&&0&22&28&50&46&50\\
+4&&&&&0&6&28&34&50\\
+5&&&&&&0&22&28&44\\
+6&&&&&&&0&6&24\\
+7&&&&&&&&0&18\\
+8&&&&&&&&&0
+\end{array}
+\]
+Thus both graphs realize the original metric.
+
+The inner edges are tree branches and are exempt from the
+clique-based pruning in \S4.5. Moreover every outer edge deletion
+increases an original terminal distance, as shown in the table
+below. Its final column comes from the same shortest-path
+calculation with the indicated edge omitted.
+\[
+\begin{array}{c|c|rr}
+\text{omit outer edge}&\text{terminal pair}&\text{before}&\text{after}\\\hline
+x_0x_1&x_0x_1&14&26\\
+x_1x_2&x_1x_2&18&20\\
+x_2q&x_2x_5&30&42\\
+qx_3&x_3x_7&46&56\\
+x_3x_4&x_3x_5&28&40\\
+x_4x_5&x_4x_8&50&72\\
+x_5r&x_5x_8&44&78\\
+rx_6&x_3x_6&50&52\\
+x_6x_7&x_6x_8&24&54\\
+x_7s&x_7x_8&18&60\\
+sx_8&x_0x_6&30&36\\
+x_8x_0&x_0x_6&30&36
+\end{array}
+\]
+Consequently the A2 output has \(16-13+1=4\) faces after pruning.
+The comparison graph has \(12-10+1=3\) faces.
+
+The graphs use the terminal points on their boundary cycles, as
+in A2's polygon construction. A strictly leaf-labeled,
+all-positive version adds a singleton split of weight 1 for each
+taxon and a unit terminal pendant to each graph. Step 1 separates
+the now-isolated singleton splits as pendant edges. The core
+construction, edge essentiality and face counts follow unchanged,
+with two added to each distance between distinct leaf labels.
+\end{proof}
+
+\begin{corollary}\label{cor:amplify}
+For every \(t\ge 1\) there is a circular split metric with a
+permitted metric-realizing A2 run having \(4t\) faces and a
+COOP realization with \(3t\) faces.
+\end{corollary}
+\begin{proof}
+Vertex-sum \(t\) copies at their boundary vertex \(x_0\). Order
+the copies in adjacent intervals of the outer walk, with their
+shared anchor \(x_0\) once in the labeled order. Extend each
+split to put all other copies on the anchor's side. Any
+cross-copy pair of splits is compatible since their nonanchor
+sides are disjoint, and each induced incompatibility component
+is the original connected graph. The cuts through the common
+anchor hence give the decomposition in \S4.1. The restriction
+on any block and its anchor is the original metric, and a
+cross-block distance is the sum of the two distances to the
+anchor. Apply the witness run to each block. Both graphs embed
+by gluing their outer boundary anchors. Counts \(E-V+1\) add
+at a vertex-sum, giving the asserted face counts and additive
+excess of at least \(t\) above the minimum.
+\end{proof}
+
+\section{Related results and scope}
+
+Phipps and Bereg's Theorem~1 characterizes one-face realization.
+Our example enters their single connected component branch where
+that theorem does not apply. Bao and Bereg~\cite[Theorem~1]{bao}
+minimize faces among split networks with the required edge
+labeling, a different feasible class. Chen, Pylyavskyy and
+Tan~\cite[Theorem~36, version~2]{chen} minimize the number of
+edges in an Okamura--Seymour realization. Both graphs above
+are checked directly for the face objective. The result here
+uses a run permitted by the published procedure. Its starting
+partition point is specified explicitly. The archived
+PhippsNetwork page identifies a Java release; its executable
+could not be recovered for a native tie-breaking check.
+
+The package includes an exact graph and circular split replay,
+a draft Lean encoding with explicit unfinished proofs, and a
+pinned Palomar source package. The-Anh Vu-Le directed this work
+with OpenAI Codex assistance in research, checking, and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{phipps} P. Phipps and S. Bereg.
+Optimizing phylogenetic networks for circular split systems.
+\emph{IEEE/ACM Trans.\ Comput.\ Biol.\ Bioinform.} 9(2), 535--547, 2012.
+\href{https://doi.org/10.1109/TCBB.2011.109}{doi:10.1109/TCBB.2011.109}.
+\bibitem{bao} L. Bao and S. Bereg.
+Counting faces in split networks.
+\emph{ISBRA, LNCS} 5542, 112--123, 2009.
+\href{https://doi.org/10.1007/978-3-642-01551-9_12}{doi:10.1007/978-3-642-01551-9\_12}.
+\bibitem{chen} Y. Chen, P. Pylyavskyy, and Z. Tan.
+Paths and intersections: repelling pairs.
+\href{https://arxiv.org/abs/2607.02883v2}{arXiv:2607.02883v2}, 2026.
+\end{thebibliography}
+\end{document}
