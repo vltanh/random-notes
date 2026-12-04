@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: Bridge and reticulation annotations lost by leaf-path counts
+  description: A sharp three-leaf counterexample, independent products and a polynomial recovery criterion with reticulation profiles.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - 05C85
+  - 92D15
+sources:
+- title: Bridge and reticulation annotations lost by leaf-path counts
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: The manuscript and exact checker are bundled.
+- title: Metrics for classes of semi-binary phylogenetic networks using μ-representations
+  authors:
+  - Christopher Reichling
+  - Leo van Iersel
+  - Yukihiro Murakami
+  type: article
+  location: Sections 2, 4.2 and 5
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Six theorem targets with unfinished proofs. Lean and Comparator checks are deferred.
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, discrete proofs, exact Python checks and Lean drafting.
+fidelity:
+  divergences: The path predicate permits arbitrary finite walks, which a rooted DAG forces to be simple. Degree histogram counts, runtime, and the four-leaf strictly multifurcating variant are in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: three_leaf_collision
+  lean: MuBridgeChallenge.three_leaf_collision
+- id: two_leaf_recovery
+  lean: MuBridgeChallenge.two_leaf_recovery
+- id: independent_collisions
+  lean: MuBridgeChallenge.independent_collisions
+- id: stable_exact_factor
+  lean: MuBridgeChallenge.stable_exact_factor
+- id: indegree_from_higher_profiles
+  lean: MuBridgeChallenge.indegree_from_higher_profiles
+- id: bridge_balance
+  lean: MuBridgeChallenge.bridge_balance

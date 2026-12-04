@@ -9,6 +9,7 @@
   "statement": "Can the bridge-nodes and the stability of reticulations be identified from the μ-representation for non-binary strongly reticulation-visible networks, as the paper shows for semi-binary ones?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a three-leaf collision of ordinary μ-profiles in stack-free strongly reticulation-visible networks with different bridge profiles and stability relations. It proves the sharp leaf threshold and recovery when reticulation profiles are known.",
   "credits": [
     {
       "contributor": "vltanh",

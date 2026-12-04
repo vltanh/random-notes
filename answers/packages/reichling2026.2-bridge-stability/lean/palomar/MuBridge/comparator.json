@@ -1,0 +1,19 @@
+{
+  "challenge_module": "MuBridge.Challenge",
+  "solution_module": "MuBridge.Solution",
+  "theorem_names": [
+    "MuBridgeChallenge.three_leaf_collision",
+    "MuBridgeChallenge.two_leaf_recovery",
+    "MuBridgeChallenge.independent_collisions",
+    "MuBridgeChallenge.stable_exact_factor",
+    "MuBridgeChallenge.indegree_from_higher_profiles",
+    "MuBridgeChallenge.bridge_balance"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

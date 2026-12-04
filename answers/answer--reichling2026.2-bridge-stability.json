@@ -1,0 +1,27 @@
+{
+  "id": "answer--reichling2026.2-bridge-stability",
+  "title": "Bridge and reticulation annotations lost by leaf-path counts",
+  "statement": "Three leaves are necessary and sufficient for failure of bridge and reticulation-stability identification from ordinary μ in nonbinary stack-free strongly reticulation-visible networks. A three-leaf pair has identical μ-vectors pointwise and different bridge and stable-reticulation annotations. Products give exponential ambiguity; supplied reticulation profiles suffice for polynomial recovery.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/reichling2026.2-bridge-stability",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Christopher Reichling, Leo van Iersel and Yukihiro Murakami posed the question. OpenAI Codex developed the explicit witness, sharpness proof, recovery algorithm and Lean draft at the user's direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1016/j.aam.2025.102953",
+    "https://arxiv.org/abs/0708.3499",
+    "https://arxiv.org/abs/2012.00109",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1894"
+  ]
+}

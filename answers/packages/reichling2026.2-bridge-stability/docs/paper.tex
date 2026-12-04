@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\indeg}{\operatorname{indeg}}
+\title{Bridge and reticulation annotations lost by leaf-path counts}
+\author{Formal Phylogenetics research draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct two networks on three leaves that are strongly
+reticulation-visible. They have identical ordinary $\mu$-representations
+and different bridge nodes and stable reticulations. Three leaves are necessary for either
+failure. Independent copies give exponentially many distinct
+annotations at the same $\mu$-representation, even among networks
+with the same degree histogram. We give a polynomial recovery
+algorithm when the reticulation profiles are supplied, which also
+applies from the unannotated representation when the network is
+reticulation-visible and has no tree-clones.
+\end{abstract}
+
+\section{Question and conventions}
+
+Reichling, van Iersel and Murakami \cite[Sec.~5, p.~33]{source}
+ask whether the ordinary $\mu$-representation determines bridge
+nodes and reticulation stability in nonbinary strongly
+reticulation-visible networks. We use their definitions
+\cite[Secs.~2 and 4.2]{source}. A rooted phylogenetic network is a
+finite acyclic directed graph with no parallel arcs. The root and
+tree nodes have indegree at most one. These vertices have outdegree
+zero or at least two. Reticulations have indegree at least two and
+outdegree one. The leaves are distinctly labeled tree nodes.
+In a stack-free network no edge connects two reticulations. A
+bridge is an edge whose removal disconnects the underlying
+undirected graph. The head of a bridge is a bridge node. The
+network is strongly reticulation-visible (SRV) if every
+reticulation has a tree-only path from its child to a bridge node.
+The path may have length zero. We work in the stack-free setting
+of Sec.~4.2.
+
+Write $\mu(v)_a$ for the number of directed paths from $v$ to
+leaf $a$, including the trivial path. The ordinary representation
+is the multiset of these vectors. Let $B$ denote the set of
+profiles of bridge nodes and let $S$ denote the set of pairs
+$(\mu(r),a)$ for which $r$ is a reticulation and every root-to-$a$
+path visits $r$. Vector inequalities are coordinatewise, with
+strict inequality in at least one coordinate for $<$.
+
+Proposition~3 of the source proves bridge identification in the
+semi-binary stack-free class, and Lemma~12 and Theorem~3 use it
+for the SRV reticulation and indegree conclusions. Their Fig.~8
+and Theorem~2 give equal enriched representations for nonbinary
+stack-free orchard networks, with different reticulated cherries.
+The Fig.~8 inner tree nodes above the reticulations are bypassable
+and have no tree path to a bridge. The SRV case requires a different construction.
+
+\section{A three-leaf collision}
+
+\begin{theorem}
+The ordinary $\mu$-representation determines neither $B$ nor $S$
+on the class of nonbinary stack-free SRV networks. Failure occurs
+on three leaves and eleven vertices. One member can be binary.
+Both members can have a nonroot tree vertex of outdegree greater
+than two on four leaves.
+\end{theorem}
+
+\begin{proof}
+Take root $\rho$, leaves $a,b,c$, and internal vertices
+$u,r,v,w,t,A,B$. The common arcs in two networks $N_0,N_1$ are
+\[
+ \rho\to u,\ \rho\to r,\ u\to c,\quad
+ w\to A,B,\ t\to A,B,\quad A\to a,\ B\to b .
+\]
+A list of two heads denotes two arcs. Add the following arcs.
+\[
+\begin{array}{c|l}
+N_0 & u\to r,\quad r\to v,\quad v\to w,t\strut\\
+N_1 & u\to v,\quad r\to w,A,B,\quad v\to t,A,B\strut
+\end{array}
+\]
+Both are simple rooted DAGs. In $N_0$ the reticulations are
+$r,A,B$ of indegree two, with tree children $v,a,b$; every
+nonroot, nonleaf tree node has outdegree two. In $N_1$ only
+$A,B$ are reticulations, now with indegree four and children
+$a,b$. Here $r,v$ are both tree nodes of outdegree three.
+
+The common leaf-path profiles, in order $a,b,c$, are as follows.
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Vertices & Profile & Vertices & Profile\\
+\midrule
+$A,a$ & $(1,0,0)$ & $B,b$ & $(0,1,0)$\\
+$c$ & $(0,0,1)$ & $w,t$ & $(1,1,0)$\\
+$r,v$ & $(2,2,0)$ & $u$ & $(2,2,1)$\\
+$\rho$ & $(4,4,1)$ &&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The arcs $A\to a$ and $B\to b$ witness strong visibility of
+their respective reticulations in both networks. In $N_0$ the
+arc $r\to v$ is the unique edge into
+$\{v,w,t,A,B,a,b\}$ and is a bridge. The length-zero tree path
+at $v$ witnesses strong visibility of $r$, which is stable
+for $a$ and $b$. In $N_1$ each of $r$ and $v$ is bypassed
+on a path to each of $a,b$. Neither is a bridge node and
+neither is a reticulation. Thus the profile $(2,2,0)$ is in
+$B(N_0)$ only, and $( (2,2,0),a)$ and $((2,2,0),b)$ are in
+$S(N_0)$ only. Adding a fourth leaf $d$ as a child of $u$ in
+both networks keeps the profiles equal and gives $u$
+outdegree three in each.
+\end{proof}
+
+\begin{theorem}
+For one or two leaves, the ordinary $\mu$-representation determines
+$B$ and $S$ throughout the stack-free SRV class.
+\end{theorem}
+\begin{proof}
+A stack-free network on a single leaf is just that leaf. Otherwise
+choose a last nonleaf tree node $x$ in topological order, allowing
+the root. Each child of $x$ must be either a leaf or a reticulation
+whose tree child is a leaf. With one leaf of indegree one there
+is at most one such child. This contradicts the prescribed
+outdegree of $x$.
+
+For a bridge head $z$ its descendant subnetwork is a valid
+stack-free network with root $z$. To see this, any edge from
+outside the descendant set to a descendant other than $z$
+would provide a root-to-descendant path avoiding $z$, and hence
+a second undirected connection across the proposed bridge.
+Every edge out of the descendant set has its head in the same
+set by the definition of descendants. If a bridge head is an
+internal node it therefore has at least two leaves below it.
+Collapsing the descendant set of a bridge to its head as a
+single leaf gives a valid stack-free network with ordinary
+leaf labels outside the cut and one new leaf at the bridge head.
+If there were no original leaf outside, this would give a
+nontrivial one-leaf network since the bridge head is nonroot.
+Thus a nonleaf bridge requires at least three original leaves.
+
+When there are two leaves all bridge nodes are the leaves.
+For each leaf $a$, Lemma~12 of the source applies to that
+bridge node: the smallest multiplicity-two vector above
+$\mu(a)$ identifies the lowest reticulation joined by a
+tree path to $a$ when such a vector exists. The lemma uses
+stack-freeness and the known bridge, with no restriction on
+tree outdegree. Concretely, trace parent edges from $a$
+until the first reticulation or the root. Each tree vertex
+on this suffix is stable for $a$, because it has a unique
+parent when nonroot. Distinct tree nodes of the same profile
+are incomparable and cannot both lie on the same path.
+Any tree clone would supply a route to the same leaf avoiding the other clone.
+Consequently no stable tree node on the suffix has a
+duplicated profile except the child of the first reticulation.
+All earlier ancestors have profiles above that of the first
+reticulation by path monotonicity. If no reticulation was
+encountered, every ancestor lies on the tree-only chain,
+and none has a duplicated profile. This also gives the
+leaf-specific rule directly.
+
+Strong visibility with only leaf bridges means every
+reticulation occurs in this rule for some $a$. The stability
+sets then follow from the path-ratio identity in
+Proposition~\ref{prop:recovery}. The single-leaf result is immediate.
+\end{proof}
+
+\begin{theorem}
+For each $k\ge1$, a single $\mu$-representation of stack-free SRV
+networks on $3k$ leaves admits at least $2^k$ different pairs $(B,S)$.
+For $k\ge2$, at least $\binom{k}{\lfloor k/2\rfloor}$ of these
+pairs occur with the same histogram of indegree--outdegree pairs.
+\end{theorem}
+\begin{proof}
+For $k=1$ use the basic pair. For $k\ge2$ take $k$ copies on
+disjoint sets of labels, each a choice of $N_0$ or $N_1$.
+Attach their roots directly to a new root. The original vectors
+are extended by zero on other blocks, and the new root's vector
+is the sum of the block root vectors. Each block attaches by
+one edge, so no block's witnesses change. The vector
+$(2,2,0)$ on any fixed block belongs to $B$ exactly for choice
+$N_0$ and distinguishes the choices. The histogram depends
+only on the number of each choice, since block attachment
+changes all old root indegrees from zero to one in the same
+way. Fix the number of $N_1$ blocks to $\lfloor k/2\rfloor$.
+\end{proof}
+
+\section{Recovery with reticulation profiles supplied}
+
+\begin{proposition}\label{prop:recovery}
+In any stack-free reticulation-visible network, the ordinary
+representation together with the set of reticulation profiles
+determines both requested annotations and the reticulation
+indegrees. In particular the ordinary representation suffices
+on the subclass with no two distinct tree nodes sharing a profile.
+The calculation requires $O(nm^2)$ arithmetic operations
+for $n$ leaf coordinates and $m$ distinct profiles.
+\end{proposition}
+\begin{proof}
+Let $p_v$ be the number of root-to-$v$ paths. Exactly
+$p_v\mu(v)_a$ root-to-$a$ paths visit $v$, by uniquely
+splitting them there. For a stable (visible) vertex with
+$q=\mu(v)$ this gives
+\[
+ p_v=p(q):=\min_{a\in\supp(q)}\frac{\mu(\rho)_a}{q_a},
+ \qquad
+ S(q)=\left\{a\in\supp(q): \mu(\rho)_a=p(q)q_a\right\}.
+ \tag{1}
+\]
+The root profile is the unique maximal one. For any genuine
+reticulation $r$ its profile and that of its child agree.
+In a stack-free network if another tree node had that profile,
+the tree nodes would be incomparable and neither could be
+stable for any leaf. That would contradict visibility of $r$,
+since every path visiting its child also visits $r$. Thus each
+reticulation profile has exactly two occurrences and identifies
+one reticulation.
+
+For any rooted DAG in which all vertices are reachable, and any
+target $a$, summing the path-count identities over vertices
+leading to $a$ yields the identity
+\[
+ P_{\rho,a}=1+\sum_{v\ne\rho}(\indeg(v)-1)P_{v,a}.
+ \tag{2}
+\]
+Indeed sum $P_{u,a}=\sum_{u\to v}P_{v,a}$ over all $u\ne a$,
+and include the trivial path at $a$. One can compute in the
+induced ancestor DAG of $a$, where incoming edges remain
+unchanged. This is also the source's Proposition~1 specialized
+to an ordinary or distinguished terminal target.
+
+Choose any $a\in S(q)$ for a reticulation with profile $q$.
+Every other reticulation with profile $z>q$ is its ancestor:
+$z_a>0$ and every path to $a$ visits the reticulation with
+profile $q$, so the two are comparable along a route to $a$.
+The order $z>q$ rules out the opposite direction. Conversely
+every strict reticulation ancestor has $z>q$ by path
+monotonicity and distinct reticulation profiles. Moreover
+the number of paths from this ancestor to the reticulation
+with profile $q$ is $z_a/q_a$, by factoring paths at that
+reticulation. Define $d(q)=\indeg(r)-1$. Apply (2) with
+target $r$ and solve
+\[
+ d(q)=p(q)-1-\sum_{z>q} d(z)\frac{z_a}{q_a},
+ \tag{3}
+\]
+summing only over reticulation profiles. Processing above
+before below computes every excess indegree.
+
+For a nonroot tree node $v$ with profile $q$, let
+$\mathbf1_q$ be the indicator of its leaf support. Its
+incoming edge is a bridge if and only if
+\[
+ q=\mathbf1_q+\sum_{z<q}d(z)z,
+ \tag{4}
+\]
+again summing over reticulation profiles. To prove this,
+apply (2) to the descendant DAG rooted at $v$ in all leaf
+coordinates. Let $d_v(z)$ denote the excess indegree
+inside that DAG, or zero if the reticulation is absent.
+Every reticulation below a tree node $v$ has strictly
+smaller profile, and $0\le d_v(z)\le d(z)$. The
+local identity is the right side of (4) with $d_v$.
+If the incoming edge is a bridge, each descendant reticulation
+has full indegree inside, and every reticulation with $z<q$
+is below $v$. For the latter, its profile overlaps $q$,
+and all paths to leaves below $v$ cross the bridge, so it
+is comparable to $v$. Its profile excludes being above.
+Conversely equality in (4) forces $d_v(z)=d(z)$ for every
+reticulation with $z<q$, because all discrepancy terms
+are nonnegative multiples of nonzero nonnegative vectors.
+Then there can be no incoming edge from outside into a
+strict descendant, as such a vertex already has a parent
+on a path from $v$ and would be a reticulation. The sole
+boundary edge is the incoming edge to $v$.
+
+Equations (1), (3), and (4) implement recovery by scanning
+and comparing the vectors. Coordinatewise comparisons
+and the vector sums together take $O(nm^2)$ operations.
+If there are no tree-clones, exactly the profiles with
+multiplicity two belong to reticulations by stack-freeness.
+This completes the unannotated special case.
+\end{proof}
+
+A supplementary root-path count on each profile occurrence
+also lets one identify the reticulation profiles. A genuine
+reticulation and its child have common root-path count $p(q)$
+from (1). In contrast, two tree-clones with the same profile
+are incomparable. For each leaf they reach, a path through the
+other clone avoids the chosen clone, so either root-path
+count is strictly smaller than the ratio minimum.
+Consequently a multiplicity-two profile with an occurrence
+attaining the minimum is exactly a reticulation profile
+in the reticulation-visible stack-free class.
+
+\enlargethispage{2\baselineskip}
+\section*{Credits}
+Christopher Reichling, Leo van Iersel and Yukihiro Murakami posed
+the question. The-Anh Vu-Le directed the research. OpenAI Codex
+(GPT-6.2) assisted with the examples, proofs, finite checks and
+Lean draft.
+
+\begin{thebibliography}{5}
+\bibitem{source}
+C. Reichling, L. van Iersel, Y. Murakami.
+Metrics for classes of semi-binary phylogenetic networks using
+$\mu$-representations. Advances in Applied Mathematics 172 (2026),
+102953. \href{https://doi.org/10.1016/j.aam.2025.102953}{doi:10.1016/j.aam.2025.102953}.
+\end{thebibliography}
+\end{document}

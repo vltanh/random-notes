@@ -1,0 +1,17 @@
+{
+  "id": "reichling2026.2--answer--reichling2026.2-bridge-stability",
+  "question_id": "reichling2026.2",
+  "answer_id": "answer--reichling2026.2-bridge-stability",
+  "type": "resolution",
+  "scope": "Full negative resolution inside the source's nonbinary stack-free strongly reticulation-visible class, with the sharp minimum number of leaves and a polynomial recovery theorem with reticulation profiles supplied.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

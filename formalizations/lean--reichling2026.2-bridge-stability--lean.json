@@ -1,0 +1,27 @@
+{
+  "id": "lean--reichling2026.2-bridge-stability--lean",
+  "target_type": "answer",
+  "target_id": "answer--reichling2026.2-bridge-stability",
+  "package": "answers/packages/reichling2026.2-bridge-stability/lean",
+  "declarations": [
+    "MuBridgeChallenge.three_leaf_collision",
+    "MuBridgeChallenge.two_leaf_recovery",
+    "MuBridgeChallenge.independent_collisions",
+    "MuBridgeChallenge.stable_exact_factor",
+    "MuBridgeChallenge.indegree_from_higher_profiles",
+    "MuBridgeChallenge.bridge_balance"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Six unfinished theorem targets. The equal histogram count and runtime discussion are in the paper. Lean and Comparator are deferred."
+}
