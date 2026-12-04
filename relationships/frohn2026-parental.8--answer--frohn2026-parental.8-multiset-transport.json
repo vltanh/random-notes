@@ -1,0 +1,17 @@
+{
+  "id": "frohn2026-parental.8--answer--frohn2026-parental.8-multiset-transport",
+  "question_id": "frohn2026-parental.8",
+  "answer_id": "answer--frohn2026-parental.8-multiset-transport",
+  "type": "resolution",
+  "scope": "Gives an exact parental parsimony formulation covering arbitrary rooted acyclic networks, including nonbinary, orchard and tree-based inputs, internal state-membership labels or multiplicity requirements, and general nonnegative transition costs. It specifies costs on the unfolding and proves that the original duplicate-free semantics survives unweighted Hamming but can fail for a common non-Hamming metric.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

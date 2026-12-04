@@ -1,0 +1,17 @@
+{
+  "challenge_module": "MultisetPPS.Challenge",
+  "solution_module": "MultisetPPS.Solution",
+  "theorem_names": [
+    "MultisetPPSChallenge.exact_transport",
+    "MultisetPPSChallenge.hamming_distinct",
+    "MultisetPPSChallenge.uniform_star_example",
+    "MultisetPPSChallenge.weighted_diamond_example"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

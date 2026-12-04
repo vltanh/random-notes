@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: Multiset transport for parental parsimony on rooted acyclic networks
+  description: Exact weighted parental parsimony with internal state requirements.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  - q-bio.PE
+  msc2020:
+  - '90C10'
+  - 92D15
+sources:
+- title: Multiset transport for parental parsimony on rooted acyclic networks
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Mathematical proofs, transport implementation and independent unfolding checks accompany the statements.
+- title: The parental parsimony problem on binary, tree-child phylogenetic networks
+  authors:
+  - Martin Frohn
+  type: preprint
+  location: SSRN 7070483, Formulation 1 and section 6, page 18
+  relationship: background
+  author_endorsement: not-contacted
+- title: Improved Maximum Parsimony Models for Phylogenetic Networks
+  authors:
+  - Leo van Iersel
+  - Mark Jones
+  - Celine Scornavacca
+  type: peer-reviewed
+  location: Systematic Biology 67, 518–542, Appendix A.1 Lemma 4
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Four unfinished theorem statements. Lean compilation and Comparator are deferred.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, mathematical derivation, exact small-instance checks and Lean drafting.
+fidelity:
+  divergences: Statements use rational costs, simple rooted DAGs and the componentwise cap. The bounded-width algorithm and metric path contraction are documented in the manuscript.
+review:
+  status: unreviewed
+theorems:
+- id: exact_transport
+  lean: MultisetPPSChallenge.exact_transport
+- id: hamming_distinct
+  lean: MultisetPPSChallenge.hamming_distinct
+- id: uniform_star_example
+  lean: MultisetPPSChallenge.uniform_star_example
+- id: weighted_diamond_example
+  lean: MultisetPPSChallenge.weighted_diamond_example

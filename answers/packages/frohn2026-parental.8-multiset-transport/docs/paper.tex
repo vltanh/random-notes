@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Multiset transport for parental parsimony on rooted acyclic networks}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the parental parsimony problem to arbitrary finite rooted acyclic networks, internal state requirements, and general nonnegative transition costs. Integer state multiplicities and one transportation table per arc exactly encode the optimum on the unfolded path tree. The count of required observations bounds all multiplicities, so the formulation has polynomial size without building the unfolding. The original duplicate-free lineage description extends to arbitrary outdegrees for unweighted Hamming cost and state-membership pins. It fails for other metrics: a ten-leaf normal level-one network has uniform star-metric optimum four, while requiring distinct states at each vertex gives five. With edge weights, the corresponding loss factor is unbounded even for Hamming cost.
+\end{abstract}
+
+\section{Generalized parental parsimony}
+Frohn asks how to extend parental parsimony (PPS) beyond binary tree-child networks, to include internal labels and distances more general than Hamming \cite[\S6, p.~18]{frohn}. The parental-tree construction of van Iersel, Jones and Scornavacca uses the unfolding $U^*(N)$, whose vertices are root-to-vertex directed paths in the original network \cite[the definition of parental trees and Appendix A.1]{ijs}. We use that expansion for any finite rooted acyclic digraph. This includes orchard and tree-based networks and allows arbitrary indegrees and outdegrees.
+
+Let $N=(V,E)$ have a root $\rho$ that reaches every vertex. An occurrence of $v$ is a directed path from $\rho$ ending at $v$, including the empty path for the root. Paths are extended one arc at a time in $U^*(N)$. A realization is a prefix-closed collection of occurrences labelled by a state from the finite alphabet $S$. Require exactly one occurrence of each original leaf with its observed state. At an internal vertex $v$, the optional requirement $R_v(a)$ asks for at least that many occurrences in state $a$. With $R_v(a)=1$ these are the state-membership constraints mentioned by Frohn. Several observations at one vertex are allowed, and different states can be witnessed by different occurrences. These pins refer to original network vertices and do not prescribe particular root paths.
+
+A chosen prefix extension of the arc $e$ has a nonnegative cost $\kappa_e(a,b)$ when the parent and child states are $a$ and $b$. Examples include a common finite metric, or $\kappa_e=\omega_e d$ with a common metric $d$ and nonnegative weights $\omega_e$. The cost is taken on the selected unfolding before suppression. With a common unweighted metric this gives the same optimum as suppressing unlabelled unary vertices: a path between states $a,b$ costs at least $d(a,b)$ and can attain it by one change. The same argument with edge weights contracts an unlabelled unary path to the metric $d$ multiplied by its smallest weight. In particular, without internal requirements the common Hamming case is standard parental parsimony on binary phylogenetic networks \cite{ijs}. A single-state Sankoff recurrence on an ordinary tree is the reticulation-free specialization \cite{sankoff}.
+
+\section{Exact transport without explicitly unfolding}
+Write $m_v(a)$ for the number of selected occurrences of $v$ in state $a$. For each original arc $e=(u,v)$ and states $a,b$, write $z_e(a,b)$ for the number of occurrences traversing that arc with these end states. Require nonnegative integral variables with
+\begin{align}
+ \sum_a m_\rho(a)&=1,\\
+ \sum_b z_e(a,b)&\le m_u(a) &&(e=(u,v),\ a\in S),\
+ m_v(b)&=\sum_{e\,:\,e=(u,v)}\sum_a z_e(a,b) &&(v\ne\rho,\ b\in S).
+\end{align}
+Fix the leaf multiplicities to their observed unit vectors, and impose $m_v(a)\ge R_v(a)$ internally. Minimize $\sum_{e,a,b}\kappa_e(a,b)z_e(a,b)$. Let $Q$ be the number of leaves plus $\sum_{v,a}R_v(a)$.
+
+\begin{theorem}[Transport equivalence]\label{thm:flow}
+The minimum of this integer program with $\sum_{a}m_v(a)\le Q$ at each vertex equals the generalized parental parsimony optimum. A realization witnessing the value can be recovered without building $U^*(N)$. The same optimum is obtained by componentwise bounds $m_v(a)\le Q$, with no sum cap. The program uses $O(|V||S|+|E||S|^2)$ integer variables.
+\end{theorem}
+\begin{proof}
+In every feasible realization, retain paths to the required leaf occurrences and exactly the needed number of witnessing occurrences for each internal requirement. Delete the other paths. This preserves the requirements and cannot increase cost. The resulting prefix tree is a union of at most $Q$ root paths, so there are at most $Q$ occurrences at any given network vertex. Counting its labelled occurrences and extensions gives feasible marginals and transports of identical cost. In particular, a copy of $u$ can be used once along a fixed outgoing arc and can simultaneously branch down several different outgoing arcs.
+
+Conversely start with one root occurrence of the prescribed root state. Process network vertices in topological order. For each incoming arc $e=(u,v)$ and each parental state $a$, assign the $\sum_b z_e(a,b)$ requested transitions to distinct already-built parent occurrences of state $a$. This is possible by capacity. Extend their paths by arc $e$ and label the resulting child copies with the indicated states. Distinct pairs of parent prefix and arc are distinct paths. The coverage equations give exactly $m_v(b)$ copies of each state on reaching $v$. This makes a feasible realization with the program's cost. Retaining only the paths needed by its observations and pins again cannot increase cost, and ensures the total occurrence cap. The proof applies both to the sum-bounded and the componentwise-bounded versions.
+\end{proof}
+
+Conditional on the multiplicity vectors, the minimum transition cost can also be evaluated separately at each child. Its incoming arcs give supply bins $(e,a)$ with capacity $m_u(a)$ and its target states have demand $m_v(b)$. The per-child problem is a minimum-cost integral transportation problem, possibly leaving supply unused. Allowing the same parent copies to be reused along different outgoing arcs is what makes distinct child computations independent. Thus one can use bag dynamic programming on the moral graph of $N$ with the scopes $\{v\}\cup P(v)$. For a supplied decomposition of width $w$, the domain size at most $\binom{Q+|S|}{|S|}$ gives an exact algorithm polynomial in $|V|+|E|+Q$ at fixed $w$ and $|S|$, with flow-computable local costs. This is polynomial in the input length for state-membership pins and pseudopolynomial for arbitrary counts encoded in binary. The executable implements the direct integer program and recovers the occurrences.
+
+\section{When one occurrence per state suffices}
+\begin{theorem}[Hamming reduction to sets]\label{thm:hamming}
+Suppose all transition costs are the unweighted Hamming cost $[a\ne b]$ and $R_v(a)\le1$ for every internal vertex and state. On any rooted acyclic digraph there is an optimal realization with at most one copy of each state at every vertex. Consequently the lineage sets $A_v$ suffice, with root singleton, observed leaf singletons, membership pins, and the nonroot capacity and cost
+\[
+ |A_v|\le\sum_{u\in P(v)}|A_u|,qquad
+ |A_v\setminus\bigcup_{u\in P(v)}A_u|.
+\]
+An unneeded internal vertex may have the empty set.
+\end{theorem}
+\begin{proof}
+This extends the duplicate-removal argument of van Iersel, Jones and Scornavacca \cite[Lemma 4]{ijs}. Start from an optimum and take a lowest original vertex $u$ at which two selected occurrences have the same state. At a child vertex of $u$ all selected states are distinct. For every state present at $u$, choose one primary occurrence at $u$ with that state. Along each fixed outgoing arc, rearrange the assignment of child occurrences to parent occurrences so that each child whose state is present at $u$ is assigned to its matching primary parent. To do this, if the desired primary already has a child on this arc, swap that child with the currently considered child; otherwise move the considered child to it. The swap never raises the total Hamming cost of these two moves: a mismatch becomes a match, and the other cost can increase by at most one. If the move was already a match to a duplicate, the primary's former child, if any, takes an identically labelled parent. A primary whose correct-state child was previously installed is not disturbed, since the child states are distinct. The reassignment corresponds to replacing the two prefix paths in the corresponding child subtrees of the unfolding, which keeps them disjoint and leaves their labelled observations and pin requirements intact.
+
+A nonprimary duplicate now has no children in a state already present at $u$. If it has no children, remove it, keeping its primary copy as witness of any pin at $u$. Otherwise relabel it to the state of one of its children. That state was absent from the other occurrences of $u$, the chosen outgoing mismatch disappears, the incoming cost rises by at most one, and all other outgoing arcs already had cost one. The primary copy still satisfies any former-state pin. Thus this operation removes a duplicate without increasing cost. Each iteration reduces the sum of multiplicities in excess of one per state at each vertex, so the process terminates.
+
+For the resulting sets each child state present at a parent can be matched at zero cost by selecting a copy of that state from one parent. Distinct matched states use distinct copies. The remaining total supply suffices by the displayed capacity constraint and each residual child state costs one. This gives exactly the stated transition charge, with the transport proof realizing any feasible set assignment.
+\end{proof}
+
+\section{Multiplicity gaps for general transition costs}
+\begin{theorem}[A common tree metric needs multiplicities]\label{thm:star}
+There is a ten-leaf normal binary level-one network with a common tree metric for which the exact optimum is four and the optimum among distinct-state realizations is five.
+\end{theorem}
+\begin{proof}
+Use alphabet $\{0,a,b,c,d\}$ and the star metric with center $0$ and four unit spokes. Start with a diamond whose two parental vertices each have a side leaf labelled $0$. The reticulation $h$ has one child $u$, and $u$ has children $v,w$. The vertex $v$ has two children, each the parent of a cherry with leaf states $a,b$. The vertex $w$ has two analogous cherries with states $c,d$. The single gall is normal, and the network is tree-child.
+
+Use two center-state copies at both $h,u$, inherited from the two sides of the diamond. On the arc to $v$ send the two copies in states $a,b$, and on the arc to $w$ send the two copies in states $c,d$. Each change costs one. For each observed leaf choose the occurrence descending from the appropriate state. The four changes suffice. At least four changes of positive cost are necessary because all five states occur among the leaves and the root has only one state.
+
+Suppose a realization of cost four used distinct states at each original vertex. Then it has exactly four unit changes and each introduces a different state absent from the root. The root must be $0$. Otherwise a single introduction of $0$ could not supply both state-zero side leaves, which are on separate root branches. Therefore each nonzero state is introduced exactly once and a nonzero labelled occurrence never changes its state: any change out of it would either cost two or introduce another occurrence of state $0$ via an additional change. For the two $a$ leaves, their chosen paths diverge by the two child arcs at $v$, so the unique introduction of $a$ is at or above a copy of $v$. Thus a copy of $v$ carries $a$, and another carries $b$. The same argument gives copies of $w$ carrying $c,d$. At most two copies occur at $u$ since there are only two root paths to $u$. To supply both $a,b$ across $u\to v$, its respective two parents must each carry either $0$ or the required color. The analogous condition for $u\to w$ uses the disjoint set $\{c,d\}$. Each copy of $u$ serving both branches must therefore have state $0$, contradicting distinctness. A cost-five distinct-state assignment sends $0,a$ through $h,u$, sends $a,b$ to $v$ and $c,d$ to $w$. Its three nonzero transitions from $0$ and one transition of cost two between nonzero states cost five.
+\end{proof}
+
+\begin{theorem}[Edge weights give an unbounded loss]\label{thm:weight}
+For every $M>1$ a binary normal level-one network with weighted Hamming cost has optimum one and distinct-state optimum $M$.
+\end{theorem}
+\begin{proof}
+Use the same leading diamond with its two state-zero side leaves. The only child of the hybrid $h$ is $u$, which parents the leaves of a state-zero and a state-one cherry. Give $h\to u$ weight one and all other arcs weight $M$. With two zero copies at $h$, convert one copy to one along $h\to u$ and use the respective copies for the two observed leaves, at cost one. A change is necessary and every positive change costs at least one, proving optimality. For a solution below $M$ every high-weight arc preserves its state, so the two parents of $h$ have state zero as forced by their side leaves, and every copy at $h$ has state zero. Distinctness would give at most one copy of $h$, hence at most one of $u$, which cannot supply both states to the two high-weight leaf arcs. A constant-zero upstream assignment and one changed leaf attain $M$ without duplicate states.
+\end{proof}
+
+These statements extend the exact PPS formulation to the input variants in the source while distinguishing the behavior of the original set encoding across metrics. The checker constructs the optima by transport and independently enumerates small path-tree realizations, including nonbinary networks with internal requirements.
+
+\begin{thebibliography}{9}
+\bibitem{frohn} M. Frohn. The parental parsimony problem on binary, tree-child phylogenetic networks. \href{https://doi.org/10.2139/ssrn.7070483}{SSRN 7070483}, Formulation 1 and \S6.
+\bibitem{ijs} L. van Iersel, M. Jones and C. Scornavacca. Improved maximum parsimony models for phylogenetic networks. \emph{Systematic Biology} 67 (2018), 518--542. \href{https://academic.oup.com/sysbio/article/67/3/518/4767820}{Article}, parental-tree definition and Appendix A.1.
+\bibitem{sankoff} D. Sankoff. Minimal mutation trees of sequences. \emph{SIAM Journal on Applied Mathematics} 28 (1975), 35--42. \href{https://doi.org/10.1137/0128004}{DOI:10.1137/0128004}.
+\end{thebibliography}
+\end{document}
