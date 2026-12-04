@@ -1,0 +1,73 @@
+{
+  "id": "literature--shao2026.5--structured-coalescent-glm",
+  "title": "Covariate-driven log-linear migration in MASCOT and BASTA",
+  "statement": "MASCOT-GLM uses shared predictor coefficients and inclusion indicators for forward migration rates and effective sizes in the marginal structured-coalescent approximation, with backward lineage rates derived from the model. BEAST X 10.6.0 also supports a log-linear CTMC generator in the BASTA/SISCO likelihood for fixed predictors of backward migration rates.",
+  "publication": "published",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "shao2026",
+      "location": "Conclusion, p. 10 and Eq. 1 on p. 3",
+      "shows": "The question asks to replace independently parameterized migration rates by covariate functions. The BASTA interval likelihood propagates each lineage through the matrix exponential of the backward migration generator."
+    },
+    {
+      "citation": {
+        "title": "Inferring time-dependent migration and coalescence patterns from genetic sequence and predictor data in structured populations",
+        "authors": "Nicola F. Müller, Gytis Dudas and Tanja Stadler",
+        "year": 2019,
+        "venue": "Virus Evolution 5(2), vez030",
+        "url": "https://doi.org/10.1093/ve/vez030"
+      },
+      "location": "Section 4.1, Eq. 2 and the following backward-rate conversion on p. 8; Eq. 1 for effective population size; Section 4.3 for implementation",
+      "shows": "The published MASCOT-GLM likelihood shares a coefficient vector across deme pairs and times in the marginal structured-coalescent approximation. Eq. 2 expresses each forward migration rate as a global scale times the exponential of the included predictor sum. The following equation gives the backward migration rate from the forward rate using an effective-size ratio under the stated approximation. Eq. 1 analogously models effective sizes. The method is implemented in BEAST 2 MASCOT."
+    },
+    {
+      "citation": {
+        "title": "LogAdditiveCtmcRateProvider and GLM generator",
+        "authors": "BEAST X development team",
+        "year": 2026,
+        "venue": "BEAST X 10.6.0 release source",
+        "url": "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodel/substmodel/LogAdditiveCtmcRateProvider.java#L34-L46"
+      },
+      "location": "v10.6.0, getRates and GlmSubstitutionModel.setupRelativeRates",
+      "shows": "The released CTMC rate provider exponentiates the common linear predictor. GlmSubstitutionModel uses the resulting relative rates. The model parser controls frequency scaling and normalization, so the unscaled generator directly uses log-linear backward off-diagonal rates, with diagonal entries set by the generator constraint."
+    },
+    {
+      "citation": {
+        "title": "StructuredCoalescentLikelihoodParser",
+        "authors": "BEAST X development team",
+        "year": 2026,
+        "venue": "BEAST X 10.6.0 release source",
+        "url": "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodel/coalescent/basta/StructuredCoalescentLikelihoodParser.java#L151-L177"
+      },
+      "location": "v10.6.0, BASTA likelihood construction and GlmSubstitutionModel inheritance",
+      "shows": "The BASTA parser passes its GeneralSubstitutionModel into the structured-coalescent likelihood as the deme generator. GlmSubstitutionModel is assignable through ComplexSubstitutionModel, so this is a predictor-driven backward generator inside the BASTA/SISCO likelihood, rather than a separate discrete-trait likelihood."
+    },
+    {
+      "citation": {
+        "title": "StructuredCoalescentLikelihoodGradient.GLM_COEFFICIENT",
+        "authors": "BEAST X development team",
+        "year": 2026,
+        "venue": "BEAST X 10.6.0 release source",
+        "url": "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodel/coalescent/basta/StructuredCoalescentLikelihoodGradient.java#L258-L312"
+      },
+      "location": "v10.6.0, GLM coefficient parameter dispatch and chain rule",
+      "shows": "The published code confirms the connection by propagating the BASTA migration-rate adjoint to each shared log-linear coefficient using the predictor column, its inclusion indicator and the corresponding rate."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Shao et al. state the question. Müller, Dudas and Stadler derive and implement the MASCOT-GLM model. The BEAST X developers supply the BASTA generator and GLM adapter.",
+  "dependencies": [],
+  "references": [
+    "https://github.com/beast-dev/beast-mcmc/releases/tag/v10.6.0",
+    "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodel/substmodel/GlmSubstitutionModel.java#L48-L75",
+    "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodel/substmodel/ComplexSubstitutionModel.java#L50",
+    "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodelxml/substmodel/GlmSubstitutionModelParser.java#L58-L88",
+    "https://github.com/beast-dev/beast-mcmc/blob/8691cf47e94334cb0548aed45da269955d78422c/src/dr/evomodel/coalescent/basta/BastaLikelihood.java#L500-L516"
+  ]
+}

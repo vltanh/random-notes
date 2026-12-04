@@ -9,6 +9,7 @@
   "statement": "Incorporate predictor-driven (log-linear) migration rates into the structured coalescent approximation, expressing demographic parameters as functions of observable covariates to reduce parameter proliferation.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "MASCOT-GLM gives a published log-linear predictor model for migration and effective sizes under the marginal approximation. BEAST X 10.6.0 also accepts a log-linear backward migration generator in BASTA for fixed covariates.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,13 @@
+{
+  "id": "shao2026.5--literature--shao2026.5--structured-coalescent-glm",
+  "question_id": "shao2026.5",
+  "answer_id": "literature--shao2026.5--structured-coalescent-glm",
+  "type": "resolution",
+  "scope": "MASCOT-GLM establishes the predictor construction for an actual structured-coalescent approximation, including time-varying migration and effective sizes. Its migration predictor targets forward rates, which are converted before the backward lineage process. For the specific BASTA/SISCO likelihood of Shao et al., BEAST X 10.6.0 accepts the log-linear backward generator for fixed predictors. In either model the parameter saving comes from using fewer shared predictors than the number of separate rates the model would otherwise fit. The cited BASTA release evidence concerns the fixed-generator route.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "curator"
+    }
+  ]
+}
