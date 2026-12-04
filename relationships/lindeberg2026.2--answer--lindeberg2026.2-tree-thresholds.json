@@ -1,0 +1,13 @@
+{
+  "id": "lindeberg2026.2--answer--lindeberg2026.2-tree-thresholds",
+  "question_id": "lindeberg2026.2",
+  "answer_id": "answer--lindeberg2026.2-tree-thresholds",
+  "type": "partial_answer",
+  "scope": "Settles the nonrecursive rooted-tree case for both relations and tuples, allowing multifurcations. Gives exact minimum height. Does not characterize other fixed DAG classes.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

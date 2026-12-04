@@ -1,0 +1,8 @@
+{
+  "bounded_ultrametrics_enumerated": 100,
+  "constructive_tree_checks": 281,
+  "greatest_bounded_ultrametrics_checked": 450,
+  "height_feasibility_checks": 1800,
+  "labeled_tree_topologies": 268,
+  "tuple_optima_checked": 600
+}

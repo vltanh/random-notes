@@ -9,6 +9,7 @@
   "statement": "Characterize when a relation of LCA constraints (or a tuple (R, S)) can be realized by a DAG within a fixed class N, by extending conditions (X1) and (X2), in particular the structural properties of relations realizable by a tree, by a non-recursive approach.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives a nonrecursive exact threshold characterization for rooted-tree realizations of relations and tuples, and a minimum-height construction using one saturation. Other fixed network classes remain open here.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "TreeThresholds.Challenge",
+  "solution_module": "TreeThresholds.Solution",
+  "theorem_names": [
+    "TreeThresholdsDraft.thresholds_equivalent_to_distances",
+    "TreeThresholdsDraft.tree_equivalent_to_distances",
+    "TreeThresholdsDraft.nonrecursive_tree_criterion",
+    "TreeThresholdsDraft.least_threshold_model",
+    "TreeThresholdsDraft.greatest_bounded_ultrametric",
+    "TreeThresholdsDraft.minimum_height_from_greatest"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

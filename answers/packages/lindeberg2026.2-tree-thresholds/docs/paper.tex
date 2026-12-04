@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\LC}{\operatorname{lca}}
+\newcommand{\diameter}{\operatorname{diam}}
+\title{A nonrecursive threshold criterion for tree-realizable LCA relations}
+\author{The-Anh Vu-Le, research direction \\ OpenAI Codex, research assistance}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lindeberg et al. ask for a nonrecursive characterization of
+LCA relations realizable in particular network classes, with
+rooted trees as their main example. We characterize the rooted
+tree case, including tuples with explicit LCA incomparability,
+by saturation of nested threshold equivalence relations.
+The procedure constructs the coordinatewise greatest feasible
+bounded ultrametric, and shifting its positive distances
+gives an optimal-height realizing tree in one saturation pass.
+Aho et al.'s recursive BUILD already addresses feasibility
+for this class of LCA comparisons.
+\end{abstract}
+
+\section{Exact constraints and prior algorithms}
+
+Let \(X\) be a nonempty set of \(n\) leaf labels. Write
+\(ab=\{a,b\}\) and \(aa=\{a\}\) for its pair and
+singleton labels. In the source's Definition 4, a raw
+edge \(pRq\) requires \(\LC(p)\) to be strictly below
+\(\LC(q)\) when \(q\) cannot reach \(p\) in raw \(R\).
+It requires equality when a raw return path exists.
+Definition 49 says that realizing \((R,S)\) additionally
+requires the LCAs of each pair of labels from \(S\)
+to be incomparable. In a tree every required LCA exists.
+We allow multifurcations and identify a tree vertex with
+its descendant leaf set after suppressing unary vertices.
+The source asks for a nonrecursive characterization for
+fixed classes, especially trees \cite[Section 9, p.~22]{lindeberg}.
+
+Aho, Sagiv, Szymanski and Ullman explicitly give rules for
+strict, weak, equal, comparable, and incomparable
+comparisons in the extensions to recursive BUILD
+\cite[pp.~410--411]{aho}. Passing the strict, equal and
+incomparable requirements read from \((R,S)\) to those
+rules already gives a recursive feasibility algorithm.
+Aho et al. take distinct endpoints within each pair.
+To encode a singleton \(x\), add a new leaf \(x'\) and
+force the cherry \(xx'\) by requiring \((xx')<(xy)\)
+for each other expanded leaf \(y\). Replace each
+singleton by its cherry pair and contract the forced
+cherries after reconstruction. Ng and Wormald also distinguish rooted triples
+from fan constraints when synthesizing compatible trees
+\cite[Sections 1--2]{ng}. Moore and Prosser describe integer constraints modeling rooted
+phylogenies for supertree construction \cite{gent}. We use the ultrametric
+representation to derive a direct nonrecursive Horn
+criterion for the source inputs and an exact height
+optimization.
+
+\section{Ultrametric translation}
+
+Let \(d\) be an integer ultrametric on \(X\) with
+\(d_{xx}=0\) and \(1\le d_{xy}\le H\) for \(x\ne y\).
+Write \(d_p\) for the diameter of label \(p\).
+A ranked rooted tree gives such an ultrametric by taking
+the height of the LCA, with leaves at zero and heights
+strictly increasing along ancestor edges. Conversely, an
+ultrametric gives the rooted inclusion tree of its balls
+at all integer thresholds. Identical balls at different
+thresholds denote one vertex. The LCA of label \(p\) is
+the ball containing \(p\) at its first common threshold
+\(d_p\). Every tree with \(n\ge 2\) leaves, after unary
+suppression, can be ranked with top height at most
+\(n-1\). One can assign each vertex the longest path from
+it to a descendant leaf, in edges. For one leaf the only
+height needed is zero.
+
+\begin{lemma}[LCA comparisons as relative distances]
+\label{lem:distance}
+For labels \(p,q\) in the ultrametric tree:
+\begin{enumerate}
+\item \(\LC(p)\preceq\LC(q)\) if and only if
+\(d_{xy}\le d_q\) for every \(x\in p,y\in q\).
+\item Strict ancestry in item 1 additionally requires
+\(d_p<d_q\). Equality additionally requires \(d_q\le d_p\).
+\item The two LCAs are incomparable if and only if
+\(d_{xy}>\max(d_p,d_q)\) for every \(x\in p,y\in q\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At threshold \(d_q\), the cross inequalities say all
+endpoints of \(p\) belong to the ball containing \(q\).
+This is equivalent to containment of the corresponding
+LCA clusters. It also implies \(d_p\le d_q\) by
+transitivity within a ball. Distinct nested LCA clusters
+have strictly ordered first-merge levels, proving item 2.
+For item 3, consider the threshold \(t=\max(d_p,d_q)\).
+The two endpoint sets are in the same ball at \(t\)
+exactly when one LCA cluster contains the other, since
+the one whose first merge occurs at \(t\) is that ball.
+If they are in different balls, every crossed pair has
+distance greater than \(t\).
+\end{proof}
+
+For an optionally specified unoriented comparability,
+the same argument as item 3 shows it is enough to require
+the cross inequalities at any level where both labels
+are already joined. This optional constraint is not
+needed to express the source tuple.
+
+\section{Nonrecursive criterion and algorithm}
+
+Use Boolean atoms \(E_{xy,t}\) for \(d_{xy}\le t\), with
+\(0\le t\le H\). Include symmetry and equivalence at
+each threshold. At zero only diagonals are true.
+At \(H\) every atom is true. The implications
+\(E_{xy,t}\Rightarrow E_{xy,t+1}\) enforce nesting.
+Write \(E_{p,t}\) when both endpoints of label \(p\)
+are in one class, with singleton atoms true for
+nonnegative thresholds. At negative thresholds all
+atoms are false.
+
+Translate any numeric weak inequality \(d_u\le d_v\)
+to \(E_{v,t}\Rightarrow E_{u,t}\) at every level.
+Translate a strict inequality \(d_u<d_v\) to
+\(E_{v,t}\Rightarrow E_{u,t-1}\). In particular
+a strict target of height zero would derive false.
+For every edge of \(R\), use Lemma~\ref{lem:distance}
+and classify it by the strongly connected components
+of raw \(R\). For every listed incomparable pair,
+use the two strict inequalities \(d_p<d_{xy}\) and
+\(d_q<d_{xy}\) for each crossed pair. For an optional
+comparable pair use
+\(E_{p,t}\land E_{q,t}\Rightarrow E_{xy,t}\) on
+each crossed pair.
+
+\begin{theorem}[Threshold characterization]
+\label{thm:threshold}
+A rooted tree of height at most \(H\) realizes the
+input if and only if the iteration of these Horn rules
+from the forced facts never derives false. The final
+threshold equivalences give a realizing tree and the
+coordinatewise greatest feasible bounded ultrametric.
+For \(H=n-1\), this criterion decides unrestricted
+rooted-tree realizability.
+\end{theorem}
+\begin{proof}
+Every ranked realizing tree gives a model by
+Lemma~\ref{lem:distance}. Every Horn model gives
+nested equivalences that start at singletons and
+finish with one class. Let \(d_{xy}\) be the first
+threshold at which \(x,y\) are equivalent. Transitivity
+gives \(d_{xz}\le\max(d_{xy},d_{yz})\), and the
+remaining rules give all the comparisons of the input,
+again by Lemma~\ref{lem:distance}. Form the inclusion
+tree of distinct classes and give each class its
+earliest appearance level. Heights increase strictly
+along distinct nested classes.
+
+Forward chaining inserts every atom forced by the
+facts and implications. If it derives false, every
+purported model violates a clause. Otherwise the
+saturated positive atoms are a model and are contained
+in every other model. Hence the thresholds where a
+pair is declared joined are a subset of those in every
+other model, and its first threshold is as large as
+possible simultaneously for all pairs. The bound
+\(n-1\) follows from the tree ranking argument above,
+including the one-leaf case.
+\end{proof}
+
+One need not store the transitivity rule for every
+triple. Keep a partition at each threshold. When an
+implication merges two parts, enqueue precisely their
+cross pairs as newly true atoms. Each pair becomes true
+at most once per level. Store watcher lists for the
+other Horn clauses and decrement a counter on the
+arrival of each watched atom. A merge uses constant
+work per newly true cross pair, including updating
+the owners of members in the smaller part. This
+gives \(O((H+1)(n^2+|R|+|S|+|C|))\) time and space
+for saturation and its input rules with direct indexing.
+Here \(C\) is the optional set of comparable pairs.
+The reference uses associative maps for the watchers.
+The explicit leaf-set hierarchy can be formed by
+scanning the resulting classes and dropping duplicate
+clusters. The method runs by worklist operations on
+all thresholds, independent of a root-down recursion.
+
+\section{Optimal height from a single solve}
+
+\begin{theorem}[Minimum height by translating distances]
+\label{thm:minheight}
+Assume \(n\ge 2\) and let \(d^*\) be the greatest
+feasible ultrametric for any feasible height bound \(H\).
+Put \(m=\min_{x\ne y}d^*_{xy}\). Subtract \(m-1\)
+from every proper distance and keep diagonals zero.
+The resulting ultrametric gives a realizing tree of
+minimum height \(H+1-m\). It is the greatest feasible
+ultrametric at that minimum height.
+\end{theorem}
+\begin{proof}
+All constraints depend only on weak and strict comparisons
+of distances and on diagonals staying zero and below
+proper distances. Adding the same integer to every
+proper distance preserves the constraints whenever
+proper distances stay positive. It preserves the
+ultrametric triangle inequality, since inequalities
+among three distinct leaves are invariant and the
+repeated-leaf cases are automatic. Thus \(d^*\) attains
+top height \(H\): otherwise an upward shift would remain
+feasible and contradict its coordinatewise greatest
+property.
+
+The stated downward shift is feasible and gives height
+\(H+1-m\). If a ranked tree has height \(h\le H\), add
+\(H-h\) to its proper distances. The result is bounded
+by \(H\), has smallest proper distance at least
+\(1+H-h\), and is dominated by \(d^*\). In particular
+\(m\ge 1+H-h\) and \(h\ge H+1-m\). A tree with
+\(h>H\) already satisfies this lower bound. The same
+pointwise comparison when \(h=H+1-m\) shows that the
+translated \(d^*\) dominates every ultrametric at that
+height. Finally, the minimum ranked height equals the
+minimum combinatorial tree height. Ranking by longest
+descendant path attains the combinatorial height for each
+tree, and a strictly increasing nonnegative integer
+ranking bounds the number of edges along every root path.
+\end{proof}
+
+For one leaf the height is zero. For \(n\ge 2\), the
+bound \(H=n-1\) and one saturation suffice, followed by
+the shift. This solves height for the rooted-tree class.
+It does not impose a binary branching constraint or
+characterize other fixed DAG classes.
+
+\paragraph{Attribution.}
+Anna Lindeberg, Anton Alfonsson, Vincent Moulton, Guillaume E.
+Scholz, and Marc Hellmuth posed the source question.
+The-Anh Vu-Le directed the research. OpenAI Codex assisted
+with the proof, implementation, tests, and Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{lindeberg}
+A. Lindeberg, A. Alfonsson, V. Moulton, G. E. Scholz, and M. Hellmuth.
+Inferring DAGs and phylogenetic networks from least common ancestors.
+\textit{Theoretical Computer Science} 1082 (2026), 116114.
+\href{https://doi.org/10.1016/j.tcs.2026.116114}{doi:10.1016/j.tcs.2026.116114}.
+\bibitem{aho}
+A. V. Aho, Y. Sagiv, T. G. Szymanski, and J. D. Ullman.
+Inferring a tree from lowest common ancestors with an application
+to the optimization of relational expressions.
+\textit{SIAM Journal on Computing} 10 (1981), 405--421.
+\href{https://doi.org/10.1137/0210030}{doi:10.1137/0210030}.
+\bibitem{ng}
+M. P. Ng and N. C. Wormald.
+Reconstruction of rooted trees from subtrees.
+\textit{Discrete Applied Mathematics} 69 (1996), 19--31.
+\href{https://doi.org/10.1016/0166-218X(95)00074-2}{doi:10.1016/0166-218X(95)00074-2}.
+\bibitem{gent}
+N. C. A. Moore and P. Prosser.
+The ultrametric constraint and its application to phylogenetics.
+\textit{Journal of Artificial Intelligence Research} 32 (2008), 901--938.
+\href{https://arxiv.org/abs/1401.3438}{arXiv:1401.3438}.
+\end{thebibliography}
+\end{document}

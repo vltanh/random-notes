@@ -1,0 +1,27 @@
+{
+  "id": "lean--lindeberg2026.2-tree-thresholds--lean",
+  "target_type": "answer",
+  "target_id": "answer--lindeberg2026.2-tree-thresholds",
+  "package": "answers/packages/lindeberg2026.2-tree-thresholds/lean",
+  "declarations": [
+    "TreeThresholdsDraft.thresholds_equivalent_to_distances",
+    "TreeThresholdsDraft.tree_equivalent_to_distances",
+    "TreeThresholdsDraft.nonrecursive_tree_criterion",
+    "TreeThresholdsDraft.least_threshold_model",
+    "TreeThresholdsDraft.greatest_bounded_ultrametric",
+    "TreeThresholdsDraft.minimum_height_from_greatest"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Six matching draft targets use ranked trees, bounded ultrametrics, and threshold equivalence sequences. Proofs and elaboration are deferred."
+}
