@@ -1,0 +1,20 @@
+{
+  "challenge_module": "PalmRadial.Challenge",
+  "solution_module": "PalmRadial.Solution",
+  "theorem_names": [
+    "PalmRadialDraft.homogeneous_radial_normalizer",
+    "PalmRadialDraft.shifted_radial_envelope_mass",
+    "PalmRadialDraft.envelope_dominates_centered_kernel",
+    "PalmRadialDraft.rejection_density_identity",
+    "PalmRadialDraft.quotient_gram_determinant",
+    "PalmRadialDraft.weighted_history_recurrence",
+    "PalmRadialDraft.unrooted_coordinate_box"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

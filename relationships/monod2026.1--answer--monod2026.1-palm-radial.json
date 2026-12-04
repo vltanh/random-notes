@@ -1,0 +1,13 @@
+{
+  "id": "monod2026.1--answer--monod2026.1-palm-radial",
+  "question_id": "monod2026.1",
+  "answer_id": "answer--monod2026.1-palm-radial",
+  "type": "resolution",
+  "scope": "Provides explicit non-uniform laws with defined reference volumes and normalization and sampling constructions on the required tropical quotient spaces. The radial kernel is prior work. The reference measures, weighted history formulas and exact proposal are specified here.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

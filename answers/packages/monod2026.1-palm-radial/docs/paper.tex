@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dist}{d_{\mathrm{tr}}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{Exact sampling and normalization for tropical radial tree laws}
+\author{The-Anh Vu-Le, research direction \\ OpenAI Codex, research assistance}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give exact normalization and sampling constructions
+for tropical radial probability laws on palm tree space.
+A choice of reference volume is essential. For rooted
+equidistant trees, we compute the star-centered
+normalizer and draw samples under either ranked-gap
+volume or ambient quotient Euclidean volume. The
+Euclidean correction gives a weighted-history recurrence
+with quadratic preparation. For arbitrary centers, an
+exact shifted radial envelope is a finite gamma mixture.
+We also give an exact, enumerative sampler for the full
+unrooted pair-distance quotient. The exponential distance
+kernel itself is established in prior work.
+\end{abstract}
+
+\section{Question and measure}
+Monod et al. ask for explicit non-uniform distributions
+on palm tree space \cite[Sections 4.5 and 6]{monod}.
+Their tropical metric on the torus of pair dissimilarities
+modulo a common offset is
+\[
+  \dist([x],[y])=\max_i(x_i-y_i)-\min_i(x_i-y_i).
+\]
+Write \(o\) for the class of the all-equal vector (the star
+with equal pendant lengths). Let \(M=\binom n2\) be the
+number of pair coordinates. The full unrooted tree
+space consists of additive distances, while the rooted
+equidistant subspace consists of ultrametrics. Both
+are represented by cones in \(\mathbb R^M/\mathbb R\mathbf1\).
+Adding a large common offset, if needed, makes a
+representative's pendant lengths positive. Restrict
+to \(n\ge3\), so both spaces have positive dimension.
+
+The question does not prescribe how to scale volume
+on different polyhedral pieces. We use either
+top-dimensional Euclidean Hausdorff volume after
+identifying the quotient with \(\mathbf1^\perp\), or
+the ranked-gap volume on the equidistant subspace
+defined below. These volumes assign zero mass to
+lower-dimensional faces. A general tropical Borel
+probability measure need not have either density.
+
+At a center \(c\), scale \(\sigma>0\), and power \(p>0\),
+consider the kernel
+\[
+    f_c(t)=\exp\bigl(-[\dist(c,t)/\sigma]^p\bigr).
+\]
+The Gaussian-like and Laplace-like choices are \(p=2\)
+and \(p=1\). Aliatimis et al. use the tropical Laplace
+kernel in a tree-space statistical setting. Their
+Equation (6) and Proposition 3 give the density and
+normalizer on the ambient tropical torus \cite{aliatimis}.
+We specify reference volumes on the tree spaces
+themselves. Bhatt et al. give methods for sampling tropical
+trees and discuss uniformity and hit-and-run on bounded
+polytopes \cite{bhatt}. Our claims concern the volume
+weights, polar formula and exact, independent draws
+under the stated reference measures.
+
+\section{Radial normalization and a general center}
+Let \(K\) denote a finite union of polyhedral cones of
+the same dimension \(d\ge1\) with disjoint relative
+interiors. Let \(\mu\) give Lebesgue volume on each cone,
+possibly multiplied by a fixed positive cone weight.
+Use the tropical norm \(r(t)=\dist(o,t)\) and set
+\(V=\mu\{r(t)\le1\}\). In a finite-dimensional quotient
+the unit ball is compact, so \(0<V<\infty\).
+
+\begin{theorem}[Radial law and general-center sampler]
+\label{thm:radial}
+The star-centered normalizer is
+\[
+     Z_o=dV\,\frac{\sigma^d}{p}\Gamma(d/p).
+\]
+Independently sample a direction from uniform
+\(\mu\) on the unit ball projected to radius one, and a
+radius \(\sigma G^{1/p}\) with \(G\sim\Gamma(d/p,1)\).
+The resulting point has density \(f_o/Z_o\).
+
+For any center \(c\), write \(a=\dist(o,c)\).
+An envelope with known normalizer is
+\[
+   g_a(t)=\exp\bigl(-[(r(t)-a)_+/\sigma]^p\bigr).
+\]
+Its radial normalizer divided by \(dV\) is
+\[
+  I_a=\frac{a^d}{d}+
+  \sum_{k=0}^{d-1}\binom{d-1}{k}a^{d-1-k}
+     \frac{\sigma^{k+1}}{p}\Gamma((k+1)/p).
+\]
+For the first term sample \(aU^{1/d}\) with uniform \(U\).
+For term \(k\) in the sum sample
+\(a+\sigma G^{1/p}\) with \(G\sim\Gamma((k+1)/p,1)\).
+Select terms by their masses and combine the radius
+with the same direction law. Accept with probability
+\(f_c(t)/g_a(t)\) to sample exactly from \(f_c/Z_c\).
+\end{theorem}
+\begin{proof}
+For any measurable set of directions, scaling by \(s\)
+multiplies its unit-ball sector mass by \(s^d\).
+This factors \(\mu\) into the direction law times
+\(dV r^{d-1}\,dr\). The gamma formula follows by the
+change of variable \(u=(r/\sigma)^p\).
+
+By the triangle inequality \(\dist(c,t)\ge(r(t)-a)_+\),
+so \(f_c\le g_a\). The interval \(0\le r\le a\)
+has polynomial mass \(a^d/d\). For the remainder,
+substitute \(s=r-a\), expand \((s+a)^{d-1}\),
+and integrate each term using \(u=(s/\sigma)^p\).
+Rejection weights each proposal by \(f_c/g_a\),
+giving the stated density. The acceptance probability is
+\(Z_c/(dV I_a)\), positive since \(f_c\) is positive
+on a ball of positive mass. The envelope makes it
+finite. The formulas at \(a=0\) use the single nonzero
+tail term and accept every proposal.
+\end{proof}
+
+A simple positive lower bound on the acceptance probability
+is
+\[
+ \frac{\sigma^d}{d I_a}\exp[-(1+a/\sigma)^p],
+\]
+by restricting the target integral to \(r\le\sigma\).
+For \(p=2\), there is a stronger bound near the star.
+With \(b=a/\sigma\) and \(R=r/\sigma\) under the
+star law, \(R^2\sim\Gamma(d/2,1)\). The triangle
+inequality bounds \(f_c/f_o\) below by
+\(e^{-2bR-b^2}\) and \(g_a/f_o\) above by \(e^{2bR}\).
+Jensen's inequality and \(\mathbb E R\le\sqrt{d/2}\)
+give the lower expectation bound. Using
+\(2bR\le R^2/(d+1)+(d+1)b^2\) and the gamma
+moment generating function gives the upper expectation
+bound. Combining them shows
+\[
+ \operatorname{Pr}(\mathrm{accept})\ge
+   \exp\bigl(-(d+2)b^2-2b\sqrt{d/2}-1/2\bigr).
+\]
+Thus at distance at most \(C\sigma/\sqrt d\) the
+bound is positive uniformly in dimension for fixed \(C\).
+For distant centers the algorithm remains exact and the
+acceptance guarantee can be small.
+
+\section{Equidistant trees}
+A ranked binary merger history is a sequence of binary
+unions of the active leaf clusters, starting at
+singletons and ending at \([n]\). For each history,
+its \(n-1\) successive merge levels are the coordinates
+of the pair distance vector: a pair receives the value
+of the merge that first puts its two leaves together.
+Fix the final merge level at zero in the quotient.
+The other \(d=n-2\) merge levels are strictly increasing
+and negative. Histories partition the generic
+ultrametrics, and ties lie on lower-dimensional faces.
+
+Let \(g_i\) be the successive differences of merge
+levels, including the last difference to zero. In the
+closure of one ranked cone the gaps vary over
+\(\mathbb R_{\ge0}^d\) and \(r=\sum_i g_i\).
+Ranked-gap volume is ordinary Lebesgue volume in these
+gaps, added across histories. This is proportional to
+the intrinsic top-dimensional Hausdorff measure of
+the tropical metric on this subspace. Indeed, in the
+merge-level coordinates between two points of one
+history cone the tropical norm is the common variation
+norm \(\max(u_1,\ldots,u_d,0)-\min(u_1,\ldots,u_d,0)\).
+Hausdorff measure for this norm on \(\mathbb R^d\)
+is a common constant times Lebesgue measure by
+translation invariance and equivalence of norms.
+The change from levels to gaps has determinant of
+absolute value one.
+
+\begin{theorem}[Euclidean volume and history weights]
+\label{thm:gram}
+For a ranked cone of a rooted binary tree \(T\),
+the Euclidean Hausdorff Jacobian relative to gap
+volume is
+\[
+ w(T)=\sqrt{\frac{\prod_{v\ne\mathrm{root},\ v\text{ internal}}
+                           |C_v|}{M}},
+\]
+where \(C_v\) is the descendant leaf set of \(v\).
+Write \(F_n\) for the weighted sum over all labeled
+ranked histories, with weight \(\prod_{v\text{ internal}}
+\sqrt{|C_v|}\) including the root. Then
+\[
+ F_1=1,\qquad
+ F_n=\frac{\sqrt n}{2}
+     \sum_{a=1}^{n-1}\binom na\binom{n-2}{a-1}F_a F_{n-a}.
+\]
+The total cone weight is \(F_n/\sqrt{nM}\) for
+Euclidean volume and \(\prod_{j=2}^n\binom j2\)
+for gap volume. Under either reference volume,
+multiply this total by
+\(\sigma^d\Gamma(d/p)/(p(d-1)!)\) to normalize
+the star kernel.
+\end{theorem}
+\begin{proof}
+At an internal merge with children of sizes \(a_i,b_i\),
+the coordinate block of pairs first joined there has
+size \(w_i=a_i b_i\). Blocks over all merges partition
+the \(M\) coordinates. Projecting their indicator
+vectors to \(\mathbf1^\perp\) gives, for the nonroot
+block columns, the Gram matrix
+\(\operatorname{diag}(w_i)-ww^{\mathsf T}/M\).
+Its determinant is
+\(\prod_{i\ne\mathrm{root}} w_i
+(1-\sum_{i\ne\mathrm{root}} w_i/M)
+=\prod_i w_i/M\) by the matrix determinant lemma.
+The product \(\prod_i a_i b_i\) equals the product
+of child-clade sizes over all nonroot vertices.
+Leaf vertices contribute one. Taking the square
+root and using the unit gap change proves the
+Jacobian.
+
+At the root, split the labels into parts of sizes
+\(a,n-a\). Their histories have \(a-1\) and \(n-a-1\)
+mergers, giving \(\binom{n-2}{a-1}\) interleavings.
+Counting the choice of the first part and then dividing
+by two corrects its orientation. The root contributes
+\(\sqrt n\). This proves the recurrence and the sum
+of Jacobians. In the gap case each of the \(j\) active
+parts merges with any other, giving the history count.
+The gap-volume unit ball in a cone is the simplex
+\(\sum g_i\le1\) of volume \(1/d!\). Combining it with
+Theorem~\ref{thm:radial} gives the stated normalizer.
+\end{proof}
+
+For gap volume draw a uniformly random pair of active
+clusters at each merge. For Euclidean volume compute
+the \(F_j\) in \(O(n^2)\) arithmetic operations.
+Use the root-split terms as weights for an oriented
+size, choose the first part uniformly among sets
+of that size, draw weighted child histories recursively,
+and interleave the resulting merges uniformly. The
+orientation factor cancels in sampling. After choosing a
+history, use uniform proportions on the gap simplex
+\(\sum g_i=r\), which can be sampled by normalizing
+\(d\) independent exponentials. These proportions
+are independent of the gamma radius or envelope
+radius. For four leaves the balanced unranked
+topology shape has probability \(1/3\) under gap
+volume and \(1/(1+\sqrt6)\) under Euclidean volume.
+This follows by counting six balanced and twelve
+comb histories with Jacobians \(2/\sqrt6\) and \(1\).
+
+\section{Full unrooted pair-distance quotient}
+Consider every labeled unrooted binary topology. Use
+nonnegative internal edge lengths and take one pendant
+length as zero, allowing the others to be signed after
+removing the common offset. Every class then has a
+representative in one such split cone. The split
+map into the quotient is injective in these coordinates
+because additive distances recover internal lengths by
+quartets and pendant differences by triples. Its
+dimension is \(d=2n-4\). Different resolved topologies
+have disjoint interiors. The Euclidean Jacobian for
+one cone, with split matrix \(A\), is
+\(\sqrt{\det(A^{\mathsf T} P A)}\), where
+\(P=I-\mathbf1\mathbf1^{\mathsf T}/M\).
+The unit ball intersection is a rational polytope in
+split coordinates. Triangulation gives its volume
+exactly by rational simplex determinants, followed by
+this constant Jacobian. Thus summing volumes and
+applying Theorem~\ref{thm:radial} computes the star
+normalizer by finite arithmetic over rational volumes
+and square roots, apart from the displayed gamma factor.
+
+For sampling, polygon enumeration is unnecessary.
+When the dissimilarity spread is at most one, an
+internal edge length is at most one by the quartet
+formula: twice its length is a difference of two
+sums consisting of two pair coordinates each.
+A pendant length can be recovered as
+\((d_{ij}+d_{ik}-d_{jk})/2\) for two leaves on the
+other sides of its neighboring interior vertex.
+All such expressions lie in an interval of length
+\(3/2\) when the pair coordinates have spread one.
+Subtracting the chosen pendant length puts each
+free pendant coordinate in \([-3/2,3/2]\). Therefore
+a common box for every cone is
+\(\mathcal Q=[0,1]^{n-3}\times[-3/2,3/2]^{n-1}\).
+
+Choose an unrooted topology with weight its
+Euclidean Jacobian. Sample a point uniformly in its
+copy of \(\mathcal Q\), compute the pair vector,
+and accept if its spread is at most one.
+The proposal is constant-density with respect to
+quotient Euclidean volume on the union of the box
+images, since all boxes have the same coordinate
+volume and the choice probability offsets their
+Jacobian. Hence the accepted point is uniform on
+the full unit ball. Divide it by its nonzero spread
+to obtain the direction in Theorem~\ref{thm:radial}.
+The reference implementation enumerates topologies,
+so this construction is intended for small leaf sets.
+It imposes no equidistance condition.
+
+\paragraph{Attribution.}
+Anthea Monod, Bo Lin, Ruriko Yoshida and Qiwen Kang posed
+the source question. The-Anh Vu-Le directed the research.
+OpenAI Codex assisted with the proofs, code, checks, and draft
+formalization. The numerical reference sampler uses finite
+precision and a pseudorandom generator.
+
+\begin{thebibliography}{9}
+\bibitem{monod}
+A. Monod, B. Lin, R. Yoshida and Q. Kang.
+Tropical Geometry of Phylogenetic Tree Space: A statistical Perspective.
+\textit{Vietnam Journal of Mathematics} (2026).
+\href{https://doi.org/10.1007/s10013-026-00795-w}{doi:10.1007/s10013-026-00795-w}.
+\bibitem{aliatimis}
+G. Aliatimis, R. Yoshida, B. Boyaçı and J. A. Grant.
+Tropical Logistic Regression Model on Space of Phylogenetic Trees.
+\textit{Bulletin of Mathematical Biology} 86 (2024), 99.
+\href{https://doi.org/10.1007/s11538-024-01327-8}{doi:10.1007/s11538-024-01327-8}.
+\bibitem{bhatt}
+S. Bhatt, J. Sabol, P. Dey, M. J. Penn, D. Duchene and R. Yoshida.
+Phylogenetics in a Warm Place: Computational Aspects of the Tropical
+Grassmannian. \textit{Bulletin of Mathematical Biology} 88 (2026), 219.
+\href{https://doi.org/10.1007/s11538-026-01773-6}{doi:10.1007/s11538-026-01773-6}.
+\end{thebibliography}
+\end{document}

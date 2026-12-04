@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Exact sampling and normalization for tropical radial tree laws"
+  description: "Explicit tree-space volume weights, gamma mixture envelopes and exact sampling."
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.PR", "math.CO", "cs.DM"]
+  msc2020: ["60D05", "05C05", "92D15"]
+sources:
+  - title: "Exact sampling and normalization for tropical radial tree laws"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "Tropical Geometry of Phylogenetic Tree Space: A statistical Perspective"
+    authors: ["Anthea Monod", "Bo Lin", "Ruriko Yoshida", "Qiwen Kang"]
+    id: "doi:10.1007/s10013-026-00795-w"
+    type: paper
+    location: "Sections 4.2, 4.5 and 6"
+    relationship: background
+    author_endorsement: not-contacted
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 7
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "PalmRadialDraft.homogeneous_radial_normalizer"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+    - declaration: "PalmRadialDraft.shifted_radial_envelope_mass"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+    - declaration: "PalmRadialDraft.envelope_dominates_centered_kernel"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+    - declaration: "PalmRadialDraft.rejection_density_identity"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+    - declaration: "PalmRadialDraft.quotient_gram_determinant"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+    - declaration: "PalmRadialDraft.weighted_history_recurrence"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+    - declaration: "PalmRadialDraft.unrooted_coordinate_box"
+      file: "palomar/PalmRadial/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/PalmRadial/comparator.json"
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source and prior work audit, normalization and geometric derivations, exact and numeric checks, and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. Anthea Monod, Bo Lin, Ruriko Yoshida and Qiwen Kang posed the question."
+fidelity:
+  divergences: >-
+    The radial theorem uses the pushforward measure on the radius and
+    its homogeneous ball growth as hypotheses. The unrooted box target
+    formalizes the quartet and pendant coordinate bounds. The direction
+    sampling and acceptance-time analyses are in the manuscript.
+review:
+  status: "source and executable checks complete; formal and independent review pending"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean and Comparator deferred."
+alignment:
+  namespace: "PalmRadialDraft"
+  target_count: 7
+  status: "source text matched; elaboration pending"

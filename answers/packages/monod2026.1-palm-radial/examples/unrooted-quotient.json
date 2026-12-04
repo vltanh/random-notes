@@ -1,0 +1,9 @@
+{
+  "leaves": 4,
+  "unrooted": true,
+  "sigma": 1,
+  "power": 1,
+  "seed": 192,
+  "draws": 3,
+  "angular_attempts": 20000
+}

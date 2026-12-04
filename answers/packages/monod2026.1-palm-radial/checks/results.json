@@ -1,0 +1,9 @@
+{
+  "arbitrary_center_draws": 500,
+  "envelope_mass_quadratures": 54,
+  "rooted_gram_determinants_checked": 2901,
+  "rooted_star_draws": 24000,
+  "unrooted_box_and_gram_checks": 1069,
+  "unrooted_metric_draws": 300,
+  "weighted_history_sums_checked": 4
+}

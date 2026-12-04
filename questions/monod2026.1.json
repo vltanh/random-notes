@@ -9,6 +9,7 @@
   "statement": "Identify non-uniform probability distributions (for instance tropical Gaussian distributions) on palm tree space, the space of phylogenetic trees with the tropical metric.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives normalizable tropical radial tree laws under explicit reference volumes, exact rooted star normalizers, and exact sampling at arbitrary centers on equidistant and full unrooted tree spaces.",
   "credits": [
     {
       "contributor": "vltanh",

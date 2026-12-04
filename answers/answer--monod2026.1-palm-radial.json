@@ -1,0 +1,27 @@
+{
+  "id": "answer--monod2026.1-palm-radial",
+  "title": "Exact sampling and normalization for tropical radial tree laws",
+  "statement": "Tropical radial laws with positive scale and power are normalizable on palm tree space under explicit volume references. Rooted equidistant star normalizers have exact history-sum formulas, including a quadratic Euclidean-weight recurrence. A finite gamma-mixture envelope samples the desired law at arbitrary centers, with a separate exact angular construction for the full unrooted quotient.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/monod2026.1-palm-radial",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anthea Monod, Bo Lin, Ruriko Yoshida and Qiwen Kang posed the question. The manuscript credits research direction and AI assistance and distinguishes the prior kernel from the new tree-space normalizers and samplers.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1007/s10013-026-00795-w",
+    "https://doi.org/10.1007/s11538-024-01327-8",
+    "https://doi.org/10.1007/s11538-026-01773-6",
+    "https://doi.org/10.2140/astat.2023.14.37"
+  ]
+}
