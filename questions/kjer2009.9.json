@@ -9,6 +9,7 @@
   "statement": "Gap costs should vary among regions: an algorithm could locate conserved regions, measure the length variation among taxa between them, and assign regional gap costs (and data-exclusion criteria) from that variation.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub chooses shared conserved anchors, uses ungapped length variation between them to fit lower gap extension costs in more variable regions, and computes the resulting anchored center-star alignment. It also gives a finite-sample length-incompatibility flag for a prespecified taxon under exchangeability.",
   "credits": [
     {
       "contributor": "vltanh",

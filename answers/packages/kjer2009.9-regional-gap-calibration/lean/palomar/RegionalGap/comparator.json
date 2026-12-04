@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegionalGap.Challenge",
+  "solution_module": "RegionalGap.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "RegionalGap.unpaired_total",
+    "RegionalGap.geometric_factorization",
+    "RegionalGap.fit_equation",
+    "RegionalGap.fit_monotone",
+    "RegionalGap.optimum_gap_monotone",
+    "RegionalGap.glue_center_projections",
+    "RegionalGap.conservative_rank_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

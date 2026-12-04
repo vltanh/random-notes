@@ -1,0 +1,72 @@
+{
+  "id": "answer--kjer2009.9-regional-gap-calibration",
+  "title": "Calibrating regional gap extension from anchored length contrasts",
+  "statement": "An equivariant algorithm selects a longest chain of shared unique anchors and fits decreasing regional gap-extension costs from between-anchor length dispersion. A geometric gap-total model gives an exact contrast factorization and a closed-form fitted slope. Projected pair alignments glue to an exact anchored center-star optimum. Conservative ranks give an optional length-exclusion criterion for a prespecified row under exchangeability.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/kjer2009.9-regional-gap-calibration",
+  "sources": [
+    {
+      "paper": "kjer2009",
+      "location": "Conclusion, pp. 137–138",
+      "shows": "Proposes defining conserved regions and setting lower gap costs in intervals with more among-taxon length heterogeneity, with length dispersion also informing exclusion."
+    },
+    {
+      "paper": "clustalw",
+      "location": "Methods, Position-specific gap penalties, pp. 4675–4676",
+      "shows": "Constructs position-dependent opening costs from gaps, hydrophilicity and residue-dependent rules."
+    },
+    {
+      "paper": "zhai2017",
+      "location": "Equation (3); Propositions 2–3 and Appendix 1",
+      "shows": "Models segment-specific insertion and deletion rates and estimates boundaries and rate labels on a supplied multiple alignment."
+    },
+    {
+      "paper": "gotoh1982",
+      "location": "Affine-recursion derivation, pp. 705–708",
+      "shows": "Provides the standard finite-state recurrence for affine-gap pairwise alignment."
+    },
+    {
+      "paper": "gusfield1993",
+      "location": "Center-star method, pp. 143–147",
+      "shows": "Glues optimal center-pair projections as the basis of a multiple alignment algorithm."
+    },
+    {
+      "citation": {
+        "title": "Automatic detection of anchor points for multiple sequence alignment",
+        "authors": "Florian Pitschi, Claudine Devauchelle, and Eduardo Corel",
+        "year": 2010,
+        "venue": "BMC Bioinformatics 11, 445",
+        "url": "https://doi.org/10.1186/1471-2105-11-445"
+      },
+      "location": "Methods, Ensuring order-consistency",
+      "shows": "Identifies compatible anchor coordinates via chains under order constraints."
+    },
+    {
+      "citation": {
+        "title": "A discrete analogue of the Laplace distribution",
+        "authors": "Seidu Inusah and Tomasz J. Kozubowski",
+        "year": 2006,
+        "venue": "Journal of Statistical Planning and Inference 136, 1090–1102",
+        "url": "https://doi.org/10.1016/j.jspi.2004.08.014"
+      },
+      "location": "Distributional properties and statistical estimation",
+      "shows": "Identifies the symmetric discrete Laplace distribution and its estimation."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Karl M. Kjer, Usman Roshan and Joseph J. Gillespie posed the question. The-Anh Vu-Le directed the research with OpenAI Codex assistance. Prior work on discrete Laplace laws, anchored and affine alignment, center-star gluing and exchangeable-rank validity is credited in the manuscript.",
+  "dependencies": [],
+  "references": [
+    "https://www.jmlr.org/papers/v9/shafer08a.html"
+  ]
+}

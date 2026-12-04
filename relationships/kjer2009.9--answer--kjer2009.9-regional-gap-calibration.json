@@ -1,0 +1,17 @@
+{
+  "id": "kjer2009.9--answer--kjer2009.9-regional-gap-calibration",
+  "question_id": "kjer2009.9",
+  "answer_id": "answer--kjer2009.9-regional-gap-calibration",
+  "type": "resolution",
+  "scope": "Constructs the region-by-region gap-cost and length-exclusion procedure requested on pp. 137–138. Shared unique anchors define regions, mean absolute length contrasts set the extension slope, and the prototype computes an exact center-star objective. The length flag has stated exchangeability assumptions. Biological validation of individual anchors and the use of length as evidence for homology require additional data.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

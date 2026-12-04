@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Calibrating regional gap extension from anchored length contrasts}
+\author{The-Anh Vu-Le (research direction) \\ OpenAI Codex (AI-assisted research and drafting)}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kjer, Roshan and Gillespie proposed measuring among-taxon length variation between conserved RNA regions and assigning cheaper gaps to more variable intervals. We give an executable implementation with three components. It finds a longest chain of shared, unique anchors, fits each regional gap-extension slope from its mean absolute length contrast, and minimizes a regional center-star affine alignment objective. In a symmetric geometric model for unpaired lengths, the calibration follows from the exact distribution of the net length contrast and its independent canceled-gap burden. A monotonicity guarantee links regional dispersion to actual gap use as the extension cost changes. For a prespecified lineage we give a finite-sample length-exclusion rule under exchangeability, including for anchors selected symmetrically from the observed sequences. The uncertainty of anchor homology and the interpretation of length incompatibility remain distinct from the guarantees proved here.
+\end{abstract}
+
+\section{Source question}
+The conclusion of Kjer et al.~\cite{kjer}, pp.~137--138, proposes identifying conserved intervals, measuring among-taxon length variation in the intervening regions, and lowering gap costs in more variable regions. The paper also suggests using dispersion in data-exclusion criteria. The following paragraph poses a separate problem about judging when homologization across lineages is inappropriate. We address regional gap costs and the length-based exclusion question. Our score addresses compatibility of lengths under a specified null and can be used as an explicit abstention rule when those assumptions apply. It does not estimate homology or alignment correctness from length alone.
+
+Position-specific gap opening already appears in CLUSTAL W~\cite{clustal}, through existing gaps, hydrophilicity, and residue-dependent rules. GeoPIP~\cite{zhai} fits piecewise constant insertion and deletion rates and optimizes segmentation on a supplied alignment. Both establish that gap treatment can vary along a sequence. Our input for the extension slope is the ungapped length between shared anchors, so the local slope is fixed before optimizing the regional alignment. We use standard constrained alignment ideas~\cite{anchor}, Gotoh's affine dynamic programming~\cite{gotoh}, and the center-star construction of Gusfield~\cite{gusfield}. The new part is the combination of length contrasts, separation of the inferable scale from latent canceling gaps, and a regional exact optimization and flagging rule matching the proposed workflow.
+
+\section{Anchor choice}
+Use a positive motif width $w$. The candidates are words of length $w$ that occur exactly once in each of the $k$ input sequences. Candidate $a$ has a start vector $s(a)$. Put an arc $a\to b$ when $s_i(a)+w\le s_i(b)$ for all $i$. Sorting candidates by the sum of their starts gives a topological order. Break ties by motif value. A longest path in this finite directed acyclic graph gives a maximum-cardinality sequence of nonoverlapping common anchors. A valid chain has each consecutive pair in the arc relation, which proves the converse. Fix these words to align letter by letter. Prefix and suffix windows reach the sequence ends. All remaining windows are between anchors. With $M$ candidate words, the path calculation takes $O(kM^2)$ time. The actual alignment ancestry of a common word is a modeling assumption, and homologous anchors may fail to be unique exact words.
+
+The tie rule does not use row labels or row order. The rows, anchor coordinates and intervening lengths therefore transform equivariantly under any row permutation. This matters for the rank rule in Section~\ref{sec:rank}.
+
+\section{Regional cost from endpoint lengths}
+In one window let $L_i$ be the observed length of row $i$. If rows $i,j$ are aligned, write $U$ and $V$ for the numbers of residues aligned to gaps in the two directions. Both rows contain the same number of matched positions. Thus
+\[
+D=L_i-L_j=U-V,\qquad U+V=|D|+2\min(U,V).
+\]
+The length contrast fixes the obligatory imbalance, and hides gaps in opposite directions that cancel in the contrast. For example equal-length words can be aligned without gaps, or can be written as two disjoint blocks yielding no matches. Endpoint lengths alone cannot identify the actual unpaired burden or the number of openings.
+
+For a calibration model take independent geometric counts
+\[
+\Pr(U=u)=\Pr(V=u)=(1-q)q^u,\quad u=0,1,\ldots,\qquad 0<q<1.
+\]
+This is a regional model of total unpaired counts. It does not assume the true gap process along a tree has this distribution. The discrete Laplace law for their difference is classical~\cite{laplace}.
+
+\begin{lemma}[Endpoint contrast and hidden canceled burden]
+The contrast $D$ and canceled burden $C=\min(U,V)$ are independent, with
+\[
+\Pr(D=d)=\frac{1-q}{1+q}q^{|d|},\qquad
+\Pr(C=c)=(1-q^2)q^{2c}.
+\]
+\end{lemma}
+\begin{proof}
+Given $d,c$, the original pair is uniquely $(c+\max(d,0),c+\max(-d,0))$. Its probability is $(1-q)^2q^{|d|+2c}$, which factors as displayed. Both factors sum to one over their supports by the geometric series.
+\end{proof}
+
+For observed contrasts $d_1,\ldots,d_N$, let $m=N^{-1}\sum_h |d_h|$. The average log likelihood of independent contrasts is
+\[
+\ell(q)=\log(1-q)-\log(1+q)+m\log q.
+\]
+Its derivative has the sign of $m(1-q^2)-2q$. If $m>0$ this decreases strictly from $m$ to $-2$. The unique unconstrained maximum solves the quadratic and is
+\[
+\widehat q(m)=\frac{m}{1+\sqrt{1+m^2}}.
+\]
+At $m=0$ the maximum lies at the endpoint $q=0$. Use the same interval $0<q_{\rm min}\le q_{\rm max}<1$ for all regions, and clamp the estimate into it. This is the maximizer in that interval, since the sign changes only once. The stationary equation $m=2q/(1-q^2)$ is strictly increasing in $q$ and gives monotone dependence on $m$, including after clamping. Thus the extension cost $\lambda=-\log(\widehat q_{\rm clamped})$ is positive and nonincreasing with dispersion. Using all unordered taxon pairs gives a composite likelihood, since pairs share taxa, with exactly the same algebraic maximizer. A phylogeny-aware sampling design can supply a prespecified set of independent contrasts if appropriate. No sampling precision claim is made for the all-pairs fit.
+
+The factor $q^{U+V}$ motivates a per-residue extension cost $\lambda(U+V)$ and an affine gap-run cost $\eta+\lambda h$ for $h$ unpaired residues in a run. The chosen opening cost $\eta$ is a separate parameter since a total-length contrast cannot say how a fixed total was divided into runs. With pairwise absolute contrasts over all taxa, computing $m$ from sorted lengths and prefix sums takes $O(k\log k)$ time. The same prefix sums give each row's sum of absolute contrasts for the next section.
+
+\begin{proposition}[Optimal gap burden is monotone in the fitted slope]
+Fix a pair of windows or a center and a set of feasible multiple alignments. Score any candidate $A$ by $B(A)+\lambda G(A)$, where $B$ comprises fixed mismatch and opening costs and $G$ is the total projected gap burden. If $\lambda_1>\lambda_2$ and $A_i$ minimizes at $\lambda_i$, then $G(A_1)\le G(A_2)$.
+\end{proposition}
+\begin{proof}
+The two optimality inequalities, added, give $(\lambda_1-\lambda_2)(G(A_1)-G(A_2))\le0$.
+\end{proof}
+For example, align AC and CA with mismatch cost 2, opening 0.5 and zero match cost. At extension 4 the ungapped choice has the minimum cost 4. At extension 0.5 a gapped choice retaining one match has cost 2. These are different decisions on fixed letters, induced by the allowed regional slope.
+
+\section{Optimal anchored center-star alignment}
+The pairwise regional objective charges a fixed mismatch cost, and $\eta+\lambda h$ for each contiguous gap run of length $h$. The recurrence has three last-step states: match or mismatch, advancing only the first row, and advancing only the second. An extension is charged at every gap step, and an opening when entering either gap state from another. Both sequences must be consumed before stopping. The recurrence examines exactly all global alignments and takes $O(n_i n_j+n_i+n_j+1)$ time and space for window lengths $n_i,n_j$. This is the affine optimization of Gotoh's method with explicitly permitted opposite-direction adjacent steps.
+
+Fix a center sequence $c$. In a multiple alignment project each pair $(c,i)$ by erasing columns where both entries are gaps. The center-star score is the sum of these projected costs. Independently optimal projected pair scores lower-bound any multiple one. To attain the bound, align each row to the center independently. Synchronize all copies of the center residues. At each boundary between consecutive center residues, including the endpoints, place the independent insertion strings of each row into a common bucket, padding shorter strings with gaps. In each pair projection these added double gaps vanish and the optimal pairwise alignment is recovered exactly. Gaps can have arbitrary affine penalties because the projection preserves the gap runs. This is the usual center-star gluing. We use it for the exact center-star objective; a bound relative to a different objective on all pairs would require further assumptions on the loss.
+
+A shared anchor is a matched residue in every projection. It resets the last step and separates the scores of adjacent regions. Thus the fixed-center objective is minimized by independently optimizing and concatenating the regions. A single globally best center could be found by summing all regional pair scores for each candidate center before taking a minimum. The prototype supports a prescribed center for all windows, or independent best centers by window. In the latter case the objective is the sum of local star costs, each with the declared local center. The algorithm can find each best center by computing all pair costs and choosing the row of smallest total.
+
+\section{A length-exclusion rule}\label{sec:rank}
+In one window use the score $S_i=\sum_j |L_i-L_j|$. For a prespecified target row $i_0$ use
+\[
+p_{i_0}=k^{-1}\#\{j:S_j\ge S_{i_0}\}.
+\]
+This is the ordinary conservative exchangeable rank calculation~\cite{conformal}. It remains valid under arbitrary dependencies compatible with exchangeability, with no distributional assumption on the lengths and no use of the geometric model. For a fixed score vector, the number of indices with $p_i\le\alpha$ is at most $k\alpha$. To see this, if that set is nonempty choose an index with its weakest score. All selected indices are counted above its score, and its upper rank is at most $k\alpha$. For a label-exchangeable vector the target index has the same marginal flag probability as a uniformly chosen index. This proves the finite-sample bound.
+
+When the complete sequences are exchangeable and anchor selection is equivariant, the conditional probability bound holds after conditioning on the chosen motif sequence, which is permutation-invariant. In particular, it holds given the number $R$ of windows. Testing a prespecified target across these windows at $\alpha/R$ controls the probability of any false length flag by the union bound. The prototype reports the adjusted decision using input motif width and the requested target. A flag is reason for a length-based abstention, and the returned alignment preserves the original sequences. The guarantee requires the declared target and exchangeability within the calibration set; ordinary phylogenetic relatedness does not automatically grant exchangeability across all taxa.
+
+\section{Checks and scope}
+The prototype counts the mean absolute contrast directly from ungapped window lengths and outputs the calculated penalties, projected star alignment and optional flag decisions. The checks independently enumerate 900 pair-alignment optima, 343 small three-row star objectives and 120 candidate anchor sets. They also check 544 exact geometric factorizations, 100 scale fits, and 3,900 length-rank cases, including ties. A 31-row synthetic replay gives zero dispersion in the two flanking windows and $46/31$ in the variable center window. Only the middle window is flagged for the specified target at familywise level $1/10$. The affine score, threshold and alignments can be replayed on ungapped FASTA with no external Python dependency.
+
+This is an algorithm for the specific conserved-anchor, length-variation, regional alignment procedure sought in the chapter. The score is a declared length-based calibration. Phylogenetic calibration of the unpaired-count model, suitability on large structured RNA datasets, and validation of automatically selected exact anchors are empirical questions.
+
+\paragraph{Attribution.}
+Karl M. Kjer, Usman Roshan and Joseph J. Gillespie posed the question. The-Anh Vu-Le directed the work, with OpenAI Codex assistance. The separate length-contrast application is based on established discrete Laplace, affine alignment, center-star and exchangeable-rank results, credited below.
+
+\begin{thebibliography}{9}
+\bibitem{kjer} K. M. Kjer, U. Roshan, and J. J. Gillespie. Structural and evolutionary considerations for multiple sequence alignment of RNA, and the challenges for algorithms that ignore them. In \emph{Sequence Alignment: Methods, Models, Concepts, and Strategies}, pp.~105--149, 2009. \href{https://doi.org/10.1525/california/9780520256972.003.0007}{doi:10.1525/california/9780520256972.003.0007}.
+\bibitem{clustal} J. D. Thompson, D. G. Higgins, and T. J. Gibson. CLUSTAL W: improving the sensitivity of progressive multiple sequence alignment through sequence weighting, position-specific gap penalties and weight matrix choice. \emph{Nucleic Acids Res.} 22, 4673--4680, 1994. \href{https://doi.org/10.1093/nar/22.22.4673}{doi:10.1093/nar/22.22.4673}.
+\bibitem{zhai} Y. Zhai and A. Bouchard-C\^ot\'e. A Poissonian model of indel rate variation for phylogenetic tree inference. \emph{Syst. Biol.} 66, 698--714, 2017. \href{https://doi.org/10.1093/sysbio/syx033}{doi:10.1093/sysbio/syx033}.
+\bibitem{anchor} F. Pitschi, C. Devauchelle, and E. Corel. Automatic detection of anchor points for multiple sequence alignment. \emph{BMC Bioinformatics} 11, 445, 2010. \href{https://doi.org/10.1186/1471-2105-11-445}{doi:10.1186/1471-2105-11-445}.
+\bibitem{laplace} S. Inusah and T. J. Kozubowski. A discrete analogue of the Laplace distribution. \emph{J. Stat. Plan. Inference} 136, 1090--1102, 2006. \href{https://doi.org/10.1016/j.jspi.2004.08.014}{doi:10.1016/j.jspi.2004.08.014}.
+\bibitem{gotoh} O. Gotoh. An improved algorithm for matching biological sequences. \emph{J. Mol. Biol.} 162, 705--708, 1982. \href{https://doi.org/10.1016/0022-2836(82)90398-9}{doi:10.1016/0022-2836(82)90398-9}.
+\bibitem{gusfield} D. Gusfield. Efficient methods for multiple sequence alignment with guaranteed error bounds. \emph{Bull. Math. Biol.} 55, 141--154, 1993. \href{https://doi.org/10.1007/BF02460299}{doi:10.1007/BF02460299}.
+\bibitem{conformal} G. Shafer and V. Vovk. A tutorial on conformal prediction. \emph{J. Mach. Learn. Res.} 9, 371--421, 2008, \S4.2. \href{https://www.jmlr.org/papers/v9/shafer08a.html}{Published article}.
+\end{thebibliography}
+\end{document}

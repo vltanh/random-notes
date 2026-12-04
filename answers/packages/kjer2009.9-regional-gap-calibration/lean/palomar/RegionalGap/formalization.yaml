@@ -1,0 +1,144 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Calibrating regional gap extension from anchored length contrasts",
+    "description": "An equivariant algorithm selects a longest chain of shared unique anchors and fits decreasing regional gap-extension costs from between-anchor length dispersion. A geometric gap-total model gives an exact contrast factorization and a closed-form fitted slope. Projected pair alignments glue to an exact anchored center-star optimum. Conservative ranks give an optional length-exclusion criterion for a prespecified row under exchangeability.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "stat.ME"
+    ],
+    "msc2020": [
+      "92D20",
+      "62G09"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Calibrating regional gap extension from anchored length contrasts",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Structural and evolutionary considerations for multiple sequence alignment of RNA, and the challenges for algorithms that ignore them",
+      "authors": [
+        "Karl M. Kjer",
+        "Usman Roshan",
+        "Joseph J. Gillespie"
+      ],
+      "type": "paper",
+      "id": "doi:10.1525/california/9780520256972.003.0007",
+      "location": "Conclusion, pp. 137–138",
+      "relationship": "background"
+    },
+    {
+      "title": "A discrete analogue of the Laplace distribution",
+      "authors": [
+        "Seidu Inusah",
+        "Tomasz J. Kozubowski"
+      ],
+      "type": "paper",
+      "id": "doi:10.1016/j.jspi.2004.08.014",
+      "location": "Distributional and estimation results",
+      "relationship": "background"
+    },
+    {
+      "title": "Efficient methods for multiple sequence alignment with guaranteed error bounds",
+      "authors": [
+        "Dan Gusfield"
+      ],
+      "type": "paper",
+      "id": "doi:10.1007/BF02460299",
+      "location": "Center-star method",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Constructs the region-by-region gap-cost and length-exclusion procedure requested on pp. 137–138. Shared unique anchors define regions, mean absolute length contrasts set the extension slope, and the prototype computes an exact center-star objective. The length flag has stated exchangeability assumptions. Biological validation of individual anchors and the use of length as evidence for homology require additional data.",
+    "sorry_count": 5,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source audit, exact combinatorial checks and a FASTA replay, deferred Lean."
+      }
+    ],
+    "notes": "Karl M. Kjer, Usman Roshan and Joseph J. Gillespie posed the question. The-Anh Vu-Le directed the research with OpenAI Codex assistance. Prior work on discrete Laplace laws, anchored and affine alignment, center-star gluing and exchangeable-rank validity is credited in the manuscript."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Five proof bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states the arithmetic and deterministic rank identities and exact center-star gluing. The likelihood calculus, longest chain implementation and conditional exchangeability interpretation appear in the manuscript and executable checks."
+  },
+  "alignment": {
+    "namespace": "RegionalGap",
+    "statements": [
+      {
+        "source": "Section 3, net and canceled gap identity",
+        "lean": "RegionalGap.unpaired_total",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 1, geometric factorization",
+        "lean": "RegionalGap.geometric_factorization",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, closed-form fitted slope",
+        "lean": "RegionalGap.fit_equation",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, monotone clamped calibration",
+        "lean": "RegionalGap.fit_monotone",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Proposition 2, optimal gap burden monotonicity",
+        "lean": "RegionalGap.optimum_gap_monotone",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 4, center-star gluing",
+        "lean": "RegionalGap.glue_center_projections",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 5, conservative upper-rank count",
+        "lean": "RegionalGap.conservative_rank_count",
+        "module": "RegionalGap.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}
