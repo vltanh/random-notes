@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\title{Adaptive quintets for rooted inference from unrooted gene trees}
+\author{The-Anh Vu-Le}
+\date{December 2026 \\ Research draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+STELAR-X takes rooted gene trees and its authors ask
+for direct unrooted input. We give a rooted inference
+adapter using unrooted quartet and quintet laws under
+the multispecies coalescent. On a given unrooted
+backbone the root can be found with a logarithmic
+number of adaptive quintet queries, which is optimal
+in order for rooted-topology answers. Any nonadaptive
+panel must instead have linearly many quintets.
+A deterministic true-trace argument gives finite-sample
+accuracy under shared loci and independent taxon
+availability, with no independent-query assumption.
+\end{abstract}
+
+\section{Objective and prior work}
+STELAR-X~\cite[Discussion, p. 10 and Methods, Eq. (1)]{stelar}
+optimizes a sum of rooted gene triplet agreements and
+asks to operate directly on unrooted gene trees.
+Rooted triplet scores depend on each gene root.
+A four-leaf unrooted tree $ab\mid cd$ rooted on the
+$a$ pendant edge yields $bc\mid a$ on $\{a,b,c\}$,
+whereas rooting it on the $c$ pendant edge yields
+$ab\mid c$. Thus the same unrooted input
+can define different original scores.
+The native input documentation gives an outgroup
+script that supplies a root for each gene tree.
+ASTRAL-X~\cite[Methods, Eq.~(1)]{astralx}
+implements scalable quartet agreement from
+unrooted gene trees and can supply an unrooted
+backbone in place of the quartet insertion stage.
+
+We retain unrooted gene topologies as observations
+and infer the rooted \emph{species} topology.
+Allman, Degnan and Rhodes~\cite[Proposition 3 and
+Theorem 9]{adr} show that four-taxon unrooted
+gene laws identify the unrooted species metric
+tree, and five-taxon laws can identify its root
+under the multispecies coalescent (MSC) with
+one lineage per species. QR-STAR~\cite[Theorems 1
+and 2]{qrstar} gives a consistent rooted quintet
+estimator and consistent rooting on a given
+backbone using a fixed root-identifying panel.
+Its linear encoding has at most $2n-3$ quintets.
+We give an adaptive reduction to the same type
+of rooted quintet query. We also supply an
+explicit local fitting rule and a finite-sample
+analysis. The reference adapter is a separate
+implementation of this scheme.
+
+Let $T$ be a binary unrooted species topology
+on $n\ge5$ fixed leaves. A topological root is
+an edge of $T$, with the root inserted at an
+unspecified interior point. For a quintet $Q$
+of leaves, its rooted-topology oracle returns
+the rooted species tree restricted to $Q$.
+This is a finite discrete answer, independent
+of the exact branch lengths. An induced unrooted
+tree is obtained by taking the minimal subtree
+connecting the chosen leaves and suppressing its
+degree-two vertices.
+
+\section{Adaptive root search}
+For an internal vertex $v$ of $T$, choose one
+representative from each branch of $T-v$. Suppose
+these leaves are $a,b,c$, with $c$ in the direction
+of the root edge from $v$, treating the incident
+edge into a component as part of that branch.
+Then their rooted triplet is $ab\mid c$.
+This follows because the paths from $a$ and $b$
+first meet at $v$, while the path from $v$
+toward the root meets the path from $c$ above $v$.
+Add any two other leaves, ask a rooted quintet
+query, and read this rooted triplet from the answer.
+
+\begin{theorem}[Query complexity of rooting]\label{thm:root}
+A binary unrooted backbone with $n\ge5$ leaves
+can be rooted with at most $\lceil\log_2(2n-3)\rceil$
+adaptive rooted quintet queries. Every adaptive
+algorithm using only rooted quintet topologies
+requires at least $\lceil\log_7(2n-3)\rceil$ queries
+in the worst case. Every fixed root-identifying
+quintet panel needs at least $\lceil(n-2)/3\rceil$
+quintets.
+\end{theorem}
+\begin{proof}
+Initially all $2n-3$ edges are candidates.
+At each step they form a connected subtree.
+For $m>1$ candidate edges choose a vertex
+centroid of the candidate subtree, using its
+$m+1$ vertices. It is an internal vertex of
+the original tree, since a leaf cannot be a
+centroid of a tree with more than two vertices.
+The centroid branches contain at most
+$\lfloor(m+1)/2\rfloor$ candidate edges
+apiece, counting each edge incident with the
+centroid in its branch. This is the vertex
+count of that component after deleting the
+centroid. One rooted triplet query chooses
+the branch containing the root. The recurrence
+$m'-1\le(m-1)/2$ yields the upper bound.
+Sizes of the remaining subtrees decrease
+geometrically, so finding their centroids by
+rescanning costs $O(n)$ altogether. Leaf
+representatives for all directed branches can
+be recorded in advance by a tree traversal.
+
+For the adaptive lower bound, each rooted quintet
+answer, on a fixed backbone, has one of seven
+root edges. A decision tree of depth $q$ has at
+most $7^q$ terminal outcomes, and all $2n-3$ roots
+have to be distinguished.
+
+For a fixed panel consider an internal vertex $v$.
+If a given quintet does not sample all three
+branches at $v$, it gives the same rooted
+topology for roots on the three edges incident
+with $v$. When exactly two branches are
+represented, $v$ is suppressed on one induced
+edge and all these roots associate to that edge.
+When one branch is represented, paths from the
+root and from $v$ enter the minimal connecting
+subtree at the same point, giving the same root
+after suppression. Consequently each internal
+vertex must be represented as a branching
+vertex of some induced quintet if a fixed
+panel is to distinguish all roots. An unrooted
+binary quintet has three branching vertices
+and $T$ has $n-2$, proving the lower bound.
+\end{proof}
+
+The result is a query bound for rooted topology
+answers. An estimator observing full metric
+information can have a richer local answer
+space. The adaptive procedure can use the
+single-quintet fitter from QR-STAR; the proof
+below supplies a different fitter for an
+explicit finite-sample guarantee.
+
+\section{A finite-sample MSC adapter}
+If no backbone is given, use the usual
+quartet edge-insertion search~\cite[Theorem 2]{quartet}.
+When inserting a leaf $x$, an internal vertex
+with representatives $a,b,c$ in its incident
+branches asks the unrooted quartet on
+$\{x,a,b,c\}$. The leaf paired with $x$
+identifies the branch that contains the attached
+edge. A candidate-subtree centroid gives the
+same halving recurrence. Starting at the unique
+three-leaf topology this uses at most
+\[
+ Q_4=\sum_{i=4}^n\lceil\log_2(2i-5)\rceil
+\]
+queries. It then uses at most
+$Q_5=\lceil\log_2(2n-3)\rceil$ rooted
+quintet fits. For a given correct backbone set
+$Q_4=0$. With a preprocessed distance query
+structure on each gene tree, each quartet and
+quintet pattern is evaluated with a constant
+number of four-point comparisons. The query
+counts exclude reading and preprocessing the
+gene trees.
+
+Assume independently sampled true unrooted
+gene trees under an MSC with one lineage per
+taxon. Let each informative species branch
+length lie in a known compact interval
+$[\ell,u]$ with $0<\ell\le u<\infty$.
+For each selected taxon set use the gene
+trees that contain that set. Under the MSC, restricting
+a gene genealogy to a fixed leaf subset gives the law
+on the corresponding induced species subtree~\cite[Lemma 5]{adr}. It is sufficient
+that the joint presence masks be independent of
+the full collection of realized genealogies, and that each
+required query on the true trajectory have
+at least $N_4$ or $N_5$ available gene trees,
+respectively. The same gene trees may be used
+in different queries. For compactness arguments
+one may condition on the availability masks.
+The true trajectory is deterministic given
+the species tree and any fixed choices made
+using only the masks and taxon labels.
+
+The majority quartet query uses the modal
+observed unrooted topology. ADR's quartet
+formulas~\cite[Section 4, Proposition 3]{adr}
+give a gap at least $g_4=1-e^{-\ell}$
+between the true quartet and either alternative.
+An induced informative edge may aggregate several
+original edges, which preserves this lower bound.
+
+For quintets, evaluate the 15 unrooted topology
+probabilities for each of the seven rootings
+of the given induced unrooted quintet and a
+sufficiently fine finite grid of its three
+informative internal branch lengths. Choose the
+rooting and grid point minimizing sup norm
+distance to the observed frequency vector.
+Induced internal lengths all lie in
+$[\ell,(n-2)u]$, since each is a sum of original
+informative lengths. One may grid branch
+survival coordinates $X=e^{-t}$ in a fixed closed
+rational interval contained in $(0,1)$ and
+containing their possible values. The image of
+each rooting is compact, and for the true
+quintet probability vector its distance to
+the union of all wrong-root images is positive,
+by ADR Theorem 9. Let $g_5>0$ be the minimum
+of these distances over the true root-search
+queries. Fit using a grid fine enough that the
+true vector lies within $g_5/4$ of its grid
+approximation. A grid refined with sample size
+gives consistency without knowing $g_5$.
+
+For completeness, the exact grid computation
+requires only finite lineage-state recursion.
+For $r$ lineages, let $\lambda_r=\binom r2$
+and $\lambda_1=0$. The probability that $j$
+lineages survive a species branch with
+coordinate $X=e^{-t}$ is
+\[
+ \left(\prod_{v=j+1}^{r}\lambda_v\right)
+ \sum_{w=j}^r
+ \frac{X^{\lambda_w}}
+      {\displaystyle\prod_{v=j,v\ne w}^r
+                   (\lambda_v-\lambda_w)} .
+\]
+This follows by partial fractions for the
+pure-death coalescent count process. The
+identity of the coalescing pair is uniform and
+independent of the holding time; condition on
+the survivor count and enumerate the allowed
+pairs. Combine the two child state distributions
+at each species node, and above the root
+merge until a single lineage remains. Finally
+forget the gene root to index the 15 outcomes.
+Since there are only five leaves, each grid
+point can be evaluated in a number of arithmetic
+operations bounded independently of $n$.
+Continuity also follows by coupling coalescent
+waiting times: changing an edge duration by
+$|t-t'|$ changes any outcome probability by
+at most $10|t-t'|$ per edge, because
+$\binom52=10$ bounds the rate. This gives a
+conservative grid mesh for a specified margin.
+
+\begin{theorem}[Finite-sample guarantee]\label{thm:samples}
+Under the hypotheses above, the chance that the
+adapter fails to return the correct rooted topology is at most
+\[
+ 2 Q_4 e^{-N_4 g_4^2/2}
+ +30 Q_5 e^{-N_5 g_5^2/8}.
+\]
+In particular the rooted estimate is consistent
+if the required sample counts grow and the
+quintet grid is refined.
+\end{theorem}
+\begin{proof}
+For each competitor of the true quartet,
+compare the per-gene indicators of the
+two topologies. Their difference lies in
+$[-1,1]$ and has mean at least $g_4$.
+Hoeffding's inequality bounds the probability
+of a nonpositive sample average by the first
+exponential. There are two competing quartet
+topologies.
+
+In a true quintet query each empirical coordinate
+is the mean of Bernoulli indicators.
+Hoeffding and the union bound over 15
+coordinates give an error of at most
+$30e^{-N_5g_5^2/8}$ for a sup norm perturbation
+above $g_5/4$. On its complement a correctly
+rooted grid point is within $g_5/2$ of the
+empirical vector. All wrong rootings are at
+least $3g_5/4$ from it. The chosen answer is
+therefore correct.
+
+Consider the queries that would be selected by
+starting with exact oracle answers and applying
+the deterministic rules above. If every answer on
+this trajectory is correct, the empirical algorithm
+follows it inductively. Thus the event of any
+error is contained in the union of the error
+events at these fixed queries. Their shared
+data cause no difficulty for the union bound.
+The argument also covers a supplied correct
+backbone. A backbone chosen by another
+method contributes that method's own error
+probability if it can be wrong.
+\end{proof}
+
+The method uses unrooted input directly, in a
+setting matching the original objective's
+single-copy binary gene trees. The guarantee
+assumes true model genealogies, so finite
+sequence errors or ascertainment through
+gene-tree topology need separate analysis.
+It gives an adapter for rooted species-tree
+output; native STELAR-X integration and an
+end-to-end scalability benchmark remain open.
+
+\paragraph{Credits.}
+Anik Saha and Md. Shamsuzzoha Bayzid posed the question.
+The-Anh Vu-Le directed the work.
+OpenAI Codex helped develop the proof and
+drafted the manuscript, checks and Lean
+targets.
+
+\begin{thebibliography}{9}
+\bibitem{stelar}
+A. Saha and M. S. Bayzid. Scaling coalescent-based species
+tree inference to 100,000 taxa with STELAR-X.
+\href{https://doi.org/10.1101/gr.282257.126}{doi:10.1101/gr.282257.126}.
+
+\bibitem{adr}
+E. S. Allman, J. H. Degnan and J. A. Rhodes.
+Identifying the rooted species tree from the distribution
+of unrooted gene trees under the coalescent.
+\emph{J. Math. Biol.} 62, 833--862, 2011.
+\href{https://doi.org/10.1007/s00285-010-0355-7}{doi:10.1007/s00285-010-0355-7}.
+
+\bibitem{qrstar}
+Y. Tabatabaee, S. Roch and T. Warnow.
+Statistically consistent rooting of species trees under
+the multispecies coalescent model.
+\emph{RECOMB}, 2023, extended in \emph{J. Comput. Biol.},
+\href{https://doi.org/10.1089/cmb.2023.0185}{doi:10.1089/cmb.2023.0185}.\\
+\href{https://doi.org/10.1007/978-3-031-29119-7_3}{doi:10.1007/978-3-031-29119-7\_3}.
+
+\bibitem{astralx}
+A. Saha and M. S. Bayzid.
+ASTRAL-X: Scaling coalescent-based species tree inference to 300,000 taxa.
+\href{https://doi.org/10.64898/2026.07.31.742122}{doi:10.64898/2026.07.31.742122}.
+
+\bibitem{quartet}
+G. Wu, M.-Y. Kao, G. Lin and J.-H. You.
+Reconstructing phylogenies from noisy quartets in
+polynomial time with a high success probability.
+\emph{Algorithms Mol. Biol.} 3, 1, 2008.
+\href{https://doi.org/10.1186/1748-7188-3-1}{doi:10.1186/1748-7188-3-1}.
+\end{thebibliography}
+\end{document}

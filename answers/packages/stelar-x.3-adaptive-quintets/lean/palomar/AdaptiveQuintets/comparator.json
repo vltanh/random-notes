@@ -1,0 +1,23 @@
+{
+  "challenge_module": "AdaptiveQuintets.Challenge",
+  "solution_module": "AdaptiveQuintets.Solution",
+  "theorem_names": [
+    "AdaptiveQuintetsDraft.rooted_triplet_selects_branch",
+    "AdaptiveQuintetsDraft.centroid_count_contraction",
+    "AdaptiveQuintetsDraft.logarithmic_root_search",
+    "AdaptiveQuintetsDraft.adaptive_lower_bound",
+    "AdaptiveQuintetsDraft.fixed_panel_covers_vertices",
+    "AdaptiveQuintetsDraft.fixed_panel_cardinality",
+    "AdaptiveQuintetsDraft.lineage_probability_sum",
+    "AdaptiveQuintetsDraft.quintet_grid_separates",
+    "AdaptiveQuintetsDraft.adaptive_true_trace",
+    "AdaptiveQuintetsDraft.finite_sample_sum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "answer--stelar-x.3-adaptive-quintets",
+  "title": "Adaptive quintets for rooted inference from unrooted gene trees",
+  "statement": "A binary unrooted backbone can be rooted in at most $\\lceil\\log_2(2n-3)\\rceil$ adaptive rooted quintet queries. The adaptive worst-case lower bound is logarithmic and a fixed panel requires $\\lceil(n-2)/3\\rceil$ quintets. A quartet-to-quintet MSC adapter gives finite-sample error control using unrooted single-copy gene trees and allows shared loci and independent taxon presence masks.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/stelar-x.3-adaptive-quintets",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Anik Saha and Md. Shamsuzzoha Bayzid posed the question. The paper and package specify research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1101/gr.282257.126",
+    "https://doi.org/10.1007/s00285-010-0355-7",
+    "https://doi.org/10.1089/cmb.2023.0185",
+    "https://doi.org/10.1186/1748-7188-3-1",
+    "https://doi.org/10.64898/2026.07.31.742122"
+  ]
+}

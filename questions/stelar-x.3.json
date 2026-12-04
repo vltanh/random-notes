@@ -9,6 +9,7 @@
   "statement": "Enable STELAR-X to operate directly on unrooted gene trees rather than requiring rooted gene trees.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives a standalone unrooted-input MSC adapter and contrasts logarithmic adaptive quintet queries with a linear fixed-panel lower bound. Native STELAR-X integration and large-scale performance remain open.",
   "credits": [
     {
       "contributor": "vltanh",

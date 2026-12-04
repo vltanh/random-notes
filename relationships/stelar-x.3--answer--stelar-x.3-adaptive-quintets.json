@@ -1,0 +1,13 @@
+{
+  "id": "stelar-x.3--answer--stelar-x.3-adaptive-quintets",
+  "question_id": "stelar-x.3",
+  "answer_id": "answer--stelar-x.3-adaptive-quintets",
+  "type": "partial_answer",
+  "scope": "The standalone adapter takes unrooted single-copy binary gene trees and infers a rooted species topology under an MSC with positive branches and sufficient topology-independent taxon availability. Native STELAR-X integration, scalability and estimated gene-tree errors remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

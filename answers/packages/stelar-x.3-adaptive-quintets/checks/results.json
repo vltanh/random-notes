@@ -1,0 +1,11 @@
+{
+  "backbones": 1068,
+  "empty_sample_rejections": 1,
+  "exact_quintet_fits": 840,
+  "internal_vertex_quintets": 101790,
+  "lineage_distributions": 15,
+  "quartet_marginals": 1,
+  "root_edges": 11445,
+  "rounded_marginal_adapter_runs": 1,
+  "sampled_adapter_runs": 2
+}

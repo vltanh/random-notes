@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Adaptive quintets for rooted inference from unrooted gene trees"
+  description: >-
+    Centroid rooting, nonadaptive query lower bounds and true-trajectory
+    finite-sample control for an unrooted-input adapter.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "92D15"]
+
+sources:
+  - title: "Adaptive quintets for rooted inference from unrooted gene trees"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–3"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "Scaling coalescent-based species tree inference to 100,000 taxa with STELAR-X"
+    authors: ["Anik Saha", "Md. Shamsuzzoha Bayzid"]
+    id: "doi:10.1101/gr.282257.126"
+    type: article
+    location: "Discussion and Methods"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Partial
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 10
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "AdaptiveQuintetsDraft.rooted_triplet_selects_branch"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.centroid_count_contraction"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.logarithmic_root_search"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.adaptive_lower_bound"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.fixed_panel_covers_vertices"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.fixed_panel_cardinality"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.lineage_probability_sum"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.quintet_grid_separates"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.adaptive_true_trace"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+    - declaration: "AdaptiveQuintetsDraft.finite_sample_sum"
+      file: "palomar/AdaptiveQuintets/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/AdaptiveQuintets/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, combinatorial and MSC proofs, exact synthetic checks and Lean statement alignment."
+  notes: "The-Anh Vu-Le directed the work. Anik Saha and Md. Shamsuzzoha Bayzid posed the question."
+
+fidelity:
+  divergences: >-
+    The draft formalizes centroid count and oracle consequences, branch
+    transition normalization, grid separation and the finite-sample
+    union argument. The manuscript supplies the graph restriction,
+    coalescent identifiability and local Hoeffding bounds.
+
+review:
+  status: "source audit and executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "No Lean or Comparator build, peer review or external Palomar submission."
+
+alignment:
+  namespace: "AdaptiveQuintetsDraft"
+  target_count: 10
+  status: "source text matched; elaboration pending"
