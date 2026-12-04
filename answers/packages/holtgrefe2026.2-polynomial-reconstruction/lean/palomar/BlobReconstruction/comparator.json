@@ -1,0 +1,20 @@
+{
+  "challenge_module": "BlobReconstruction.Challenge",
+  "solution_module": "BlobReconstruction.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "BlobReconstruction.maximum_triple_is_crucial",
+    "BlobReconstruction.suppress_inserted_leaf",
+    "BlobReconstruction.distinguishing_query_uses_new_leaf",
+    "BlobReconstruction.elimination_preserves_truth",
+    "BlobReconstruction.piece_budget_bounds",
+    "BlobReconstruction.sum_of_degree_powers",
+    "BlobReconstruction.transcript_count_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

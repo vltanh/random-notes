@@ -1,0 +1,17 @@
+{
+  "id": "holtgrefe2026.2--answer--holtgrefe2026.2-polynomial-reconstruction",
+  "question_id": "holtgrefe2026.2",
+  "answer_id": "answer--holtgrefe2026.2-polynomial-reconstruction",
+  "type": "partial_answer",
+  "scope": "Answers both polynomial-time reconstruction questions and gives cubic query upper bounds and an $\\Omega(n\\log n)$ lower bound. The simple level-two subclass has a quadratic upper bound. The sharp worst-case query counts remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

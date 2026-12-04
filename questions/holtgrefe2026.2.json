@@ -9,6 +9,7 @@
   "statement": "Can a semi-directed level-2 network be reconstructed from its quarnets in polynomial time, and a level-3 network from its quinnets, and how many queries are needed in either case (as $O(n \\log n)$ quarnet queries suffice at level 1)?",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives polynomial-time reconstruction with $O(n^3)$ adaptive queries from quarnets at level two and quinnets at level three. The upper bound improves to $O(n^2)$ for simple level-two networks. The sharp worst-case query counts remain open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,30 @@
+{
+  "id": "lean--holtgrefe2026.2-polynomial-reconstruction--lean",
+  "target_type": "answer",
+  "target_id": "answer--holtgrefe2026.2-polynomial-reconstruction",
+  "package": "answers/packages/holtgrefe2026.2-polynomial-reconstruction/lean",
+  "declarations": [
+    "BlobReconstruction.maximum_triple_is_crucial",
+    "BlobReconstruction.suppress_inserted_leaf",
+    "BlobReconstruction.distinguishing_query_uses_new_leaf",
+    "BlobReconstruction.elimination_preserves_truth",
+    "BlobReconstruction.piece_budget_bounds",
+    "BlobReconstruction.sum_of_degree_powers",
+    "BlobReconstruction.transcript_count_bound"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "Mathlib commit 31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    }
+  ],
+  "attribution_note": "Seven draft theorem bodies are unfinished. Lean and Comparator compilation were deferred."
+}

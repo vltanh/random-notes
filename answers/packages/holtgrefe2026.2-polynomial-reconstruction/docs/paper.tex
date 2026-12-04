@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Cubic query bounds for reconstructing level-two and level-three semi-directed networks}
+\author{The-Anh Vu-Le (project direction)\\OpenAI Codex (AI-assisted research and drafting)}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary semi-directed network of level at most two can be reconstructed from
+$O(n^3)$ adaptive quarnet queries in polynomial time. The same bounds hold at
+level three with quinnet queries. After recovering the tree of blobs, we find
+one triple retaining each blob's generator and insert the remaining leaves one
+at a time. Each query after a triple is found eliminates a possible location
+for a new leaf. On simple level-two networks the query bound is $O(n^2)$.
+A counting bound of $\Omega(n\log n)$ applies to either oracle.
+\end{abstract}
+
+\section{Problem and prior work}
+Holtgrefe, Huber, van Iersel and Moulton \cite[Section~5, p.~15]{holtgrefe}
+ask whether polynomial-time reconstruction is possible from quarnets for level
+two and quinnets for level three, and how many queries are needed. We use their
+binary semi-directed networks, with 2-blobs suppressed, with only edges entering
+reticulations directed, and with label-preserving mixed-graph isomorphism.
+For a leaf set $A$, the restriction $N|_A$ is the union of up-down paths with the
+suppressions and identifications in their Definition~2.3. An oracle call on a
+specified $q$-set returns this restricted mixed graph. We follow Remark~4.6 and
+allow one call on the whole leaf set when $n<q$.
+
+Huber et al. \cite[Theorem~6.2]{huber} prove encoding by quarnets at level two.
+Holtgrefe et al. \cite[Theorem~4.5(b)]{holtgrefe} prove encoding by quinnets
+at level three. Encoding gives uniqueness under the promise that the input
+comes from the corresponding level class. Frohn et al. \cite[Algorithm~1
+and Theorem~5]{frohn} recover the tree of blobs of any binary semi-directed
+network in $O(n^3)$ time from $O(n^3)$ quarnet-split queries. Their
+Theorem~13 recovers the entire level-one network using $O(n\log n)$ quarnets.
+Deuten \cite[Theorems~1--2 and Chapter~8, pp.~27, 34, 41]{deuten} reconstructs
+contracted canonical forms for level two using quarnet-splits or displayed
+quartets and identifies the remaining task of complete reconstruction.
+We use full subnetworks and give the same insertion algorithm at both levels.
+
+\begin{theorem}\label{thm:main}
+Let $(\ell,q)$ be $(2,4)$ or $(3,5)$. A binary $n$-leaf semi-directed
+network of level at most $\ell$ can be recovered, up to label-preserving
+isomorphism, in polynomial time and with $O(n^3)$ adaptive $q$-net queries.
+For any deterministic exact algorithm, the worst-case number of these
+queries is $\Omega(n\log n)$.
+\end{theorem}
+
+\section{A seed and leaf insertion}
+We use the nesting identity $(N|_A)|_D\cong N|_D$ when $D\subseteq A$.
+In the path-union definition, it follows by taking the subunion for pairs
+of leaves in $D$ and performing the suppressions. Suppressing a degree-two
+segment shortcuts its paths, identifying parallel arcs retains the same
+allowed traversals, and a suppressed 2-blob has only two outside
+attachments. These are the same restriction operations used in Frohn et
+al. \cite[Definition~2 and Observation~1]{frohn} for quarnets. In particular,
+the proof of Theorem~4.5(b) in \cite{holtgrefe} uses the restriction from
+quinnets to quarnets. To obtain any requested restriction on fewer than
+$q$ leaves, pad that set arbitrarily to size $q$, make a single oracle call,
+and take its restriction.
+
+\begin{lemma}\label{lem:seed}
+Let $P$ be a simple binary semi-directed network on $d\geq 3$ leaves
+of level at most three. Among its three-leaf restrictions, select one
+with the largest reticulation count, and write $C$ for its leaves.
+At level at most two, it suffices to search triples through any fixed
+leaf.
+For every $C\subseteq Y\subseteq Y\cup\{x\}$ in the leaf set of $P$,
+with $x\notin Y$, the network $P|_{Y\cup\{x\}}$ is obtained from
+$P|_Y$ by subdividing one edge and attaching $x$ to the new vertex.
+On a directed edge $u\to v$ only the new segment entering $v$ is directed.
+\end{lemma}
+
+\begin{proof}
+For a nontrivial blob, Observation~2.7 of \cite{holtgrefe} gives a
+crucial set of at most three leaves. Padding it to a triple preserves
+cruciality. At level two the crucial set has size at most two, so
+it fits inside a triple containing any prescribed leaf. By Lemma~3.2 and its proof, a restriction on a crucial set
+preserves the generator, and a noncrucial set loses a reticulation.
+Thus every maximum triple is crucial. Every retained superset has
+the same crucial leaves, since the leaves required on reticulation
+sides and on parallel side pairs are unchanged. In the proof of
+Lemma~3.2, removing a noncrucial leaf in the complement of this fixed
+set merely deletes its pendant edge and suppresses its degree-two
+neighbor. Inverting that step gives the stated operation. The
+direction rule is precisely subdivision of a reticulation edge in
+Definition~2.1 of \cite{holtgrefe}. If $P$ is a tree, any triple works
+and ordinary leaf deletion gives the same conclusion.
+\end{proof}
+
+The algorithm takes an arbitrary fixed loop order over the leaf
+labels after finding $C$. If a new prefix still has fewer than $q$
+leaves, ask for it with padding. Otherwise, given the network of the
+previous prefix $Y$, make one candidate for every edge it contains
+by attaching the new leaf $x$ as in Lemma~\ref{lem:seed}. All candidates
+are valid simple networks in the level class. In a rooted realization
+the operation subdivides the corresponding branch and adds a leaf,
+without changing the reticulation vertices or their blobs. On the
+edge that contains a suppressed root one can subdivide on either side
+of that root. Deleting $x$ from any candidate gives the known prefix.
+
+Consider any two surviving candidates. Simulate their $q$-net
+restrictions on all size-$q$ subsets containing $x$. If the candidates
+differ on one, query that subset of the unknown network and discard
+each of the two candidates whose prediction differs from the oracle.
+If they agree on every such subset, they agree on the remaining
+$q$-sets by their common prefix and the nesting identity. The
+appropriate encoding theorem implies they are isomorphic. Discard
+one of the two in this case without a query. By Lemma~\ref{lem:seed}
+there is initially a true candidate, and each step preserves at
+least one candidate isomorphic to it. Each comparison decreases the
+number of survivors, so the last candidate is correct.
+
+\section{Assembling the network and counting queries}
+Find the tree of blobs by Frohn et al. \cite[Theorem~5]{frohn}.
+A level-two call supplies a quarnet-split immediately. At level
+three, pad the quartet to five leaves and restrict the answer.
+The sum of oracle costs for this stage is $O(n^3)$.
+
+For each internal vertex $v$ of the tree of blobs, choose one leaf
+of $N$ in each component incident to $v$. Let $R_v$ be the set of
+representatives, and let $d_v=|R_v|$. The argument at the start of the
+proof of Theorem~4.5 in \cite{holtgrefe} shows that $N|_{R_v}$ is
+the corresponding simple network with a pendant representative
+at each attachment of the original blob. The trivial blob, a single
+degree-three vertex, gives the three-leaf star. Use the insertion
+algorithm on $R_v$ and interpret its queries by nesting. A piece
+with $d_v\le q$ is available in one padded query. In each recovered
+piece record the incident edge of the tree of blobs corresponding
+to each representative. Remove the representative leaves and join
+each pair of recorded attachment vertices across the associated
+tree edge, including the original leaves at the external tree edges.
+These joins are undirected: in a rooted realization a reticulation
+edge is on an undirected cycle formed by its two parent paths.
+Hence it is never a bridge. The recovered pieces and joins give $N$.
+
+For a simple binary network on $m$ leaves with $r$ reticulations,
+the underlying cycle rank is $r$ and the number of edges is
+$2m+3r-3$. To see the rank identity, count the arcs and vertices
+of a rooted realization, then suppress its root, which reduces
+both counts by one. The edge formula now follows from the degree
+sum because internal vertices have degree three. Thus there are
+at most $2m+6$ candidates at any insertion. Finding the seed uses
+at most $\binom{d_v}{3}$ queries, or $\binom{d_v-1}{2}$ at level two.
+Each insertion on an $m$-leaf
+prefix uses at most $2m+6$ calls, so the piece costs $O(d_v^3)$.
+An $n$-leaf tree of blobs with no degree-two vertices has
+$\sum_v d_v=O(n)$, giving $\sum_v d_v^3=O(n^3)$. Together these
+estimates give the upper bound of Theorem~\ref{thm:main}. At level
+two the blob stages together use only $O(n^2)$ calls. If the
+network is known to be simple, the tree of blobs is the $n$-leaf
+star and that stage can be omitted, giving $O(n^2)$ queries overall.
+
+The simulations also take polynomial time. With cycle rank at
+most three there are at most $2^3$ simple paths between fixed
+vertices, since their symmetric differences with a fixed path
+are distinct elements of the binary cycle space. A path search
+from a fixed leaf can therefore visit only $O(m)$ distinct
+simple paths and their endpoints. Suppressing degree-two vertices
+and 2-blobs can be implemented by repeated linear graph passes,
+taking at most $O(m^2)$ time. The resulting size-$q$ networks have
+bounded order, so their isomorphism can be tested in constant
+time in $m$. There are $O(m)$ candidate comparisons per insertion
+and at most $O(m^{q-1})$ simulated subsets per comparison.
+Summing over insertions and pieces gives the loose polynomial
+bound $O(n^{q+3})$ under unit-cost oracle access.
+
+For the lower bound, adapt the counting argument of Frohn et al.
+\cite[Proposition~6]{frohn} by restricting the unknown network to binary
+unrooted trees. A fixed query set of size $q$ then has
+$(2q-5)!!$ outcomes. A deterministic decision tree using at most $s$
+queries must have at least $(2n-5)!!$ leaves, the number of distinct
+trees on the input labels. Thus $((2q-5)!!)^s\ge(2n-5)!!$ and
+$s=\Omega(n\log n)$, completing the proof. The gap between the
+bounds remains open.
+
+\begin{thebibliography}{9}
+\bibitem{deuten} S.~J. Deuten.
+\emph{Reconstructing Phylogenetic Networks Using Quarnet-Puzzling}.
+TU Delft bachelor's thesis, 2025.
+\href{https://resolver.tudelft.nl/uuid:4b30854e-73c6-4cc4-beab-80299fc7f26e}{TU Delft Repository}.
+
+\bibitem{frohn} M.~Frohn, N.~Holtgrefe, L.~van Iersel, M.~Jones and S.~Kelk.
+Reconstructing semi-directed level-1 networks using few quarnets.
+\emph{Journal of Computer and System Sciences}, 152:103655, 2025.
+\href{https://doi.org/10.1016/j.jcss.2025.103655}{doi:10.1016/j.jcss.2025.103655}.
+
+\bibitem{holtgrefe} N.~Holtgrefe, K.~T. Huber, L.~van Iersel and V.~Moulton.
+Encoding level-3 semi-directed networks by quarnets and quinnets.
+\href{https://arxiv.org/abs/2610.07855v1}{arXiv:2610.07855v1}, 2026.
+
+\bibitem{huber} K.~T. Huber, L.~van Iersel, M.~Jones, V.~Moulton and
+L.~Veenema-Nipius. When are quarnets sufficient to reconstruct semi-directed
+phylogenetic networks? \emph{Bulletin of Mathematical Biology}, 87:136, 2025.
+\href{https://doi.org/10.1007/s11538-025-01510-5}{doi:10.1007/s11538-025-01510-5}.
+\end{thebibliography}
+\end{document}

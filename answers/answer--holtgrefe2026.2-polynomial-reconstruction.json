@@ -1,0 +1,61 @@
+{
+  "id": "answer--holtgrefe2026.2-polynomial-reconstruction",
+  "title": "Cubic query bounds for level-two and level-three semi-directed networks",
+  "statement": "A binary semi-directed network at level at most two is reconstructible in polynomial time with $O(n^3)$ adaptive quarnet queries, and at level at most three with $O(n^3)$ quinnet queries. Simple level-two networks need only $O(n^2)$ queries. Each new leaf in a simple piece is inserted on one of the edges of a crucial-set-preserving restriction. Deterministic exact reconstruction takes $\\Omega(n\\log n)$ queries in the worst case at either level.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/holtgrefe2026.2-polynomial-reconstruction",
+  "sources": [
+    {
+      "paper": "holtgrefe2026",
+      "location": "Definition 2.3, Observation 2.7, Lemma 3.2, Theorem 4.5(b), Section 5 (p. 15)",
+      "shows": "Defines the restriction and original question, gives the crucial sets and generator-preserving suppression, and proves level-three quinnet encoding."
+    },
+    {
+      "citation": {
+        "title": "When are Quarnets Sufficient to Reconstruct Semi-directed Phylogenetic Networks?",
+        "authors": "Katharina T. Huber, Leo van Iersel, Mark Jones, Vincent Moulton, Leonie Veenema-Nipius",
+        "year": 2025,
+        "venue": "Bulletin of Mathematical Biology 87, 136",
+        "url": "https://doi.org/10.1007/s11538-025-01510-5"
+      },
+      "location": "Theorem 6.2",
+      "shows": "Proves level-two quarnet encoding under the same suppression convention."
+    },
+    {
+      "citation": {
+        "title": "Reconstructing semi-directed level-1 networks using few quarnets",
+        "authors": "Martin Frohn, Niels Holtgrefe, Leo van Iersel, Mark Jones, Steven Kelk",
+        "year": 2025,
+        "venue": "Journal of Computer and System Sciences 152, 103655",
+        "url": "https://doi.org/10.1016/j.jcss.2025.103655"
+      },
+      "location": "Observation 1, Algorithm 1, Theorem 5, Proposition 6, and Theorem 13",
+      "shows": "Gives nested quarnet restrictions, cubic tree-of-blobs reconstruction, a counting lower-bound argument, and the level-one full-network query bound."
+    },
+    {
+      "citation": {
+        "title": "Reconstructing Phylogenetic Networks Using Quarnet-Puzzling",
+        "authors": "Simon J. Deuten",
+        "year": 2025,
+        "venue": "TU Delft bachelor's thesis",
+        "url": "https://resolver.tudelft.nl/uuid:4b30854e-73c6-4cc4-beab-80299fc7f26e"
+      },
+      "location": "Theorems 1–2 and Chapter 8 discussion (p. 41)",
+      "shows": "Recovers contracted canonical forms at level two and explains where complete reconstruction from full quarnets remains to be done."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Niels Holtgrefe, Katharina T. Huber, Leo van Iersel, and Vincent Moulton posed the question. The-Anh Vu-Le directed this draft with assistance from OpenAI Codex.",
+  "dependencies": [],
+  "references": []
+}

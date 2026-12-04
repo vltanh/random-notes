@@ -1,0 +1,124 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Cubic query bounds for level-two and level-three semi-directed networks",
+    "description": "Adaptive reconstruction by crucial seeds and orientation-aware leaf insertion.",
+    "authors": [
+      "The-Anh Vu-Le (project direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "05C85",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Cubic query bounds for level-two and level-three semi-directed networks",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Encoding level-3 semi-directed phylogenetic networks by quarnets and quinnets",
+      "authors": [
+        "Niels Holtgrefe",
+        "Katharina T. Huber",
+        "Leo van Iersel",
+        "Vincent Moulton"
+      ],
+      "type": "preprint",
+      "id": "arXiv:2610.07855v1",
+      "location": "Section 5 (p. 15)",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Seed criterion, oriented local insertion, adaptive elimination, and query counts.",
+    "sorry_count": 7,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Primary-source review, mixed-graph reconstruction checks and TeX."
+      }
+    ],
+    "notes": "OpenAI Codex worked under The-Anh Vu-Le's direction."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Python checks ran. Lean and Comparator compilation were deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean states the seed, mixed-edge insertion, elimination, and counting portions. The full restriction operation, published encoding theorems, and tree-of-blobs algorithm are used in the manuscript. Seven theorem bodies are unfinished."
+  },
+  "alignment": {
+    "namespace": "BlobReconstruction",
+    "statements": [
+      {
+        "source": "Lemma 2, reticulation-count criterion",
+        "lean": "BlobReconstruction.maximum_triple_is_crucial",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Lemma 2, orientation-aware inverse leaf deletion",
+        "lean": "BlobReconstruction.suppress_inserted_leaf",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, queries distinguishing insertions",
+        "lean": "BlobReconstruction.distinguishing_query_uses_new_leaf",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 2, correctness of query elimination",
+        "lean": "BlobReconstruction.elimination_preserves_truth",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, quadratic and cubic piece bounds",
+        "lean": "BlobReconstruction.piece_budget_bounds",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, summation over blob degrees",
+        "lean": "BlobReconstruction.sum_of_degree_powers",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Section 3, counting oracle transcripts",
+        "lean": "BlobReconstruction.transcript_count_bound",
+        "module": "BlobReconstruction.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}

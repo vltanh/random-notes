@@ -1,0 +1,11 @@
+{
+  "joined_reconstructions": 8,
+  "largest_query_run": [
+    14,
+    75,
+    290
+  ],
+  "nested_restriction_checks": 144,
+  "parallel_suppression_regression": 1,
+  "simple_reconstructions": 18
+}
