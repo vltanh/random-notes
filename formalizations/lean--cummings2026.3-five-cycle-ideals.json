@@ -1,0 +1,27 @@
+{
+  "id": "lean--cummings2026.3-five-cycle-ideals",
+  "target_type": "answer",
+  "target_id": "answer--cummings2026.3-five-cycle-ideals",
+  "package": "answers/packages/cummings2026.3-five-cycle-ideals/lean",
+  "declarations": [
+    "QuintetIdealsChallenge.pendant_root_reduced_kernel",
+    "QuintetIdealsChallenge.hybrid_arc_root_reduced_kernel",
+    "QuintetIdealsChallenge.next_arc_root_reduced_kernel",
+    "QuintetIdealsChallenge.kernel_under_reflection"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four statements cover the three reduced affine kernels and transport under reflection. Four proofs are unfinished. The archived model identifications and explicit rival-root residues remain in the manuscript and symbolic checks. Lean and Comparator were not compiled."
+}

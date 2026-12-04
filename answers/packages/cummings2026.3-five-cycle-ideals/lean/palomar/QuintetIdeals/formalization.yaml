@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Full quintet ideals for the remaining five-cycle roots
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft reduced affine kernel statements for the three direct quintet models.
+classification:
+  arxiv: ["math.AG", "q-bio.PE"]
+sources:
+  - title: Full quintet concordance-factor ideals for the remaining five-cycle roots
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorem 1
+    type: original-proof
+    relationship: other
+  - title: Identifiability of phylogenetic networks and quintet concordance factors
+    authors: ["Joseph Cummings", "Maize Curiel", "Bryan Currie", "Bryson Kagy", "Udani Ranasinghe", "John A. Rhodes"]
+    id: "2608.03544"
+    location: https://arxiv.org/abs/2608.03544
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Coefficient audit, algebraic reconstruction, exact symbolic checks and draft Lean statements.
+status:
+  scope: Full reduced affine kernels and transport under reflection.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: The raw fifteen-probability affine and graph reductions, matching the effective parameters to the archive and the cross-model witnesses remain in the manuscript and symbolic verifier.

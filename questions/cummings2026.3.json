@@ -9,6 +9,7 @@
   "statement": "Understand the full quintet concordance-factor ideals, beyond the low-degree invariants and algebraic matroids used here, and explore whether specific invariants can be tied to specific topological features of a network.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub completes the six previously uncertified five-cycle quintet concordance-factor ideals. Each new hypersurface generically distinguishes its own root within the five-cycle family. Other incomplete cases remain open.",
   "credits": [
     {
       "contributor": "vltanh",

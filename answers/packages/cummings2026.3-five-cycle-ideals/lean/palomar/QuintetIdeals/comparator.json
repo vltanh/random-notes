@@ -1,0 +1,17 @@
+{
+  "challenge_module": "QuintetIdeals.Challenge",
+  "solution_module": "QuintetIdeals.Solution",
+  "theorem_names": [
+    "QuintetIdealsChallenge.pendant_root_reduced_kernel",
+    "QuintetIdealsChallenge.hybrid_arc_root_reduced_kernel",
+    "QuintetIdealsChallenge.next_arc_root_reduced_kernel",
+    "QuintetIdealsChallenge.kernel_under_reflection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

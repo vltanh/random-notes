@@ -1,0 +1,13 @@
+{
+  "id": "cummings2026.3--answer--cummings2026.3-five-cycle-ideals",
+  "question_id": "cummings2026.3",
+  "answer_id": "answer--cummings2026.3-five-cycle-ideals",
+  "type": "partial_answer",
+  "scope": "Completes all six previously uncertified full ideals for the five-cycle cases of source Table 4, and exhibits a single defining hypersurface per root that generically separates it from all rival five-cycle roots. Other incomplete level-1 ideals, including four-cycle cases in Table 3, remain open.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "QuintetIdeals-source.tar.gz",
+      "bytes": 7631,
+      "sha256": "cad0df1595490ac8b04368c7fb950f8a85ea8a130bca42c1fb6066f84b6890c3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1087,
+      "sha256": "c21523178a7a98baf8f9305a1dd1ed7f06910533ceb83424a54bbe8c6a5307b5"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 491,
+      "sha256": "4ad3dfcc8adc7e0de72901ae1c90b2bbb37bcd7a9f31cfd7680b67f572a6e731"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 3959,
+      "sha256": "d14efb4c0284f6f5c28fed64f52ee62c4f957aa43c6edea0efe7684d1d4ea670"
+    },
+    {
+      "path": "checks/requirements.txt",
+      "bytes": 28,
+      "sha256": "96464f405b58137236b9c10c698be08a780ff7d062dd918ac40c0460f1b0831f"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 6727,
+      "sha256": "dd2b100c6df2c434b7aa30bdd578f490c5d6c0ce8f4483a24049f04fbfe1c3c2"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 2067,
+      "sha256": "042c00f4ba7052ca4bd3ab45fef467330a7df4432d51044614724660700a25b1"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 66308,
+      "sha256": "06ae25b7607fb9dba5690e086e0dda7c88c5a52e2a20be829cdb845f858346ba"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 13527,
+      "sha256": "f3f41b6028d912a67e279f72beb4ec72d125c552e4409a6ae3e232ac9de7f462"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/QuintetIdeals/Defs.lean",
+      "bytes": 2312,
+      "sha256": "bd0a8e4f785f136f5d2ca613bc7d9516c0779771a5281bb03cff74a99deae90b"
+    },
+    {
+      "path": "lean/QuintetIdeals.lean",
+      "bytes": 26,
+      "sha256": "900714eb92893fbeb3936982c7632c889c29b850af97bfe25a74c6707049546e"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 920,
+      "sha256": "b79c3039c2ce9c2aef17561cc64177618e39cbefccb37a63f423a326ca98a8f0"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 617,
+      "sha256": "a18f22b9df2dd5b1b8d2a6b802c59fa7d1bcc23d422e02772811b5c7b1c25ba1"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/QuintetIdeals/Challenge.lean",
+      "bytes": 910,
+      "sha256": "f3f21465cd3b833d9bcdbba208ee2ede503ce5667c2ea280741985f10ef940b7"
+    },
+    {
+      "path": "lean/palomar/QuintetIdeals/Solution.lean",
+      "bytes": 908,
+      "sha256": "936ccf6efbbf55515507a1663aaa51d4facb394921bf2cb1af7cc72ecdb1b05e"
+    },
+    {
+      "path": "lean/palomar/QuintetIdeals/comparator.json",
+      "bytes": 492,
+      "sha256": "b1229f5f603adae5b4323f0c7a0af1d51717e4c55b5fb28175d506e93194a566"
+    },
+    {
+      "path": "lean/palomar/QuintetIdeals/formalization.yaml",
+      "bytes": 1515,
+      "sha256": "a0f1cebc2a73d9fc46c0a86ce460472c071655012a79e035f1ca4ff5de23e020"
+    },
+    {
+      "path": "src/ideals.py",
+      "bytes": 5213,
+      "sha256": "f34cdc9212239de12183995d5a2af4c0b2a1290d04f75fa0ace848a1494f54d4"
+    },
+    {
+      "path": "upstream/LICENSE",
+      "bytes": 1075,
+      "sha256": "ccd01d6636730105e00a84eccd8c7c1f76aba168ebf00d938fe4421ac64f0b43"
+    },
+    {
+      "path": "upstream/fiveCycleGraphs.m2",
+      "bytes": 747,
+      "sha256": "f6f89640ea989596360606004261f2871e9d98fb09694bb1c16d70bef22b108f"
+    },
+    {
+      "path": "upstream/fiveCycleParams.m2",
+      "bytes": 27411,
+      "sha256": "4a31cda1ed2310497f90ad4d57bc608f2daf63441de8cf157b3c403be246cb61"
+    }
+  ]
+}
