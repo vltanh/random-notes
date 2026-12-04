@@ -1,0 +1,26 @@
+{
+  "id": "literature--lindeberg2026.1--ebert-triples",
+  "title": "Polynomial construction of networks displaying ancestor-based rooted triplets",
+  "statement": "For an arbitrary finite set of (T1) rooted triples, decide in polynomial time whether a DAG or phylogenetic network displays every triple and construct such a DAG and corresponding network in the affirmative case.",
+  "publication": "draft",
+  "standing": "current",
+  "sources": [
+    {
+      "paper": "ebert2026-triples",
+      "location": "arXiv:2606.24415v1, Definition 1.1(T1), Lemma 5.1 and Theorems 5.2–5.4 in Section 5.1",
+      "shows": "Their ordinary displayed triple uses the same three well-defined pair LCAs, strict order for the close pair and equality of the crossed LCAs. Their reduction sends $xy|z$ to the required strict comparisons $(xy,xz)$ and $(xy,yz)$. Theorem 5.2 proves exact equivalence and Theorems 5.3–5.4 give a polynomial feasibility test and construct the canonical realizing DAG and a corresponding rooted phylogenetic network."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    }
+  ],
+  "attribution_note": "Patricia A. Ebert, Anna Lindeberg and Marc Hellmuth supply the result in their 23 June 2026 preprint.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/html/2606.24415v1#S5.SS1",
+    "https://annalindeberg.github.io/publications/"
+  ]
+}

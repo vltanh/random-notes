@@ -9,6 +9,7 @@
   "statement": "Establish a framework, based on the theory of realizable relations, for constructing DAGs or phylogenetic networks that display a given set of (T1)-triplets.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A preprint by Ebert, Lindeberg and Hellmuth gives a polynomial-time test and construction for DAGs and phylogenetic networks displaying the exact (T1) triplets.",
   "credits": [
     {
       "contributor": "vltanh",

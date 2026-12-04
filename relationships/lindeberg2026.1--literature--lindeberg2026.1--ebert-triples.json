@@ -1,0 +1,13 @@
+{
+  "id": "lindeberg2026.1--literature--lindeberg2026.1--ebert-triples",
+  "question_id": "lindeberg2026.1",
+  "answer_id": "literature--lindeberg2026.1--ebert-triples",
+  "type": "resolution",
+  "scope": "The exact original T1 comparison and DAG/network construction are covered by Theorems 5.2–5.4. The preprint uses the taxa occurring in the triples. Any separately given unused taxa can be attached under a new root without changing LCAs among the old taxa.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "curator"
+    }
+  ]
+}
