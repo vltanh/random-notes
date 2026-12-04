@@ -1,0 +1,20 @@
+{
+  "challenge_module": "TaxonSplits.Challenge",
+  "solution_module": "TaxonSplits.Solution",
+  "theorem_names": [
+    "TaxonSplitsChallenge.tree_expansion",
+    "TaxonSplitsChallenge.mixture_expansion",
+    "TaxonSplitsChallenge.edge_distance_identity",
+    "TaxonSplitsChallenge.isolation_lipschitz",
+    "TaxonSplitsChallenge.threshold_support",
+    "TaxonSplitsChallenge.split_eigenpair",
+    "TaxonSplitsChallenge.spectral_sign"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

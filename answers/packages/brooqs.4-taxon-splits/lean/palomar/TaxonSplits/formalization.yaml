@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: Recovering displayed splits from the taxon-index BROOQS matrix
+  description: A quantitative split expansion, threshold recovery and one-split spectral certificate.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - '05C50'
+  - 92D15
+sources:
+- title: Recovering displayed splits from the taxon-index BROOQS matrix
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Mathematical arguments and exact checks are bundled.
+- title: "BROOQS: Quartet-based Resolution of Level-1 Hybridization Cycles without Tests of Symmetry"
+  authors:
+  - Shayesteh Arasti
+  - Siavash Mirarab
+  type: preprint
+  location: October 26 2026 revision, Discussion p. 20
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Seven draft theorem targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Source audit, mathematical derivation, exact verification and Lean drafting.
+fidelity:
+  divergences: The Lean draft takes the mixture of displayed tree laws and circular isolation identity as inputs. The manuscript supplies the conditioning argument and uses published split-topology results for the network interpretation.
+review:
+  status: unreviewed
+theorems:
+- id: tree_expansion
+  lean: TaxonSplitsChallenge.tree_expansion
+- id: mixture_expansion
+  lean: TaxonSplitsChallenge.mixture_expansion
+- id: edge_distance_identity
+  lean: TaxonSplitsChallenge.edge_distance_identity
+- id: isolation_lipschitz
+  lean: TaxonSplitsChallenge.isolation_lipschitz
+- id: threshold_support
+  lean: TaxonSplitsChallenge.threshold_support
+- id: split_eigenpair
+  lean: TaxonSplitsChallenge.split_eigenpair
+- id: spectral_sign
+  lean: TaxonSplitsChallenge.spectral_sign

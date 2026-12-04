@@ -9,6 +9,7 @@
   "statement": "Explore the F-matrix, computed as an $n \\times n$ pairwise similarity matrix between taxa, together with spectral algorithms for phylogenetic network inference directly from $F$.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub recovers level-one topology directly from taxon F under a short-branch split separation condition with one sampled descendant per hybrid. It gives a spectral certificate for a dominant split. The unrestricted network and spectral questions remain open.",
   "credits": [
     {
       "contributor": "vltanh",

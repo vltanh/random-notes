@@ -1,0 +1,17 @@
+{
+  "id": "brooqs.4--answer--brooqs.4-taxon-splits",
+  "question_id": "brooqs.4",
+  "answer_id": "answer--brooqs.4-taxon-splits",
+  "type": "partial_answer",
+  "scope": "Recovers the displayed split union and hence the tree of blobs, all cycle orders and hybrids in cycles of size at least five for a quantitative short-branch class with one sampled descendant per hybrid. Supplies a dominant single-split spectral guarantee. General long branches, multiple sampled hybrid descendants and a global spectral reconstruction remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

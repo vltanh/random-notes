@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Recovering displayed splits from the taxon-index BROOQS matrix}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that the taxon-index BROOQS matrix, formed by aggregating quartet concordance factors over all taxa, is sufficient to recover level-one network splits in a short-internal-branch regime. Each split contributes the same first-order conversion factor from its coalescent length to a split distance, independent of its balance, with an explicit quadratic remainder. Thresholding split isolation indices recovers the tree of blobs and cyclic orders without a supplied partition. We also give a leading-eigenvector certificate for a dominant split. The network result uses one sampled descendant per hybrid vertex.
+\end{abstract}
+
+\section{Taxon aggregation and parental mixtures}
+Arasti and Mirarab's Discussion, p.~20, asks for direct network inference from the \(n\times n\) taxon \(F\)-matrix, rather than from a different matrix already restricted to each identified blob \cite{brooqs}. Write \(n\ge4\), let \(B=\binom{n-2}{2}\) and \(C=B/3\). For distinct leaves \(i,j\), \(F_{ij}\) sums \(p(ij\mid kl)\) over the \(B\) unordered choices of \(k,l\). Set \(F_{ii}=0\). This is a linear aggregate of the quartet probabilities. We use the dissimilarity \(D_{ii}=0,\ D_{ij}=2B-F_{ij}\) for distinct leaves. Since each \(F_{ij}\) lies between \(0\) and \(B\), this is a metric, including for empirical \(F\) from complete gene trees.
+
+The results below apply to an MSC tree or a binary level-one NMSC network with vertex-disjoint cycles of size at least four, strictly positive internal time and inheritance probabilities, and exactly one sampled leaf below each hybrid vertex. One lineage sampled from each leaf is used. In the network case the single lineage descending from a hybrid is the only sampled ancestry able to reach that vertex. Conditioning on the parental choices at all hybrid vertices therefore yields ordinary species-tree MSC distributions. The resulting mixture \((\pi_T)\) uses all parental tree choices with positive mass. They retain the original population boundaries on the chosen paths. Degree-two paths can be suppressed by adding their coalescent lengths for quartet probability calculations. This conditioning is the one-lineage case of the parental-history representation \cite{zhu}. It differs from choosing a displayed topology for each gene without coalescence.
+
+The union of displayed tree splits is circular for these level-one networks, by NANUQ Corollary~16 \cite{nanuq}. We use this property and the fact that each \(F\) entry is a sum of quartet probabilities. Related tree methods QDC and WQDC construct distances after choosing a dominant split or estimating an internal quartet length separately for each quartet \cite{rhodes,wqdc}. They use more than the linear taxon aggregate \(F\).
+
+\section{A first-order split expansion}
+For a displayed tree \(T\), write \(t_e>0\) for each internal edge's length in coalescent units, and \(\varepsilon_e=1-e^{-t_e}\). Let \(\tau_T=\sum_e\varepsilon_e\), and let \(\tau=\max_T\tau_T\). Denote the split of \(e\) by \(s_e=A\mid A^c\), with side sizes \(a,b\). Use \(\delta_s(i,j)=1\) for a separated pair and \(0\) otherwise. Define
+\[
+ S_e(i,j)=
+ \begin{cases}
+  \frac23\binom b2 &i,j\in A,\ i\ne j,\\
+  \frac23\binom a2 &i,j\in A^c,\ i\ne j,\\
+  -\frac13(a-1)(b-1)&i,j\text{ on opposite sides},\\
+  0&i=j.
+ \end{cases}
+\]
+Let \(\theta_s=\sum_T\pi_T\sum_{e:s_e=s}\varepsilon_e\), and \(\kappa_n=(n-1)(n-2)/6\).
+
+\begin{theorem}[Split approximation]\label{thm:approx}
+Let \(F^*=C(\mathbf1\mathbf1^\top-I)+\sum_T\pi_T\sum_e\varepsilon_e S_e\). Then
+\[
+ \|F-F^*\|_{\max}\le E,\qquad
+ E=C\sum_T\pi_T\tau_T^2\ \le C\tau^2.
+\]
+The corresponding \(D^*\) equals a sum of internal split metrics of weights \(w_s=\kappa_n\theta_s\) and one pendant offset per taxon. All pendant offsets are positive if \(\tau<1\).
+\end{theorem}
+\begin{proof}
+For a quartet on a tree, its internal path \(P\) consists exactly of the edges whose splits restrict to \(2\mid2\) on that quartet. Its matching quartet probability is \(1/3+\frac23(1-\prod_{e\in P}(1-\varepsilon_e))\). The other probabilities are \(1/3-\frac13(1-\prod_{e\in P}(1-\varepsilon_e))\). By the first two inclusion--exclusion bounds for a union of independent events of probabilities \(\varepsilon_e\),
+\[
+ 0\le\sum_{e\in P}\varepsilon_e-
+ (1-\prod_{e\in P}(1-\varepsilon_e))\le \tfrac12\tau_T^2.
+\]
+To sum the linear terms for a fixed \(i,j\), if they are on the same side of \(s_e\) then \(P\) contains \(e\) whenever both other leaves lie on its opposite side, and \(ij\mid kl\) is matching. If \(i,j\) are separated, there are \((a-1)(b-1)\) choices of \(k,l\) balancing the split, and \(ij\mid kl\) is unmatched. These are precisely the three coefficients in \(S_e\). The per-quartet error is at most \(\tau_T^2/3\). Averaging over trees and summing \(B\) terms establishes the bound.
+
+The term \(-S_e\) is the sum of a pendant offset on each side (subtract half its constant within-side value from each associated pendant) and a split metric. Its split weight before multiplication by \(\varepsilon_e\) is
+\[
+ \frac{\binom a2+\binom b2+(a-1)(b-1)}{3}
+ =\frac{(n-1)(n-2)}{6}.
+\]
+The baseline \(D_{ij}^*=2B-C=5B/3\) before these edge terms assigns \(5B/6\) to each pendant. A single edge reduces any pendant by at most \(C\varepsilon_e\). Thus even after averaging trees each pendant stays positive for \(\tau<1\).
+\end{proof}
+
+\section{Direct topology from the full \(F\)-matrix}
+For any bipartition \(s=A\mid A^c\), let its isolation index at the distance \(d\) be
+\[
+ \alpha_s(d)=\tfrac12\min_{\substack{a,a'\in A\\b,b'\in A^c}}
+ \max\{0,\ d(a,b)+d(a',b')-d(a,a')-d(b,b'),\
+             d(a,b')+d(a',b)-d(a,a')-d(b,b')\}.
+\]
+The indices permit repeated leaves within either side. Bandelt and Dress's canonical split decomposition gives precisely the positive weights of a circular split metric as its isolation indices \cite{bandelt}. Other splits have index zero. The formula gives
+\(\lvert\alpha_s(d)-\alpha_s(d')\rvert\le2\|d-d'\|_{\max}\), because a sum-difference of four entries changes by at most four times the maximum entry error.
+
+\begin{theorem}[Taxon-level identification]\label{thm:recover}
+Assume \(\tau<1\). Let \(w_{\min}\) be the smallest positive internal weight of \(D^*\), or \(+\infty\) if there is no internal split. If \(w_{\min}>4E\), choose a threshold \(c\) with \(2E\le c<w_{\min}-2E\). The nontrivial splits with \(\alpha_s(D)>c\) are exactly all internal splits of the displayed trees. This identifies the tree of blobs and each cycle's circular order, and the hybrid in each cycle of size at least five. For an empirical \(F\) with entrywise error at most \(r\), the same statement holds with \(E+r\) in place of \(E\).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:approx} supplies the nearby exact circular split metric. Absent splits have isolation index at most \(2E\); present ones have index at least \(w_{\min}-2E\). For empirical data, add \(r\) by the triangle inequality. The recovered union of displayed splits determines the stated topology by NANUQ Corollary~31 and Theorem~34 \cite{nanuq}. Trivial splits may be added directly.
+\end{proof}
+
+The topological information on a fixed cycle can also be read from the split system without constructing a planar graph. Splits that are compatible with every other split are the cut splits by NANUQ Lemma~26. Each nontrivial incompatibility component consists of the splits belonging to a single cycle, by their Lemmas~27 and~32. The component taxon blocks are the equivalence classes of having identical sides across these splits. Write their true order \(h,v_1,\ldots,v_{m-1}\). The two displayed caterpillars contribute respectively the prefix splits with sides \(\{h,v_1,\ldots,v_k\}\) for \(1\le k\le m-3\), and \(\{v_1,\ldots,v_k\}\) for \(2\le k\le m-2\), with each symbol standing for its entire block. Their union separates every two blocks. On four blocks that contain \(h\), exactly two paired types are induced; on other four-sets, exactly one is induced. With \(m\ge5\) the intersection of the former four-sets picks out \(h\). The absent type on \(h\) and three ordinary blocks identifies the middle of those three in the path, recovering the order up to reversal. If \(m=4\) the sole absent type gives the opposite pairs, hence the cycle order. Quartet topology alone leaves the hybrid label unresolved in a four-singleton cycle \cite[Lemma 3]{allman}.
+
+The implementation computes the thresholded isolation indices incrementally, adding one leaf at a time as in the Bandelt--Dress split discovery algorithm. Restriction to fewer taxa only removes terms from the minimum, provided both sides remain represented. A split surviving the final threshold therefore survives on every such restriction. At the next taxon the previous surviving splits generate two extensions each; a new singleton is the only candidate with an empty side at the preceding step. To evaluate an extension, use the minimum of the old isolation index and the new quadruples containing the added taxon, in \(O(n^3)\) time per candidate. A metric has \(O(n^2)\) positive isolation splits, giving \(O(n^6)\) overall arithmetic operations. Compatibility and the recovery of the separate cycles require polynomial additional work. The threshold uses a supplied error budget and a minimum-signal condition. This theorem supplies no unconditional threshold choice from finite data.
+
+If all network internal lengths shrink together by a factor \(u\downarrow0\) and inheritance probabilities remain fixed and positive, the nonzero internal weights are of order \(u\) while \(E=O(u^2)\). This gives a nonempty recovery class for every topology meeting the sampling assumptions. For a fixed such model, independent complete gene trees yield strong consistency with any threshold strictly inside the separation interval. A finite-sample supplement follows from Hoeffding: \(\Pr(\|\widehat F-F\|_{\max}>r)\le 2\binom n2 e^{-2mr^2/B^2}\) for \(m\) genes. Quartets may be dependent within one gene.
+
+\section{A spectral certificate for one split}
+The symmetric matrix \(S_s\) has row sums zero. On centered vectors constant on its two sides it has eigenvalue
+\(\lambda_s=n(a-1)(b-1)/3>0\). On zero-sum contrasts within either side it acts by the negative of the corresponding within-side constant. Hence \(\|S_s\|_2=\lambda_s\), since those within-side constants are at most \(\lambda_s\) for \(a,b\ge2\). In a tree with one internal split \(D^*\) is exact, and the leading centered eigenvector of \(F\) recovers the split by its signs for any positive length. The normalized split vector is \(\sqrt{b/(an)}\) on the first side and \(-\sqrt{a/(bn)}\) on the second.
+
+\begin{proposition}[Dominant spectral split]\label{prop:spectral}
+Fix a split \(s\) of \(D^*\) and let \(\Lambda=\theta_s\lambda_s\), \(\xi=\min(\sqrt{b/(an)},\sqrt{a/(bn)})\) and
+\[
+ R=(n-1)(E+r)+\sum_{s'\ne s}\theta_{s'}\lambda_{s'}.
+\]
+If \(R<\Lambda\) and \(\sqrt2R/(\Lambda-R)<\xi\), the leading centered eigenvector of any empirical \(F\) within entry error \(r\) of the population yields \(s\) by its signs, up to exchange of sides.
+\end{proposition}
+\begin{proof}
+On the centered space the baseline matrix is a scalar identity. The unperturbed split term has a unique positive eigenvalue \(\Lambda\) and a nonpositive complement. The other terms and the entrywise remainder change the centered operator by norm at most \(R\). The maximum eigenvalue stays at least \(\Lambda-R\), and the condition implies \(R<\Lambda/2\), so it is simple. Projecting its unit eigenvector onto the complement of the split vector bounds that projection by \(R/(\Lambda-R)\). Choosing the sign for an acute angle to the split vector bounds their Euclidean difference by \(\sqrt2R/(\Lambda-R)\). Every coordinate perturbation is smaller than \(\xi\), so all signs agree.
+\end{proof}
+
+The split returned by the spectral rule can be a cut split or an internal split from one parental resolution. A spectral sign provides a candidate partition; membership in the certified split union and the incompatibility checks give its network interpretation. The full topology bound uses split decomposition and holds even if a leading eigenspace has no gap of this form.
+
+\begin{thebibliography}{9}
+\bibitem{brooqs} S. Arasti and S. Mirarab. BROOQS: Quartet-based resolution of level-1 hybridization cycles without tests of symmetry. bioRxiv, October 26, 2026 revision. \href{https://doi.org/10.64898/2026.08.31.748319}{DOI 10.64898/2026.08.31.748319}.
+\bibitem{zhu} J. Zhu and J. H. Degnan. Displayed trees do not determine distinguishability under the network multispecies coalescent. Syst. Biol. 66, 283--298 (2017). \href{https://doi.org/10.1093/sysbio/syw097}{DOI 10.1093/sysbio/syw097}.
+\bibitem{nanuq} E. S. Allman, H. Baños and J. A. Rhodes. NANUQ: A method for inferring species networks from gene trees under the coalescent model. Algorithms Mol. Biol. 14, 24 (2019). \href{https://doi.org/10.1186/s13015-019-0159-2}{DOI 10.1186/s13015-019-0159-2}.
+\bibitem{rhodes} J. A. Rhodes. Topological metrizations of trees, and new quartet methods of tree inference. \href{https://arxiv.org/abs/1704.02004}{Primary manuscript}.
+\bibitem{wqdc} S. Yourdkhani and J. A. Rhodes. Inferring metric trees from weighted quartets via an intertaxon distance. Bull. Math. Biol. 82, 97 (2020). \href{https://doi.org/10.1007/s11538-020-00773-4}{DOI 10.1007/s11538-020-00773-4}.
+\bibitem{bandelt} H.-J. Bandelt and A. W. M. Dress. A canonical decomposition theory for metrics on a finite set. Adv. Math. 92, 47--105 (1992). \href{https://doi.org/10.1016/0001-8708(92)90061-O}{DOI 10.1016/0001-8708(92)90061-O}.
+\bibitem{allman} E. S. Allman, H. Baños, M. Garrote-Lopez and J. A. Rhodes. Identifiability of level-1 species networks from gene tree quartets. Bull. Math. Biol. 86, 110 (2024). \href{https://doi.org/10.1007/s11538-024-01339-4}{DOI 10.1007/s11538-024-01339-4}.
+\end{thebibliography}
+\end{document}

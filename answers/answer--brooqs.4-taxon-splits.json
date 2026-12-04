@@ -1,0 +1,31 @@
+{
+  "id": "answer--brooqs.4-taxon-splits",
+  "title": "Recovering displayed splits from the taxon-index BROOQS matrix",
+  "statement": "Taxon-index BROOQS F is within a quadratic entrywise remainder of a circular split metric with a common first-order split scale. A thresholded isolation procedure recovers the underlying displayed split system in a short-internal-branch regime, including cycles without a supplied component partition. A leading centered eigenvector certifies a dominant split.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/brooqs.4-taxon-splits",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Shayesteh Arasti and Siavash Mirarab posed the question. OpenAI Codex derived the matrix split expansion and reconstruction bound, wrote the executable checks and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.64898/2026.08.31.748319",
+    "https://doi.org/10.1093/sysbio/syw097",
+    "https://doi.org/10.1016/0001-8708(92)90061-O",
+    "https://doi.org/10.1186/s13015-019-0159-2",
+    "https://arxiv.org/abs/1704.02004",
+    "https://doi.org/10.1007/s11538-020-00773-4",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/454",
+    "https://github.com/vltanh/phylogenetics-open-questions/pull/1919"
+  ]
+}
