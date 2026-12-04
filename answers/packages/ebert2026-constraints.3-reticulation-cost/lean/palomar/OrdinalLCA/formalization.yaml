@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Exact reticulation, level and leaf costs for ordinal LCA constraints
+  description: Draft structural bounds for ebert2026-constraints.3
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [The-Anh Vu-Le]
+classification:
+  arxiv: [math.CO, q-bio.PE]
+  msc2020: ['05C05', '92D15']
+sources:
+- title: Exact reticulation, level and leaf costs for ordinal LCA constraints
+  authors: [The-Anh Vu-Le]
+  type: original-proof
+  location: docs/paper.pdf
+  relationship: other
+  note: Theorem 1 and Sections 3 and 4
+- title: Inferring Phylogenetic Networks from Required and Forbidden LCA-Constraints
+  authors: [Patricia A. Ebert, Marc Hellmuth]
+  id: arXiv:2605.03827
+  type: preprint
+  location: https://arxiv.org/abs/2605.03827v3
+  relationship: background
+  note: Definitions 3.2, 4.1 and 5.1 and Section 7 p. 20
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Exact path-union, LCA and finite-network checks
+status:
+  scope: Draft arithmetic and interval arguments and the binary normal extra-leaf feasibility theorem for native ordinal LCA rows.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean and Comparator compilation deferred.
+fidelity:
+  divergences: Binary level, optimum reticulate vertex counts and nonbinary construction are at manuscript level. The graph uses a cyclicity-excluding topological numbering.

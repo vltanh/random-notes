@@ -1,0 +1,13 @@
+{
+  "id": "ebert2026-constraints.3--answer--ebert2026-constraints.3-reticulation-cost",
+  "question_id": "ebert2026-constraints.3",
+  "answer_id": "answer--ebert2026-constraints.3-reticulation-cost",
+  "type": "partial_answer",
+  "scope": "Gives matching exact structural lower and upper bounds for a class of required and forbidden inputs on arbitrarily many layers and leaves. The lower bounds also apply to instances implying the same hardwired ordinal layers. General inputs with different focal labels or incomplete interlayer relations remain outside the exact criterion.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

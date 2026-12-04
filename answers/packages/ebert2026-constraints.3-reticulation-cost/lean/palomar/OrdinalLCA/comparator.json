@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OrdinalLCA.Challenge",
+  "solution_module": "OrdinalLCA.Solution",
+  "theorem_names": [
+    "OrdinalLCAChallenge.merge_mass",
+    "OrdinalLCAChallenge.adjacent_interval_endpoint",
+    "OrdinalLCAChallenge.guard_budget",
+    "OrdinalLCAChallenge.native_normal_iff_guards"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

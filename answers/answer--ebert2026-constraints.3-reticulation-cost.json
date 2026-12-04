@@ -1,0 +1,28 @@
+{
+  "id": "answer--ebert2026-constraints.3-reticulation-cost",
+  "title": "Sharp structural costs for ordinal layers of focal-leaf LCA constraints",
+  "statement": "For native ordinal layers of widths $w_i$, the minimum binary reticulation count is $\\sum_i(w_i-1)$ and the minimum binary level is $\\max_i(w_i-1)$. Binary tree-child and normal realizations require exactly $\\sum_i\\max(0,w_i-2)$ additional leaves beyond the focal and marker labels, and attain both minima simultaneously. A nonbinary normal network has minimum excess $\\sum_i(w_i-1)$ and one reticulate vertex per nontrivial layer, without extra leaves. The native input works in all three forbidden modes.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/ebert2026-constraints.3-reticulation-cost",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Patricia A. Ebert and Marc Hellmuth posed the structural question. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the lower bounds, construction, executable checks and draft Lean.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2605.03827v3",
+    "https://doi.org/10.1016/j.tcs.2006.06.022",
+    "https://doi.org/10.1007/s11538-019-00641-w",
+    "https://doi.org/10.1007/s00285-018-1218-x",
+    "https://arxiv.org/abs/2606.16963"
+  ]
+}

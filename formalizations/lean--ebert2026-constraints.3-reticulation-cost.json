@@ -1,0 +1,27 @@
+{
+  "id": "lean--ebert2026-constraints.3-reticulation-cost",
+  "target_type": "answer",
+  "target_id": "answer--ebert2026-constraints.3-reticulation-cost",
+  "package": "answers/packages/ebert2026-constraints.3-reticulation-cost/lean",
+  "declarations": [
+    "OrdinalLCAChallenge.merge_mass",
+    "OrdinalLCAChallenge.adjacent_interval_endpoint",
+    "OrdinalLCAChallenge.guard_budget",
+    "OrdinalLCAChallenge.native_normal_iff_guards"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [
+    "https://github.com/leanprover-community/mathlib4@31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  ],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Four draft statements cover elementary merge mass, interval separation, distinct extra leaf witnesses and native binary normal feasibility. Reticulation optimization, level and nonbinary constructions stay at manuscript level. Lean and Comparator compilation were deferred."
+}

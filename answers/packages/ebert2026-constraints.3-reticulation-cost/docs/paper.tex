@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lca}{\operatorname{lca}}
+\title{Exact reticulation, level and leaf costs for ordinal LCA constraints}
+\author{The-Anh Vu-Le}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For constraints on least common ancestors with a fixed focal leaf,
+we determine sharp structural costs when the specified order is
+a chain of antichains of widths $w_1,\ldots,w_h$. The minimum
+binary reticulation count is $\sum_i(w_i-1)$ and the minimum binary
+level is $\max_i(w_i-1)$. Binary normal realization requires
+exactly $\sum_i\max(w_i-2,0)$ extra leaves beyond the specified
+labels, and those costs can be attained simultaneously. A
+nonbinary normal network attains minimum reticulation excess and
+minimum number of reticulate vertices with no extra leaves.
+The constraints can be written in all three forbidden
+comparison modes of Ebert and Hellmuth.
+\end{abstract}
+
+\section{Constraint family}
+Ebert and Hellmuth \cite[Section 7, p.~20]{EH} ask how the
+combinatorial structure of required and forbidden least-common-
+ancestor comparisons constrains the complexity of realizations.
+We use hardwired LCAs, in which a vertex is lowest if it is a
+minimal common ancestor in the reachability order. Write
+$u\preceq v$ if $u=v$ or $v$ has a directed path to $u$.
+If the LCA of a pair is unique then it lies below every common
+ancestor, since each common ancestor in a finite DAG has a minimal
+common ancestor below it. Thus the comparisons here involve
+unique LCAs of leaf pairs. They do not concern displayed trees.
+
+Fix distinct leaves $x$ and $a_{ij}$ for
+$i=1,\ldots,h,\ j=1,\ldots,w_i$, with each $w_i\ge1$.
+Other labels, if present, are unspecified. We ask for unique
+$u_{ij}=\lca(xa_{ij})$, all incomparable within each layer $i$,
+and every $u_{ij}$ properly above every $u_{i+1,k}$.
+These properties force an ordinal sum of antichains of widths
+$w_i$. We can specify them by the following input using the
+source conventions of Definitions 3.2, 4.1 and 5.1:
+\begin{itemize}
+\item Add a reflexive required row for each pair $xa_{ij}$,
+ensuring the LCA of that pair exists.
+\item Between consecutive layers, add required rows
+$(xa_{i+1,k},xa_{ij})$ for every choice of $j,k$.
+They cross strongly connected components of $R$ and hence
+impose strict orders as required by Definition 3.2.
+\item In each layer add forbidden rows $(a_{ij}a_{ij},xa_{ik})$
+for all $j\ne k$. The singleton LCA is $a_{ij}$ and the
+other LCA is an internal vertex. Both always exist and cannot
+coincide. Forbidding strict order and forbidding weak order
+are therefore equivalent. Since $a_{ij}$ is below $u_{ij}$,
+these rows prevent $u_{ik}$ from being at or above $u_{ij}$.
+\end{itemize}
+We call these the native ordinal-layer constraints. Any input
+implying the above LCA order yields our lower bounds. Our
+attainment results refer to these native rows, with no further
+constraints throughout the network.
+
+A reticulate vertex has in-degree at least two. We distinguish
+their number from the reticulation excess
+$\sum_v(\deg^-(v)-1)_+$. They agree in binary networks.
+Binary level is the maximum count of reticulations in an
+undirected biconnected component. We follow Jansson and Sung
+\cite{JS} for the level convention. A tree-child network has
+a child of in-degree one at every internal vertex, and is
+normal if it is also shortcut-free. Nonbinary normal networks
+in our construction allow multifurcating tree vertices and
+reticulations of arbitrary in-degree with out-degree one.
+
+\begin{theorem}\label{thm:main}
+For the native ordinal-layer constraints, the minimum costs
+are as follows. The costs in each row are attained jointly.
+\[
+\begin{array}{l|ccc}
+\text{Realization class}&\text{Reticulate vertices}
+ &\text{Binary level}&\text{Extra leaves}\\ \hline
+\text{Binary}&\sum_i(w_i-1)&\max_i(w_i-1)&0\\
+\text{Binary tree-child or normal}&\sum_i(w_i-1)&\max_i(w_i-1)
+ &\sum_i(w_i-2)_+\\
+\text{Nonbinary normal}&\#\{i:w_i\ge2\}&\text{--}&0
+\end{array}
+\]
+The minimum reticulation excess even without a degree cap is
+$\sum_i(w_i-1)$ and is attained by the nonbinary normal
+construction. Given the fixed label set, the binary normal
+class is feasible exactly when the number of extra leaves is
+at least the displayed bound. The same statement holds for the
+binary tree-child class. Binary level-one and binary galled-tree
+realizations exist exactly when every $w_i\le2$.
+\end{theorem}
+
+\section{Lower bounds}
+\paragraph{One layer.}
+For layer $i$ let $v_i$ be any chosen vertex from layer $i+1$,
+or $x$ if $i=h$. Choose an ancestrally maximal common descendant
+$z_i$ of all $u_{ij}$ that is above or equal to $v_i$.
+Such a vertex exists because $v_i$ itself qualifies. For
+vertices above $z_i$, select one outgoing arc toward $z_i$.
+Follow those choices from each $u_{ij}$ and take the union
+of the resulting paths $H_i$. The sources of this subgraph are
+exactly the $w_i$ layer vertices by incomparability. Every
+vertex other than $z_i$ has out-degree one. Since $H_i$ is
+connected and has $|V(H_i)|-1$ arcs, the sum of
+$\deg^-_{H_i}(v)-1$ over its positive-indegree vertices is
+$w_i-1$. If $w_i>1$, the sink $z_i$ itself is a merge in $H_i$.
+Otherwise its unique predecessor in this subgraph would be
+reachable from all layer vertices and would be a proper ancestor
+of $z_i$ still above $v_i$, contradicting maximality.
+
+\paragraph{Summing intervals.}
+Every node of $H_i$ lies above or at $v_i$. Every node of
+$H_{i+1}$ lies below some marker vertex $u_{i+1,j}$. A shared
+node would give $v_i\preceq u_{i+1,j}$. Incomparability
+forces equality, and the shared node must be $v_i$ itself.
+It is a source in $H_{i+1}$, so it contributes no merge there.
+Nonadjacent layers have disjoint intervals, by the strict
+interlayer order. Consequently the merges counted in all
+these subgraphs are distinct across layers. Their weighted
+total is $\sum_i(w_i-1)$, below or equal to the total
+reticulation excess in the network. Each nontrivial layer
+contributes at least one reticulate vertex. In a binary graph
+every merge counted contributes exactly one, giving the
+binary lower bound.
+
+\paragraph{Level.}
+All ancestors of $x$ lie on some directed root-to-$x$ path.
+In the underlying undirected graph the block-cut tree has a
+unique route joining the root and $x$. Every such directed path
+uses only blocks of that route, as leaving it would require
+revisiting a cut vertex. Markers in different successive
+blocks are comparable by the intervening cut vertex. In
+detail, a directed path through an earlier marker visits
+the intervening articulation after that marker, and a
+directed path through a later marker visits the articulation
+before the later marker. The articulation vertices on the
+route themselves are comparable with every marker earlier
+or later on this chain. An antichain with at least two
+vertices therefore lies in one block. In this block, choose
+its exit articulation toward $x$, or $x$ if it is in the final
+block. All layer vertices can reach that exit within the
+block. The same outgoing-path argument to the exit uses
+$w_i-1$ binary merges in the block, so the level is at least
+$\max_i(w_i-1)$.
+
+\paragraph{Extra leaves.}
+Suppose the network is binary tree-child. From every merge
+$m\ne z_i$ of $H_i$ follow a path to a leaf $t$ such that
+all vertices after $m$ have in-degree one. This path exists
+by tree-childness, and the terminal leaves from distinct
+merge vertices are distinct. Indeed, traversing the unique
+parents from such a leaf first encounters an in-degree-two
+vertex at the starting merge. Also $m$ is not reachable from
+every vertex of layer $i$. It is a proper ancestor of $z_i$,
+so if it were reachable from all of them it would violate
+the choice of $z_i$.
+
+We claim $t$ cannot be $x$ or any marker leaf. Because $m$
+lies below some layer-$i$ marker, no other marker of its
+layer can lie strictly below $m$. If $t=x$, all layer-$i$
+markers reach $t$. Every path from such a marker to $t$
+must then pass $m$, by the in-degree-one path and the fact
+that no such marker lies on it. This contradicts the
+nonfinality property above. If $t=a_{kj}$, then $m$ is a
+common ancestor of $x,a_{kj}$ and the unique LCA $u_{kj}$
+must be below or equal to $m$. If $k\le i$, this contradicts
+strict interlayer order or incomparability within layer
+$i$. Equality with the source above $m$ is impossible
+because a merge lies strictly below every source that
+reaches it. If $k>i$, then $u_{kj}$ lies on the in-degree-one
+path from $m$ to $t$, since it lies below $m$ and has a
+path to $t$. All layer-$i$ markers reach $u_{kj}$ and cannot
+lie below $m$, so they all reach $m$, again a contradiction.
+Thus each counted nonfinal merge gives a distinct extra
+leaf. In layer $i$ there are $(w_i-2)_+$ such merges.
+The disjoint-merge result makes their leaf costs additive.
+
+\section{Simultaneous optimal constructions}
+For each layer create a splitter, a rooted binary tree
+whose terminal vertices are the designated marker vertices
+$u_{ij}$. Each marker has two children: its private leaf
+$a_{ij}$ and a continuation arc. Merge the continuation arcs
+with a binary chain of reticulations, first joining the
+first two arcs and then joining the current merge result with
+one new arc at a time. A width-one layer needs no merges.
+The final continuation leads to the next splitter, or to
+$x$ for the last layer. Reticulations in different layers
+are in different blocks because the interlayer connection
+is a bridge. Each layer has $w_i-1$ reticulations. The
+sources of any merge are incomparable: one is a fresh
+marker branch and the other is the earlier merge lineage
+(or a second independent marker branch at the first merge).
+So there are no shortcuts. Since each marker leaf is
+pendant at its prescribed vertex, its LCA with $x$ is that
+vertex and no other marker vertex on the same layer reaches
+it. This verifies all native required and forbidden rows.
+
+For the binary normal construction subdivide the sole
+outgoing arc of every nonfinal reticulation by a tree
+vertex with a new pendant leaf. This provides exactly the
+extra leaves from the lower bound. The final reticulation
+already has a tree child, namely the next splitter's root,
+the next width-one marker, or $x$. Every other internal
+vertex has a leaf or a tree child. Subdivision does not
+change the old parent incomparabilities, and the new
+guard branches cannot introduce a shortcut. This makes
+the resulting graph binary normal. Surplus labels can be
+attached above the first splitter along an outgroup
+caterpillar, leaving the constraints and costs unchanged.
+
+For the nonbinary normal variant use a single merge of
+in-degree $w_i$ in each nontrivial layer, permitting a
+multifurcating splitter as needed. Its parents are the
+independent marker vertices and its child starts the next
+layer or is $x$. The result is tree-child and shortcut-free,
+has excess $\sum_i(w_i-1)$, and has one reticulate vertex per
+nontrivial layer. No guards are needed. In the binary
+construction all widths at most two give a series of
+vertex-disjoint galls and trees, while a larger width
+forces level at least two. This completes the theorem.
+
+\section{Verification and related work}
+The executable constructor checks literal source constraints
+using reachability and unique minimal common ancestors. The
+checker independently computes the underlying blocks,
+extracts the converging-path certificates and checks the
+guard paths. It verifies 344 width profiles with four
+construction variants each, including spare-label cases.
+It also exhausts all 117 labelled four-leaf binary normal
+networks to check that the width-three case is impossible
+without its guard. That census reverses normal cherry and
+reticulated-cherry isolation reductions, whose closure under
+normality is given by \cite[Lemma 3.2]{BHMS}. The analytic
+statements are independent of that finite check.
+
+Tree paths in a tree-child network are standard
+\cite[Section 2]{treechild}. The new leaf cost uses
+in-degree-one paths from the nonfinal merges whose terminal
+leaves cannot represent earlier or later constrained LCAs.
+Complete LCA relation encodings \cite{HLM} recover a network
+in several classes from richer information, whereas the
+present question asks for structural bounds on realizations
+of the partial input. The ordinal layers suffice for
+simultaneous sharp costs, but arbitrary interactions across
+different focal leaves and incomplete interlayer comparisons
+are outside the attainment theorem.
+
+\paragraph{Credits.}
+Patricia A. Ebert and Marc Hellmuth posed the structural
+question. The-Anh Vu-Le directed the work. OpenAI Codex
+assisted with the exact bounds, constructions, verification
+and draft Lean. Four proofs remain unfinished. Lean and
+Comparator compilation were deferred.
+
+\begin{thebibliography}{9}
+\bibitem{EH} P. A. Ebert and M. Hellmuth.
+Inferring phylogenetic networks from required and forbidden
+LCA-constraints. \href{https://arxiv.org/abs/2605.03827v3}{arXiv:2605.03827v3}, 2026.
+\bibitem{JS} J. Jansson and W.-K. Sung.
+Inferring a level-1 phylogenetic network from a dense set of rooted
+triplets. \emph{Theoret. Comput. Sci.} 363:60--68, 2006.
+\href{https://doi.org/10.1016/j.tcs.2006.06.022}{doi:10.1016/j.tcs.2006.06.022}.
+\bibitem{treechild} Y. Murakami, L. van Iersel, R. Janssen, M. Jones and V. Moulton.
+Reconstructing tree-child networks from reticulate-edge-deleted
+subnetworks. \emph{Bull. Math. Biol.}, 2019.
+\href{https://doi.org/10.1007/s11538-019-00641-w}{doi:10.1007/s11538-019-00641-w}.
+\bibitem{BHMS} M. Bordewich, K. T. Huber, V. Moulton and C. Semple.
+Recovering normal networks from shortest inter-taxa distance information.
+\emph{J. Math. Biol.} 77:571--594, 2018.
+\href{https://doi.org/10.1007/s00285-018-1218-x}{doi:10.1007/s00285-018-1218-x}.
+\bibitem{HLM} M. Hellmuth, A. Lindeberg and V. Moulton.
+Encoding phylogenetic networks with least common ancestor constraints.
+\href{https://arxiv.org/abs/2606.16963}{arXiv:2606.16963}, 2026.
+\end{thebibliography}
+\end{document}

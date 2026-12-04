@@ -9,6 +9,7 @@
   "statement": "Understand how the combinatorial properties of a pair (R, F) constrain the structural complexity of its realizations.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub determines exact reticulation, level and extra-leaf costs for ordinal layers of incomparable LCAs sharing a focal leaf. The lower bounds transfer to broader inputs that imply such a layer order. Arbitrary interactions remain open.",
   "credits": [
     {
       "contributor": "vltanh",
