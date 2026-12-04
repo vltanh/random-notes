@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Updating conditional phylogenetic likelihoods after topology edits}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Likelihood via Decomposition (LvD) gives logarithmic-depth updates to
+partial likelihoods on a fixed tree. We retain its one- and two-boundary
+conditional tables in a dynamic top tree. A legal cluster join needs
+at most three simultaneous state coordinates. Thus an elementary
+edge or factor update changes \(O(\log n)\) tables, each in
+\(O(r^3)\) arithmetic operations for \(r\) states. We also implement
+a rooted link--cut variant with amortized logarithmic updates and no
+division, which permits zero-valued likelihood messages. Exact synthetic
+tests check the cached likelihood after branch changes, nearest-neighbor
+interchanges and subtree prune-and-regraft operations.
+\end{abstract}
+
+\section{What changes in LvD}
+
+Bryant, Scornavacca and Swofford~\cite{lvd} define a likelihood component
+as a connected edge set. A component with one boundary has a conditional
+likelihood vector; one with two boundaries has a matrix indexed by the
+boundary states (Section 3.1, Equations 9--10). Section 3.2 builds a
+logarithmic-height decomposition table for a fixed phylogeny in linear
+time. Its cached partial likelihoods can be refreshed after changes to
+tip states or edge matrices. Section 5, p.~19, asks whether a topology
+change can update the decomposition and, especially, its cached partial
+likelihoods. We use a dynamic decomposition with the same conditional
+likelihood objects.
+
+Fix one alignment pattern and a finite state set \(\mathcal A\) of size \(r\).
+Write \(\psi_v(x)\) for a unary nonnegative factor at vertex \(v\). At a
+tip it is the observation likelihood, including ambiguity or missingness.
+At the biological root it includes the root prior. Internal unobserved
+vertices have the constant-one factor. Write \(M_{uv}(x,y)\) for the
+matrix on an edge oriented \(u\to v\), where \(u\) is the parent and
+the arguments use that order. The ordinary pruning value is
+\begin{equation}
+ \mathcal L=\sum_{x\in\mathcal A^{V}}
+     \prod_{v\in V}\psi_v(x_v)\prod_{(u,v)}M_{uv}(x_u,x_v).
+ \label{eq:likelihood}
+\end{equation}
+The algebra only requires nonnegative factors. For a statistical likelihood
+one uses the usual normalized transition and root distributions. An edit
+specifies the new edge identities and the matrices for the affected edges.
+A rooted SPR with the root kept fixed, for example, changes only a constant
+number of edge factors even if the prune and regraft locations are far
+apart. If a different model assignment changes factors on many
+otherwise retained edges, each of those matrix changes counts as an edit.
+
+\section{A worst-case dynamic component cache}
+
+Assign each \(\psi_v\) to its own edge \((v,d_v)\) ending in a new pendant
+vertex. Its edge factor is \(\psi_v(x_v)\mathbf 1_{x_{d_v}=a_0}\) for
+a fixed \(a_0\in\mathcal A\). This makes every factor belong to one edge,
+and summing the pendant state recovers the unary factor. There are only
+linearly many additional vertices and edges.
+
+For a cluster \(C\) of the augmented tree, let \(\partial C\) be its
+boundary and \(F_C\) the product of its edge factors. Store the table
+\[
+ L_C(x_{\partial C})=\sum_{x_{V(C)\setminus\partial C}}F_C(x).
+\]
+This is LvD's one- and two-boundary table, with the prior owned by its
+designated factor. A whole-component table with no exposed boundary
+is a scalar; if a boundary is exposed, summing it gives the scalar.
+The single-owner convention keeps a factor at a shared vertex from being
+counted twice.
+
+\begin{lemma}[Cluster join]\label{lem:join}
+Let \(A,B\) be edge-disjoint child clusters meeting at a shared vertex.
+Suppose each has at most two boundary vertices, and their parent
+\(C=A\cup B\) is a valid top-tree join. Put
+\(U=\partial A\cup\partial B\). Then
+\[
+ L_C(x_{\partial C})=
+ \sum_{x_{U\setminus\partial C}}L_A(x_{\partial A})L_B(x_{\partial B}).
+\]
+All entries of the parent table can be computed in \(O(r^3)\) arithmetic
+operations and stored in \(O(r^2)\) numbers.
+\end{lemma}
+\begin{proof}
+In a tree, two edge-disjoint connected clusters joined at a vertex share
+only that vertex, which is in the boundary of each. The two sums over
+their internal states are independent conditional on their boundary states.
+Use distributivity and sum the boundary assignments that become internal
+in the parent. Since the children have at most two boundary vertices each
+and share one, \(|U|\le3\). Enumerating assignments on \(U\) and
+accumulating once into the corresponding parent entry proves the bound.
+\end{proof}
+
+\begin{theorem}[Worst-case topology updates]\label{thm:top}
+On a forest of \(O(n)\) vertices equipped with fixed-alphabet edge factors,
+an edge cut, edge link, or replacement of one factor can update the
+exact component likelihood caches in \(O(r^3\log n)\) worst-case arithmetic
+operations per pattern. The table storage is \(O(nr^2)\) per pattern.
+A constant number of those edits supports the same bound for a local
+change such as NNI or a root-preserving SPR whose other factors are fixed.
+\end{theorem}
+\begin{proof}
+Use the fully dynamic top trees of Alstrup, Holm, de Lichtenberg and
+Thorup~\cite[Theorem 2.1 and Sections 2.4 and 6.2]{toptrees}.
+Their cluster hierarchy has linear size, height \(O(\log n)\) and at most
+two boundary vertices per cluster. A link, cut or expose issues only
+\(O(\log n)\) joins and splits in the worst case. At a join compute
+Lemma~\ref{lem:join}; at a split discard the parent and retain the
+unchanged children. At a created edge initialize its boundary table.
+Replacing a factor on one edge needs refreshes only on that edge's
+cluster ancestry. The same applies to a unary factor through its pendant
+edge. Clusters unaffected by a primitive retain exactly the same
+conditional sums. The claimed time and space estimates follow. Reading
+the top cluster of a component from a designated vertex takes
+\(O(\log n)\) structural operations if the cluster is located through
+parent pointers, and summing any exposed boundary costs \(O(r^2)\)
+arithmetic operations.
+\end{proof}
+
+For a rooted NNI, cut and exchange the two incident subtrees using their
+specified new matrices. For a root-preserving SPR, cut the pruned subtree,
+then suppress the source parent by removing its two remaining incident
+edges and inserting the replacement edge. Subdivide the target edge by
+reusing the source vertex, and attach the pruned subtree. This takes at
+most eight links and cuts. If an unobserved degree-two vertex is suppressed
+without otherwise changing the model on its path, use the product of its
+two matrices. Branch reoptimization can instead supply a new matrix there.
+The theorem bounds updates once the replacement factors are supplied.
+For nonreversible models, reversing a direction may require editing the
+corresponding transition factors. The bound applies to the actual number
+of factor edits. For \(p\) independent patterns maintained simultaneously,
+arithmetic and table memory scale by \(p\), with a common dynamic
+topology.
+
+\section{An executable rooted link--cut cache}
+
+The reference implementation uses the simpler self-adjusting representation
+of rooted link--cut trees~\cite[Sections 2--3]{sleator}; its update bound
+is amortized. Each represented vertex has a preferred child or no
+preferred child. An auxiliary splay tree stores a preferred path in root
+to tip order. Edges to other children are virtual. Let \(m_w\) be the
+conditional message of a virtual child \(w\) as a function of its
+parent's state. Store it at the parent under the child's original vertex
+identity. Define
+\[
+ b_v(x)=\psi_v(x)\prod_{w\text{ virtual child of }v}m_w(x),
+ \qquad
+ D_v=M_{\mathrm{par}(v),v}\operatorname{diag}(b_v).
+\]
+At a represented root, use the identity for its incoming matrix.
+For a complete preferred path \(v_0,\ldots,v_h\), the conditional
+message to the represented parent of \(v_0\) is
+\begin{equation}
+ m_{v_0}=D_{v_0}\cdots D_{v_h}\mathbf 1.\label{eq:path}
+\end{equation}
+At a component root, sum this vector over the root states. Its prior has
+already been included in \(b_v\).
+
+\begin{lemma}[Preferred path invariant]\label{lem:path}
+The ordered auxiliary product and the virtual messages implement
+Equation~\eqref{eq:likelihood}. A preferred edge becoming virtual requires
+storing one message given by Equation~\eqref{eq:path} for the outgoing
+suffix. A virtual child becoming preferred requires deleting that child's
+previously stored message. These operations preserve the likelihood.
+\end{lemma}
+\begin{proof}
+The ordinary pruning recurrence at \(v\) first multiplies its unary and
+virtual-child messages, then includes its preferred child's message if
+present. Passing the resulting vector through the incoming matrix is
+left multiplication by \(D_v\); at the end of the preferred path the
+missing contribution is \(\mathbf1\). Expanding the recurrence yields
+Equation~\eqref{eq:path}. Rotations of the auxiliary tree preserve path
+order and therefore its ordered product. At a splice the outgoing suffix
+starts at the former preferred child and its terminal-summed product is
+that child's ordinary message. Moving it into the stored virtual products
+preserves the pruning recurrence. Removing the next preferred child's
+stored message assigns its contribution solely to the new suffix.
+\end{proof}
+
+Before editing at a vertex, expose the path from its component root to
+that vertex so that the path is fully preferred. Then replace the local
+factor and refresh its auxiliary product. Every ancestor potentially
+affected by the factor is on the exposed path, so no virtual message
+outside it becomes stale. To cut an incoming edge, expose its child.
+Separating the left auxiliary subtree removes exactly the represented
+ancestors from that child's component. The former parent's now-ended path
+has no contribution from the removed child. Reset the detached child's
+incoming factor to the identity. To link a component root to a vertex,
+first expose the parent, place the specified incoming factor on the
+linked root and store its message under the parent as a new virtual
+child. The parent product now includes it. This gives the same likelihood
+as a fresh pruning pass after each accepted edit.
+
+A bounded-degree rooted forest stores at most two virtual child messages
+per vertex. Refresh their product by multiplication; never divide by
+a previous message. This handles zero entries from missing transitions
+or incompatible observations. Each splay rotation or preferred-path
+splice incurs a constant number of matrix products or matrix-vector
+multiplications. The classical rooted link--cut bound therefore gives
+\(O(r^3\log n)\) amortized arithmetic operations per link, cut, factor
+edit, and score access, and \(O(nr^2)\) table storage for one pattern.
+The implementation changes the decomposition and refreshes cached
+likelihoods together.
+
+\section{Verification and practical scope}
+
+The verifier tests synthetic rational transition matrices, missing and
+ambiguous tip states, zero observation vectors and nonuniform root priors.
+Across 1,824 exact comparisons with a separate Felsenstein pruning pass,
+including intermediate forests, all likelihoods agree. The sequences
+include 288 NNIs and 288 SPRs, 242 of the latter changing topology.
+Forty comparisons also evaluate the full state-assignment sum.
+The independent boundary-join checker evaluates 252 legal table joins
+against direct enumeration.
+
+In a deterministic batch of 96 NNIs starting from caterpillar trees, at
+64 tips the dynamic routine used 7,271 matrix products while the changed
+parent-to-root paths contained 2,414 vertices. At 1,024 tips the
+corresponding counts were 16,831 matrix products and 48,089 vertices.
+These are structural work counts with different operations, and the
+relative costs depend on the alphabet and implementation. The experiment
+illustrates the tradeoff for a small versus a long ancestral path.
+Efficient pruning already scores individual local proposals using
+conditional caches, and generalized pruning shares quantities among
+topologies on a subsplit DAG~\cite{graft}. The result here maintains a
+single exact cache after accepted edits, using the LvD conditional
+quantities. Production integration, floating-point scaling and empirical
+timing on alignments remain implementation work.
+
+\paragraph{Credits.}
+David Bryant, Celine Scornavacca and David L. Swofford developed LvD
+and posed the question. The-Anh Vu-Le directed the research, with
+OpenAI Codex assistance in the literature audit, proof, reference code,
+testing and draft Lean statements.
+
+\begin{thebibliography}{9}
+\bibitem{lvd}
+D. Bryant, C. Scornavacca, and D. L. Swofford.
+LvD: A New Algorithm for Computing the Likelihood of a Phylogeny.
+arXiv:2601.19064v1, January 27, 2026.
+\href{https://arxiv.org/abs/2601.19064v1}{Primary preprint}.
+\bibitem{toptrees}
+S. Alstrup, J. Holm, K. de Lichtenberg, and M. Thorup.
+Maintaining Information in Fully Dynamic Trees with Top Trees.
+\emph{ACM Transactions on Algorithms}, 1(2):243--264, 2005.
+\href{https://arxiv.org/abs/cs/0310065}{Primary paper}.
+\bibitem{sleator}
+D. D. Sleator and R. E. Tarjan. A data structure for dynamic trees.
+\emph{Journal of Computer and System Sciences}, 26(3):362--391, 1983.
+\href{https://doi.org/10.1016/0022-0000(83)90006-5}{Primary paper}.
+\bibitem{graft}
+S.-H. Jun et al. A topology-marginal composite likelihood via a
+generalized phylogenetic pruning algorithm. \emph{Algorithms for Molecular Biology},
+18:10, 2023. \href{https://doi.org/10.1186/s13015-023-00235-1}{Primary paper}.
+\end{thebibliography}
+\end{document}

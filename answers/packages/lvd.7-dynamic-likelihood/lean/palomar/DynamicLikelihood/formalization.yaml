@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Updating conditional phylogenetic likelihoods after topology edits"
+  description: >-
+    Conditional component tables for dynamic topology updates and an
+    exact ordered-matrix cache for rooted link–cut trees.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["cs.DS", "q-bio.PE"]
+  msc2020: ["68W40", "92D15"]
+
+sources:
+  - title: "Updating conditional phylogenetic likelihoods after topology edits"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–3"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "LvD: A New Algorithm for Computing the Likelihood of a Phylogeny"
+    authors: ["David Bryant", "Celine Scornavacca", "David L. Swofford"]
+    id: "arxiv:2601.19064v1"
+    type: preprint
+    location: "Sections 3.1–3.2 and 5"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 11
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "DynamicLikelihoodDraft.unary_edge_sums_to_factor"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.conditional_join_keeps_boundary"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.conditional_join_sums_boundary"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.three_coordinates_per_join"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.decorated_matrix_message"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.ordered_path_append"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.path_message_cons"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.preferred_to_virtual_preserves_message"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.root_aggregates_prior"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.suppress_unobserved_vertex"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+    - declaration: "DynamicLikelihoodDraft.join_work_bound"
+      file: "palomar/DynamicLikelihood/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/DynamicLikelihood/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source and literature audit, conditional-sum proof, rooted link–cut implementation, exact reference comparisons and Lean draft."
+  notes: "The-Anh Vu-Le directed the work. David Bryant, Celine Scornavacca and David L. Swofford posed the question."
+
+fidelity:
+  divergences: >-
+    The draft formalizes the explicit finite joins, path products,
+    preferred-to-virtual message invariant and conditional arithmetic
+    bound. Top-tree operation counts are imported from the published
+    data structure in the manuscript. The rooted splay implementation
+    is verified by comparison with direct pruning and enumeration.
+
+review:
+  status: "source audit and exact executable verification; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and independent peer review are pending."
+
+alignment:
+  namespace: "DynamicLikelihoodDraft"
+  target_count: 11
+  status: "source text matched; elaboration pending"

@@ -1,0 +1,28 @@
+{
+  "id": "answer--lvd.7-dynamic-likelihood",
+  "title": "Updating conditional phylogenetic likelihoods after topology edits",
+  "statement": "Dynamic top trees maintain the LvD conditional tables exactly through topology changes. A join has at most three simultaneous state coordinates, giving $O(r^3\\log n)$ worst-case arithmetic per link, cut or factor edit and per pattern, for $r$ states. A rooted link–cut reference cache implements the same exact pruning objective with amortized logarithmic updates and handles accepted NNI and root-preserving SPR without rebuilding.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lvd.7-dynamic-likelihood",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "David Bryant, Celine Scornavacca and David L. Swofford developed LvD and posed the question. The manuscript documents research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2601.19064v1",
+    "https://arxiv.org/abs/cs/0310065",
+    "https://doi.org/10.1016/0022-0000(83)90006-5",
+    "https://doi.org/10.1186/s13015-023-00235-1",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5837535/"
+  ]
+}

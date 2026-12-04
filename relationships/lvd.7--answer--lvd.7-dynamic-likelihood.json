@@ -1,0 +1,13 @@
+{
+  "id": "lvd.7--answer--lvd.7-dynamic-likelihood",
+  "question_id": "lvd.7",
+  "answer_id": "answer--lvd.7-dynamic-likelihood",
+  "type": "resolution",
+  "scope": "Maintains one- and two-boundary conditional likelihood tables on a dynamic decomposition through link, cut, and factor replacement. Bounds each edit in the fixed-alphabet model and implements rooted NNI and SPR through the cache primitives. Large model-wide reassignments cost the number of changed factors.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

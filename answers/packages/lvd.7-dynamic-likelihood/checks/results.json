@@ -1,0 +1,34 @@
+{
+  "boundary_tensor_joins": 252,
+  "exhaustive_state_sums": 40,
+  "full_pruning_comparisons": 1824,
+  "nni": 288,
+  "spr": 288,
+  "structural_work_counts": [
+    {
+      "ancestor_chain_vertices": 2414,
+      "cache_matrix_products": 7271,
+      "cache_node_refreshes": 6438,
+      "moves": 96,
+      "taxa": 64
+    },
+    {
+      "ancestor_chain_vertices": 12719,
+      "cache_matrix_products": 10624,
+      "cache_node_refreshes": 8355,
+      "moves": 96,
+      "taxa": 256
+    },
+    {
+      "ancestor_chain_vertices": 48089,
+      "cache_matrix_products": 16831,
+      "cache_node_refreshes": 12385,
+      "moves": 96,
+      "taxa": 1024
+    }
+  ],
+  "topology_changing_spr": 242,
+  "transition_changes": 288,
+  "unary_changes": 288,
+  "zero_emission_cases": 48
+}

@@ -9,6 +9,7 @@
   "statement": "Update the LvD structures after a change in the underlying phylogeny, and in particular decide whether the cached partial likelihood values can practically be updated after such a change.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives exact logarithmic cache refreshes after topology edits with a dynamic LvD decomposition. A rooted implementation with an amortized bound is checked after NNI, SPR and numerical factor changes.",
   "credits": [
     {
       "contributor": "vltanh",

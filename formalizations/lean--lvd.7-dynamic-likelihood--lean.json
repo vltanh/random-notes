@@ -1,0 +1,32 @@
+{
+  "id": "lean--lvd.7-dynamic-likelihood--lean",
+  "target_type": "answer",
+  "target_id": "answer--lvd.7-dynamic-likelihood",
+  "package": "answers/packages/lvd.7-dynamic-likelihood/lean",
+  "declarations": [
+    "DynamicLikelihoodDraft.unary_edge_sums_to_factor",
+    "DynamicLikelihoodDraft.conditional_join_keeps_boundary",
+    "DynamicLikelihoodDraft.conditional_join_sums_boundary",
+    "DynamicLikelihoodDraft.three_coordinates_per_join",
+    "DynamicLikelihoodDraft.decorated_matrix_message",
+    "DynamicLikelihoodDraft.ordered_path_append",
+    "DynamicLikelihoodDraft.path_message_cons",
+    "DynamicLikelihoodDraft.preferred_to_virtual_preserves_message",
+    "DynamicLikelihoodDraft.root_aggregates_prior",
+    "DynamicLikelihoodDraft.suppress_unobserved_vertex",
+    "DynamicLikelihoodDraft.join_work_bound"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Eleven unfinished targets cover conditional sums, path-message maintenance and arithmetic work. Elaboration is deferred."
+}

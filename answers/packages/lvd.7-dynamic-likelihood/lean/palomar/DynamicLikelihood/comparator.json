@@ -1,0 +1,24 @@
+{
+  "challenge_module": "DynamicLikelihood.Challenge",
+  "solution_module": "DynamicLikelihood.Solution",
+  "theorem_names": [
+    "DynamicLikelihoodDraft.unary_edge_sums_to_factor",
+    "DynamicLikelihoodDraft.conditional_join_keeps_boundary",
+    "DynamicLikelihoodDraft.conditional_join_sums_boundary",
+    "DynamicLikelihoodDraft.three_coordinates_per_join",
+    "DynamicLikelihoodDraft.decorated_matrix_message",
+    "DynamicLikelihoodDraft.ordered_path_append",
+    "DynamicLikelihoodDraft.path_message_cons",
+    "DynamicLikelihoodDraft.preferred_to_virtual_preserves_message",
+    "DynamicLikelihoodDraft.root_aggregates_prior",
+    "DynamicLikelihoodDraft.suppress_unobserved_vertex",
+    "DynamicLikelihoodDraft.join_work_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
