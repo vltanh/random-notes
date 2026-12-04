@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The exact height and matrix-merge tradeoff in LvD"
+  description: >-
+    Exact boundary-signature optimization of Type V merges, a
+    longest-path obstruction, and a sharp caterpillar frontier.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["cs.DS", "q-bio.PE"]
+  msc2020: ["05C85", "92D15"]
+
+sources:
+  - title: "The exact height and matrix-merge tradeoff in LvD"
+    authors: ["The-Anh Vu-Le"]
+    type: original-proof
+    location: "docs/paper.pdf, Sections 2–4"
+    relationship: formalizes
+    author_endorsement: n/a
+  - title: "LvD: A New Algorithm for Computing the Likelihood of a Phylogeny"
+    authors: ["David Bryant", "Celine Scornavacca", "David L. Swofford"]
+    id: "arxiv:2601.19064v1"
+    type: preprint
+    location: "Sections 3.1–3.2 and 5, Figure 4 and Equation (17)"
+    relationship: background
+    author_endorsement: not-contacted
+
+status:
+  question_status: Claimed
+  result_status: Claimed
+  compilation: "deferred at user request"
+  axiom_audit: "deferred with Comparator"
+  sorry_count: 11
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "MergeFrontierDraft.signature_recovers_vertex_region"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.boundary_at_root"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.boundary_from_adjacent_exterior"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.binary_height_capacity"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.target_under_height_iff"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.optimum_monotone_in_height"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.cherry_join_has_path_free_side"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.projected_path_bound"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.rightmost_at_full_depth"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.caterpillar_budget_capacity"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+    - declaration: "MergeFrontierDraft.caterpillar_attaining_count"
+      file: "palomar/MergeFrontier/Solution.lean"
+      sorry_count: 1
+      comparator_config: "palomar/MergeFrontier/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Source audit, graph and schedule proofs, exact enumerators, Lean draft."
+  notes: "The-Anh Vu-Le directed the work. David Bryant, Celine Scornavacca and David L. Swofford posed the question."
+
+fidelity:
+  divergences: >-
+    The draft formalizes the finite boundary and exact abstract
+    optimization identities, cherry split and branching count, and
+    caterpillar bracketing. The graph-level component generator and
+    projection to a root-to-tip path are proved in the manuscript
+    and tested by the reference implementation.
+
+review:
+  status: "source audit and exact executable checks; formal proofs unfinished"
+  reviewers: ["OpenAI Codex"]
+  notes: "Lean, Comparator and independent peer review are pending."
+
+alignment:
+  namespace: "MergeFrontierDraft"
+  target_count: 11
+  status: "source text matched; elaboration pending"

@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The exact height and matrix-merge tradeoff in LvD}
+\author{The-Anh Vu-Le}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Likelihood via Decomposition (LvD) permits fast likelihood updates from
+a low-height hierarchy of one- and two-boundary edge components.
+Matrix--matrix merges cost more than its other merges. We compute the
+smallest number of matrix--matrix merges at every permitted height up
+to a supplied cap. The algorithm indexes a connected component by its
+boundary vertices and their incident edge choices. It has quadratic
+component count and cubic time per height level on a binary species tree.
+We also prove that a phylogeny of height \(L\) and a decomposition of
+height \(H\) require at least \(\max(0,L-H)\) matrix--matrix merges.
+The bound is attained at every feasible height on a rooted caterpillar.
+\end{abstract}
+
+\section{LvD components and the objective}
+
+Bryant, Scornavacca and Swofford~\cite[Sections 3.1--3.2]{lvd}
+decompose a fixed rooted binary phylogeny \(T\) into connected,
+nonempty edge sets. A vertex is a boundary of a component when it
+touches both an edge in the component and an edge outside it. The
+phylogenetic root \(\rho\) is also a boundary whenever present, even
+if all its incident edges are in the component. A one-boundary
+component is a clade and a two-boundary one is a segment. A binary
+decomposition has one leaf per original edge. Each internal node
+merges two edge-disjoint connected child components into another
+permitted component. The whole tree is a clade with boundary \(\rho\).
+
+A Type V merge is a legal merge of two segments, joining the bud of
+one to the root of the other, as in Figure 4 and Equation (17) of
+LvD. For such a join, the children share one boundary vertex.
+The other two boundaries persist because the children share no other
+vertex. The shared vertex must cease to be a boundary for the parent
+to be a segment. In particular it is on the path between the two
+remaining boundaries, and the orientation from \(\rho\) makes it
+the downstream boundary of one child and the upstream boundary of the
+other. Thus any legal merge of two segments is Type V. The other
+merges use at most a matrix--vector product; a Type V merge uses a
+matrix--matrix product.
+
+LvD Section 5, p.~19, asks to trade a small increase in decomposition
+height for fewer Type V merges. We count height as the maximum
+number of merges along a leaf-to-root path, so an original edge has
+height zero. The level used for that edge by the source algorithm is
+one. For an integer cap \(H\), our objective is the smallest Type V
+count over every valid binary decomposition of height at most \(H\).
+Infeasibility is an allowed answer.
+
+\section{A polynomial number of component states}
+
+Call a direction at \(v\) a choice of one incident edge. The arm in
+that direction consists of the incident edge and all edges reached
+by following it away from \(v\). Since \(T\) is binary, at most three
+directions are available. A component signature consists of its one
+or two boundary vertices and, at each such vertex, the nonempty
+subset of incident edges included in the component.
+
+\begin{lemma}[Component signature]\label{lem:signature}
+A permitted component is uniquely determined by its signature.
+For one specified boundary \(v\), it consists of exactly the arms
+in its chosen directions. For two boundaries \(u,v\), it contains
+their connecting path, every arm branching off its interior
+vertices, and the chosen endpoint arms away from that path.
+The valid signatures can be enumerated in \(O(n^2)\) time and space
+on an \(n\)-taxon rooted binary tree, after \(O(n^2)\) preprocessing.
+\end{lemma}
+\begin{proof}
+A connected component containing two vertices contains their unique
+path. At an included vertex other than a designated boundary no
+incident edge may be omitted, so all other arms described above
+must be included. Conversely, an unchosen arm is separated from
+the rest by its boundary and contributes no edge. With one boundary
+the same argument starts at that vertex. This proves uniqueness.
+
+For two proposed boundaries, each chosen subset must include the
+direction toward the other one. A proposed nonroot boundary must
+omit at least one incident edge. The root, if reached, must be
+listed as a boundary. All remaining vertices in the proposed
+component have every incident edge present. There are
+\(O(n^2)\) choices for the boundary set and a constant number
+of direction subsets at its endpoints.
+
+For each ordered pair of vertices precompute the first direction
+on their connecting path by a traversal starting at the first
+vertex. Also store the size of each arm. These tables take
+\(O(n^2)\) time in a tree of bounded degree. A vertex is inside the
+component exactly when it is equal to each queried boundary or
+lies in a chosen direction from that boundary. This checks root
+presence in constant time. Count the component's edges by
+subtracting the sizes of all omitted arms from the total.
+These arms are disjoint since the path between any two listed
+boundaries is retained.
+\end{proof}
+
+\begin{lemma}[Enumerating legal joins]\label{lem:joins}
+For a given component, every unordered pair of connected,
+edge-disjoint legal children whose union is the component can
+be enumerated in \(O(n)\) time, using the signature tables.
+\end{lemma}
+\begin{proof}
+Two edge-disjoint connected edge sets with connected union meet
+at exactly one vertex \(x\). They must occupy disjoint nonempty
+subsets of the component's incident directions at \(x\).
+No arm of the component at \(x\) can be split between the
+children: if a child holds an edge in that arm, connectivity to
+\(x\) requires that child's holding its first edge. Thus the
+children are determined by an unordered bipartition of the
+present directions at \(x\).
+
+Scan all possible \(x\), check membership using
+Lemma~\ref{lem:signature}, and determine its incident present
+directions. If it is an existing boundary, those directions are
+given by its mask; otherwise all directions are present.
+Consider the constant number of unordered nonempty bipartitions.
+In each child, \(x\) is a new boundary because it is incident to
+the sibling's edges. Each other parent boundary belongs to the
+child in its direction from \(x\) and retains its original mask.
+There are no other child boundaries: every other interior
+vertex retains all its incident edges. The root convention is
+already respected. Reject candidates with more than two
+boundaries. The remaining signatures and their table addresses
+are determined in constant time per candidate.
+\end{proof}
+
+\section{Exact optimization under a cap}
+
+Let \(F_h(C)\) be the minimum Type V count for a component \(C\)
+with budget \(h\). At budget zero only a single edge is feasible,
+with count zero. For other components use
+\begin{equation}
+ F_h(C)=\min_{(A,B)\text{ legal children of }C}
+ \left(F_{h-1}(A)+F_{h-1}(B)
+ +\mathbf 1_{|\partial A|=|\partial B|=2}\right).
+ \label{eq:dp}
+\end{equation}
+An empty minimum is \(+\infty\). Single-edge values stay zero.
+When \(C\) has more than \(2^h\) original edges it can be skipped.
+
+\begin{theorem}[Exact height budget]\label{thm:dp}
+For a supplied cap \(H\ge1\), the entire frontier up to \(H\)
+and a realizing schedule at each attainable tradeoff can be
+computed in \(O(n^3H)\) time and \(O(n^2H)\) space. For the
+values alone, two height layers require \(O(n^2)\) space.
+\end{theorem}
+\begin{proof}
+Any valid plan at positive height consists of a legal last merge
+with both child plans satisfying the budget one lower. Its Type V
+count is the sum of theirs plus its own merge indicator. Conversely
+any minimizer in Equation~\eqref{eq:dp} is realized by the two
+optimal child plans and their join. Induction proves exactness.
+Evaluate one layer at a time using Lemmas~\ref{lem:signature}
+and~\ref{lem:joins}. Two ordered boundary indices and their constant
+size masks give direct table addresses, either in one-dimensional
+arrays for single boundaries or in two-dimensional arrays for pairs.
+Storing a chosen pair of child addresses per finite cell gives the
+reconstruction; outputting one schedule takes linear time in
+its number of original edges. Recording improvements from one
+budget to the next gives the height-cost frontier.
+A binary decomposition with \(m\) leaves has height at most \(m-1\),
+so larger caps need no additional layers.
+\end{proof}
+
+The recurrence supports other known additive merge costs by
+replacing the indicator. We fix the pure Type V objective to match
+the source question. The algorithm applies to arbitrary rooted
+binary shapes. It uses more setup than LvD's linear-time construction
+and provides optimality for the requested height caps.
+
+\section{A sharp obstruction from the longest path}
+
+Let \(L\) be the phylogeny height in edges. A deepest leaf of
+a rooted binary tree has a sibling leaf at the same depth.
+
+\begin{theorem}[Long-path lower bound]\label{thm:lower}
+Any valid LvD decomposition of height \(H\) has at least
+\(\max(0,L-H)\) Type V merges.
+\end{theorem}
+\begin{proof}
+For a root-to-tip path \(P\) of length \(L\), project the decomposition
+to its original edge leaves on \(P\). Delete subtrees with no path
+edges and suppress unary nodes. The projected full binary tree has
+\(L-1\) branchings. Each connected child component with a nonempty
+path interval omitting the terminal edge has both interval endpoints
+as boundaries. The top endpoint is either the forced root or touches
+the preceding path edge outside the component. The bottom endpoint
+touches the next path edge outside it. Therefore every branching
+of the projected decomposition outside the ancestry of the terminal
+edge is a join of two segments, hence Type V.
+
+To choose \(P\), fix a deepest cherry and look at the first
+decomposition node whose component contains both cherry edges.
+At most one of its children contains an edge of the shared prefix
+from \(\rho\) to the cherry parent. Indeed a connected child that
+contains such an edge and its own cherry edge must contain the
+last edge of the shared prefix. Choose the terminal cherry edge
+in that child if there is one, and either side if neither child
+has a prefix edge. This selects a longest path \(P\) for which at
+the first join of the two cherry edges the other child contains
+no path edge. The join is therefore suppressed in the projected
+ancestral chain. The chain from the terminal edge has at most
+\(H-1\) projected branchings. Thus at least
+\((L-1)-(H-1)=L-H\) projected branchings are Type V.
+\end{proof}
+
+\begin{theorem}[Caterpillar frontier]\label{thm:comb}
+For a rooted caterpillar on \(n\) leaves, set \(L=n-1\). A height cap
+is feasible exactly when \(H\ge1+\lceil\log_2 L\rceil\), and for
+every feasible cap the minimum Type V count is \(\max(0,L-H)\).
+A realizing schedule can be constructed directly from the spine.
+\end{theorem}
+\begin{proof}
+There are \(2L\) original edges, so a height-\(H\) binary hierarchy
+requires \(2L\le2^H\). Bundle each internal spine edge with the
+side tip edge at its upstream endpoint. These are height-one
+segments. Bundle the two terminal cherry edges into one height-one
+clade. This gives \(L\) ordered atoms, all segments except the
+rightmost clade. Any contiguous sublist is a legal component
+relative to its upper endpoint, with an additional bud boundary
+when it omits the last atom. Thus any ordered binary bracketing
+of the atoms gives a legal schedule. Its additional height is
+the height of the bracketing. Only the merge ancestors of the
+last atom avoid Type V among the \(L-1\) bracket merges.
+
+Choose \(h=\min(H-1,L-1)\). The feasibility inequality and
+\(H\ge1\) give \(h+1\le L\le2^h\). An ordered binary tree on
+\(L\) leaves with height \(h\) and a rightmost leaf at depth \(h\)
+exists: along its depth-\(h\) right spine, attach left subtrees
+with one to \(2^{h-d-1}\) leaves at depth \(d+1\) for
+\(0\le d<h\), each fitting the remaining height.
+Their total capacities range from \(h\) to \(2^h-1\),
+and every intermediate total is attainable by distributing
+individual leaves among the subtrees. The last atom has exactly
+\(h\) merge ancestors. The resulting Type V count is
+\(L-1-h=\max(0,L-H)\), meeting Theorem~\ref{thm:lower}.
+\end{proof}
+
+\section{Illustration and scope}
+
+For a 32-tip caterpillar the minimum feasible height is six,
+with 25 Type V merges. Height seven admits 24, and zero Type V
+merges first become possible at height 31. When the two children of
+the root instead lead to four-tip caterpillars, the exact frontier is
+\((4,2),(5,0)\). A one-level relaxation in this eight-tip example
+removes both Type V merges. For arbitrary species shapes, the dynamic
+program returns the exact frontier. The accompanying verifier
+enumerates every literal edge subset and every two-part split on
+all 47 unlabeled rooted binary shapes with two through eight tips.
+It confirms 4,014 components, 13,072 legal joins and 76 reconstructed
+optimal schedules. Caterpillar frontiers are checked separately
+at eight, 16 and 32 tips.
+
+Classical rake/compress~\cite{miller} and top
+trees~\cite{top} motivate the two-boundary representation and low
+parallel depth. Here the objective is the exact number of
+LvD segment-to-segment joins under a specified depth cap.
+It preserves the source component semantics and counts all valid
+ways of using them. Optimizing the realized time of a particular
+numerical likelihood implementation remains a different objective.
+
+\paragraph{Credits.}
+David Bryant, Celine Scornavacca and David L. Swofford developed LvD
+and posed the question. The-Anh Vu-Le directed the research, with
+OpenAI Codex assistance in source review, proofs, implementation,
+verification and Lean drafting.
+
+\begin{thebibliography}{9}
+\bibitem{lvd}
+D. Bryant, C. Scornavacca, and D. L. Swofford.
+LvD: A New Algorithm for Computing the Likelihood of a Phylogeny.
+arXiv:2601.19064v1, January 27, 2026.
+\href{https://arxiv.org/abs/2601.19064v1}{Primary preprint}.
+\bibitem{miller}
+G. L. Miller and J. H. Reif. Parallel tree contraction, Part I:
+Fundamentals. In \emph{Randomness and Computation}, Advances in
+Computing Research 5, pp.~47--72, 1989.
+\href{https://www.cs.cmu.edu/~glmiller/Publications/Papers/MR1-89.pdf}{Primary article}.
+\bibitem{top}
+S. Alstrup, J. Holm, K. de Lichtenberg, and M. Thorup.
+Maintaining Information in Fully Dynamic Trees with Top Trees.
+\emph{ACM Transactions on Algorithms}, 1(2):243--264, 2005.
+\href{https://arxiv.org/abs/cs/0310065}{Primary article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "MergeFrontier.Challenge",
+  "solution_module": "MergeFrontier.Solution",
+  "theorem_names": [
+    "MergeFrontierDraft.signature_recovers_vertex_region",
+    "MergeFrontierDraft.boundary_at_root",
+    "MergeFrontierDraft.boundary_from_adjacent_exterior",
+    "MergeFrontierDraft.binary_height_capacity",
+    "MergeFrontierDraft.target_under_height_iff",
+    "MergeFrontierDraft.optimum_monotone_in_height",
+    "MergeFrontierDraft.cherry_join_has_path_free_side",
+    "MergeFrontierDraft.projected_path_bound",
+    "MergeFrontierDraft.rightmost_at_full_depth",
+    "MergeFrontierDraft.caterpillar_budget_capacity",
+    "MergeFrontierDraft.caterpillar_attaining_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

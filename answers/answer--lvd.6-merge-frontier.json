@@ -1,0 +1,26 @@
+{
+  "id": "answer--lvd.6-merge-frontier",
+  "title": "The exact height and matrix-merge tradeoff in LvD",
+  "statement": "A boundary-signature dynamic program computes the minimum number of Type V mergers in any LvD decomposition of height at most $H$ of an $n$-tip rooted binary tree in $O(n^3H)$ time. A phylogeny of height $L$ requires at least $\\max(0,L-H)$ Type V mergers. This bound is attained by every rooted caterpillar at every feasible height cap.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/lvd.6-merge-frontier",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "David Bryant, Celine Scornavacca and David L. Swofford posed the Type V tradeoff question. The manuscript documents research direction and AI assistance.",
+  "dependencies": [],
+  "references": [
+    "https://arxiv.org/abs/2601.19064v1",
+    "https://www.cs.cmu.edu/~glmiller/Publications/Papers/MR1-89.pdf",
+    "https://arxiv.org/abs/cs/0310065"
+  ]
+}

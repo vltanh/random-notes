@@ -1,0 +1,32 @@
+{
+  "id": "lean--lvd.6-merge-frontier--lean",
+  "target_type": "answer",
+  "target_id": "answer--lvd.6-merge-frontier",
+  "package": "answers/packages/lvd.6-merge-frontier/lean",
+  "declarations": [
+    "MergeFrontierDraft.signature_recovers_vertex_region",
+    "MergeFrontierDraft.boundary_at_root",
+    "MergeFrontierDraft.boundary_from_adjacent_exterior",
+    "MergeFrontierDraft.binary_height_capacity",
+    "MergeFrontierDraft.target_under_height_iff",
+    "MergeFrontierDraft.optimum_monotone_in_height",
+    "MergeFrontierDraft.cherry_join_has_path_free_side",
+    "MergeFrontierDraft.projected_path_bound",
+    "MergeFrontierDraft.rightmost_at_full_depth",
+    "MergeFrontierDraft.caterpillar_budget_capacity",
+    "MergeFrontierDraft.caterpillar_attaining_count"
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "dependencies": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "formalizer"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Eleven unfinished targets cover the exact recurrence and the finite path and caterpillar arguments. Elaboration is deferred."
+}

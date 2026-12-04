@@ -1,0 +1,13 @@
+{
+  "id": "lvd.6--answer--lvd.6-merge-frontier",
+  "question_id": "lvd.6",
+  "answer_id": "answer--lvd.6-merge-frontier",
+  "type": "resolution",
+  "scope": "Computes an attaining legal decomposition for each desired height cap with the minimum possible Type V count for any rooted binary phylogeny in the source model. It gives a shape-dependent lower bound and the exact height tradeoff on rooted caterpillars.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    }
+  ]
+}

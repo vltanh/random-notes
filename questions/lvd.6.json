@@ -9,6 +9,7 @@
   "statement": "Construct decomposition tables that trade a small increase in height for a reduction in the number of type V merges.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives the exact frontier of minimum Type V merge count by permitted decomposition height. A longest-path lower bound is attained at every feasible height on rooted caterpillars.",
   "credits": [
     {
       "contributor": "vltanh",
