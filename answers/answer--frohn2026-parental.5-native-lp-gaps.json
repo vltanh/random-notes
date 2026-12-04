@@ -1,0 +1,28 @@
+{
+  "id": "answer--frohn2026-parental.5-native-lp-gaps",
+  "title": "Integrality gaps of the parental and softwired parsimony relaxations",
+  "statement": "Both native programs have unbounded integrality gap on binary normal, time-consistent tree-child networks with binary characters. For the SPS relaxation the exact worst-case binary-character ratio on $n$-leaf binary tree-child networks is $2\\lfloor n/2\\rfloor$. A PPS family at level one has integer value one and LP value $2^{-r}$ for $r$ reticulations, with a normal variant of value $2^{1-r}$. The general PPS ratio on binary tree-child networks is bounded by $(n-f)2^r$, where $f$ is the largest state frequency. Both native LPs can be zero on a binary network outside the tree-child class.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/frohn2026-parental.5-native-lp-gaps",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "author"
+    },
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    }
+  ],
+  "attribution_note": "Martin Frohn posed the question, referring to the model of Mareike Fischer, Leo van Iersel, Steven Kelk and Celine Scornavacca for SPS. OpenAI Codex derived and checked the bounds and examples and drafted Lean under vltanh’s direction.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.2139/ssrn.7070483",
+    "https://arxiv.org/abs/2606.26919",
+    "https://doi.org/10.1137/140959948",
+    "https://doi.org/10.1007/s10479-024-06452-0",
+    "https://doi.org/10.1016/j.cels.2026.101615"
+  ]
+}

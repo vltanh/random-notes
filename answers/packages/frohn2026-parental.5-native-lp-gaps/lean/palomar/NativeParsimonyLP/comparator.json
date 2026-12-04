@@ -1,0 +1,23 @@
+{
+  "challenge_module": "NativeParsimonyLP.Challenge",
+  "solution_module": "NativeParsimonyLP.Solution",
+  "theorem_names": [
+    "NativeParsimonyLPChallenge.alternating_spine_exact",
+    "NativeParsimonyLPChallenge.sps_general_lower",
+    "NativeParsimonyLPChallenge.sps_frequency_ratio",
+    "NativeParsimonyLPChallenge.sps_binary_ratio",
+    "NativeParsimonyLPChallenge.normal_spines_gap",
+    "NativeParsimonyLPChallenge.ladder_pps_exact",
+    "NativeParsimonyLPChallenge.pps_general_lower",
+    "NativeParsimonyLPChallenge.pps_frequency_ratio",
+    "NativeParsimonyLPChallenge.binary_pps_reticulation_ratio",
+    "NativeParsimonyLPChallenge.unrestricted_zero_gap"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

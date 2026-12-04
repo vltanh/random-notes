@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: Integrality gaps of the parental and softwired parsimony relaxations
+  description: Native PPS and SPS program bounds, exact examples, and unbounded ratios.
+  authors:
+  - Formal Phylogenetics research draft
+  license: Apache-2.0
+  responsible_maintainers:
+  - The-Anh Vu-Le
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  - q-bio.PE
+  msc2020:
+  - '90C10'
+  - 92D15
+sources:
+- title: Integrality gaps of the parental and softwired parsimony relaxations
+  authors:
+  - Formal Phylogenetics research draft
+  type: original-proof
+  location: ../../../docs/paper.pdf
+  relationship: other
+  note: Manuscript, rational certificates and finite solver comparisons accompany the draft.
+- title: The parental parsimony problem on binary, tree-child phylogenetic networks
+  authors:
+  - Martin Frohn
+  type: preprint
+  location: SSRN 7070483, Formulation 1 and section 6
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Ten draft theorem targets with unfinished proofs. Lean compilation and Comparator are deferred.
+  sorry_count: 10
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: OpenAI Codex
+    tool_setup: Primary-source audit, structural LP proofs, rational checks and Lean drafting.
+fidelity:
+  divergences: The Lean draft models the literal LPs with rational coordinates and explicit finite network vertices. Integral optima restrict all original variables to bits.
+review:
+  status: unreviewed
+theorems:
+- id: alternating_spine_exact
+  lean: NativeParsimonyLPChallenge.alternating_spine_exact
+- id: sps_general_lower
+  lean: NativeParsimonyLPChallenge.sps_general_lower
+- id: sps_frequency_ratio
+  lean: NativeParsimonyLPChallenge.sps_frequency_ratio
+- id: sps_binary_ratio
+  lean: NativeParsimonyLPChallenge.sps_binary_ratio
+- id: normal_spines_gap
+  lean: NativeParsimonyLPChallenge.normal_spines_gap
+- id: ladder_pps_exact
+  lean: NativeParsimonyLPChallenge.ladder_pps_exact
+- id: pps_general_lower
+  lean: NativeParsimonyLPChallenge.pps_general_lower
+- id: pps_frequency_ratio
+  lean: NativeParsimonyLPChallenge.pps_frequency_ratio
+- id: binary_pps_reticulation_ratio
+  lean: NativeParsimonyLPChallenge.binary_pps_reticulation_ratio
+- id: unrestricted_zero_gap
+  lean: NativeParsimonyLPChallenge.unrestricted_zero_gap

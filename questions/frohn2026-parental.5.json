@@ -9,6 +9,7 @@
   "statement": "Prove a bound on the integrality gap of the integer programming Formulation 1 for the PPS (and of the related model of Fischer et al. for the SPS), which experiments indicate is small (the authors call such a proof desirable).",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub proves that both native relaxations have unbounded integrality gap even on binary normal tree-child networks with binary characters. It gives the sharp binary-character SPS ratio on tree-child networks, and exponential PPS examples at level one with a general exponential upper bound.",
   "credits": [
     {
       "contributor": "vltanh",

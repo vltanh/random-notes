@@ -1,0 +1,17 @@
+{
+  "id": "frohn2026-parental.5--answer--frohn2026-parental.5-native-lp-gaps",
+  "question_id": "frohn2026-parental.5",
+  "answer_id": "answer--frohn2026-parental.5-native-lp-gaps",
+  "type": "resolution",
+  "scope": "Establishes that no uniform constant bound exists for either named native LP relaxation, even on binary normal tree-child inputs. Gives general finite-size bounds in the tree-child class, an exact worst-case ratio for binary-character SPS, and exponential PPS examples with exact real optima. Stronger alternative formulations are separate.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "claimant"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pps}{\mathrm{PPS}}
+\newcommand{\sps}{\mathrm{SPS}}
+\title{Integrality gaps of the parental and softwired parsimony relaxations}
+\author{Formal Phylogenetics research draft\\Mathematical derivation and checks by OpenAI Codex, directed by vltanh}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine worst-case bounds for the native linear relaxations of Frohn's parental parsimony integer program and Fischer et al.'s softwired program. Both have unbounded ratio on binary tree-child networks with binary characters, even when every hybrid child is a leaf, and also within the normal, time-consistent subclass. For softwired parsimony the sharp worst-case ratio with $n$ leaves on binary characters is $2\lfloor n/2\rfloor$. For parental parsimony the gap can be exponential in the number of reticulations even at level one, including on normal time-consistent networks. We give a complementary general exponential upper bound and exact optima for the principal examples. Without the tree-child condition both native LPs can be zero despite a positive integer optimum.
+\end{abstract}
+
+\section{The two literal relaxations}
+Frohn asks for bounds on the integrality gap of his Formulation 1 and Fischer et al.'s softwired program \cite[pp.~13--14 and 18]{frohn}. We use Formulation 1, constraints (3)--(8), of the SSRN version; it is Formulation 3, constraints (21)--(26), of the arXiv version of the same paper. The Fischer--van Iersel--Kelk--Scornavacca native program appears in \cite[\S6, p.~581]{fischer}. We consider a single gap-free character, simple rooted binary networks, and unweighted changes. A binary network has a unique outdegree-two root $\rho$, tree vertices of indegree one and outdegree two, reticulations of indegree two and outdegree one, and labelled leaves of indegree one. A tree-child network has a nonreticulation child at every internal vertex. A normal network is tree-child and has no shortcut arc. A time-consistent network admits a timestamp constant on reticulation arcs and strictly increasing on tree arcs. The ratios below use positive LP values, with a separate statement for zero LP values. The formulation names refer to the original constraints before any topology preprocessing.
+
+For parental parsimony (PPS), write $a_v^s$ for the state-presence indicator at internal vertex $v$ and $c_v^s$ for its charge when $v$ is not the root. Let $P(v)$ be the parent set and $A_v=\sum_s a_v^s$. On internal nonroot vertices,
+\[
+ c_v^s\ge a_v^s-\sum_{u\in P(v)}a_u^s,\qquad
+ A_v\le\sum_{u\in P(v)}A_u .
+\]
+At the root $A_\rho\le1$. For a leaf $\ell$ of state $s$ with parent $u$ the scalar charge is $c_\ell\ge 1-a_u^s$ and the feasibility condition is $A_u\ge1$. Minimize all charges. The integer formulation uses $\{0,1\}$ for the displayed variables, and the LP uses $[0,1]$.
+
+For softwired parsimony (SPS), write $x_v^s$ for state variables, $y_e$ for arc selection, and $c_e$ for a charge. All vertices have $\sum_s x_v^s=1$. Leaves have their specified state equal to 1. Tree arcs have $y_e=1$, while the two incoming $y$ values at a reticulation sum to one. The rows
+\[
+ c_e\ge x_u^s-x_v^s-(1-y_e),\qquad
+ c_e\ge x_v^s-x_u^s-(1-y_e),\quad e=(u,v),
+\]
+hold for every state. Minimize $\sum_e c_e$ with all variables in $\{0,1\}$ or $[0,1]$, respectively.
+
+The combinatorial two-approximations in \cite[Proposition 5 in the SSRN version]{frohn} and \cite[Proposition 4]{fk} compare against the integer optimum. The latter initially works with an infeasible dual and, in Observation 1, preserves integer SPS when removing triangles. Neither statement bounds the gap of the native relaxation on the original network. In particular the normal examples below need no triangle removal.
+
+\section{A sharp linear family and a general softwired bound}
+Let $B_m$ have a tree spine
+\[
+ s_1\to t_1\to s_2\to t_2\to\cdots\to s_m\to t_m\to z,
+\]
+where $z$ is a leaf of state $0$. For each $i$ add $s_i\to h_i$, $t_i\to h_i$ and $h_i\to z_i$, with $z_i$ a leaf of state $1$ for odd $i$ and $0$ for even $i$. The root is $s_1$. Each reticulation child is a leaf, and the triangular galls are joined by bridges. Thus $B_m$ is binary, tree-child and level one. Take $m\ge2$ so that the reference has at least three leaves.
+
+\begin{theorem}\label{thm:spine}
+On $B_m$, the integer optimum of each native program is $\lceil m/2\rceil$ and the LP optimum is $1/2$.
+\end{theorem}
+\begin{proof}
+The all-zero spine and a matching state at each reticulation pay exactly one for each state-one exit. For the opposite bound, in any PPS integer solution the total lineage count on the spine is exactly one: it is at most one at the root, cannot increase along the spine, and is at least one at the parent of its terminal leaf. The SPS assignment also has one state at each spine vertex. Consider each successive pair of gadgets with exit states $1,0$. If there is a change along the part of the spine from the first source to the second terminal parent, it costs at least one. Otherwise both exits have the same state at both of their parents and one of them incurs at least one charge, either at the hybrid or at its leaf. These sets of charges are disjoint across pairs. If $m$ is odd, the last state-one exit and the terminal state-zero leaf require one further charge: either the last source and its successor differ, or the identical parental states disagree with the exit or with the terminal label.
+
+For both LP upper bounds put state fractions $(1/2,1/2)$ along the whole spine, and give each reticulation and its child leaf the exit state. For SPS set both incoming selections to $1/2$. For PPS each desired state at a reticulation receives total incoming mass one from its two parents. Only the last spine edge to the state-zero leaf costs $1/2$.
+
+For the lower bounds write $M$ for the maximum state-one fraction along the spine, excluding the terminal leaf. In PPS its total lineage count is exactly one by the same inequalities above. In SPS it is one by definition. Consequently positive changes of the two PPS coordinates along any spine arc sum to the absolute change of the state-one fraction, just as SPS's arc charge is at least that absolute change. The spine suffix from a maximizer to the terminal zero leaf costs at least $M$.
+
+At any state-one exit in PPS the total charge at the reticulation and its leaf is at least $\max(0,1-2M)$. This follows from $c_{h_i}^1\ge a_{h_i}^1-a_{s_i}^1-a_{t_i}^1$ and the leaf constraint. In SPS, write $q=x_{h_i}^1$ and use the sum-one selection at the hybrid to bound its incoming arc charges below by $\max(0,2q-2M-1)$. Its terminal charge is at least $1-q$. Their sum is at least $\max(1-q,q-2M)\ge 1/2-M$. Adding the spine cost gives $1/2$ in SPS, and in PPS the bound is $M+\max(0,1-2M)\ge1/2$.
+\end{proof}
+
+\begin{theorem}[Sharp binary SPS ratio]\label{thm:sps}
+For every nonconstant binary character on a binary tree-child network with $n\ge3$ leaves, the native SPS ratio is at most $2\lfloor n/2\rfloor$. For every such $n$ this is attained by $B_{n-1}$.
+More generally a nonconstant character with most frequent state occurring $f$ times has ratio at most $2(n-f)$.
+\end{theorem}
+\begin{proof}
+First show that the LP for a nonconstant binary character is at least $1/2$. Remove incoming reticulation arcs. Each remaining component is a directed tree with a unique root and a path from every vertex to an original leaf, by the tree-child condition. If one such component has both types of leaf, the variation in the state-one fractions along the tree path joining them costs at least one. Otherwise each component has a single type of observed state. Contract the components to a DAG. A directed cycle of components would lift to a directed cycle using paths from their roots to their exiting parents. Topologically order the components with the root component first, and take the first component of the other state, say state one. Its root is a reticulation and both parental components have state zero. Let $M$ be the larger of the two parental state-one fractions and $q$ the state-one fraction at this reticulation. A tree path from the maximizing parent to a state-zero leaf costs at least $M$. A tree path from the reticulation to a state-one leaf costs at least $1-q$. The two incoming reticulation arcs cost at least $\max(0,2q-2M-1)$. These are distinct sets of arcs, so the same calculation as in Theorem~\ref{thm:spine} gives the lower bound $1/2$.
+
+For any nonconstant character, project a feasible fractional assignment to one observed coordinate and its complement. Its binary leaf character is nonconstant, the absolute coordinate differences for the new coordinates both equal those for the old selected coordinate, and the same selection variables and charges remain feasible. Thus the lower bound $1/2$ holds for the multistate LP as well. The integer upper bound $n-f$ comes from setting all internal states to the most frequent state and choosing any switching. For a binary character $n-f\le\lfloor n/2\rfloor$. The attained value follows from Theorem~\ref{thm:spine}.
+\end{proof}
+
+\section{Unbounded gaps without shortcuts}
+\begin{theorem}\label{thm:normal}
+For every positive $k$ there is a binary normal time-consistent network with leaf children at all reticulations, with a binary character, whose two native LP optima are $3/2$ and whose two integer optima lie between $k$ and $k+2$.
+\end{theorem}
+\begin{proof}
+Use a binary tree above three disjoint tree spines, each ending at a state-zero leaf. In each of $k$ segments, schedule six events. For each unordered spine pair schedule one event with exit state zero and one with exit state one. Each event uses two fresh tree parents on its two spines, a shared reticulation, and a leaf at its exit. The parents each have one continuation child plus their reticulation child. Comparability of the parents is impossible since the only arcs between spines join at reticulation exits whose children are leaves. This gives normality. Assign each event a common time for its two parents and reticulation, strictly increasing with the event order, and assign the root tree and all terminal leaves compatible times.
+
+For integer solutions all spine vertices carry exactly one state as in Theorem~\ref{thm:spine}. In any segment either a spine changes at an edge between that segment's own parent vertices or the three spines have three constant binary labels. Then some spine pair agrees in state and the event requesting the other state forces a charge. The costs counted in distinct segments are disjoint, giving $k$. Assign two spines state zero and the other state one, with the root tree state zero. This incurs two changes entering and leaving the latter spine and one unmatched exit per segment, for $k+2$.
+
+The half--half assignment on all non-exit vertices and pure states at the reticulation exits costs $1/2$ on each terminal spine edge and zero elsewhere in either LP. For the lower bound let $M_i$ be the maximal state-one fraction on spine $i$. The three spine tails cost at least $S=M_1+M_2+M_3$. For each pair of spines use one of its events with exit state one. Its parental cost is at least $\max(0,1-M_i-M_j)$ in PPS. Hence $L_{\pps}\ge S+\max(0,3-2S)\ge 3/2$. Its SPS charge is at least $(1-M_i-M_j)/2$, by adding its incoming selection equations and exit cost bounds as before. In SPS summing these three lower bounds and the spine charges gives $3/2$.
+\end{proof}
+
+\section{Exponential parental amplification}
+\begin{theorem}\label{thm:ladder}
+For every $r\ge2$ there are binary level-one tree-child networks with $r$ reticulations and binary characters with PPS integer value one and LP value $2^{-r}$. There are binary normal time-consistent level-one examples with the same integer value and LP value $2^{1-r}$.
+\end{theorem}
+\begin{proof}
+Stack $r$ triangles, with the child of each hybrid the source of the next gall, and with one state-zero leaf attached at the middle vertex of each triangle. The last hybrid has a state-one leaf child. Alternatively use diamonds and put a state-zero side leaf at each of the two parental vertices of every diamond. The diamonds have incomparable reticulation parents. Equal times for the two parents and hybrid in a gall, increasing along the chain, give time consistency of the diamond version. The constant zero extension pays one at the last leaf. A zero charge assignment cannot introduce a state absent at the root, so it cannot produce the two distinct leaf states from its single root state.
+
+Put rare state-one mass $\epsilon=2^{-r}$ at the root and the initial parent or parents, with common state mass $1-\epsilon$. At each reticulation double the current rare mass and keep common state mass one. Pass these two masses unchanged to the source and parental vertices of the next gall. All internal charges vanish, since at each reticulation the coordinatewise demands and the total mass are bounded by the sum of its two parental masses. The only deficit for a state-zero leaf is $\epsilon$ at the first gall, once for the triangle and twice for the diamond. The final state-one mass is one.
+
+For the triangle lower bound, the root and first middle vertex have total mass exactly one, by the root bound and the first side leaf. If the rare fraction at the middle is $p$, then its side leaf charge is at least $p$, and the rare fraction at the root exceeds $p$ by at most the state-zero charge on the arc to that middle vertex. The rare mass at the first hybrid is therefore at most twice the first side-leaf charge plus that state-zero charge and the first hybrid's own rare charge. For a diamond the two first parents each have total mass one. Their rare fractions are individually bounded by their own side-leaf charges, so the first hybrid rare mass is bounded by the sum of these two charges and its own rare charge.
+
+In each later gall with source $s$, every parental rare fraction is at most $a_s^1$ plus the rare charges on the arm to that parent. Hence the next hybrid's rare fraction is at most $2a_s^1$ plus these arm charges and its own rare charge. The sources after the first receive at most the preceding hybrid's rare mass plus the charge on the connecting tree arc. Finally the last leaf requires one unit, provided by the last hybrid rare mass and its terminal charge. Unrolling yields $1\le 2^r L_{\pps}$ in the triangle case and $1\le 2^{r-1}L_{\pps}$ in the diamond case, since no counted charge can acquire a larger multiplier. This matches the upper bounds.
+\end{proof}
+
+\begin{theorem}[General parental bound]\label{thm:pps}
+For any nonconstant character on a binary tree-child network with $r$ reticulations and $n$ leaves, the PPS LP is at least $2^{-r}$ and the ratio is at most $(n-f)2^r$, where $f$ is the largest state frequency. The LP lower bound is sharp. For binary characters the ratio is also at most $1+r2^r$.
+\end{theorem}
+\begin{proof}
+Follow a tree-only path from the root to a leaf of state $c$. For any other observed state $s$, the root mass $a_\rho^s$ is at most $1-a_\rho^c$ by the root constraint. Telescope the $c$-state charges along this path, including the leaf charge, to upper bound $1-a_\rho^c$. From any leaf of state $s$, expand its required unit of mass backwards by the parental inequalities. A charge in state $s$, including the leaf charge, can occur with multiplicity at most $2^r$ in this expansion. Indeed, on a backwards path each reticulation gives at most two choices, and all choices elsewhere are forced. The same multiplicity bound holds for the root mass term. The charges used to bound that root mass are disjoint from the expanded state-$s$ charges, since they charge state $c$ or the distinct anchor leaf. Consequently $1\le 2^r L_{\pps}$. The integer upper bound $n-f$ follows by choosing the most frequent state everywhere internally. The triangle family in Theorem~\ref{thm:ladder} attains the LP lower bound.
+
+For the binary refinement remove all reticulation arcs. In the root component every internal vertex has total mass one because a tree-only path to a leaf forces mass at least one and the root forces mass at most one. Choose one common threshold uniformly from $(0,1)$ and give every vertex in that component state one exactly when its state-one mass reaches the threshold. This respects its leaf states, and the expected number of changes is the sum of absolute state-one fraction differences along its tree arcs, bounded by the original LP charges there. Use a realization with at most that expected cost. At each remaining component give both states to every internal vertex, including its reticulation root. There are two nonempty incoming lineage sets at the reticulation, so this respects its cardinality constraint, and their union has at least one state, so at most one state needs to be introduced there. The ensuing tree arcs and leaves in that component pay nothing. Hence $I_{\pps}\le L_{\pps}+r$, giving the claimed ratio.
+\end{proof}
+
+\section{A zero LP outside the tree-child class}
+Take a root with two tree children $u,v$, each feeding the same two hybrid vertices $h_0,h_1$. Below $h_0$ place a two-leaf zero cherry, and below $h_1$ put a state-one leaf. The full graph is simple and binary but $u,v$ have only reticulation children. Giving the root and $u,v$ fractional states $(1/2,1/2)$ and assigning a pure state to each hybrid and everything below it has zero cost for PPS. It has zero cost for SPS with incoming selections $1/2$. Both integers are one, by nonconstancy and a single change at or below $h_1$. Thus for unrestricted binary references the ratio can have a zero denominator even for three leaves.
+
+Schmidt and Raphael use a different formulation based on the tree labeling polytope and compare solver root bounds empirically \cite[Corollary 3 and Methods]{sr}. The exact checker here constructs the networks, checks rational LP witnesses directly against the native rows, and independently optimizes small instances in the same literal programs with and without integrality. The bounds concern the stated relaxations. Stronger formulations and the empirical distributions of gaps are separate questions.
+
+\begin{thebibliography}{9}
+\bibitem{frohn} M. Frohn. The parental parsimony problem on binary, tree-child phylogenetic networks. \href{https://doi.org/10.2139/ssrn.7070483}{SSRN 7070483}, Formulation 1 and \S6; equivalently \href{https://arxiv.org/abs/2606.26919}{arXiv:2606.26919}, Formulation 3.
+\bibitem{fischer} M. Fischer, L. van Iersel, S. Kelk and C. Scornavacca. On computing the maximum parsimony score of a phylogenetic network. \emph{SIAM Journal on Discrete Mathematics} 29 (2015), 559--585. \href{https://doi.org/10.1137/140959948}{DOI:10.1137/140959948}, \S6.
+\bibitem{fk} M. Frohn and S. Kelk. A 2-approximation algorithm for the softwired parsimony problem on binary, tree-child phylogenetic networks. \emph{Annals of Operations Research} 345 (2025), 125--145. \href{https://doi.org/10.1007/s10479-024-06452-0}{DOI:10.1007/s10479-024-06452-0}, Observation 1 and Proposition 4.
+\bibitem{sr} H. Schmidt and B. J. Raphael. The tree labeling polytope: a unified approach to ancestral reconstruction problems. \emph{Cell Systems} 17 (2026), 101615. \href{https://doi.org/10.1016/j.cels.2026.101615}{DOI:10.1016/j.cels.2026.101615}.
+\end{thebibliography}
+\end{document}
