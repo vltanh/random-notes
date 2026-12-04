@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StelarMulticopy.Challenge",
+  "solution_module": "StelarMulticopy.Solution",
+  "theorem_names": [
+    "StelarMulticopyChallenge.different_species_pair_mass",
+    "StelarMulticopyChallenge.different_arms_outside_pair_arm",
+    "StelarMulticopyChallenge.weighted_two_branchpoint_count",
+    "StelarMulticopyChallenge.modal_orientation_sum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

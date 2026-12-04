@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "verification": "Lean uncompiled draft with four unfinished proofs",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 880,
+      "sha256": "35576781aa73c36014d174d9bb9ae66b5bff433bc28b5e287eb12e637924b4f5"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 654,
+      "sha256": "6acddc2f78ca96e1eab04f6a47d9dc0c17e5a119d490b91b0654d367f178bee2"
+    },
+    {
+      "path": "StelarMulticopy-source.tar.gz",
+      "bytes": 7216,
+      "sha256": "6ae66b5c0f13359965d3a19ac564b8cf5d7097f6639f895abe8fca055f58d566"
+    },
+    {
+      "path": "checks/build_submission.py",
+      "bytes": 3969,
+      "sha256": "88de9c4e7b46c9b82c373f105cdff8868533e12c30dbc05eeb20e1f6fc4544cb"
+    },
+    {
+      "path": "checks/verify.py",
+      "bytes": 4914,
+      "sha256": "92e00fbba6b0af88ddff6691fa5f04b2e7c8c875c2f58623438d0bfe9c053be9"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "bytes": 2832,
+      "sha256": "13c78c79460c8740ad3eb0e6c5fedd86a4152608366df521bb496904df80b5a6"
+    },
+    {
+      "path": "docs/paper.pdf",
+      "bytes": 68794,
+      "sha256": "cdea11e820619ac1f566d37d001585fe07ac18c6d21c2eb1a34fd55da5cbd1bf"
+    },
+    {
+      "path": "docs/paper.tex",
+      "bytes": 14351,
+      "sha256": "36c94dd65e455baeb100baa8a7c592a8a9b00ee8ed2d9510b01b5a565c864ccd"
+    },
+    {
+      "path": "lean/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "lean/README.md",
+      "bytes": 1009,
+      "sha256": "a2153c9ba598123846ea7b37c156ad4aa8d694f83d2fc85b9291e2bcda1dfab5"
+    },
+    {
+      "path": "lean/StelarMulticopy/Defs.lean",
+      "bytes": 443,
+      "sha256": "fabe6fe2a1b1ea04abebd8b9f1c0c867cbc121a4d8f4a4f89defc49057eff138"
+    },
+    {
+      "path": "lean/StelarMulticopy.lean",
+      "bytes": 28,
+      "sha256": "c59cb3d4d9de103f08e0ccef803c0849e92620a5affdd29efd8e73c2d249d8f3"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3221,
+      "sha256": "66789d336e1c765d1880d50959c9722b3f2b1f304e83a8e623c871cd234d0fda"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 631,
+      "sha256": "e2630d3fa07fb788cc0b53b7b409c7e4f25fa525a74e2ac4eb0f527a2d456184"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 29,
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+    },
+    {
+      "path": "lean/palomar/StelarMulticopy/Challenge.lean",
+      "bytes": 1335,
+      "sha256": "3b5cf8fbc8fabf388625c231a73fe818154280a13b646ee560b50d14058287bf"
+    },
+    {
+      "path": "lean/palomar/StelarMulticopy/Solution.lean",
+      "bytes": 1335,
+      "sha256": "3b5cf8fbc8fabf388625c231a73fe818154280a13b646ee560b50d14058287bf"
+    },
+    {
+      "path": "lean/palomar/StelarMulticopy/comparator.json",
+      "bytes": 489,
+      "sha256": "8e4e5ba8a3135e99bde5c3a90740cae290d3f3fcadd531d63a6c521c273f651f"
+    },
+    {
+      "path": "lean/palomar/StelarMulticopy/formalization.yaml",
+      "bytes": 1403,
+      "sha256": "a35167a3a33701405edf15e9be67eec913a59bafe16473289594f40e48644868"
+    },
+    {
+      "path": "src/weights.py",
+      "bytes": 5267,
+      "sha256": "a8b0161f3213f94e9f37e94da627cd702f12f906e05e5a03674ff658f4a6fa8c"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Copy-normalized triplet weights for STELAR-X
+  authors: ["Formal Phylogenetics project"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+  description: Draft arithmetic weight identities and the global modal-score comparison.
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+sources:
+  - title: Copy-normalized triplet weights for STELAR-X
+    authors: ["Formal Phylogenetics project"]
+    location: Companion manuscript, Theorems 1–3
+    type: original-proof
+    relationship: other
+  - title: Scaling coalescent-based species tree inference to 100,000 taxa with STELAR-X
+    authors: ["Anik Saha", "Md. Shamsuzzoha Bayzid"]
+    id: "10.1101/2025.11.22.689894"
+    location: https://doi.org/10.1101/2025.11.22.689894
+    relationship: background
+    author_endorsement: not-contacted
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Literature audit, construction, exact synthetic checks and proof statements.
+status:
+  scope: Four finite arithmetic and score-comparison targets.
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: []
+review:
+  status: unchecked
+  notes: Lean compilation and Comparator deferred.
+fidelity:
+  divergences: The two-branchpoint graph incidence and empirical modal orientation assumptions are taken as hypotheses. Tree details, concentration and cost remain in the manuscript.

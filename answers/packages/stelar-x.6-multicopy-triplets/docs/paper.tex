@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\LCA}{LCA}
+\title{Copy-normalized triplet weights for STELAR-X}
+\author{Formal Phylogenetics project}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the rooted triplet objective of STELAR-X to multicopy
+gene trees. An exact transition weight averages over uniform choice
+of one copy of each represented species, separating orthologous
+and paralogous triplets when duplication and speciation annotations
+are supplied. A species-level pair correction avoids counting two
+copies of the same species. An outgroup-anchored variant aggregates
+the same triplet transitions directly over unrooted quartets without
+rerooting separately at each outgroup copy. Each transition takes
+$O(L\log L)$ arithmetic operations for $L$ copies. Under the
+conditional modal-quartet gap of the DLCoal model, the anchored
+objective consistently recovers the rooted ingroup tree when that
+tree is feasible in the candidate search.
+\end{abstract}
+
+\section{Objective and previous work}
+Saha and Bayzid \cite[Discussion, p.~10]{stelarx} propose extending
+STELAR-X to multicopy gene families. Their current objective sums
+rooted triplets shared by the species tree and each gene tree.
+A triplet is assigned to the species-tree split $A|B$ at the
+common ancestor of its three taxa. An agreeing triplet at that
+split has its sister taxa in the same side and its third taxon on
+the other side. Equations (1) and (3)--(5) implement this
+decomposition with a candidate dynamic program and cached
+single-copy intersection counts.
+
+Our input is a gene tree $G$ with each copy leaf labeled by its
+species. Rooted input is used for the rooted and annotated scores.
+The outgroup variant uses the underlying unrooted topology.
+Choose one copy independently and uniformly for every represented
+species within a locus. The locus weight of a triplet is the
+probability that this realization displays that triplet.
+Unresolved three-leaf restrictions add no support.
+There is no contribution from a triplet with a missing species.
+An optional complete internal-node labeling of a rooted gene
+tree by speciation or duplication defines an orthologous
+triplet of copies when each pair's lowest common ancestor is
+tagged speciation. This happens precisely when the two branching
+vertices of the induced rooted triple are both tagged speciation.
+If some tags are unavailable, we can count fully marked
+orthologous triplets and only describe the other contributions as
+the complement.
+
+ASTRAL-Pro uses tagged speciation-driven quartets
+\cite{astralpro}. DISCO decomposes multicopy gene families into
+singly labeled trees \cite{disco}. Markin and Eulenstein
+\cite[Theorems 4.1--4.2]{markin} establish DLCoal modal quartet
+dominance for independently uniformly selected representatives.
+The new formulas operate directly on the multicopy input and
+preserve the STELAR-X rooted transition and its candidate solver.
+The annotated score below is distinct from the ASTRAL-Pro
+quartet-equivalence objective. The modal theorem is used for
+the untagged outgroup variant.
+
+\section{Exact rooted transition}
+For each species $s$ and subtree or arm $U$, let $m_U(s)$
+be the fraction of its copies in $U$. For $Z=A$ or $B$, write
+\[
+ M_Z(U)=\sum_{s\in Z}m_U(s),\qquad
+ Q_Z(U)=\sum_{s\in Z}m_U(s)^2,\qquad
+ E_Z(U)=\frac{M_Z(U)^2-Q_Z(U)}2.
+\]
+Sums over species not represented in $G$ contribute zero.
+$E_Z(U)$ is the total mass of unordered pairs of
+distinct species from $Z$ whose selected copies are in $U$.
+
+For a rooted vertex $v$, let $P_Z(v)$ be the mass of these pairs
+within the descendants of $v$ whose lowest common ancestor is
+tagged speciation. It is zero at a leaf. At an internal vertex
+with children $u$, set
+\[
+P_Z(v)=\sum_u P_Z(u)+\mathbf 1_{\rm spec}(v)
+ \left(E_Z(v)-\sum_u E_Z(u)\right).
+\]
+The subtracted terms are precisely the pairs whose copies share
+a child subtree. The expression does not include duplicated
+species, even when two copies of a species are in different child
+subtrees.
+
+\begin{theorem}[Rooted transition]
+For each vertex $v$ of the gene tree and each child $u$ of $v$,
+add
+\[
+ E_A(u)\big(M_B(v)-M_B(u)\big)
+ + E_B(u)\big(M_A(v)-M_A(u)\big).
+\]
+This gives exactly the expected STELAR transition weight for
+$A|B$. The annotated orthologous part replaces $E_Z(u)$ by
+$P_Z(u)$ and includes a term only when $v$ is tagged speciation.
+With complete tags, subtracting this part from the total gives
+the paralogous part.
+\end{theorem}
+
+\begin{proof}
+A resolved triplet agreeing with $A|B$ has its pair in $A$ or
+in $B$. Its upper gene-tree common ancestor is a unique vertex $v$.
+The two sister copies are in the same child $u$ at $v$ and the
+third copy is in a distinct child of $v$. The two species in
+the pair are distinct by $E_Z(u)$. The third is from the other
+candidate side and is necessarily a different species. Independent
+representative choices give the product for this configuration
+and the vertex and child count it just once. The tags at the two
+gene-tree branching vertices exactly impose the orthology
+criterion. The argument permits any number of children.
+\end{proof}
+
+In binary trees the contribution for an individual gene split
+can also be obtained by replacing each appearance of
+$\binom{|C\cap D|}{2}$ in the expanded form of the source's
+Eq.~(3) by $E_C(D)$ and replacing its single-leaf factor by
+$M_C(D)$ or the corresponding other-side mass. This reduces to
+the source formula for single-copy input. A cache based on
+unordered pairs of normalized species mass vectors can share
+untagged binary node contributions across loci. Equal descendant
+species sets alone need not give the same weighted vectors. The
+tagged formula also uses the lower-ancestor pair information
+within each child and can be evaluated directly in postorder.
+
+\section{Outgroup-anchored transition}
+Let $o$ be a represented species outside the candidate sides and
+outside the ingroup. To support $ab|c$, take the probability of the
+unrooted quartet $ab|co$ under independent copy choice for all
+four species. This equals the expected rooted triplet obtained by
+taking each realized representative tree and rooting at its selected
+outgroup copy.
+
+Fix one vertex $v$ of the underlying unrooted gene tree. Write
+$i$ for an incident arm. Put $a_i=M_A(i)$, $b_i=M_B(i)$,
+$d_i=m_i(o)$ and $e_i=E_A(i)$, and let $B_\star$
+be the number of represented species in $B$. The arms contain
+all copies, so $\sum_i d_i=1$ and $\sum_i b_i=B_\star$.
+For $A$ as the pair side and $B$ as the singleton side put
+\begin{align*}
+ U_i&=(B_\star-b_i)(1-d_i)-\sum_{j\ne i}b_jd_j,\\
+ V_i&=E_A(G\setminus i)-\sum_{j\ne i}E_A(j),
+\end{align*}
+where $G\setminus i$ denotes the leaves outside arm $i$.
+
+\begin{theorem}[Anchored transition]
+The weight for $A|B$ is obtained by summing
+\[
+ \frac12\sum_i (e_iU_i+b_id_iV_i)
+\]
+over vertices, plus the same expression swapping $A$ and $B$.
+A locus missing $o$ contributes zero.
+\end{theorem}
+
+\begin{proof}
+Consider a quartet $ab|co$ with $a,b\in A$ and $c\in B$.
+At the branchpoint near $c,o$, their copies lie in two
+different arms outside the arm $i$ containing the two
+sister copies. The mass of this event is $e_iU_i$.
+The product in $U_i$ permits $c$ and $o$ to use the same
+arm until the same-arm terms are subtracted.
+At the other branchpoint, $c$ and $o$ lie in the same arm $i$.
+The two sister copies occupy two different arms outside it,
+with mass $V_i$, from which the pairs within one arm are
+subtracted. Its contribution is $b_id_iV_i$. A distinct
+species from $B$ and the fixed outgroup are already distinct
+from each other and from the pair side. Every resolved matching
+quartet yields exactly these two local events. Conversely an
+event needs a $2,1,1$ arm occupancy, which gives a resolved
+quartet of the stated type. This proves the factor of one half
+and excludes unresolved quartets.
+\end{proof}
+
+\section{Cost and inference}
+Compute sparse maps of species masses by a postorder pass on
+the rooted copy tree. While merging a child map into the largest
+child's accumulator, maintain the moments and the cross-child
+square correction
+\[
+ Q_Z(U\cup V)=Q_Z(U)+Q_Z(V)+2\sum_{s\in Z}m_U(s)m_V(s)
+\]
+for disjoint leaf sets $U,V$. Process the smaller child by
+copy-leaf count, so each of its map entries can be charged
+to a distinct copy leaf in that child subtree. Each such copy is
+charged at most $O(\log L)$ times. A pass stores the moments
+and $P$ values for later use. The parent-side arm of a vertex
+has masses given by the complements of the descendant values.
+For instance if $n_A$ represented species are in $A$, the
+complement of a set with moments $(M,Q)$ has moments
+$(n_A-M,n_A-2M+Q)$. Therefore both formulas can be evaluated
+for one candidate on one tree in $O(L\log L)$ arithmetic
+operations and $O(L)$ working memory. The linear passes assume
+no unnecessary unary vertices and may first suppress them
+when the chosen score is indifferent to them.
+
+Every rooted triplet of a candidate species tree has one
+upper common ancestor, so the sum of the new transition
+weights is exactly the new agreement objective. The STELAR
+candidate dynamic program is unchanged except for the necessary
+scores. Only disjoint nonempty species sides are legal candidates.
+In particular, directly projecting both child copy sets
+to species sets may yield overlap and does not automatically
+produce a legal candidate. A finite set of legal candidates
+can be supplied by single-copy representative projections or
+other readouts, or all splits can be used for exhaustive search.
+
+\begin{theorem}[A DLCoal guarantee for the anchored objective]
+Let $S$ be a binary rooted ingroup species tree on $n$ labels with external
+species $o$. Let the loci be independent identically
+distributed true gene trees. Every quartet containing $o$ and
+three ingroup species has coverage probability at least
+$\rho>0$. Suppose, conditional on its coverage, the expected
+uniform-representative support for the true quartet exceeds
+each other orientation by at least $\delta>0$.
+Then, with $k$ loci, the anchored objective uniquely
+prefers $S$ over every other rooted binary ingroup tree
+with probability at least
+\[
+ 1-\binom n3\left(e^{-k\rho/8}+2e^{-k\rho\delta^2/4}\right).
+\]
+When the candidate set contains $S$, maximizing over the
+candidate set therefore gives the same conclusion. The
+modal-gap hypothesis applies to the DLCoal setting of
+Markin and Eulenstein under their sampling assumptions and
+positive quartet coverage.
+\end{theorem}
+
+\begin{proof}
+For any covered marker the expected weighted score is its
+uniform-representative quartet probability. Markin and
+Eulenstein's Theorem 4.2 proves the strict modal assertion,
+and their proof of Theorem 4.1 uses it for the quartets of a
+larger species tree, under their DLCoal assumptions, including one sampled lineage
+per extant locus-tree copy. The single representative per species here is chosen independently
+and uniformly across the copies in each covered locus.
+For a competing orientation the difference of the two
+locus weights is in $[-1,1]$. The binomial lower-tail bound
+makes the number of covering loci at least $k\rho/2$ except
+with probability $e^{-k\rho/8}$. Given the covered locus
+indices these bounded differences are independent with
+mean at least $\delta$, so Hoeffding bounds the chance of
+a tie or loss by $e^{-k\rho\delta^2/4}$.
+Union over two competitors and all ingroup triples makes
+their empirical modes agree simultaneously with $S$.
+Unconditional totals give the same modes as conditional
+averages because the denominator is common to all
+orientations of a marker. Rooted binary trees are
+determined by their triples, so summing the locus weights
+gives strictly smaller score for any competing tree. The
+result also holds when a candidate set contains $S$ only
+on a further event, intersecting the two events.
+\end{proof}
+
+A simple sufficient condition for eventual candidate
+availability is a positive probability of sampling a complete
+one-copy concordant locus. In that case the entire true tree
+occurs as one representative candidate tree. The finite bound
+has separate content about the objective even when only
+quartet coverage is assumed. The annotated objective
+does not inherit the untagged DLCoal calculation merely by
+dropping triplets with a duplication. In addition,
+rooting at a known outgroup is a hypothesis of the anchored
+result.
+
+\section{Checks and credit}
+The companion exact checker compares the transition formulas
+with explicit copy choices on 400 synthetic rooted trees,
+including multifurcations and absent outgroups. It verifies
+the candidate recurrence against all 105 rooted binary trees
+on five species. No empirical accuracy, GPU speed, or integration
+with the released STELAR-X binary is asserted.
+Lean and Comparator compilation are deferred.
+
+Saha and Bayzid posed the multicopy question. The prior work
+supplies the original STELAR-X transition, multicopy orthology
+context and uniform-copy modal quartet theorem. The-Anh Vu-Le
+directed the work. OpenAI Codex assisted with the weighted
+transition derivations, exact checker, manuscript and Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{stelarx} A. Saha and M. S. Bayzid. Scaling coalescent-based species
+tree inference to 100,000 taxa with STELAR-X. bioRxiv, v2, 2026.
+\href{https://doi.org/10.1101/2025.11.22.689894}{doi:10.1101/2025.11.22.689894}.
+\bibitem{astralpro} C. Zhang, C. Scornavacca, E. K. Molloy and S. Mirarab.
+ASTRAL-Pro: Quartet-based species-tree inference despite paralogy.
+Molecular Biology and Evolution 37(11), 2020.
+\href{https://doi.org/10.1093/molbev/msaa139}{doi:10.1093/molbev/msaa139}.
+\bibitem{disco} J. Willson, M. Saha Roddur, B. Liu, P. Zaharias and T. Warnow.
+DISCO: Species tree inference using multicopy gene family tree decomposition.
+Systematic Biology 71(3), 2022.
+\href{https://doi.org/10.1093/sysbio/syab070}{doi:10.1093/sysbio/syab070}.
+\bibitem{markin} A. Markin and O. Eulenstein.
+Quartet-based inference is statistically consistent under the unified
+duplication-loss-coalescence model. Bioinformatics 37(22), 2021.
+\href{https://doi.org/10.1093/bioinformatics/btab414}{doi:10.1093/bioinformatics/btab414}.
+\end{thebibliography}
+\end{document}

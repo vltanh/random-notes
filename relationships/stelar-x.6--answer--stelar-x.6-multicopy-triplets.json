@@ -1,0 +1,13 @@
+{
+  "id": "stelar-x.6--answer--stelar-x.6-multicopy-triplets",
+  "question_id": "stelar-x.6",
+  "answer_id": "answer--stelar-x.6-multicopy-triplets",
+  "type": "resolution",
+  "scope": "Extends the actual rooted-triplet transition and candidate DP to multicopy trees, including distinct species and supplied orthology tags. The untagged anchored objective uses a known external species, quartet coverage, and a conditional modal gap. Its DLCoal guarantee assumes true gene trees and, for constrained optimization, the true tree is feasible. Native software integration, inference of orthology tags, accuracy benchmarks and consistency of the annotation-filtered objective are outside the result.",
+  "credits": [
+    {
+      "contributor": "codex",
+      "role": "claimant"
+    }
+  ]
+}

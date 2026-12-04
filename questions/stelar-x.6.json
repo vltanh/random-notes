@@ -9,6 +9,7 @@
   "statement": "Extend STELAR-X to multi-copy gene family trees so that it accounts for both orthology and paralogy.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft on GitHub gives exact copy-normalized STELAR-X transition weights with optional speciation tags and an outgroup-anchored construction with a scoped DLCoal consistency result.",
   "credits": [
     {
       "contributor": "vltanh",

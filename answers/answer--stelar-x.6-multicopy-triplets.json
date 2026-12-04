@@ -1,0 +1,27 @@
+{
+  "id": "answer--stelar-x.6-multicopy-triplets",
+  "title": "Copy-normalized triplet weights for STELAR-X",
+  "statement": "Uniform representative weighting extends the STELAR-X transition to multilabeled gene trees. Species-level mass moments and an optional speciation-pair recurrence give the exact agreeing triplet weight and tagged orthologous component. An outgroup-anchored transition is computed directly from branchpoints and gives consistent rooted ingroup reconstruction under a covered modal-quartet gap, including the stated DLCoal case. Each transition takes $O(L\\log L)$ arithmetic operations per locus with $L$ copy leaves.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/stelar-x.6-multicopy-triplets",
+  "sources": [],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "Saha and Bayzid posed the question and developed the STELAR-X transition. ASTRAL-Pro and DISCO furnish related orthology context, and Markin and Eulenstein supply the prior modal DLCoal result. The-Anh Vu-Le directed the work. OpenAI Codex assisted with the copy-weighted formulas, prototype and Lean draft.",
+  "dependencies": [],
+  "references": [
+    "https://doi.org/10.1101/2025.11.22.689894",
+    "https://doi.org/10.1093/molbev/msaa139",
+    "https://doi.org/10.1093/sysbio/syab070",
+    "https://doi.org/10.1093/bioinformatics/btab414"
+  ]
+}
