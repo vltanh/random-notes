@@ -9,6 +9,7 @@
   "statement": "Develop an effective method to add new sequences to a pre-existing alignment that also re-assesses the hypotheses of the original alignment.",
   "kind": "theoretical",
   "related_questions": [],
+  "known": "A draft gives an exact fixed-scaffold extension algorithm that re-aligns selected old rows and returns retain-or-omit optima for their prior homologies, with affine pair costs and soft penalties. General event classes and choice of revision regions remain open.",
   "credits": [
     {
       "contributor": "vltanh",

@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact local alignment updates and certificates for revised homologies}
+\author{The-Anh Vu-Le (research direction), with OpenAI Codex assistance}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+To extend a multiple sequence alignment, we preserve a selected old profile
+and simultaneously realign incoming sequences and chosen old rows. A weighted
+affine sum-of-pairs objective includes a soft cost for losing and gaining
+old homologies. We give an exact prefix dynamic program and count its
+realizable gap shapes in closed form. A forward and backward calculation
+reports the best score both retaining and discarding each variable old
+homology, jointly in one pass over transitions. Fixed conserved columns
+permit independent windows. The exact algorithm applies to the given
+scoring model and chosen refinement region.
+\end{abstract}
+
+\section{Model}
+Morrison~\cite[p.~144]{morrison} asks for an alignment extension procedure
+that reuses a previous alignment and re-evaluates its homology hypotheses
+once new sequences arrive. The old alignment supplies both a fixed
+scaffold and soft hypotheses. Some old rows are opened for revision, and
+we call those rows and the incoming sequences \emph{active}. The other old
+rows are frozen. Removing active rows and then empty columns gives the
+scaffold, an ordered list of $L$ nonempty columns. Its symbols carry their
+original row and occurrence indices. An admissible output must project
+back to this scaffold and consume each active sequence in order. We can
+also confine each active prefix count to specified positions relative to
+the scaffold. This allows an incumbent extension, for example a guided
+profile alignment, to define the allowed prefix states. Exactness holds
+within those stated restrictions.
+
+For an alignment $A$, let $H(A)$ be its set of pairs of original residue
+occurrences in the same column, restricted to pairs of old rows. Let
+$H_0$ be this set for the starting alignment. We minimize
+\begin{equation}\label{eq:objective}
+ C(A)=C_{\rm affine}(A)+\sum_{h\in H_0\setminus H(A)}\lambda_h^-
+          +\sum_{h\in H(A)\setminus H_0}\lambda_h^+.
+\end{equation}
+Here the $\lambda$ values are nonnegative and $C_{\rm affine}$ is a sum
+of pair scores with nonnegative weights, given substitution costs, and
+opposite-direction affine gap costs that may vary by pair. In a pair's
+projection, delete every double-gap column. A run of $t$ gaps in one
+direction costs $o+te$, including terminal runs. The checks use shared
+gap and mismatch parameters with pair weights and shared loss and gain
+penalties.
+
+A frozen-frozen pair has the same score and the same homology status in
+every candidate. In the remaining pairs subtract $\lambda_h^-$ each time
+an old pair $h$ is realized and add $\lambda_h^+$ for a gained old-row
+homology. Adding back the constant sum of all loss penalties for the
+variable pairs recovers~\eqref{eq:objective}. Thus the old alignment
+contributes to the new objective while its selected hypotheses remain
+subject to evidence from the incoming rows.
+
+\section{Exact score and exact shape counts}
+For a prefix let $j$ be the number of consumed scaffold columns, and
+$c_i$ the consumed residue count for each active row $i$. The shape is
+the weak order of each row's most recent emitted column. A row that has
+emitted no residue has time zero. This is Kececioglu and Starrett's
+ordered-partition representation for affine scoring~\cite[Section~3]{ks}.
+Fixing $j$ already determines the relative positions and ties of the
+frozen rows' latest emissions.
+
+\begin{theorem}[Optimal extension]\label{thm:dp}
+The minimum of~\eqref{eq:objective} is the minimum path cost in the prefix
+DAG with states $(j,(c_i),\text{shape})$, and every minimum path gives an
+optimal admissible extension. A transition consumes the next scaffold
+column or leaves the scaffold unchanged, and consumes at most one residue
+of each active row. At least one occurrence is emitted. The new shape
+places the emitting rows together at its end and retains the order of all
+others. If no terminal state is reachable, there is no admissible extension.
+\end{theorem}
+\begin{proof}
+An admissible alignment defines such a path by reading its columns. Each
+transition adds the specified residues, so every path to the terminal
+prefix reconstructs an admissible alignment. The sum $j+\sum_i c_i$
+strictly increases at each step.
+
+For any pair, compare its two latest emission times. The final column
+of the projected prefix is a two-residue column when the times tie and
+are positive. It is a one-sided column on the more recent row when the
+times differ. Equal zero times mean an empty projection. Thus a newly
+one-sided column continues a gap exactly when its emitting row is already
+strictly later in the shape. A two-sided column applies the substitution
+cost and closes an open gap. A both-gap column changes neither the score
+nor the order for the pair. These tests evaluate every affine opening and
+extension exactly. The soft terms depend only on the two occurrence
+indices being emitted. Every complete path cost therefore equals
+\eqref{eq:objective} after restoration of the fixed constant. Dynamic
+programming on the DAG gives the result.
+\end{proof}
+
+Let $r_j$ be the number of distinct positive last-column positions in the
+first $j$ scaffold columns across the frozen rows, and let $a$ count the
+active rows whose current counters are positive. Denote by $D(r,h)$ the
+Delannoy number, with initial values $D(r,0)=D(0,h)=1$ and recurrence
+$D(r,h)=D(r-1,h)+D(r,h-1)+D(r-1,h-1)$ for $r,h>0$. Let
+$\genfrac{\{} {\}}{0pt}{}{a}{h}$ be the Stirling number of the second kind.
+
+\begin{theorem}[Realizable shapes at a prefix]\label{thm:count}
+At any fixed prefix vector in the unrestricted DAG the exact number of
+realizable shapes is
+\begin{equation}\label{eq:count}
+ M(r_j,a)=\sum_{h=0}^a h!\genfrac{\{} {\}}{0pt}{}{a}{h}\,D(r_j,h).
+\end{equation}
+With prefix restrictions the same count is an upper bound. In particular
+one active row with a positive prefix admits exactly $2r_j+1$ shapes.
+\end{theorem}
+\begin{proof}
+Read the latest positive emission times of the active rows as an ordered
+partition into $h$ nonempty groups. There are $h!\genfrac{\{} {\}}{0pt}{}{a}{h}$
+such partitions. Independently the frozen last positive occurrences form
+$r_j$ nonempty ordered blocks. The shape combines both lists by choosing
+the next frozen block, the next active block, or both tied. The count of
+these merges is $D(r_j,h)$. The time-zero rows, if present, form a single
+initial block and have no choices. Reading a resulting shape recovers
+both the active partition and the merge word, so the encoding is injective.
+
+To realize any encoded shape, first emit the nonfinal active residues of
+each prefix in active-only columns. Then follow the merge word. Skip over
+scaffold columns that are no row's last occurrence by advancing them
+alone before the next frozen block. Use one column per step to realize
+its indicated blocks, supplying the final residue of each active row in
+that step. Append any remaining scaffold columns. All rows now have the
+required prefixes and shape. This proves equality for unrestricted
+prefixes. Restrictions can only remove realizations.
+\end{proof}
+
+Let $k$ be the number of active rows, $s$ the number of frozen rows,
+$R=\max_j r_j$, and $B$ the maximum number of admitted active counter
+vectors at a fixed $j$. Then the number of reachable states is at most
+$(L+1)B\,M(R,k)$, since $M$ is monotone in both arguments. The unrestricted
+value of $B$ is bounded by $\prod_i(\ell_i+1)$, with $\ell_i$ the active
+row lengths. Each state has at most $2^{k+1}-1$ transitions, with
+$O(k(s+k))$ pair-score work and $O((s+k)\log(2+s+k))$ work to normalize
+a comparison order by sorting. Frozen pair costs contribute a common constant, which can be added once. These bounds give
+linear dependence on scaffold length and polynomial dependence on the
+number of frozen rows for fixed $k,B,R$. If every last positive frozen
+occurrence falls in the last $d$ consumed columns, then $R\le d$.
+
+\section{Reassessing all variable old pairs}
+Let $F(u)$ be the minimum reduced cost from the initial state to $u$,
+and $G(v)$ the minimum reduced cost from $v$ to a terminal state. Use
+$+\infty$ for infeasibility. For a variable old homology $h=\{x,y\}$ choose
+one of its active occurrences, say $x$, as a pivot. On an edge emitting
+$x$, the edge is in $E_h^+$ if it also emits $y$ and in $E_h^-$ otherwise.
+Every complete path has exactly one pivot edge. Let $K_0$ be the fixed
+cost restored to path scores.
+
+\begin{theorem}[All retain and omit scores]\label{thm:margins}
+The best costs among the admissible alignments preserving or breaking $h$
+are respectively
+\[
+ C_h^\pm=K_0+\min_{(u,v)\in E_h^\pm}\bigl(F(u)+w(u,v)+G(v)\bigr).
+\]
+Once forward and backward costs are available, all of these values are
+obtainable in a single edge scan, with at most $O(k(s+k))$ additional
+pair checks at a transition. An optimum always preserves $h$ when
+$C_h^+<C_h^-$, always breaks it when $C_h^-<C_h^+$, and both
+outcomes are optimal at a finite tie.
+\end{theorem}
+\begin{proof}
+All paths realizing either condition traverse one of the indicated edges,
+and any path traversing such an edge satisfies its condition. The shortest
+path through a particular edge is obtained by concatenating an optimal
+prefix, that edge and an optimal suffix. The DAG ensures that this is a
+valid path. Index the hypotheses by pivot occurrence. Each active residue
+has at most one old matched counterpart in each other row. Updating both
+classes while checking the outgoing columns thus meets the bound. The
+certificate statements follow by comparing the two mutually exclusive
+minima.
+\end{proof}
+
+\begin{corollary}[Exact window independence]\label{cor:anchors}
+Suppose designated anchor columns containing one residue of every row are
+required, their column order is fixed, and the prefix constraints are
+specified within each intervening window. Then the optimum score is the
+sum of the independent window optima and fixed anchor/constant terms.
+Every old homology that can occur away from an anchor lies in a single
+window, and its retain and omit scores are obtained by changing only that
+window's optimization.
+\end{corollary}
+\begin{proof}
+Each pair projection has both residues at each anchor, which closes
+its gap. Thus the next window starts in the common tie shape. Residue
+orders and the fixed scaffold restrict each row to its interval between
+anchors. Every alignment is a concatenation of those intervals and the
+fixed anchors, and every feasible such concatenation is an alignment.
+All substitution and soft costs can be assigned by the column emitting
+both occurrences, with lost weights restored as a global constant.
+Pairs in different windows are forced absent. This proves both claims.
+\end{proof}
+
+\section{A positive-penalty example}
+Take old rows \texttt{CA}, \texttt{C-} and incoming row \texttt{A}.
+Keep the first row frozen. A mismatch costs one and a gap of length $t$
+costs $1+t$. Pair weights for the two old rows, for the first and incoming
+rows, and for the second and incoming rows are respectively $1,4,2$.
+Losing or gaining an old homology each costs one. Before adding the third
+row, the old $\texttt{C}$--$\texttt{C}$ pair has retain and omit costs $2,5$.
+After extension these costs are $16,15$. A fixed-core extension costs $16$.
+The revised alignment is \texttt{CA}, \texttt{-C}, \texttt{-A} and has
+cost $15$. The strict inequalities make the old homology switch in every
+optimum of this fixture. The prototype independently checks these values.
+
+\section{Prior work and scope}
+Kauff, Cox and Lutzoni's WASABI~\cite[pp.~527--528; Fig.~2]{wasabi}
+first aligns the longest confidently alignable block and proceeds to
+smaller manually delimited blocks. They describe manual adjustment of
+the core. Katoh and Frith's MAFFT extension~\cite[calculation steps 1--4]{mafft}
+preserves the old alignment at the designated guide-tree nodes.
+The PAGAN extension~\cite[Section~2.1 and Fig.~2]{pagan} uses ancestral
+graphs to place sequences and adjusts reference columns for insertions.
+ReformAlign~\cite[Implementation, Alignment strategy]{reform} permits
+existing rows to move by separately realigning them against a profile
+built from the starting alignment. The formulation here optimizes the
+new and opened old rows jointly and reports each challenged pair's exact
+conditional optima under one stated score.
+
+Kececioglu and Starrett~\cite[Sections~3--4]{ks} already give the affine
+gap shape, exact two-profile merging, the worst-case Delannoy count and
+a polynomial-time corollary with constant row count in one input. The
+repository's \texttt{kececioglu2004.3} draft gives the exact two-profile
+count at fixed prefixes. In Theorem~\ref{thm:count}, each active row's
+sequence is a separate input and the active grouping can itself change.
+The sum over its ordered partitions accounts for these additional shapes.
+The adjacent \texttt{wang2005-alignment.1} draft gives a metric obstruction
+to improvement with too few coordinated old rows. It motivates allowing
+more than one old row to move where the application permits it.
+
+The optimum and certificates are conditional on selected rows, allowed
+prefixes and the scored substitution/indel model. Selecting biologically
+appropriate windows and modeling duplication, excision and rearrangement
+remain open for the general event-based problem. The original question
+was posed by David A. Morrison. The-Anh Vu-Le directed this work, with
+OpenAI Codex assistance for the proofs, implementation and Lean draft.
+
+\begin{thebibliography}{9}
+\bibitem{morrison} D. A. Morrison. A framework for phylogenetic sequence alignment.
+\emph{Plant Syst. Evol.} 282 (2009), 127--149.
+\href{https://doi.org/10.1007/s00606-008-0072-5}{Published article}.
+\bibitem{ks} J. Kececioglu and D. Starrett. Aligning alignments exactly.
+\emph{RECOMB} (2004), 85--96.
+\href{https://doi.org/10.1145/974614.974626}{Published article}.
+\bibitem{wasabi} F. Kauff, C. J. Cox and F. Lutzoni. WASABI: An automated sequence
+processing system for multigene phylogenies. \emph{Syst. Biol.} 56 (2007), 523--531.
+\href{https://doi.org/10.1080/10635150701395340}{Published article}.
+\bibitem{mafft} K. Katoh and M. C. Frith. Adding unaligned sequences into an
+existing alignment using MAFFT and LAST. \emph{Bioinformatics} 28 (2012), 3144--3146.
+\href{https://doi.org/10.1093/bioinformatics/bts578}{Published article}.
+\bibitem{pagan} A. L\"oytynoja, A. J. Vilella and N. Goldman. Accurate extension of
+multiple sequence alignments using a phylogeny-aware graph algorithm.
+\emph{Bioinformatics} 28 (2012), 1684--1691.
+\href{https://doi.org/10.1093/bioinformatics/bts198}{Published article}.
+\bibitem{reform} D. P. Lyras and D. Metzler. ReformAlign: improved multiple sequence
+alignments using a profile-based meta-alignment approach. \emph{BMC Bioinformatics}
+15 (2014), 265. \href{https://doi.org/10.1186/1471-2105-15-265}{Published article}.
+\end{thebibliography}
+\end{document}

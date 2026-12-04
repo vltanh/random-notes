@@ -1,0 +1,17 @@
+{
+  "id": "morrison2009.7--answer--morrison2009.7-revisable-alignment",
+  "question_id": "morrison2009.7",
+  "answer_id": "answer--morrison2009.7-revisable-alignment",
+  "type": "partial_answer",
+  "scope": "Answers the extension-and-reassessment question for the fixed-scaffold, selected-row affine substitution/indel objective, including exact local certificates and a profile-width bound. General historical event models, the choice of revision regions and biological benchmarking remain open.",
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ]
+}

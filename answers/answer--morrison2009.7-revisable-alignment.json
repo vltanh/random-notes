@@ -1,0 +1,83 @@
+{
+  "id": "answer--morrison2009.7-revisable-alignment",
+  "title": "Exact local alignment updates and certificates for revised homologies",
+  "statement": "An exact prefix dynamic program jointly adds incoming sequences and re-aligns selected old rows against the remaining fixed profile under weighted affine pairwise scoring and soft old-homology penalties. It counts all unrestricted gap shapes at a prefix and returns the minimum scores retaining and discarding each variable old pair in one forward/backward edge scan. Forced shared anchor columns decompose the optimization into independent windows.",
+  "publication": "draft",
+  "standing": "current",
+  "package": "answers/packages/morrison2009.7-revisable-alignment",
+  "sources": [
+    {
+      "paper": "morrison2009",
+      "location": "Developing a new algorithm, p. 144",
+      "shows": "Asks to add sequences while reusing and re-evaluating the old alignment hypotheses."
+    },
+    {
+      "citation": {
+        "title": "WASABI: An automated sequence processing system for multigene phylogenies",
+        "authors": "Frank Kauff, Cymon J. Cox, François Lutzoni",
+        "year": 2007,
+        "venue": "Systematic Biology 56, 523–531",
+        "url": "https://doi.org/10.1080/10635150701395340"
+      },
+      "location": "pp. 527–528, Figure 2",
+      "shows": "Uses pre-delimited core alignment blocks and describes manual revision of the core."
+    },
+    {
+      "citation": {
+        "title": "Aligning alignments exactly",
+        "authors": "John Kececioglu, Dean Starrett",
+        "year": 2004,
+        "venue": "RECOMB, 85–96",
+        "url": "https://doi.org/10.1145/974614.974626"
+      },
+      "location": "Sections 3–4, Theorem 2 and Corollary 2",
+      "shows": "Introduces gap shape for the exact two-profile affine objective and bounds its state count."
+    },
+    {
+      "citation": {
+        "title": "Adding unaligned sequences into an existing alignment using MAFFT and LAST",
+        "authors": "Kazutaka Katoh, Martin C. Frith",
+        "year": 2012,
+        "venue": "Bioinformatics 28, 3144–3146",
+        "url": "https://doi.org/10.1093/bioinformatics/bts578"
+      },
+      "location": "Calculation procedure for --add, steps 1–4",
+      "shows": "Adds sequences through a guide tree while preserving the prescribed aligned nodes."
+    },
+    {
+      "citation": {
+        "title": "Accurate extension of multiple sequence alignments using a phylogeny-aware graph algorithm",
+        "authors": "Ari Löytynoja, Albert J. Vilella, Nick Goldman",
+        "year": 2012,
+        "venue": "Bioinformatics 28, 1684–1691",
+        "url": "https://doi.org/10.1093/bioinformatics/bts198"
+      },
+      "location": "Section 2.1 and Figure 2",
+      "shows": "Uses ancestral sequence graphs for extension and adjusts the reference for insertions."
+    },
+    {
+      "citation": {
+        "title": "ReformAlign: improved multiple sequence alignments using a profile-based meta-alignment approach",
+        "authors": "Dimitrios P. Lyras, Dirk Metzler",
+        "year": 2014,
+        "venue": "BMC Bioinformatics 15, 265",
+        "url": "https://doi.org/10.1186/1471-2105-15-265"
+      },
+      "location": "Implementation, Alignment strategy",
+      "shows": "Builds an initial profile and realigns sequences individually against it."
+    }
+  ],
+  "credits": [
+    {
+      "contributor": "vltanh",
+      "role": "director"
+    },
+    {
+      "contributor": "codex",
+      "role": "author"
+    }
+  ],
+  "attribution_note": "David A. Morrison posed the question. The-Anh Vu-Le directed the research. OpenAI Codex assisted with results, manuscript, implementation and draft Lean statements.",
+  "dependencies": [],
+  "references": []
+}

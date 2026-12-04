@@ -1,0 +1,21 @@
+{
+  "challenge_module": "RevisableAlignment.Challenge",
+  "solution_module": "RevisableAlignment.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "RevisableAlignment.last_shape_gives_projected_direction",
+    "RevisableAlignment.complete_walk_iff_feasible",
+    "RevisableAlignment.path_charge_equals_column_score",
+    "RevisableAlignment.restoration_of_full_cost",
+    "RevisableAlignment.exact_extension",
+    "RevisableAlignment.fixed_prefix_shape_count",
+    "RevisableAlignment.all_homology_margins",
+    "RevisableAlignment.full_anchor_resets_affine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,138 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact local alignment updates and certificates for revised homologies",
+    "description": "An exact prefix dynamic program jointly adds incoming sequences and re-aligns selected old rows against the remaining fixed profile under weighted affine pairwise scoring and soft old-homology penalties. It counts all unrestricted gap shapes at a prefix and returns the minimum scores retaining and discarding each variable old pair in one forward/backward edge scan. Forced shared anchor columns decompose the optimization into independent windows.",
+    "authors": [
+      "The-Anh Vu-Le (research direction)",
+      "OpenAI Codex (AI-assisted research and drafting)"
+    ],
+    "responsible_maintainers": [
+      "The-Anh Vu-Le"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "68Q25",
+      "92D15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact local alignment updates and certificates for revised homologies",
+      "authors": [
+        "The-Anh Vu-Le",
+        "OpenAI Codex"
+      ],
+      "type": "original-proof",
+      "location": "docs/paper.pdf",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "A framework for phylogenetic sequence alignment",
+      "authors": [
+        "David A. Morrison"
+      ],
+      "type": "paper",
+      "id": "doi:10.1007/s00606-008-0072-5",
+      "location": "Developing a new algorithm, p. 144",
+      "relationship": "background"
+    },
+    {
+      "title": "Aligning alignments exactly",
+      "authors": [
+        "John Kececioglu",
+        "Dean Starrett"
+      ],
+      "type": "paper",
+      "id": "doi:10.1145/974614.974626",
+      "location": "Sections 3–4",
+      "relationship": "background"
+    }
+  ],
+  "status": {
+    "scope": "Answers the extension-and-reassessment question for the fixed-scaffold, selected-row affine substitution/indel objective, including exact local certificates and a profile-width bound. General historical event models, the choice of revision regions and biological benchmarking remain open.",
+    "sorry_count": 8,
+    "sorry_in_definitions": 0,
+    "axioms": [],
+    "axiom_audit_status": "Deferred with Lean compilation."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Source audit, independently evaluated literal projected alignments, prefix shape replay, wider banded fixture, deferred Lean."
+      }
+    ],
+    "notes": "David A. Morrison posed the question. The-Anh Vu-Le directed the research. OpenAI Codex assisted with results, manuscript, implementation and draft Lean statements."
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Eight theorem bodies, Lean compilation and Comparator execution are deferred."
+  },
+  "fidelity": {
+    "divergences": "Lean models occurrence indices, affine pair directions, scaffold/band feasibility, shape-DAG minima, exact shape counts, full-score restoration, and the pivot and anchor identities. Runtime and benchmark values appear in the manuscript and executable checks. The eight proofs are unfinished."
+  },
+  "alignment": {
+    "namespace": "RevisableAlignment",
+    "statements": [
+      {
+        "source": "Theorem 1 proof, pair projection from last shape",
+        "lean": "RevisableAlignment.last_shape_gives_projected_direction",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, complete DAG paths model feasible alignments",
+        "lean": "RevisableAlignment.complete_walk_iff_feasible",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1 proof, local charges give the affine objective",
+        "lean": "RevisableAlignment.path_charge_equals_column_score",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Equation 1 and Theorem 1, restoring the fixed terms",
+        "lean": "RevisableAlignment.restoration_of_full_cost",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 1, exact optimal extension",
+        "lean": "RevisableAlignment.exact_extension",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 2, exact shape count at a fixed prefix",
+        "lean": "RevisableAlignment.fixed_prefix_shape_count",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Theorem 3, all retain and omit scores",
+        "lean": "RevisableAlignment.all_homology_margins",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      },
+      {
+        "source": "Corollary 4, a full anchor resets pairwise gap history",
+        "lean": "RevisableAlignment.full_anchor_resets_affine",
+        "module": "RevisableAlignment.Solution",
+        "status": "draft"
+      }
+    ]
+  }
+}
